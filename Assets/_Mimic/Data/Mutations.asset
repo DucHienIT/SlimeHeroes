@@ -1,0 +1,105 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1b4093637a6de14dbad0f064f04c3fb, type: 3}
+  m_Name: Mutations
+  m_EditorClassIdentifier: 
+  _mutations:
+  - Id: grow
+    Name: Big Belly
+    Desc: Your belly gets 2 more cells.
+    Max: 3
+    NeedHurt: 0
+    Chapter: 0
+  - Id: hide
+    Name: Iron Skin
+    Desc: +50 max HP, and heal 50 HP.
+    Max: 4
+    NeedHurt: 0
+    Chapter: 0
+  - Id: nap
+    Name: Power Nap
+    Desc: Fully heals.
+    Max: 99
+    NeedHurt: 0.75
+    Chapter: 0
+  - Id: acid
+    Name: Acid Spit
+    Desc: Thrown items deal +50% damage.
+    Max: 3
+    NeedHurt: 0
+    Chapter: 1
+  - Id: gut
+    Name: Hiccups
+    Desc: All items charge 10% faster.
+    Max: 4
+    NeedHurt: 0
+    Chapter: 0
+  - Id: greed
+    Name: Super Boost
+    Desc: Boost items buff 50% more.
+    Max: 3
+    NeedHurt: 0
+    Chapter: 0
+  - Id: tongue
+    Name: Second Stomach
+    Desc: Your loot tray gets 2 more slots.
+    Max: 2
+    NeedHurt: 0
+    Chapter: 0
+  - Id: shark
+    Name: Long Fangs
+    Desc: Fang gets +60% damage and +40 reach.
+    Max: 3
+    NeedHurt: 0
+    Chapter: 0
+  - Id: burp
+    Name: Fire Breath
+    Desc: Every 7s, burn nearby enemies, dealing 25 damage.
+    Max: 3
+    NeedHurt: 0
+    Chapter: 0
+  - Id: owl
+    Name: Third Eye
+    Desc: Warns 1s sooner before enemy spells hit your belly items.
+    Max: 2
+    NeedHurt: 0
+    Chapter: 1
+  - Id: thorns
+    Name: Spiked Lid
+    Desc: Melee enemies take 6 damage if they hit you.
+    Max: 3
+    NeedHurt: 0
+    Chapter: 0
+  - Id: chew
+    Name: Leftovers
+    Desc: Thrown items have a 35% chance to return.
+    Max: 2
+    NeedHurt: 0
+    Chapter: 1
+  - Id: magnet
+    Name: Good Taste
+    Desc: 15% chance for +1 star loot.
+    Max: 3
+    NeedHurt: 0
+    Chapter: 1
+  - Id: critrate
+    Name: Lucky Hits
+    Desc: All weapons get +5% crit chance.
+    Max: 4
+    NeedHurt: 0
+    Chapter: 0
+  - Id: critdmg
+    Name: Brutal Crits
+    Desc: All weapons get +50% crit damage.
+    Max: 3
+    NeedHurt: 0
+    Chapter: 0

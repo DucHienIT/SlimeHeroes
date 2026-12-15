@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 783235d1a1c99544f97e742138467351, type: 3}
+  m_Name: HudMessages
+  m_EditorClassIdentifier: 
+  _toasts:
+  - Chapter {chapterNo} - {chapter}
+  - Continue - {chapter} - wave {n}
+  - Wave {n} - {text}
+  - Level up! Level {n}
+  - 'Unlocked Chapter {n}: {chapter}!'
+  - '{enemy} rises again!'
+  - '{enemy} is enraged!'
+  - Lost the {item}!
+  - '{text}'
+  - '{enemy} calls for help!'
+  - A thief grabbed the bomb!
+  - '{enemy} took the {item}! Kill it to get it back'
+  - '{enemy} stole the {item}! Kill him to get it back'
+  - PTOO! {item}
+  - Chewed the {item} back!
+  - You can only spit during a fight
+  - '{enemy} appears!'
+  - '{enemy} defeated!'
+  _nightmareSuffix: ' - NIGHTMARE'
+  _speech:
+  - Options:
+    - Stuff that bow in my belly!
+  - Options:
+    - Grrr! Who dares open me?
+    - So hungry...
+    - More snacks incoming!
+  - Options:
+    - Burp... getting stronger!
+  - Options:
+    - PEAK POWER!
+  - Options:
+    - Burp... I feel weird...
+  - Options:
+    - I AM A GOD!!!
+  - Options:
+    - Yum!
+    - Nom!
+    - Mine!
+    - Gulp!
+    - Hehe
+  _bannerTitles:
+  - EVOLVED!
+  - ULTIMATE EVOLUTION!
+  - REBORN!
+  - NEW ITEM!
+  _wave: Wave {n}/{count}
+  _waveRibbon: WAVE {n} / {count}
+  _fight: FIGHT!
+  _fightSub: wave {n}
+  _recycleFight: Recycle & Fight
+  _hasteTag: RAPID FIRE
+  _hasteTitle: RAPID FIRE!
+  _hasteLine: All weapons reload {x}x faster
+  _hasteSeconds: '{0}s'
+  _hasteNoAd: No video right now, try again
+  _slotAd: FREE {n} SLOTS
+  _slotAdOne: FREE 1 SLOT
+  _speedMinutes: '{0}m'
+  _speedSeconds: '{0}s'

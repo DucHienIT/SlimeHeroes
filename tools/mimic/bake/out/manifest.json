@@ -1,0 +1,10955 @@
+[
+ {
+  "file": "Corridor/corridor_dungeon.png",
+  "w": 1600,
+  "h": 1096,
+  "pivot": [
+   0.5,
+   0.9854
+  ],
+  "anchor": [
+   360,
+   84
+  ],
+  "origin": [
+   -40,
+   76
+  ],
+  "scale": 2,
+  "src": "source/corridor/corridor_dungeon.png (painted)",
+  "note": "Pivot = (360, hudH) at camX = 0. Pan: shift x by -camX*kx*s. Torch holders are empty; the flames are sprites.",
+  "group": "corridor"
+ },
+ {
+  "file": "Corridor/corridor_lair.png",
+  "w": 1600,
+  "h": 1096,
+  "pivot": [
+   0.5,
+   0.9854
+  ],
+  "anchor": [
+   360,
+   84
+  ],
+  "origin": [
+   -40,
+   76
+  ],
+  "scale": 2,
+  "src": "source/corridor/corridor_lair.png (painted)",
+  "note": "Pivot = (360, hudH) at camX = 0. Pan: shift x by -camX*kx*s. Torch holders are empty; the flames are sprites.",
+  "group": "corridor"
+ },
+ {
+  "file": "Corridor/corridor_mine.png",
+  "w": 1600,
+  "h": 1096,
+  "pivot": [
+   0.5,
+   0.9854
+  ],
+  "anchor": [
+   360,
+   84
+  ],
+  "origin": [
+   -40,
+   76
+  ],
+  "scale": 2,
+  "src": "source/corridor/corridor_mine.png (painted)",
+  "note": "Pivot = (360, hudH) at camX = 0. Pan: shift x by -camX*kx*s. Torch holders are empty; the flames are sprites.",
+  "group": "corridor"
+ },
+ {
+  "file": "Corridor/corridor_tomb.png",
+  "w": 1600,
+  "h": 1096,
+  "pivot": [
+   0.5,
+   0.9854
+  ],
+  "anchor": [
+   360,
+   84
+  ],
+  "origin": [
+   -40,
+   76
+  ],
+  "scale": 2,
+  "src": "source/corridor/corridor_tomb.png (painted)",
+  "note": "Pivot = (360, hudH) at camX = 0. Pan: shift x by -camX*kx*s. Torch holders are empty; the flames are sprites.",
+  "group": "corridor"
+ },
+ {
+  "file": "Corridor/torch_flame_dungeon_0.png",
+  "w": 194,
+  "h": 210,
+  "pivot": [
+   0.532,
+   0.0124
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -25.8,
+   -51.85
+  ],
+  "scale": 4,
+  "src": "source/corridor/flame_dungeon.png",
+  "note": "Flame for flicker f = -0.280 (frame = round((f + 0.28)/0.0933)). Pivot = flame base; place at (torch.x, torch.y + 4), scale 1.",
+  "group": "corridor"
+ },
+ {
+  "file": "Corridor/torch_flame_dungeon_1.png",
+  "w": 189,
+  "h": 218,
+  "pivot": [
+   0.5196,
+   0.0073
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -24.55,
+   -54.1
+  ],
+  "scale": 4,
+  "src": "source/corridor/flame_dungeon.png",
+  "note": "Flame for flicker f = -0.187 (frame = round((f + 0.28)/0.0933)). Pivot = flame base; place at (torch.x, torch.y + 4), scale 1.",
+  "group": "corridor"
+ },
+ {
+  "file": "Corridor/torch_flame_dungeon_2.png",
+  "w": 185,
+  "h": 226,
+  "pivot": [
+   0.5092,
+   0.0071
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -23.55,
+   -56.1
+  ],
+  "scale": 4,
+  "src": "source/corridor/flame_dungeon.png",
+  "note": "Flame for flicker f = -0.093 (frame = round((f + 0.28)/0.0933)). Pivot = flame base; place at (torch.x, torch.y + 4), scale 1.",
+  "group": "corridor"
+ },
+ {
+  "file": "Corridor/torch_flame_dungeon_3.png",
+  "w": 179,
+  "h": 235,
+  "pivot": [
+   0.4983,
+   0.0068
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -22.3,
+   -58.35
+  ],
+  "scale": 4,
+  "src": "source/corridor/flame_dungeon.png",
+  "note": "Flame for flicker f = 0.000 (frame = round((f + 0.28)/0.0933)). Pivot = flame base; place at (torch.x, torch.y + 4), scale 1.",
+  "group": "corridor"
+ },
+ {
+  "file": "Corridor/torch_flame_dungeon_4.png",
+  "w": 177,
+  "h": 243,
+  "pivot": [
+   0.487,
+   0.0066
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -21.55,
+   -60.35
+  ],
+  "scale": 4,
+  "src": "source/corridor/flame_dungeon.png",
+  "note": "Flame for flicker f = 0.093 (frame = round((f + 0.28)/0.0933)). Pivot = flame base; place at (torch.x, torch.y + 4), scale 1.",
+  "group": "corridor"
+ },
+ {
+  "file": "Corridor/torch_flame_dungeon_5.png",
+  "w": 173,
+  "h": 253,
+  "pivot": [
+   0.4751,
+   0.0103
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -20.55,
+   -62.6
+  ],
+  "scale": 4,
+  "src": "source/corridor/flame_dungeon.png",
+  "note": "Flame for flicker f = 0.187 (frame = round((f + 0.28)/0.0933)). Pivot = flame base; place at (torch.x, torch.y + 4), scale 1.",
+  "group": "corridor"
+ },
+ {
+  "file": "Corridor/torch_flame_dungeon_6.png",
+  "w": 169,
+  "h": 261,
+  "pivot": [
+   0.4627,
+   0.0061
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -19.55,
+   -64.85
+  ],
+  "scale": 4,
+  "src": "source/corridor/flame_dungeon.png",
+  "note": "Flame for flicker f = 0.280 (frame = round((f + 0.28)/0.0933)). Pivot = flame base; place at (torch.x, torch.y + 4), scale 1.",
+  "group": "corridor"
+ },
+ {
+  "file": "Corridor/torch_flame_lair_0.png",
+  "w": 193,
+  "h": 209,
+  "pivot": [
+   0.5295,
+   0.0077
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -25.55,
+   -51.85
+  ],
+  "scale": 4,
+  "src": "source/corridor/flame_lair.png",
+  "note": "Flame for flicker f = -0.280 (frame = round((f + 0.28)/0.0933)). Pivot = flame base; place at (torch.x, torch.y + 4), scale 1.",
+  "group": "corridor"
+ },
+ {
+  "file": "Corridor/torch_flame_lair_1.png",
+  "w": 189,
+  "h": 218,
+  "pivot": [
+   0.5196,
+   0.0073
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -24.55,
+   -54.1
+  ],
+  "scale": 4,
+  "src": "source/corridor/flame_lair.png",
+  "note": "Flame for flicker f = -0.187 (frame = round((f + 0.28)/0.0933)). Pivot = flame base; place at (torch.x, torch.y + 4), scale 1.",
+  "group": "corridor"
+ },
+ {
+  "file": "Corridor/torch_flame_lair_2.png",
+  "w": 185,
+  "h": 227,
+  "pivot": [
+   0.5092,
+   0.007
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -23.55,
+   -56.35
+  ],
+  "scale": 4,
+  "src": "source/corridor/flame_lair.png",
+  "note": "Flame for flicker f = -0.093 (frame = round((f + 0.28)/0.0933)). Pivot = flame base; place at (torch.x, torch.y + 4), scale 1.",
+  "group": "corridor"
+ },
+ {
+  "file": "Corridor/torch_flame_lair_3.png",
+  "w": 180,
+  "h": 235,
+  "pivot": [
+   0.5011,
+   0.0068
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -22.55,
+   -58.35
+  ],
+  "scale": 4,
+  "src": "source/corridor/flame_lair.png",
+  "note": "Flame for flicker f = 0.000 (frame = round((f + 0.28)/0.0933)). Pivot = flame base; place at (torch.x, torch.y + 4), scale 1.",
+  "group": "corridor"
+ },
+ {
+  "file": "Corridor/torch_flame_lair_4.png",
+  "w": 177,
+  "h": 244,
+  "pivot": [
+   0.487,
+   0.0066
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -21.55,
+   -60.6
+  ],
+  "scale": 4,
+  "src": "source/corridor/flame_lair.png",
+  "note": "Flame for flicker f = 0.093 (frame = round((f + 0.28)/0.0933)). Pivot = flame base; place at (torch.x, torch.y + 4), scale 1.",
+  "group": "corridor"
+ },
+ {
+  "file": "Corridor/torch_flame_lair_5.png",
+  "w": 173,
+  "h": 253,
+  "pivot": [
+   0.4751,
+   0.0063
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -20.55,
+   -62.85
+  ],
+  "scale": 4,
+  "src": "source/corridor/flame_lair.png",
+  "note": "Flame for flicker f = 0.187 (frame = round((f + 0.28)/0.0933)). Pivot = flame base; place at (torch.x, torch.y + 4), scale 1.",
+  "group": "corridor"
+ },
+ {
+  "file": "Corridor/torch_flame_lair_6.png",
+  "w": 170,
+  "h": 261,
+  "pivot": [
+   0.4659,
+   0.0061
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -19.8,
+   -64.85
+  ],
+  "scale": 4,
+  "src": "source/corridor/flame_lair.png",
+  "note": "Flame for flicker f = 0.280 (frame = round((f + 0.28)/0.0933)). Pivot = flame base; place at (torch.x, torch.y + 4), scale 1.",
+  "group": "corridor"
+ },
+ {
+  "file": "Corridor/torch_flame_mine_0.png",
+  "w": 194,
+  "h": 209,
+  "pivot": [
+   0.532,
+   0.0077
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -25.8,
+   -51.85
+  ],
+  "scale": 4,
+  "src": "source/corridor/flame_mine.png",
+  "note": "Flame for flicker f = -0.280 (frame = round((f + 0.28)/0.0933)). Pivot = flame base; place at (torch.x, torch.y + 4), scale 1.",
+  "group": "corridor"
+ },
+ {
+  "file": "Corridor/torch_flame_mine_1.png",
+  "w": 190,
+  "h": 218,
+  "pivot": [
+   0.5221,
+   0.0073
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -24.8,
+   -54.1
+  ],
+  "scale": 4,
+  "src": "source/corridor/flame_mine.png",
+  "note": "Flame for flicker f = -0.187 (frame = round((f + 0.28)/0.0933)). Pivot = flame base; place at (torch.x, torch.y + 4), scale 1.",
+  "group": "corridor"
+ },
+ {
+  "file": "Corridor/torch_flame_mine_2.png",
+  "w": 185,
+  "h": 226,
+  "pivot": [
+   0.5092,
+   0.0071
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -23.55,
+   -56.1
+  ],
+  "scale": 4,
+  "src": "source/corridor/flame_mine.png",
+  "note": "Flame for flicker f = -0.093 (frame = round((f + 0.28)/0.0933)). Pivot = flame base; place at (torch.x, torch.y + 4), scale 1.",
+  "group": "corridor"
+ },
+ {
+  "file": "Corridor/torch_flame_mine_3.png",
+  "w": 181,
+  "h": 235,
+  "pivot": [
+   0.4983,
+   0.0068
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -22.55,
+   -58.35
+  ],
+  "scale": 4,
+  "src": "source/corridor/flame_mine.png",
+  "note": "Flame for flicker f = 0.000 (frame = round((f + 0.28)/0.0933)). Pivot = flame base; place at (torch.x, torch.y + 4), scale 1.",
+  "group": "corridor"
+ },
+ {
+  "file": "Corridor/torch_flame_mine_4.png",
+  "w": 177,
+  "h": 243,
+  "pivot": [
+   0.487,
+   0.0066
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -21.55,
+   -60.35
+  ],
+  "scale": 4,
+  "src": "source/corridor/flame_mine.png",
+  "note": "Flame for flicker f = 0.093 (frame = round((f + 0.28)/0.0933)). Pivot = flame base; place at (torch.x, torch.y + 4), scale 1.",
+  "group": "corridor"
+ },
+ {
+  "file": "Corridor/torch_flame_mine_5.png",
+  "w": 174,
+  "h": 252,
+  "pivot": [
+   0.4782,
+   0.0063
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -20.8,
+   -62.6
+  ],
+  "scale": 4,
+  "src": "source/corridor/flame_mine.png",
+  "note": "Flame for flicker f = 0.187 (frame = round((f + 0.28)/0.0933)). Pivot = flame base; place at (torch.x, torch.y + 4), scale 1.",
+  "group": "corridor"
+ },
+ {
+  "file": "Corridor/torch_flame_mine_6.png",
+  "w": 170,
+  "h": 261,
+  "pivot": [
+   0.4659,
+   0.0061
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -19.8,
+   -64.85
+  ],
+  "scale": 4,
+  "src": "source/corridor/flame_mine.png",
+  "note": "Flame for flicker f = 0.280 (frame = round((f + 0.28)/0.0933)). Pivot = flame base; place at (torch.x, torch.y + 4), scale 1.",
+  "group": "corridor"
+ },
+ {
+  "file": "Corridor/torch_flame_tomb_0.png",
+  "w": 193,
+  "h": 209,
+  "pivot": [
+   0.5295,
+   0.0077
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -25.55,
+   -51.85
+  ],
+  "scale": 4,
+  "src": "source/corridor/flame_tomb.png",
+  "note": "Flame for flicker f = -0.280 (frame = round((f + 0.28)/0.0933)). Pivot = flame base; place at (torch.x, torch.y + 4), scale 1.",
+  "group": "corridor"
+ },
+ {
+  "file": "Corridor/torch_flame_tomb_1.png",
+  "w": 189,
+  "h": 218,
+  "pivot": [
+   0.5196,
+   0.0073
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -24.55,
+   -54.1
+  ],
+  "scale": 4,
+  "src": "source/corridor/flame_tomb.png",
+  "note": "Flame for flicker f = -0.187 (frame = round((f + 0.28)/0.0933)). Pivot = flame base; place at (torch.x, torch.y + 4), scale 1.",
+  "group": "corridor"
+ },
+ {
+  "file": "Corridor/torch_flame_tomb_2.png",
+  "w": 184,
+  "h": 227,
+  "pivot": [
+   0.5065,
+   0.007
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -23.3,
+   -56.35
+  ],
+  "scale": 4,
+  "src": "source/corridor/flame_tomb.png",
+  "note": "Flame for flicker f = -0.093 (frame = round((f + 0.28)/0.0933)). Pivot = flame base; place at (torch.x, torch.y + 4), scale 1.",
+  "group": "corridor"
+ },
+ {
+  "file": "Corridor/torch_flame_tomb_3.png",
+  "w": 181,
+  "h": 236,
+  "pivot": [
+   0.4983,
+   0.0068
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -22.55,
+   -58.6
+  ],
+  "scale": 4,
+  "src": "source/corridor/flame_tomb.png",
+  "note": "Flame for flicker f = 0.000 (frame = round((f + 0.28)/0.0933)). Pivot = flame base; place at (torch.x, torch.y + 4), scale 1.",
+  "group": "corridor"
+ },
+ {
+  "file": "Corridor/torch_flame_tomb_4.png",
+  "w": 177,
+  "h": 244,
+  "pivot": [
+   0.487,
+   0.0066
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -21.55,
+   -60.6
+  ],
+  "scale": 4,
+  "src": "source/corridor/flame_tomb.png",
+  "note": "Flame for flicker f = 0.093 (frame = round((f + 0.28)/0.0933)). Pivot = flame base; place at (torch.x, torch.y + 4), scale 1.",
+  "group": "corridor"
+ },
+ {
+  "file": "Corridor/torch_flame_tomb_5.png",
+  "w": 173,
+  "h": 253,
+  "pivot": [
+   0.4751,
+   0.0063
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -20.55,
+   -62.85
+  ],
+  "scale": 4,
+  "src": "source/corridor/flame_tomb.png",
+  "note": "Flame for flicker f = 0.187 (frame = round((f + 0.28)/0.0933)). Pivot = flame base; place at (torch.x, torch.y + 4), scale 1.",
+  "group": "corridor"
+ },
+ {
+  "file": "Corridor/torch_flame_tomb_6.png",
+  "w": 170,
+  "h": 262,
+  "pivot": [
+   0.4659,
+   0.0061
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -19.8,
+   -65.1
+  ],
+  "scale": 4,
+  "src": "source/corridor/flame_tomb.png",
+  "note": "Flame for flicker f = 0.280 (frame = round((f + 0.28)/0.0933)). Pivot = flame base; place at (torch.x, torch.y + 4), scale 1.",
+  "group": "corridor"
+ },
+ {
+  "file": "Enemies/enemy_archer_flash.png",
+  "w": 94,
+  "h": 127,
+  "pivot": [
+   0.563,
+   0.0225
+  ],
+  "anchor": [
+   0,
+   22.61
+  ],
+  "origin": [
+   -26.46,
+   -39.46
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy flash",
+  "note": "Hit flash, shown for e.flash > 0.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_archer_stepA.png",
+  "w": 93,
+  "h": 132,
+  "pivot": [
+   0.569,
+   0.0671
+  ],
+  "anchor": [
+   0,
+   22.61
+  ],
+  "origin": [
+   -26.46,
+   -38.96
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy walk legs",
+  "note": "sin(walkT*9) = +1.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_archer_stepB.png",
+  "w": 93,
+  "h": 132,
+  "pivot": [
+   0.569,
+   0.0671
+  ],
+  "anchor": [
+   0,
+   22.61
+  ],
+  "origin": [
+   -26.46,
+   -38.96
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy walk legs",
+  "note": "sin(walkT*9) = -1.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_archer.png",
+  "w": 93,
+  "h": 125,
+  "pivot": [
+   0.569,
+   0.0149
+  ],
+  "anchor": [
+   0,
+   22.61
+  ],
+  "origin": [
+   -26.46,
+   -38.96
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy",
+  "note": "r = 23.799999999999997.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_bard_flash.png",
+  "w": 107,
+  "h": 133,
+  "pivot": [
+   0.4759,
+   0.014
+  ],
+  "anchor": [
+   0,
+   22.61
+  ],
+  "origin": [
+   -25.46,
+   -42.96
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy flash",
+  "note": "Hit flash, shown for e.flash > 0.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_bard_stepA.png",
+  "w": 105,
+  "h": 140,
+  "pivot": [
+   0.4754,
+   0.0633
+  ],
+  "anchor": [
+   0,
+   22.61
+  ],
+  "origin": [
+   -24.96,
+   -42.96
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy walk legs",
+  "note": "sin(walkT*9) = +1.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_bard_stepB.png",
+  "w": 105,
+  "h": 140,
+  "pivot": [
+   0.4754,
+   0.0633
+  ],
+  "anchor": [
+   0,
+   22.61
+  ],
+  "origin": [
+   -24.96,
+   -42.96
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy walk legs",
+  "note": "sin(walkT*9) = -1.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_bard.png",
+  "w": 105,
+  "h": 133,
+  "pivot": [
+   0.4754,
+   0.014
+  ],
+  "anchor": [
+   0,
+   22.61
+  ],
+  "origin": [
+   -24.96,
+   -42.96
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy",
+  "note": "r = 23.799999999999997.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_berserker_enraged_flash.png",
+  "w": 156,
+  "h": 180,
+  "pivot": [
+   0.4869,
+   0.0177
+  ],
+  "anchor": [
+   0,
+   27.93
+  ],
+  "origin": [
+   -37.98,
+   -60.48
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy flash",
+  "note": "Hit flash, shown for e.flash > 0.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_berserker_enraged_stepA.png",
+  "w": 156,
+  "h": 187,
+  "pivot": [
+   0.4869,
+   0.0598
+  ],
+  "anchor": [
+   0,
+   27.93
+  ],
+  "origin": [
+   -37.98,
+   -59.98
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy walk legs",
+  "note": "sin(walkT*9) = +1.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_berserker_enraged_stepB.png",
+  "w": 156,
+  "h": 187,
+  "pivot": [
+   0.4869,
+   0.0598
+  ],
+  "anchor": [
+   0,
+   27.93
+  ],
+  "origin": [
+   -37.98,
+   -59.98
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy walk legs",
+  "note": "sin(walkT*9) = -1.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_berserker_enraged.png",
+  "w": 156,
+  "h": 178,
+  "pivot": [
+   0.4869,
+   0.0122
+  ],
+  "anchor": [
+   0,
+   27.93
+  ],
+  "origin": [
+   -37.98,
+   -59.98
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy",
+  "note": "r = 29.4.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_berserker_flash.png",
+  "w": 148,
+  "h": 158,
+  "pivot": [
+   0.4997,
+   0.0201
+  ],
+  "anchor": [
+   0,
+   27.93
+  ],
+  "origin": [
+   -36.98,
+   -49.48
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy flash",
+  "note": "Hit flash, shown for e.flash > 0.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_berserker_stepA.png",
+  "w": 147,
+  "h": 165,
+  "pivot": [
+   0.4963,
+   0.0678
+  ],
+  "anchor": [
+   0,
+   27.93
+  ],
+  "origin": [
+   -36.48,
+   -48.98
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy walk legs",
+  "note": "sin(walkT*9) = +1.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_berserker_stepB.png",
+  "w": 147,
+  "h": 165,
+  "pivot": [
+   0.4963,
+   0.0678
+  ],
+  "anchor": [
+   0,
+   27.93
+  ],
+  "origin": [
+   -36.48,
+   -48.98
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy walk legs",
+  "note": "sin(walkT*9) = -1.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_berserker.png",
+  "w": 147,
+  "h": 156,
+  "pivot": [
+   0.4963,
+   0.014
+  ],
+  "anchor": [
+   0,
+   27.93
+  ],
+  "origin": [
+   -36.48,
+   -48.98
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy",
+  "note": "r = 29.4.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_cleric_flash.png",
+  "w": 93,
+  "h": 132,
+  "pivot": [
+   0.5153,
+   0.0217
+  ],
+  "anchor": [
+   0,
+   22.61
+  ],
+  "origin": [
+   -23.96,
+   -41.96
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy flash",
+  "note": "Hit flash, shown for e.flash > 0.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_cleric_stepA.png",
+  "w": 91,
+  "h": 137,
+  "pivot": [
+   0.5156,
+   0.0647
+  ],
+  "anchor": [
+   0,
+   22.61
+  ],
+  "origin": [
+   -23.46,
+   -41.46
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy walk legs",
+  "note": "sin(walkT*9) = +1.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_cleric_stepB.png",
+  "w": 91,
+  "h": 137,
+  "pivot": [
+   0.5156,
+   0.0647
+  ],
+  "anchor": [
+   0,
+   22.61
+  ],
+  "origin": [
+   -23.46,
+   -41.46
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy walk legs",
+  "note": "sin(walkT*9) = -1.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_cleric.png",
+  "w": 91,
+  "h": 130,
+  "pivot": [
+   0.5156,
+   0.0143
+  ],
+  "anchor": [
+   0,
+   22.61
+  ],
+  "origin": [
+   -23.46,
+   -41.46
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy",
+  "note": "r = 23.799999999999997.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_deathknight_bones.png",
+  "w": 291,
+  "h": 271,
+  "pivot": [
+   0.4987,
+   0.1751
+  ],
+  "anchor": [
+   0,
+   49.21
+  ],
+  "origin": [
+   -72.56,
+   -62.56
+  ],
+  "scale": 2,
+  "src": "Scenery.bonePile",
+  "note": "Bone pile waiting to stand up (reviveT = 0.5; the demo brightens the green glow as it counts down and shakes x by sin(30t)*0.6, *2 in the last 0.5 s). Has its own shadow.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_deathknight_flash.png",
+  "w": 293,
+  "h": 310,
+  "pivot": [
+   0.427,
+   0.0079
+  ],
+  "anchor": [
+   0,
+   49.21
+  ],
+  "origin": [
+   -62.56,
+   -104.56
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy flash",
+  "note": "Hit flash, shown for e.flash > 0.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_deathknight_stepA.png",
+  "w": 293,
+  "h": 325,
+  "pivot": [
+   0.427,
+   0.0537
+  ],
+  "anchor": [
+   0,
+   49.21
+  ],
+  "origin": [
+   -62.56,
+   -104.56
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy walk legs",
+  "note": "sin(walkT*9) = +1.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_deathknight_stepB.png",
+  "w": 293,
+  "h": 325,
+  "pivot": [
+   0.427,
+   0.0537
+  ],
+  "anchor": [
+   0,
+   49.21
+  ],
+  "origin": [
+   -62.56,
+   -104.56
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy walk legs",
+  "note": "sin(walkT*9) = -1.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_deathknight.png",
+  "w": 293,
+  "h": 310,
+  "pivot": [
+   0.427,
+   0.0079
+  ],
+  "anchor": [
+   0,
+   49.21
+  ],
+  "origin": [
+   -62.56,
+   -104.56
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy",
+  "note": "r = 51.8.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_driller_flash.png",
+  "w": 86,
+  "h": 119,
+  "pivot": [
+   0.4553,
+   0.0192
+  ],
+  "anchor": [
+   0,
+   21.28
+  ],
+  "origin": [
+   -19.58,
+   -37.08
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy flash",
+  "note": "Hit flash, shown for e.flash > 0.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_driller_stepA.png",
+  "w": 84,
+  "h": 125,
+  "pivot": [
+   0.4543,
+   0.0662
+  ],
+  "anchor": [
+   0,
+   21.28
+  ],
+  "origin": [
+   -19.08,
+   -37.08
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy walk legs",
+  "note": "sin(walkT*9) = +1.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_driller_stepB.png",
+  "w": 84,
+  "h": 125,
+  "pivot": [
+   0.4543,
+   0.0662
+  ],
+  "anchor": [
+   0,
+   21.28
+  ],
+  "origin": [
+   -19.08,
+   -37.08
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy walk legs",
+  "note": "sin(walkT*9) = -1.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_driller.png",
+  "w": 84,
+  "h": 119,
+  "pivot": [
+   0.4543,
+   0.0192
+  ],
+  "anchor": [
+   0,
+   21.28
+  ],
+  "origin": [
+   -19.08,
+   -37.08
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy",
+  "note": "r = 22.4.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_dwarfking_flash.png",
+  "w": 327,
+  "h": 318,
+  "pivot": [
+   0.5012,
+   0.0064
+  ],
+  "anchor": [
+   0,
+   50.54
+  ],
+  "origin": [
+   -81.94,
+   -107.44
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy flash",
+  "note": "Hit flash, shown for e.flash > 0.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_dwarfking_stepA.png",
+  "w": 327,
+  "h": 334,
+  "pivot": [
+   0.5012,
+   0.054
+  ],
+  "anchor": [
+   0,
+   50.54
+  ],
+  "origin": [
+   -81.94,
+   -107.44
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy walk legs",
+  "note": "sin(walkT*9) = +1.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_dwarfking_stepB.png",
+  "w": 327,
+  "h": 334,
+  "pivot": [
+   0.5012,
+   0.054
+  ],
+  "anchor": [
+   0,
+   50.54
+  ],
+  "origin": [
+   -81.94,
+   -107.44
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy walk legs",
+  "note": "sin(walkT*9) = -1.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_dwarfking.png",
+  "w": 327,
+  "h": 318,
+  "pivot": [
+   0.5012,
+   0.0064
+  ],
+  "anchor": [
+   0,
+   50.54
+  ],
+  "origin": [
+   -81.94,
+   -107.44
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy",
+  "note": "r = 53.199999999999996.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_ghost_flash.png",
+  "w": 88,
+  "h": 118,
+  "pivot": [
+   0.5445,
+   0.0242
+  ],
+  "anchor": [
+   0,
+   22.61
+  ],
+  "origin": [
+   -23.96,
+   -34.96
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy flash",
+  "note": "Hit flash, shown for e.flash > 0.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_ghost.png",
+  "w": 86,
+  "h": 116,
+  "pivot": [
+   0.5456,
+   0.016
+  ],
+  "anchor": [
+   0,
+   22.61
+  ],
+  "origin": [
+   -23.46,
+   -34.46
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy / Scenery.form(ghost)",
+  "note": "r = 23.799999999999997.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_golem_broken_flash.png",
+  "w": 207,
+  "h": 226,
+  "pivot": [
+   0.497,
+   0.009
+  ],
+  "anchor": [
+   0,
+   50.54
+  ],
+  "origin": [
+   -51.44,
+   -61.44
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy flash",
+  "note": "Hit flash, shown for e.flash > 0.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_golem_broken_stepA.png",
+  "w": 206,
+  "h": 241,
+  "pivot": [
+   0.4994,
+   0.0749
+  ],
+  "anchor": [
+   0,
+   50.54
+  ],
+  "origin": [
+   -51.44,
+   -60.94
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy walk legs",
+  "note": "sin(walkT*9) = +1.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_golem_broken_stepB.png",
+  "w": 206,
+  "h": 241,
+  "pivot": [
+   0.4994,
+   0.0749
+  ],
+  "anchor": [
+   0,
+   50.54
+  ],
+  "origin": [
+   -51.44,
+   -60.94
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy walk legs",
+  "note": "sin(walkT*9) = -1.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_golem_broken.png",
+  "w": 206,
+  "h": 225,
+  "pivot": [
+   0.4994,
+   0.0091
+  ],
+  "anchor": [
+   0,
+   50.54
+  ],
+  "origin": [
+   -51.44,
+   -60.94
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy / Scenery.form(golem)",
+  "note": "r = 53.199999999999996.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_golem_flash.png",
+  "w": 331,
+  "h": 319,
+  "pivot": [
+   0.5011,
+   0.0064
+  ],
+  "anchor": [
+   0,
+   50.54
+  ],
+  "origin": [
+   -82.94,
+   -107.94
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy flash",
+  "note": "Hit flash, shown for e.flash > 0.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_golem_stepA.png",
+  "w": 330,
+  "h": 335,
+  "pivot": [
+   0.4996,
+   0.0539
+  ],
+  "anchor": [
+   0,
+   50.54
+  ],
+  "origin": [
+   -82.44,
+   -107.94
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy walk legs",
+  "note": "sin(walkT*9) = +1.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_golem_stepB.png",
+  "w": 330,
+  "h": 335,
+  "pivot": [
+   0.4996,
+   0.0539
+  ],
+  "anchor": [
+   0,
+   50.54
+  ],
+  "origin": [
+   -82.44,
+   -107.94
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy walk legs",
+  "note": "sin(walkT*9) = -1.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_golem.png",
+  "w": 330,
+  "h": 319,
+  "pivot": [
+   0.4996,
+   0.0064
+  ],
+  "anchor": [
+   0,
+   50.54
+  ],
+  "origin": [
+   -82.44,
+   -107.94
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy / Scenery.form(golem)",
+  "note": "r = 53.199999999999996.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_gunner_flash.png",
+  "w": 103,
+  "h": 131,
+  "pivot": [
+   0.4847,
+   0.0218
+  ],
+  "anchor": [
+   0,
+   22.61
+  ],
+  "origin": [
+   -24.96,
+   -41.46
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy flash",
+  "note": "Hit flash, shown for e.flash > 0.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_gunner_stepA.png",
+  "w": 102,
+  "h": 137,
+  "pivot": [
+   0.4796,
+   0.0647
+  ],
+  "anchor": [
+   0,
+   22.61
+  ],
+  "origin": [
+   -24.46,
+   -41.46
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy walk legs",
+  "note": "sin(walkT*9) = +1.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_gunner_stepB.png",
+  "w": 102,
+  "h": 137,
+  "pivot": [
+   0.4796,
+   0.0647
+  ],
+  "anchor": [
+   0,
+   22.61
+  ],
+  "origin": [
+   -24.46,
+   -41.46
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy walk legs",
+  "note": "sin(walkT*9) = -1.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_gunner.png",
+  "w": 102,
+  "h": 130,
+  "pivot": [
+   0.4796,
+   0.0143
+  ],
+  "anchor": [
+   0,
+   22.61
+  ],
+  "origin": [
+   -24.46,
+   -41.46
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy",
+  "note": "r = 23.799999999999997.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_hero_flash.png",
+  "w": 254,
+  "h": 301,
+  "pivot": [
+   0.4935,
+   0.0062
+  ],
+  "anchor": [
+   0,
+   47.88
+  ],
+  "origin": [
+   -62.68,
+   -101.68
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy flash",
+  "note": "Hit flash, shown for e.flash > 0.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_hero_stepA.png",
+  "w": 254,
+  "h": 316,
+  "pivot": [
+   0.4935,
+   0.0534
+  ],
+  "anchor": [
+   0,
+   47.88
+  ],
+  "origin": [
+   -62.68,
+   -101.68
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy walk legs",
+  "note": "sin(walkT*9) = +1.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_hero_stepB.png",
+  "w": 254,
+  "h": 316,
+  "pivot": [
+   0.4935,
+   0.0534
+  ],
+  "anchor": [
+   0,
+   47.88
+  ],
+  "origin": [
+   -62.68,
+   -101.68
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy walk legs",
+  "note": "sin(walkT*9) = -1.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_hero.png",
+  "w": 254,
+  "h": 301,
+  "pivot": [
+   0.4935,
+   0.0062
+  ],
+  "anchor": [
+   0,
+   47.88
+  ],
+  "origin": [
+   -62.68,
+   -101.68
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy",
+  "note": "r = 50.4.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_huntress_flash.png",
+  "w": 245,
+  "h": 285,
+  "pivot": [
+   0.5422,
+   0.0095
+  ],
+  "anchor": [
+   0,
+   45.22
+  ],
+  "origin": [
+   -66.42,
+   -95.92
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy flash",
+  "note": "Hit flash, shown for e.flash > 0.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_huntress_stepA.png",
+  "w": 245,
+  "h": 299,
+  "pivot": [
+   0.5422,
+   0.0559
+  ],
+  "anchor": [
+   0,
+   45.22
+  ],
+  "origin": [
+   -66.42,
+   -95.92
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy walk legs",
+  "note": "sin(walkT*9) = +1.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_huntress_stepB.png",
+  "w": 245,
+  "h": 299,
+  "pivot": [
+   0.5422,
+   0.0559
+  ],
+  "anchor": [
+   0,
+   45.22
+  ],
+  "origin": [
+   -66.42,
+   -95.92
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy walk legs",
+  "note": "sin(walkT*9) = -1.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_huntress.png",
+  "w": 245,
+  "h": 285,
+  "pivot": [
+   0.5422,
+   0.0095
+  ],
+  "anchor": [
+   0,
+   45.22
+  ],
+  "origin": [
+   -66.42,
+   -95.92
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy",
+  "note": "r = 47.599999999999994.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_knight_flash.png",
+  "w": 138,
+  "h": 183,
+  "pivot": [
+   0.5052,
+   0.0151
+  ],
+  "anchor": [
+   0,
+   29.26
+  ],
+  "origin": [
+   -34.86,
+   -60.86
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy flash",
+  "note": "Hit flash, shown for e.flash > 0.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_knight_stepA.png",
+  "w": 138,
+  "h": 190,
+  "pivot": [
+   0.5052,
+   0.0566
+  ],
+  "anchor": [
+   0,
+   29.26
+  ],
+  "origin": [
+   -34.86,
+   -60.36
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy walk legs",
+  "note": "sin(walkT*9) = +1.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_knight_stepB.png",
+  "w": 138,
+  "h": 190,
+  "pivot": [
+   0.5052,
+   0.0566
+  ],
+  "anchor": [
+   0,
+   29.26
+  ],
+  "origin": [
+   -34.86,
+   -60.36
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy walk legs",
+  "note": "sin(walkT*9) = -1.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_knight.png",
+  "w": 138,
+  "h": 182,
+  "pivot": [
+   0.5052,
+   0.0152
+  ],
+  "anchor": [
+   0,
+   29.26
+  ],
+  "origin": [
+   -34.86,
+   -60.36
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy",
+  "note": "r = 30.799999999999997.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_lich_flash.png",
+  "w": 225,
+  "h": 306,
+  "pivot": [
+   0.4926,
+   0.0089
+  ],
+  "anchor": [
+   0,
+   45.22
+  ],
+  "origin": [
+   -55.42,
+   -106.42
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy flash",
+  "note": "Hit flash, shown for e.flash > 0.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_lich_stepA.png",
+  "w": 225,
+  "h": 319,
+  "pivot": [
+   0.4926,
+   0.0524
+  ],
+  "anchor": [
+   0,
+   45.22
+  ],
+  "origin": [
+   -55.42,
+   -105.92
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy walk legs",
+  "note": "sin(walkT*9) = +1.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_lich_stepB.png",
+  "w": 225,
+  "h": 319,
+  "pivot": [
+   0.4926,
+   0.0524
+  ],
+  "anchor": [
+   0,
+   45.22
+  ],
+  "origin": [
+   -55.42,
+   -105.92
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy walk legs",
+  "note": "sin(walkT*9) = -1.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_lich.png",
+  "w": 225,
+  "h": 305,
+  "pivot": [
+   0.4926,
+   0.0089
+  ],
+  "anchor": [
+   0,
+   45.22
+  ],
+  "origin": [
+   -55.42,
+   -105.92
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy",
+  "note": "r = 47.599999999999994.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_mage_flash.png",
+  "w": 111,
+  "h": 134,
+  "pivot": [
+   0.5398,
+   0.0213
+  ],
+  "anchor": [
+   0,
+   22.61
+  ],
+  "origin": [
+   -29.96,
+   -42.96
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy flash",
+  "note": "Hit flash, shown for e.flash > 0.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_mage_stepA.png",
+  "w": 109,
+  "h": 140,
+  "pivot": [
+   0.5406,
+   0.0633
+  ],
+  "anchor": [
+   0,
+   22.61
+  ],
+  "origin": [
+   -29.46,
+   -42.96
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy walk legs",
+  "note": "sin(walkT*9) = +1.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_mage_stepB.png",
+  "w": 109,
+  "h": 140,
+  "pivot": [
+   0.5406,
+   0.0633
+  ],
+  "anchor": [
+   0,
+   22.61
+  ],
+  "origin": [
+   -29.46,
+   -42.96
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy walk legs",
+  "note": "sin(walkT*9) = -1.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_mage.png",
+  "w": 109,
+  "h": 133,
+  "pivot": [
+   0.5406,
+   0.014
+  ],
+  "anchor": [
+   0,
+   22.61
+  ],
+  "origin": [
+   -29.46,
+   -42.96
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy",
+  "note": "r = 23.799999999999997.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_miner_burrow0.png",
+  "w": 126,
+  "h": 88,
+  "pivot": [
+   0.4975,
+   0.2436
+  ],
+  "anchor": [
+   0,
+   23.94
+  ],
+  "origin": [
+   -31.34,
+   -9.34
+  ],
+  "scale": 2,
+  "src": "Scenery.mound",
+  "note": "Digging mound, frame 0/4 of the sin(walkT*14) wobble (period 0.45 s of walkT). Has its own shadow.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_miner_burrow1.png",
+  "w": 126,
+  "h": 89,
+  "pivot": [
+   0.4975,
+   0.2409
+  ],
+  "anchor": [
+   0,
+   23.94
+  ],
+  "origin": [
+   -31.34,
+   -9.84
+  ],
+  "scale": 2,
+  "src": "Scenery.mound",
+  "note": "Digging mound, frame 1/4 of the sin(walkT*14) wobble (period 0.45 s of walkT). Has its own shadow.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_miner_burrow2.png",
+  "w": 126,
+  "h": 88,
+  "pivot": [
+   0.4975,
+   0.2436
+  ],
+  "anchor": [
+   0,
+   23.94
+  ],
+  "origin": [
+   -31.34,
+   -9.34
+  ],
+  "scale": 2,
+  "src": "Scenery.mound",
+  "note": "Digging mound, frame 2/4 of the sin(walkT*14) wobble (period 0.45 s of walkT). Has its own shadow.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_miner_burrow3.png",
+  "w": 126,
+  "h": 88,
+  "pivot": [
+   0.4975,
+   0.2436
+  ],
+  "anchor": [
+   0,
+   23.94
+  ],
+  "origin": [
+   -31.34,
+   -9.34
+  ],
+  "scale": 2,
+  "src": "Scenery.mound",
+  "note": "Digging mound, frame 3/4 of the sin(walkT*14) wobble (period 0.45 s of walkT). Has its own shadow.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_miner_flash.png",
+  "w": 116,
+  "h": 130,
+  "pivot": [
+   0.411,
+   0.0265
+  ],
+  "anchor": [
+   0,
+   23.94
+  ],
+  "origin": [
+   -23.84,
+   -39.34
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy flash",
+  "note": "Hit flash, shown for e.flash > 0.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_miner_stepA.png",
+  "w": 114,
+  "h": 135,
+  "pivot": [
+   0.4095,
+   0.0699
+  ],
+  "anchor": [
+   0,
+   23.94
+  ],
+  "origin": [
+   -23.34,
+   -38.84
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy walk legs",
+  "note": "sin(walkT*9) = +1.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_miner_stepB.png",
+  "w": 114,
+  "h": 135,
+  "pivot": [
+   0.4095,
+   0.0699
+  ],
+  "anchor": [
+   0,
+   23.94
+  ],
+  "origin": [
+   -23.34,
+   -38.84
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy walk legs",
+  "note": "sin(walkT*9) = -1.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_miner.png",
+  "w": 114,
+  "h": 128,
+  "pivot": [
+   0.4095,
+   0.0191
+  ],
+  "anchor": [
+   0,
+   23.94
+  ],
+  "origin": [
+   -23.34,
+   -38.84
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy",
+  "note": "r = 25.2.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_necro_flash.png",
+  "w": 132,
+  "h": 162,
+  "pivot": [
+   0.4691,
+   0.0177
+  ],
+  "anchor": [
+   0,
+   22.61
+  ],
+  "origin": [
+   -30.96,
+   -56.96
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy flash",
+  "note": "Hit flash, shown for e.flash > 0.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_necro_stepA.png",
+  "w": 132,
+  "h": 167,
+  "pivot": [
+   0.4691,
+   0.0471
+  ],
+  "anchor": [
+   0,
+   22.61
+  ],
+  "origin": [
+   -30.96,
+   -56.96
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy walk legs",
+  "note": "sin(walkT*9) = +1.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_necro_stepB.png",
+  "w": 132,
+  "h": 168,
+  "pivot": [
+   0.4691,
+   0.0527
+  ],
+  "anchor": [
+   0,
+   22.61
+  ],
+  "origin": [
+   -30.96,
+   -56.96
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy walk legs",
+  "note": "sin(walkT*9) = -1.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_necro.png",
+  "w": 132,
+  "h": 161,
+  "pivot": [
+   0.4691,
+   0.0116
+  ],
+  "anchor": [
+   0,
+   22.61
+  ],
+  "origin": [
+   -30.96,
+   -56.96
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy",
+  "note": "r = 23.799999999999997.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_ogre_flash.png",
+  "w": 169,
+  "h": 228,
+  "pivot": [
+   0.5077,
+   0.0105
+  ],
+  "anchor": [
+   0,
+   39.9
+  ],
+  "origin": [
+   -42.9,
+   -72.9
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy flash",
+  "note": "Hit flash, shown for e.flash > 0.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_ogre_stepA.png",
+  "w": 169,
+  "h": 240,
+  "pivot": [
+   0.5077,
+   0.06
+  ],
+  "anchor": [
+   0,
+   39.9
+  ],
+  "origin": [
+   -42.9,
+   -72.9
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy walk legs",
+  "note": "sin(walkT*9) = +1.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_ogre_stepB.png",
+  "w": 169,
+  "h": 240,
+  "pivot": [
+   0.5077,
+   0.06
+  ],
+  "anchor": [
+   0,
+   39.9
+  ],
+  "origin": [
+   -42.9,
+   -72.9
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy walk legs",
+  "note": "sin(walkT*9) = -1.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_ogre.png",
+  "w": 169,
+  "h": 228,
+  "pivot": [
+   0.5077,
+   0.0105
+  ],
+  "anchor": [
+   0,
+   39.9
+  ],
+  "origin": [
+   -42.9,
+   -72.9
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy",
+  "note": "r = 42.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_paladin_flash.png",
+  "w": 266,
+  "h": 287,
+  "pivot": [
+   0.5069,
+   0.013
+  ],
+  "anchor": [
+   0,
+   45.22
+  ],
+  "origin": [
+   -67.42,
+   -96.42
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy flash",
+  "note": "Hit flash, shown for e.flash > 0.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_paladin_stepA.png",
+  "w": 264,
+  "h": 300,
+  "pivot": [
+   0.507,
+   0.0557
+  ],
+  "anchor": [
+   0,
+   45.22
+  ],
+  "origin": [
+   -66.92,
+   -96.42
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy walk legs",
+  "note": "sin(walkT*9) = +1.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_paladin_stepB.png",
+  "w": 264,
+  "h": 300,
+  "pivot": [
+   0.507,
+   0.0557
+  ],
+  "anchor": [
+   0,
+   45.22
+  ],
+  "origin": [
+   -66.92,
+   -96.42
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy walk legs",
+  "note": "sin(walkT*9) = -1.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_paladin.png",
+  "w": 264,
+  "h": 286,
+  "pivot": [
+   0.507,
+   0.0095
+  ],
+  "anchor": [
+   0,
+   45.22
+  ],
+  "origin": [
+   -66.92,
+   -96.42
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy",
+  "note": "r = 47.599999999999994.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_plague_flash.png",
+  "w": 123,
+  "h": 133,
+  "pivot": [
+   0.4221,
+   0.0215
+  ],
+  "anchor": [
+   0,
+   22.61
+  ],
+  "origin": [
+   -25.96,
+   -42.46
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy flash",
+  "note": "Hit flash, shown for e.flash > 0.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_plague_stepA.png",
+  "w": 122,
+  "h": 139,
+  "pivot": [
+   0.4174,
+   0.0637
+  ],
+  "anchor": [
+   0,
+   22.61
+  ],
+  "origin": [
+   -25.46,
+   -42.46
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy walk legs",
+  "note": "sin(walkT*9) = +1.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_plague_stepB.png",
+  "w": 122,
+  "h": 139,
+  "pivot": [
+   0.4174,
+   0.0637
+  ],
+  "anchor": [
+   0,
+   22.61
+  ],
+  "origin": [
+   -25.46,
+   -42.46
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy walk legs",
+  "note": "sin(walkT*9) = -1.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_plague.png",
+  "w": 122,
+  "h": 132,
+  "pivot": [
+   0.4174,
+   0.0141
+  ],
+  "anchor": [
+   0,
+   22.61
+  ],
+  "origin": [
+   -25.46,
+   -42.46
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy",
+  "note": "r = 23.799999999999997.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_pyro_flash.png",
+  "w": 116,
+  "h": 140,
+  "pivot": [
+   0.4734,
+   0.0204
+  ],
+  "anchor": [
+   0,
+   22.61
+  ],
+  "origin": [
+   -27.46,
+   -45.96
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy flash",
+  "note": "Hit flash, shown for e.flash > 0.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_pyro_stepA.png",
+  "w": 116,
+  "h": 145,
+  "pivot": [
+   0.4734,
+   0.0611
+  ],
+  "anchor": [
+   0,
+   22.61
+  ],
+  "origin": [
+   -27.46,
+   -45.46
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy walk legs",
+  "note": "sin(walkT*9) = +1.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_pyro_stepB.png",
+  "w": 116,
+  "h": 145,
+  "pivot": [
+   0.4734,
+   0.0611
+  ],
+  "anchor": [
+   0,
+   22.61
+  ],
+  "origin": [
+   -27.46,
+   -45.46
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy walk legs",
+  "note": "sin(walkT*9) = -1.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_pyro.png",
+  "w": 116,
+  "h": 138,
+  "pivot": [
+   0.4734,
+   0.0135
+  ],
+  "anchor": [
+   0,
+   22.61
+  ],
+  "origin": [
+   -27.46,
+   -45.46
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy",
+  "note": "r = 23.799999999999997.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_rider_flash.png",
+  "w": 144,
+  "h": 258,
+  "pivot": [
+   0.5119,
+   0.0029
+  ],
+  "anchor": [
+   0,
+   29.26
+  ],
+  "origin": [
+   -36.86,
+   -99.36
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy flash",
+  "note": "Hit flash, shown for e.flash > 0.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_rider_stepA.png",
+  "w": 144,
+  "h": 258,
+  "pivot": [
+   0.5119,
+   0.0029
+  ],
+  "anchor": [
+   0,
+   29.26
+  ],
+  "origin": [
+   -36.86,
+   -99.36
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy walk legs",
+  "note": "sin(walkT*9) = +1.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_rider_stepB.png",
+  "w": 144,
+  "h": 258,
+  "pivot": [
+   0.5119,
+   0.0029
+  ],
+  "anchor": [
+   0,
+   29.26
+  ],
+  "origin": [
+   -36.86,
+   -99.36
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy walk legs",
+  "note": "sin(walkT*9) = -1.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_rider_wing_flash.png",
+  "w": 103,
+  "h": 81,
+  "pivot": [
+   0.0338,
+   0.2114
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -1.74,
+   -31.94
+  ],
+  "scale": 2,
+  "src": "soldier_art.js wing picture",
+  "note": "Right wing at rest, pivot = wing root. Per side s = +-1: root at feet + (s*0.4r, -1.05r - 34), rotate s*(-0.3 + 0.35*sin(10(t + id))), mirror x for s = -1. Drawn behind the body.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_rider_wing.png",
+  "w": 101,
+  "h": 81,
+  "pivot": [
+   0.0246,
+   0.2114
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -1.24,
+   -31.94
+  ],
+  "scale": 2,
+  "src": "soldier_art.js wing picture",
+  "note": "Right wing at rest, pivot = wing root. Per side s = +-1: root at feet + (s*0.4r, -1.05r - 34), rotate s*(-0.3 + 0.35*sin(10(t + id))), mirror x for s = -1. Drawn behind the body.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_rider.png",
+  "w": 144,
+  "h": 258,
+  "pivot": [
+   0.5119,
+   0.0029
+  ],
+  "anchor": [
+   0,
+   29.26
+  ],
+  "origin": [
+   -36.86,
+   -99.36
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy",
+  "note": "r = 30.799999999999997. Flyer: the body is baked 34 px above the feet (hover), add sin(3t + id)*6.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_sapper_flash.png",
+  "w": 92,
+  "h": 104,
+  "pivot": [
+   0.5152,
+   0.026
+  ],
+  "anchor": [
+   0,
+   19.95
+  ],
+  "origin": [
+   -23.7,
+   -30.7
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy flash",
+  "note": "Hit flash, shown for e.flash > 0.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_sapper_stepA.png",
+  "w": 90,
+  "h": 109,
+  "pivot": [
+   0.5156,
+   0.0798
+  ],
+  "anchor": [
+   0,
+   19.95
+  ],
+  "origin": [
+   -23.2,
+   -30.2
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy walk legs",
+  "note": "sin(walkT*9) = +1.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_sapper_stepB.png",
+  "w": 90,
+  "h": 109,
+  "pivot": [
+   0.5156,
+   0.0798
+  ],
+  "anchor": [
+   0,
+   19.95
+  ],
+  "origin": [
+   -23.2,
+   -30.2
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy walk legs",
+  "note": "sin(walkT*9) = -1.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_sapper.png",
+  "w": 90,
+  "h": 103,
+  "pivot": [
+   0.5156,
+   0.0262
+  ],
+  "anchor": [
+   0,
+   19.95
+  ],
+  "origin": [
+   -23.2,
+   -30.2
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy",
+  "note": "r = 21.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_shieldbearer_flash.png",
+  "w": 136,
+  "h": 169,
+  "pivot": [
+   0.4979,
+   0.0163
+  ],
+  "anchor": [
+   0,
+   29.26
+  ],
+  "origin": [
+   -33.86,
+   -53.86
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy flash",
+  "note": "Hit flash, shown for e.flash > 0.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_shieldbearer_stepA.png",
+  "w": 134,
+  "h": 176,
+  "pivot": [
+   0.4979,
+   0.0611
+  ],
+  "anchor": [
+   0,
+   29.26
+  ],
+  "origin": [
+   -33.36,
+   -53.36
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy walk legs",
+  "note": "sin(walkT*9) = +1.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_shieldbearer_stepB.png",
+  "w": 134,
+  "h": 176,
+  "pivot": [
+   0.4979,
+   0.0611
+  ],
+  "anchor": [
+   0,
+   29.26
+  ],
+  "origin": [
+   -33.36,
+   -53.36
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy walk legs",
+  "note": "sin(walkT*9) = -1.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_shieldbearer.png",
+  "w": 134,
+  "h": 168,
+  "pivot": [
+   0.4979,
+   0.0164
+  ],
+  "anchor": [
+   0,
+   29.26
+  ],
+  "origin": [
+   -33.36,
+   -53.36
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy",
+  "note": "r = 30.799999999999997.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_skeleton_bones.png",
+  "w": 136,
+  "h": 125,
+  "pivot": [
+   0.4994,
+   0.1749
+  ],
+  "anchor": [
+   0,
+   22.61
+  ],
+  "origin": [
+   -33.96,
+   -28.96
+  ],
+  "scale": 2,
+  "src": "Scenery.bonePile",
+  "note": "Bone pile waiting to stand up (reviveT = 0.5; the demo brightens the green glow as it counts down and shakes x by sin(30t)*0.6, *2 in the last 0.5 s). Has its own shadow.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_skeleton_flash.png",
+  "w": 96,
+  "h": 132,
+  "pivot": [
+   0.4262,
+   0.0217
+  ],
+  "anchor": [
+   0,
+   22.61
+  ],
+  "origin": [
+   -20.46,
+   -41.96
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy flash",
+  "note": "Hit flash, shown for e.flash > 0.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_skeleton_stepA.png",
+  "w": 94,
+  "h": 137,
+  "pivot": [
+   0.4247,
+   0.0647
+  ],
+  "anchor": [
+   0,
+   22.61
+  ],
+  "origin": [
+   -19.96,
+   -41.46
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy walk legs",
+  "note": "sin(walkT*9) = +1.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_skeleton_stepB.png",
+  "w": 94,
+  "h": 137,
+  "pivot": [
+   0.4247,
+   0.0647
+  ],
+  "anchor": [
+   0,
+   22.61
+  ],
+  "origin": [
+   -19.96,
+   -41.46
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy walk legs",
+  "note": "sin(walkT*9) = -1.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_skeleton.png",
+  "w": 94,
+  "h": 130,
+  "pivot": [
+   0.4247,
+   0.0143
+  ],
+  "anchor": [
+   0,
+   22.61
+  ],
+  "origin": [
+   -19.96,
+   -41.46
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy",
+  "note": "r = 23.799999999999997.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_slayer_enraged_flash.png",
+  "w": 301,
+  "h": 403,
+  "pivot": [
+   0.5345,
+   0.0051
+  ],
+  "anchor": [
+   0,
+   50.54
+  ],
+  "origin": [
+   -80.44,
+   -149.94
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy flash",
+  "note": "Hit flash, shown for e.flash > 0.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_slayer_enraged_stepA.png",
+  "w": 301,
+  "h": 419,
+  "pivot": [
+   0.5345,
+   0.0431
+  ],
+  "anchor": [
+   0,
+   50.54
+  ],
+  "origin": [
+   -80.44,
+   -149.94
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy walk legs",
+  "note": "sin(walkT*9) = +1.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_slayer_enraged_stepB.png",
+  "w": 301,
+  "h": 419,
+  "pivot": [
+   0.5345,
+   0.0431
+  ],
+  "anchor": [
+   0,
+   50.54
+  ],
+  "origin": [
+   -80.44,
+   -149.94
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy walk legs",
+  "note": "sin(walkT*9) = -1.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_slayer_enraged.png",
+  "w": 301,
+  "h": 403,
+  "pivot": [
+   0.5345,
+   0.0051
+  ],
+  "anchor": [
+   0,
+   50.54
+  ],
+  "origin": [
+   -80.44,
+   -149.94
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy",
+  "note": "r = 53.199999999999996.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_slayer_flash.png",
+  "w": 317,
+  "h": 317,
+  "pivot": [
+   0.4791,
+   0.0064
+  ],
+  "anchor": [
+   0,
+   50.54
+  ],
+  "origin": [
+   -75.94,
+   -106.94
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy flash",
+  "note": "Hit flash, shown for e.flash > 0.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_slayer_stepA.png",
+  "w": 317,
+  "h": 333,
+  "pivot": [
+   0.4791,
+   0.0542
+  ],
+  "anchor": [
+   0,
+   50.54
+  ],
+  "origin": [
+   -75.94,
+   -106.94
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy walk legs",
+  "note": "sin(walkT*9) = +1.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_slayer_stepB.png",
+  "w": 317,
+  "h": 333,
+  "pivot": [
+   0.4791,
+   0.0542
+  ],
+  "anchor": [
+   0,
+   50.54
+  ],
+  "origin": [
+   -75.94,
+   -106.94
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy walk legs",
+  "note": "sin(walkT*9) = -1.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_slayer.png",
+  "w": 317,
+  "h": 317,
+  "pivot": [
+   0.4791,
+   0.0064
+  ],
+  "anchor": [
+   0,
+   50.54
+  ],
+  "origin": [
+   -75.94,
+   -106.94
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy",
+  "note": "r = 53.199999999999996.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_thief_flash.png",
+  "w": 86,
+  "h": 115,
+  "pivot": [
+   0.4902,
+   0.0285
+  ],
+  "anchor": [
+   0,
+   21.28
+  ],
+  "origin": [
+   -21.08,
+   -34.58
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy flash",
+  "note": "Hit flash, shown for e.flash > 0.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_thief_stepA.png",
+  "w": 85,
+  "h": 120,
+  "pivot": [
+   0.4842,
+   0.069
+  ],
+  "anchor": [
+   0,
+   21.28
+  ],
+  "origin": [
+   -20.58,
+   -34.58
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy walk legs",
+  "note": "sin(walkT*9) = +1.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_thief_stepB.png",
+  "w": 85,
+  "h": 120,
+  "pivot": [
+   0.4842,
+   0.069
+  ],
+  "anchor": [
+   0,
+   21.28
+  ],
+  "origin": [
+   -20.58,
+   -34.58
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy walk legs",
+  "note": "sin(walkT*9) = -1.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_thief.png",
+  "w": 85,
+  "h": 114,
+  "pivot": [
+   0.4842,
+   0.02
+  ],
+  "anchor": [
+   0,
+   21.28
+  ],
+  "origin": [
+   -20.58,
+   -34.58
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy",
+  "note": "r = 22.4.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_warrior_flash.png",
+  "w": 102,
+  "h": 150,
+  "pivot": [
+   0.5729,
+   0.0201
+  ],
+  "anchor": [
+   0,
+   25.27
+  ],
+  "origin": [
+   -29.22,
+   -48.22
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy flash",
+  "note": "Hit flash, shown for e.flash > 0.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_warrior_stepA.png",
+  "w": 102,
+  "h": 156,
+  "pivot": [
+   0.5729,
+   0.0642
+  ],
+  "anchor": [
+   0,
+   25.27
+  ],
+  "origin": [
+   -29.22,
+   -47.72
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy walk legs",
+  "note": "sin(walkT*9) = +1.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_warrior_stepB.png",
+  "w": 102,
+  "h": 156,
+  "pivot": [
+   0.5729,
+   0.0642
+  ],
+  "anchor": [
+   0,
+   25.27
+  ],
+  "origin": [
+   -29.22,
+   -47.72
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy walk legs",
+  "note": "sin(walkT*9) = -1.",
+  "group": "enemies"
+ },
+ {
+  "file": "Enemies/enemy_warrior.png",
+  "w": 102,
+  "h": 148,
+  "pivot": [
+   0.5729,
+   0.0136
+  ],
+  "anchor": [
+   0,
+   25.27
+  ],
+  "origin": [
+   -29.22,
+   -47.72
+  ],
+  "scale": 2,
+  "src": "R.drawEnemy",
+  "note": "r = 26.599999999999998.",
+  "group": "enemies"
+ },
+ {
+  "file": "Fx/aura_arc.png",
+  "w": 230,
+  "h": 121,
+  "pivot": [
+   0.5,
+   0.0083
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -57.5,
+   -60
+  ],
+  "scale": 2,
+  "src": "drawEnemy auraArmor arc",
+  "note": "Blue shield arc over an ally of the shieldbearer, base r = 50 (centre at body x, y - r*0.2).",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/aura_ring_150.png",
+  "w": 340,
+  "h": 130,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -85,
+   -32.5
+  ],
+  "scale": 2,
+  "src": "drawEnemy aura ring",
+  "note": "White dashed ellipse for aura radius 150 (shieldbearer 150 armor 140,190,255 / bard 200 haste 255,140,220), alpha 0.35+0.15*sin(4t). The demo scrolls the dash.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/aura_ring_200.png",
+  "w": 449,
+  "h": 170,
+  "pivot": [
+   0.4989,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -112,
+   -42.5
+  ],
+  "scale": 2,
+  "src": "drawEnemy aura ring",
+  "note": "White dashed ellipse for aura radius 200 (shieldbearer 150 armor 140,190,255 / bard 200 haste 255,140,220), alpha 0.35+0.15*sin(4t). The demo scrolls the dash.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/banner_rays_gold.png",
+  "w": 602,
+  "h": 602,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -301,
+   -301
+  ],
+  "scale": 1,
+  "src": "R.drawBanner rays",
+  "note": "16 rays of length 300, rotate at 0.6 rad/s. Baked at 1 px per logical px.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/banner_rays_purple.png",
+  "w": 602,
+  "h": 602,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -301,
+   -301
+  ],
+  "scale": 1,
+  "src": "R.drawBanner rays",
+  "note": "16 rays of length 300, rotate at 0.6 rad/s. Baked at 1 px per logical px.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/beam.png",
+  "w": 228,
+  "h": 42,
+  "pivot": [
+   0.0614,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -7,
+   -10.5
+  ],
+  "scale": 2,
+  "src": "R.drawFx beam",
+  "note": "White line (0,0)->(100,0), width 6, blur 12. Tint f.color (cleric heal #ffe680); stretch to length.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/blast_green.png",
+  "w": 400,
+  "h": 400,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -100,
+   -100
+  ],
+  "scale": 2,
+  "src": "R.drawFx blast",
+  "note": "Blast fill for #99ff66, base radius 100 at a = 1. Radius f.r*(1.15 - a*0.4), alpha x a. Ring = Fx/ring tinted #99ff66.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/blast_lime.png",
+  "w": 400,
+  "h": 400,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -100,
+   -100
+  ],
+  "scale": 2,
+  "src": "R.drawFx blast",
+  "note": "Blast fill for #9be86a, base radius 100 at a = 1. Radius f.r*(1.15 - a*0.4), alpha x a. Ring = Fx/ring tinted #9be86a.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/blast_orange.png",
+  "w": 400,
+  "h": 400,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -100,
+   -100
+  ],
+  "scale": 2,
+  "src": "R.drawFx blast",
+  "note": "Blast fill for #ff8a3a, base radius 100 at a = 1. Radius f.r*(1.15 - a*0.4), alpha x a. Ring = Fx/ring tinted #ff8a3a.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/blast_yellow.png",
+  "w": 400,
+  "h": 400,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -100,
+   -100
+  ],
+  "scale": 2,
+  "src": "R.drawFx blast",
+  "note": "Blast fill for #ffcf4a, base radius 100 at a = 1. Radius f.r*(1.15 - a*0.4), alpha x a. Ring = Fx/ring tinted #ffcf4a.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/bleed_drop.png",
+  "w": 28,
+  "h": 40,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -3.5,
+   -5
+  ],
+  "scale": 4,
+  "src": "R.drawStatus bleed",
+  "note": "Red drop 3 x 4.5.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/bolt_0.png",
+  "w": 438,
+  "h": 76,
+  "pivot": [
+   0.0434,
+   0.3816
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -9.5,
+   -23.5
+  ],
+  "scale": 2,
+  "src": "R.drawFx bolt",
+  "note": "Lightning from (0,0) to (200,0); stretch/rotate to the two ends, pick a variant per frame.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/bolt_1.png",
+  "w": 440,
+  "h": 98,
+  "pivot": [
+   0.0455,
+   0.5408
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -10,
+   -22.5
+  ],
+  "scale": 2,
+  "src": "R.drawFx bolt",
+  "note": "Lightning from (0,0) to (200,0); stretch/rotate to the two ends, pick a variant per frame.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/bolt_2.png",
+  "w": 439,
+  "h": 94,
+  "pivot": [
+   0.0456,
+   0.4468
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -10,
+   -26
+  ],
+  "scale": 2,
+  "src": "R.drawFx bolt",
+  "note": "Lightning from (0,0) to (200,0); stretch/rotate to the two ends, pick a variant per frame.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/bolt_3.png",
+  "w": 439,
+  "h": 95,
+  "pivot": [
+   0.0456,
+   0.5263
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -10,
+   -22.5
+  ],
+  "scale": 2,
+  "src": "R.drawFx bolt",
+  "note": "Lightning from (0,0) to (200,0); stretch/rotate to the two ends, pick a variant per frame.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/burp.png",
+  "w": 720,
+  "h": 532,
+  "pivot": [
+   0.5,
+   0
+  ],
+  "anchor": [
+   360,
+   616
+  ],
+  "origin": [
+   0,
+   84
+  ],
+  "scale": 1,
+  "src": "R.drawJaws burp",
+  "note": "Fire belch over the whole view at a = 1 (alpha x a). Pivot = throat (360, bot). Baked at 1 px per logical px.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/cell_glow.png",
+  "w": 208,
+  "h": 208,
+  "pivot": [
+   0.0769,
+   0.9231
+  ],
+  "anchor": [
+   -44,
+   -44
+  ],
+  "origin": [
+   -52,
+   -52
+  ],
+  "scale": 2,
+  "src": "drawFxBelly stoneBurst / grow",
+  "note": "White rounded cell (inset 4, r 14) with blur 20, pivot = cell top-left. Tint grow 160,255,180 / stone 220,220,230; alpha = a*0.6 / a*0.8.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/power_up.png",
+  "w": 96,
+  "h": 144,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -24,
+   -36
+  ],
+  "scale": 2,
+  "src": "jobs_fx power arrow",
+  "note": "Green glowing up arrow 34 x 52, no ink, colour baked: not tinted. Pivot = centre.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/power_down.png",
+  "w": 96,
+  "h": 144,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -24,
+   -36
+  ],
+  "scale": 2,
+  "src": "jobs_fx power arrow",
+  "note": "Red glowing down arrow 34 x 52 (the up one in red, turned over), no ink, colour baked: not tinted. Pivot = centre.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/chomp_lower.png",
+  "w": 162,
+  "h": 77,
+  "pivot": [
+   0.5,
+   0.4286
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -40.5,
+   -22
+  ],
+  "scale": 2,
+  "src": "R.drawFx chomp",
+  "note": "One half of the small wooden bite at the target. Place at y = +(4 + open*26), open = t < .45 ? 1 - t/.45 : 0; scale 1+(1-a)*0.15.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/chomp_upper.png",
+  "w": 162,
+  "h": 77,
+  "pivot": [
+   0.5,
+   0.5714
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -40.5,
+   -16.5
+  ],
+  "scale": 2,
+  "src": "R.drawFx chomp",
+  "note": "One half of the small wooden bite at the target. Place at y = -(4 + open*26), open = t < .45 ? 1 - t/.45 : 0; scale 1+(1-a)*0.15.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/dot.png",
+  "w": 132,
+  "h": 132,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -16.5,
+   -16.5
+  ],
+  "scale": 4,
+  "src": "arc fills (sparks, motes, mist, embers)",
+  "note": "White disc, base radius 16. Tint + alpha from data. Non-uniform scale gives the demo's ellipses (mist, hurt streaks).",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/enemy_shadow.png",
+  "w": 202,
+  "h": 80,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -50.5,
+   -20
+  ],
+  "scale": 2,
+  "src": "drawEnemy ground shadow",
+  "note": "Base r = 50 (scale = r/50), drawn at (e.x, e.y + r*0.9). Flyers: alpha x0.6, width x0.8.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/evo_rays.png",
+  "w": 478,
+  "h": 502,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -119.5,
+   -125.5
+  ],
+  "scale": 2,
+  "src": "R.drawAura star 5 rays",
+  "note": "10 rainbow rays of length 125 (R = 100) at cs = 88; scale = 1.25R/125, rotate 0.8 rad/s.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/glow_linear.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -64,
+   -64
+  ],
+  "scale": 2,
+  "src": "createRadialGradient glows",
+  "note": "White, alpha 1 -> 0 linear over base radius 64. Tint with the glow colour, alpha = its peak. Additive where the demo uses lighter.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/glow_torch.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -64,
+   -64
+  ],
+  "scale": 2,
+  "src": "render.js drawCorridor torch glow",
+  "note": "White, 3-stop torch falloff (1, 0.333 at 0.4, 0) over base radius 64. Tint = theme light, alpha 0.42, additive.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/hurt_vignette.png",
+  "w": 360,
+  "h": 640,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   360,
+   640
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 0.5,
+  "src": "R.draw hurtFlash",
+  "note": "Full-screen red vignette with edge alpha 1; runtime alpha = min(1, hurtFlash*1.4). Baked at 0.5 px per logical px (smooth gradient).",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/loot_glow.png",
+  "w": 152,
+  "h": 152,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -38,
+   -38
+  ],
+  "scale": 2,
+  "src": "drawFloorLoot glow",
+  "note": "Radius 38, drawn behind the item icon.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/loot_rays.png",
+  "w": 156,
+  "h": 180,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -39,
+   -45
+  ],
+  "scale": 2,
+  "src": "drawFloorLoot rays",
+  "note": "6 rays, rotate at 1.2 rad/s.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/pill.png",
+  "w": 160,
+  "h": 64,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -20,
+   -8
+  ],
+  "scale": 4,
+  "src": "roundRect bars, pierce trail",
+  "note": "White capsule 40x16, 9-slice. HP bars, pierce trail (round-cap line).",
+  "group": "fx",
+  "border": [
+   32,
+   32,
+   32,
+   32
+  ]
+ },
+ {
+  "file": "Fx/proj_arrow.png",
+  "w": 114,
+  "h": 24,
+  "pivot": [
+   0.7193,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -41,
+   -6
+  ],
+  "scale": 2,
+  "src": "R.drawProjs arrow",
+  "note": "Points along +x; rotate to the flight angle. Trail included.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/proj_earrow.png",
+  "w": 114,
+  "h": 24,
+  "pivot": [
+   0.7193,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -41,
+   -6
+  ],
+  "scale": 2,
+  "src": "R.drawProjs eArrow",
+  "note": "Points along +x; rotate to the flight angle. Trail included.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/proj_ebolt.png",
+  "w": 76,
+  "h": 76,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -19,
+   -19
+  ],
+  "scale": 2,
+  "src": "R.drawProjs eBolt",
+  "note": "Points along +x; rotate to the flight angle. Trail included.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/proj_fireball.png",
+  "w": 149,
+  "h": 100,
+  "pivot": [
+   0.6644,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -49.5,
+   -25
+  ],
+  "scale": 2,
+  "src": "R.drawProjs fireball",
+  "note": "Points along +x; rotate to the flight angle. Trail included.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/proj_spit_trail.png",
+  "w": 223,
+  "h": 140,
+  "pivot": [
+   0.6861,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -76.5,
+   -35
+  ],
+  "scale": 2,
+  "src": "R.drawProjs spit",
+  "note": "Green slime trail + glow behind a spat item (icon drawn on top, 48 px, spinning).",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/proj_throw_trail.png",
+  "w": 80,
+  "h": 20,
+  "pivot": [
+   0.875,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -35,
+   -5
+  ],
+  "scale": 2,
+  "src": "R.drawProjs throw",
+  "note": "White streak behind a thrown item (icon drawn on top, 32 px, spinning).",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/ring_glow.png",
+  "w": 244,
+  "h": 244,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -61,
+   -61
+  ],
+  "scale": 2,
+  "src": "R.ringBurst",
+  "note": "White glowing ring, base radius 50, width 5, blur 14. Tint (merge 255,217,74 / evolve 210,140,255 / sparkle 150,255,180). Radius 30+(1-a)*50; the 8 dots are Fx/dot.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/ring.png",
+  "w": 212,
+  "h": 212,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -53,
+   -53
+  ],
+  "scale": 2,
+  "src": "drawFx blast ring",
+  "note": "White circle stroke, base radius 50, width 4. Tint.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/slash.png",
+  "w": 314,
+  "h": 185,
+  "pivot": [
+   0.4809,
+   0.0054
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -75.5,
+   -92
+  ],
+  "scale": 2,
+  "src": "R.drawFx slash",
+  "note": "Arc at f.r = 100 (radius 80), a = 1. Rotate by (1 - a) rad, fade, scale f.r/100.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/slow_ring.png",
+  "w": 200,
+  "h": 80,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -50,
+   -20
+  ],
+  "scale": 2,
+  "src": "R.drawStatus slow",
+  "note": "Ice ring under the feet, base r = 50, at (e.x, e.y + r*0.9).",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/square.png",
+  "w": 16,
+  "h": 16,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -4,
+   -4
+  ],
+  "scale": 2,
+  "src": "item charge fill",
+  "note": "White square 8x8. Item charge: the mask over the part of the picture still to charge.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/star.png",
+  "w": 104,
+  "h": 100,
+  "pivot": [
+   0.5,
+   0.45
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -13,
+   -13.75
+  ],
+  "scale": 4,
+  "src": "R.star",
+  "note": "Gold star, base radius 12 (scale = r/12). Stun stars, star pips on items and loot, synergy star.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/sweep.png",
+  "w": 176,
+  "h": 600,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -44,
+   -150
+  ],
+  "scale": 2,
+  "src": "drawItem evo sweep",
+  "note": "White band (0 -> .38 -> 0) one cell wide. Rotate 45 deg, move across the item under the item shape mask.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/Tele/tele_burn_2x2_border.png",
+  "w": 388,
+  "h": 386,
+  "pivot": [
+   0.0464,
+   0.956
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -9,
+   -8.5
+  ],
+  "scale": 2,
+  "src": "R.drawTeleCells (rect shape)",
+  "note": "2x2 dashed border. Pivot = top-left of the cell block. Fill alpha = 0.22 + 0.18*sin(t*(8 + p*22)) + p*0.3 (p = progress). The demo scrolls the dash at 40 px/s.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/Tele/tele_burn_2x2_fill.png",
+  "w": 349,
+  "h": 349,
+  "pivot": [
+   0.0029,
+   0.9971
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -0.5,
+   -0.5
+  ],
+  "scale": 2,
+  "src": "R.drawTeleCells (rect shape)",
+  "note": "2x2 cells, inset 3, r 16. Pivot = top-left of the cell block. Fill alpha = 0.22 + 0.18*sin(t*(8 + p*22)) + p*0.3 (p = progress). The demo scrolls the dash at 40 px/s.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/Tele/tele_burn_arc.png",
+  "w": 272,
+  "h": 272,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -34,
+   -34
+  ],
+  "scale": 4,
+  "src": "R.drawTeleCells countdown arc",
+  "note": "Full countdown ring r 30, width 7; the demo shows the remaining (1 - p) clockwise from 12 o'clock (radial fill).",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/Tele/tele_burn_cell_border.png",
+  "w": 208,
+  "h": 206,
+  "pivot": [
+   0.0769,
+   0.9272
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -8,
+   -7.5
+  ],
+  "scale": 2,
+  "src": "R.drawTeleCells (per-cell shapes)",
+  "note": "One cell dashed border. Pivot = top-left of the cell block. Fill alpha = 0.22 + 0.18*sin(t*(8 + p*22)) + p*0.3 (p = progress). The demo scrolls the dash at 40 px/s.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/Tele/tele_burn_cell_fill.png",
+  "w": 171,
+  "h": 171,
+  "pivot": [
+   0.0058,
+   0.9942
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -0.5,
+   -0.5
+  ],
+  "scale": 2,
+  "src": "R.drawTeleCells (per-cell shapes)",
+  "note": "One cell, inset 4, r 14. Pivot = top-left of the cell block. Fill alpha = 0.22 + 0.18*sin(t*(8 + p*22)) + p*0.3 (p = progress). The demo scrolls the dash at 40 px/s.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/Tele/tele_burn_rune.png",
+  "w": 208,
+  "h": 208,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -52,
+   -52
+  ],
+  "scale": 2,
+  "src": "R.drawTeleCells rune ring",
+  "note": "Base radius 50 (rr = min(w, h, 2 cells)*0.32; scale rr/50). Rotates 1.5 rad/s at the block centre.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/Tele/tele_curse_arc.png",
+  "w": 272,
+  "h": 272,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -34,
+   -34
+  ],
+  "scale": 4,
+  "src": "R.drawTeleCells countdown arc",
+  "note": "Full countdown ring r 30, width 7; the demo shows the remaining (1 - p) clockwise from 12 o'clock (radial fill).",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/Tele/tele_curse_cell_border.png",
+  "w": 208,
+  "h": 206,
+  "pivot": [
+   0.0769,
+   0.9272
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -8,
+   -7.5
+  ],
+  "scale": 2,
+  "src": "R.drawTeleCells (per-cell shapes)",
+  "note": "One cell dashed border. Pivot = top-left of the cell block. Fill alpha = 0.22 + 0.18*sin(t*(8 + p*22)) + p*0.3 (p = progress). The demo scrolls the dash at 40 px/s.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/Tele/tele_curse_cell_fill.png",
+  "w": 171,
+  "h": 171,
+  "pivot": [
+   0.0058,
+   0.9942
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -0.5,
+   -0.5
+  ],
+  "scale": 2,
+  "src": "R.drawTeleCells (per-cell shapes)",
+  "note": "One cell, inset 4, r 14. Pivot = top-left of the cell block. Fill alpha = 0.22 + 0.18*sin(t*(8 + p*22)) + p*0.3 (p = progress). The demo scrolls the dash at 40 px/s.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/Tele/tele_curse_rune.png",
+  "w": 208,
+  "h": 208,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -52,
+   -52
+  ],
+  "scale": 2,
+  "src": "R.drawTeleCells rune ring",
+  "note": "Base radius 50 (rr = min(w, h, 2 cells)*0.32; scale rr/50). Rotates 1.5 rad/s at the block centre.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/Tele/tele_drill_3x1_border.png",
+  "w": 564,
+  "h": 210,
+  "pivot": [
+   0.0319,
+   0.919
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -9,
+   -8.5
+  ],
+  "scale": 2,
+  "src": "R.drawTeleCells (rect shape)",
+  "note": "3x1 dashed border. Pivot = top-left of the cell block. Fill alpha = 0.22 + 0.18*sin(t*(8 + p*22)) + p*0.3 (p = progress). The demo scrolls the dash at 40 px/s.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/Tele/tele_drill_3x1_fill.png",
+  "w": 525,
+  "h": 173,
+  "pivot": [
+   0.0019,
+   0.9942
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -0.5,
+   -0.5
+  ],
+  "scale": 2,
+  "src": "R.drawTeleCells (rect shape)",
+  "note": "3x1 cells, inset 3, r 16. Pivot = top-left of the cell block. Fill alpha = 0.22 + 0.18*sin(t*(8 + p*22)) + p*0.3 (p = progress). The demo scrolls the dash at 40 px/s.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/Tele/tele_drill_6x1_border.png",
+  "w": 1092,
+  "h": 210,
+  "pivot": [
+   0.0165,
+   0.919
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -9,
+   -8.5
+  ],
+  "scale": 2,
+  "src": "R.drawTeleCells (rect shape)",
+  "note": "6x1 dashed border. Pivot = top-left of the cell block. Fill alpha = 0.22 + 0.18*sin(t*(8 + p*22)) + p*0.3 (p = progress). The demo scrolls the dash at 40 px/s.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/Tele/tele_drill_6x1_fill.png",
+  "w": 1053,
+  "h": 173,
+  "pivot": [
+   0.0009,
+   0.9942
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -0.5,
+   -0.5
+  ],
+  "scale": 2,
+  "src": "R.drawTeleCells (rect shape)",
+  "note": "6x1 cells, inset 3, r 16. Pivot = top-left of the cell block. Fill alpha = 0.22 + 0.18*sin(t*(8 + p*22)) + p*0.3 (p = progress). The demo scrolls the dash at 40 px/s.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/Tele/tele_drill_arc.png",
+  "w": 272,
+  "h": 272,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -34,
+   -34
+  ],
+  "scale": 4,
+  "src": "R.drawTeleCells countdown arc",
+  "note": "Full countdown ring r 30, width 7; the demo shows the remaining (1 - p) clockwise from 12 o'clock (radial fill).",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/Tele/tele_drill_cell_border.png",
+  "w": 208,
+  "h": 206,
+  "pivot": [
+   0.0769,
+   0.9272
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -8,
+   -7.5
+  ],
+  "scale": 2,
+  "src": "R.drawTeleCells (per-cell shapes)",
+  "note": "One cell dashed border. Pivot = top-left of the cell block. Fill alpha = 0.22 + 0.18*sin(t*(8 + p*22)) + p*0.3 (p = progress). The demo scrolls the dash at 40 px/s.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/Tele/tele_drill_cell_fill.png",
+  "w": 171,
+  "h": 171,
+  "pivot": [
+   0.0058,
+   0.9942
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -0.5,
+   -0.5
+  ],
+  "scale": 2,
+  "src": "R.drawTeleCells (per-cell shapes)",
+  "note": "One cell, inset 4, r 14. Pivot = top-left of the cell block. Fill alpha = 0.22 + 0.18*sin(t*(8 + p*22)) + p*0.3 (p = progress). The demo scrolls the dash at 40 px/s.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/Tele/tele_drill_rune.png",
+  "w": 208,
+  "h": 208,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -52,
+   -52
+  ],
+  "scale": 2,
+  "src": "R.drawTeleCells rune ring",
+  "note": "Base radius 50 (rr = min(w, h, 2 cells)*0.32; scale rr/50). Rotates 1.5 rad/s at the block centre.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/Tele/tele_hex_2x2_border.png",
+  "w": 388,
+  "h": 386,
+  "pivot": [
+   0.0464,
+   0.956
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -9,
+   -8.5
+  ],
+  "scale": 2,
+  "src": "R.drawTeleCells (rect shape)",
+  "note": "2x2 dashed border. Pivot = top-left of the cell block. Fill alpha = 0.22 + 0.18*sin(t*(8 + p*22)) + p*0.3 (p = progress). The demo scrolls the dash at 40 px/s.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/Tele/tele_hex_2x2_fill.png",
+  "w": 349,
+  "h": 349,
+  "pivot": [
+   0.0029,
+   0.9971
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -0.5,
+   -0.5
+  ],
+  "scale": 2,
+  "src": "R.drawTeleCells (rect shape)",
+  "note": "2x2 cells, inset 3, r 16. Pivot = top-left of the cell block. Fill alpha = 0.22 + 0.18*sin(t*(8 + p*22)) + p*0.3 (p = progress). The demo scrolls the dash at 40 px/s.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/Tele/tele_hex_arc.png",
+  "w": 272,
+  "h": 272,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -34,
+   -34
+  ],
+  "scale": 4,
+  "src": "R.drawTeleCells countdown arc",
+  "note": "Full countdown ring r 30, width 7; the demo shows the remaining (1 - p) clockwise from 12 o'clock (radial fill).",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/Tele/tele_hex_cell_border.png",
+  "w": 208,
+  "h": 206,
+  "pivot": [
+   0.0769,
+   0.9272
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -8,
+   -7.5
+  ],
+  "scale": 2,
+  "src": "R.drawTeleCells (per-cell shapes)",
+  "note": "One cell dashed border. Pivot = top-left of the cell block. Fill alpha = 0.22 + 0.18*sin(t*(8 + p*22)) + p*0.3 (p = progress). The demo scrolls the dash at 40 px/s.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/Tele/tele_hex_cell_fill.png",
+  "w": 171,
+  "h": 171,
+  "pivot": [
+   0.0058,
+   0.9942
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -0.5,
+   -0.5
+  ],
+  "scale": 2,
+  "src": "R.drawTeleCells (per-cell shapes)",
+  "note": "One cell, inset 4, r 14. Pivot = top-left of the cell block. Fill alpha = 0.22 + 0.18*sin(t*(8 + p*22)) + p*0.3 (p = progress). The demo scrolls the dash at 40 px/s.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/Tele/tele_hex_rune.png",
+  "w": 208,
+  "h": 208,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -52,
+   -52
+  ],
+  "scale": 2,
+  "src": "R.drawTeleCells rune ring",
+  "note": "Base radius 50 (rr = min(w, h, 2 cells)*0.32; scale rr/50). Rotates 1.5 rad/s at the block centre.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/Tele/tele_judge_1x4_border.png",
+  "w": 212,
+  "h": 738,
+  "pivot": [
+   0.0849,
+   0.977
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -9,
+   -8.5
+  ],
+  "scale": 2,
+  "src": "R.drawTeleCells (rect shape)",
+  "note": "1x4 dashed border. Pivot = top-left of the cell block. Fill alpha = 0.22 + 0.18*sin(t*(8 + p*22)) + p*0.3 (p = progress). The demo scrolls the dash at 40 px/s.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/Tele/tele_judge_1x4_fill.png",
+  "w": 173,
+  "h": 701,
+  "pivot": [
+   0.0058,
+   0.9986
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -0.5,
+   -0.5
+  ],
+  "scale": 2,
+  "src": "R.drawTeleCells (rect shape)",
+  "note": "1x4 cells, inset 3, r 16. Pivot = top-left of the cell block. Fill alpha = 0.22 + 0.18*sin(t*(8 + p*22)) + p*0.3 (p = progress). The demo scrolls the dash at 40 px/s.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/Tele/tele_judge_arc.png",
+  "w": 272,
+  "h": 272,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -34,
+   -34
+  ],
+  "scale": 4,
+  "src": "R.drawTeleCells countdown arc",
+  "note": "Full countdown ring r 30, width 7; the demo shows the remaining (1 - p) clockwise from 12 o'clock (radial fill).",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/Tele/tele_judge_cell_border.png",
+  "w": 208,
+  "h": 206,
+  "pivot": [
+   0.0769,
+   0.9272
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -8,
+   -7.5
+  ],
+  "scale": 2,
+  "src": "R.drawTeleCells (per-cell shapes)",
+  "note": "One cell dashed border. Pivot = top-left of the cell block. Fill alpha = 0.22 + 0.18*sin(t*(8 + p*22)) + p*0.3 (p = progress). The demo scrolls the dash at 40 px/s.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/Tele/tele_judge_cell_fill.png",
+  "w": 171,
+  "h": 171,
+  "pivot": [
+   0.0058,
+   0.9942
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -0.5,
+   -0.5
+  ],
+  "scale": 2,
+  "src": "R.drawTeleCells (per-cell shapes)",
+  "note": "One cell, inset 4, r 14. Pivot = top-left of the cell block. Fill alpha = 0.22 + 0.18*sin(t*(8 + p*22)) + p*0.3 (p = progress). The demo scrolls the dash at 40 px/s.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/Tele/tele_judge_rune.png",
+  "w": 208,
+  "h": 208,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -52,
+   -52
+  ],
+  "scale": 2,
+  "src": "R.drawTeleCells rune ring",
+  "note": "Base radius 50 (rr = min(w, h, 2 cells)*0.32; scale rr/50). Rotates 1.5 rad/s at the block centre.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/Tele/tele_net_3x2_border.png",
+  "w": 564,
+  "h": 386,
+  "pivot": [
+   0.0319,
+   0.956
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -9,
+   -8.5
+  ],
+  "scale": 2,
+  "src": "R.drawTeleCells (rect shape)",
+  "note": "3x2 dashed border. Pivot = top-left of the cell block. Fill alpha = 0.22 + 0.18*sin(t*(8 + p*22)) + p*0.3 (p = progress). The demo scrolls the dash at 40 px/s.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/Tele/tele_net_3x2_fill.png",
+  "w": 525,
+  "h": 349,
+  "pivot": [
+   0.0019,
+   0.9971
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -0.5,
+   -0.5
+  ],
+  "scale": 2,
+  "src": "R.drawTeleCells (rect shape)",
+  "note": "3x2 cells, inset 3, r 16. Pivot = top-left of the cell block. Fill alpha = 0.22 + 0.18*sin(t*(8 + p*22)) + p*0.3 (p = progress). The demo scrolls the dash at 40 px/s.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/Tele/tele_net_arc.png",
+  "w": 272,
+  "h": 272,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -34,
+   -34
+  ],
+  "scale": 4,
+  "src": "R.drawTeleCells countdown arc",
+  "note": "Full countdown ring r 30, width 7; the demo shows the remaining (1 - p) clockwise from 12 o'clock (radial fill).",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/Tele/tele_net_cell_border.png",
+  "w": 208,
+  "h": 206,
+  "pivot": [
+   0.0769,
+   0.9272
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -8,
+   -7.5
+  ],
+  "scale": 2,
+  "src": "R.drawTeleCells (per-cell shapes)",
+  "note": "One cell dashed border. Pivot = top-left of the cell block. Fill alpha = 0.22 + 0.18*sin(t*(8 + p*22)) + p*0.3 (p = progress). The demo scrolls the dash at 40 px/s.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/Tele/tele_net_cell_fill.png",
+  "w": 171,
+  "h": 171,
+  "pivot": [
+   0.0058,
+   0.9942
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -0.5,
+   -0.5
+  ],
+  "scale": 2,
+  "src": "R.drawTeleCells (per-cell shapes)",
+  "note": "One cell, inset 4, r 14. Pivot = top-left of the cell block. Fill alpha = 0.22 + 0.18*sin(t*(8 + p*22)) + p*0.3 (p = progress). The demo scrolls the dash at 40 px/s.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/Tele/tele_net_rune.png",
+  "w": 208,
+  "h": 208,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -52,
+   -52
+  ],
+  "scale": 2,
+  "src": "R.drawTeleCells rune ring",
+  "note": "Base radius 50 (rr = min(w, h, 2 cells)*0.32; scale rr/50). Rotates 1.5 rad/s at the block centre.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/Tele/tele_reap_1x4_border.png",
+  "w": 212,
+  "h": 738,
+  "pivot": [
+   0.0849,
+   0.977
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -9,
+   -8.5
+  ],
+  "scale": 2,
+  "src": "R.drawTeleCells (rect shape)",
+  "note": "1x4 dashed border. Pivot = top-left of the cell block. Fill alpha = 0.22 + 0.18*sin(t*(8 + p*22)) + p*0.3 (p = progress). The demo scrolls the dash at 40 px/s.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/Tele/tele_reap_1x4_fill.png",
+  "w": 173,
+  "h": 701,
+  "pivot": [
+   0.0058,
+   0.9986
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -0.5,
+   -0.5
+  ],
+  "scale": 2,
+  "src": "R.drawTeleCells (rect shape)",
+  "note": "1x4 cells, inset 3, r 16. Pivot = top-left of the cell block. Fill alpha = 0.22 + 0.18*sin(t*(8 + p*22)) + p*0.3 (p = progress). The demo scrolls the dash at 40 px/s.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/Tele/tele_reap_arc.png",
+  "w": 272,
+  "h": 272,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -34,
+   -34
+  ],
+  "scale": 4,
+  "src": "R.drawTeleCells countdown arc",
+  "note": "Full countdown ring r 30, width 7; the demo shows the remaining (1 - p) clockwise from 12 o'clock (radial fill).",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/Tele/tele_reap_cell_border.png",
+  "w": 208,
+  "h": 206,
+  "pivot": [
+   0.0769,
+   0.9272
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -8,
+   -7.5
+  ],
+  "scale": 2,
+  "src": "R.drawTeleCells (per-cell shapes)",
+  "note": "One cell dashed border. Pivot = top-left of the cell block. Fill alpha = 0.22 + 0.18*sin(t*(8 + p*22)) + p*0.3 (p = progress). The demo scrolls the dash at 40 px/s.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/Tele/tele_reap_cell_fill.png",
+  "w": 171,
+  "h": 171,
+  "pivot": [
+   0.0058,
+   0.9942
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -0.5,
+   -0.5
+  ],
+  "scale": 2,
+  "src": "R.drawTeleCells (per-cell shapes)",
+  "note": "One cell, inset 4, r 14. Pivot = top-left of the cell block. Fill alpha = 0.22 + 0.18*sin(t*(8 + p*22)) + p*0.3 (p = progress). The demo scrolls the dash at 40 px/s.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/Tele/tele_reap_rune.png",
+  "w": 208,
+  "h": 208,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -52,
+   -52
+  ],
+  "scale": 2,
+  "src": "R.drawTeleCells rune ring",
+  "note": "Base radius 50 (rr = min(w, h, 2 cells)*0.32; scale rr/50). Rotates 1.5 rad/s at the block centre.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/Tele/tele_rot_2x2_border.png",
+  "w": 388,
+  "h": 386,
+  "pivot": [
+   0.0464,
+   0.956
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -9,
+   -8.5
+  ],
+  "scale": 2,
+  "src": "R.drawTeleCells (rect shape)",
+  "note": "2x2 dashed border. Pivot = top-left of the cell block. Fill alpha = 0.22 + 0.18*sin(t*(8 + p*22)) + p*0.3 (p = progress). The demo scrolls the dash at 40 px/s.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/Tele/tele_rot_2x2_fill.png",
+  "w": 349,
+  "h": 349,
+  "pivot": [
+   0.0029,
+   0.9971
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -0.5,
+   -0.5
+  ],
+  "scale": 2,
+  "src": "R.drawTeleCells (rect shape)",
+  "note": "2x2 cells, inset 3, r 16. Pivot = top-left of the cell block. Fill alpha = 0.22 + 0.18*sin(t*(8 + p*22)) + p*0.3 (p = progress). The demo scrolls the dash at 40 px/s.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/Tele/tele_rot_arc.png",
+  "w": 272,
+  "h": 272,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -34,
+   -34
+  ],
+  "scale": 4,
+  "src": "R.drawTeleCells countdown arc",
+  "note": "Full countdown ring r 30, width 7; the demo shows the remaining (1 - p) clockwise from 12 o'clock (radial fill).",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/Tele/tele_rot_cell_border.png",
+  "w": 208,
+  "h": 206,
+  "pivot": [
+   0.0769,
+   0.9272
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -8,
+   -7.5
+  ],
+  "scale": 2,
+  "src": "R.drawTeleCells (per-cell shapes)",
+  "note": "One cell dashed border. Pivot = top-left of the cell block. Fill alpha = 0.22 + 0.18*sin(t*(8 + p*22)) + p*0.3 (p = progress). The demo scrolls the dash at 40 px/s.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/Tele/tele_rot_cell_fill.png",
+  "w": 171,
+  "h": 171,
+  "pivot": [
+   0.0058,
+   0.9942
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -0.5,
+   -0.5
+  ],
+  "scale": 2,
+  "src": "R.drawTeleCells (per-cell shapes)",
+  "note": "One cell, inset 4, r 14. Pivot = top-left of the cell block. Fill alpha = 0.22 + 0.18*sin(t*(8 + p*22)) + p*0.3 (p = progress). The demo scrolls the dash at 40 px/s.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/Tele/tele_rot_rune.png",
+  "w": 208,
+  "h": 208,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -52,
+   -52
+  ],
+  "scale": 2,
+  "src": "R.drawTeleCells rune ring",
+  "note": "Base radius 50 (rr = min(w, h, 2 cells)*0.32; scale rr/50). Rotates 1.5 rad/s at the block centre.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/Tele/tele_shard_arc.png",
+  "w": 272,
+  "h": 272,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -34,
+   -34
+  ],
+  "scale": 4,
+  "src": "R.drawTeleCells countdown arc",
+  "note": "Full countdown ring r 30, width 7; the demo shows the remaining (1 - p) clockwise from 12 o'clock (radial fill).",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/Tele/tele_shard_cell_border.png",
+  "w": 208,
+  "h": 206,
+  "pivot": [
+   0.0769,
+   0.9272
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -8,
+   -7.5
+  ],
+  "scale": 2,
+  "src": "R.drawTeleCells (per-cell shapes)",
+  "note": "One cell dashed border. Pivot = top-left of the cell block. Fill alpha = 0.22 + 0.18*sin(t*(8 + p*22)) + p*0.3 (p = progress). The demo scrolls the dash at 40 px/s.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/Tele/tele_shard_cell_fill.png",
+  "w": 171,
+  "h": 171,
+  "pivot": [
+   0.0058,
+   0.9942
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -0.5,
+   -0.5
+  ],
+  "scale": 2,
+  "src": "R.drawTeleCells (per-cell shapes)",
+  "note": "One cell, inset 4, r 14. Pivot = top-left of the cell block. Fill alpha = 0.22 + 0.18*sin(t*(8 + p*22)) + p*0.3 (p = progress). The demo scrolls the dash at 40 px/s.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/Tele/tele_shard_rune.png",
+  "w": 208,
+  "h": 208,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -52,
+   -52
+  ],
+  "scale": 2,
+  "src": "R.drawTeleCells rune ring",
+  "note": "Base radius 50 (rr = min(w, h, 2 cells)*0.32; scale rr/50). Rotates 1.5 rad/s at the block centre.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/Tele/tele_slash_3x3_border.png",
+  "w": 564,
+  "h": 562,
+  "pivot": [
+   0.0319,
+   0.9698
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -9,
+   -8.5
+  ],
+  "scale": 2,
+  "src": "R.drawTeleCells (rect shape)",
+  "note": "3x3 dashed border. Pivot = top-left of the cell block. Fill alpha = 0.22 + 0.18*sin(t*(8 + p*22)) + p*0.3 (p = progress). The demo scrolls the dash at 40 px/s.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/Tele/tele_slash_3x3_fill.png",
+  "w": 525,
+  "h": 525,
+  "pivot": [
+   0.0019,
+   0.9981
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -0.5,
+   -0.5
+  ],
+  "scale": 2,
+  "src": "R.drawTeleCells (rect shape)",
+  "note": "3x3 cells, inset 3, r 16. Pivot = top-left of the cell block. Fill alpha = 0.22 + 0.18*sin(t*(8 + p*22)) + p*0.3 (p = progress). The demo scrolls the dash at 40 px/s.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/Tele/tele_slash_arc.png",
+  "w": 272,
+  "h": 272,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -34,
+   -34
+  ],
+  "scale": 4,
+  "src": "R.drawTeleCells countdown arc",
+  "note": "Full countdown ring r 30, width 7; the demo shows the remaining (1 - p) clockwise from 12 o'clock (radial fill).",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/Tele/tele_slash_cell_border.png",
+  "w": 208,
+  "h": 206,
+  "pivot": [
+   0.0769,
+   0.9272
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -8,
+   -7.5
+  ],
+  "scale": 2,
+  "src": "R.drawTeleCells (per-cell shapes)",
+  "note": "One cell dashed border. Pivot = top-left of the cell block. Fill alpha = 0.22 + 0.18*sin(t*(8 + p*22)) + p*0.3 (p = progress). The demo scrolls the dash at 40 px/s.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/Tele/tele_slash_cell_fill.png",
+  "w": 171,
+  "h": 171,
+  "pivot": [
+   0.0058,
+   0.9942
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -0.5,
+   -0.5
+  ],
+  "scale": 2,
+  "src": "R.drawTeleCells (per-cell shapes)",
+  "note": "One cell, inset 4, r 14. Pivot = top-left of the cell block. Fill alpha = 0.22 + 0.18*sin(t*(8 + p*22)) + p*0.3 (p = progress). The demo scrolls the dash at 40 px/s.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/Tele/tele_slash_rune.png",
+  "w": 208,
+  "h": 208,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -52,
+   -52
+  ],
+  "scale": 2,
+  "src": "R.drawTeleCells rune ring",
+  "note": "Base radius 50 (rr = min(w, h, 2 cells)*0.32; scale rr/50). Rotates 1.5 rad/s at the block centre.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/tongue_seg_fill.png",
+  "w": 188,
+  "h": 188,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -47,
+   -47
+  ],
+  "scale": 2,
+  "src": "drawFloorLootFP tongue",
+  "note": "Base r = 46. Scale r/46.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/tongue_seg_outline.png",
+  "w": 200,
+  "h": 200,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -50,
+   -50
+  ],
+  "scale": 2,
+  "src": "drawFloorLootFP tongue",
+  "note": "Base r = 46 (+3 outline). Scale r/46.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/twinkle.png",
+  "w": 36,
+  "h": 100,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -4.5,
+   -12.5
+  ],
+  "scale": 4,
+  "src": "scenery.js lair gold twinkle",
+  "note": "Base size s = 2 (scale = s/2). Colour baked (#fff3b0).",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/zone_base.png",
+  "w": 402,
+  "h": 244,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -100.5,
+   -61
+  ],
+  "scale": 2,
+  "src": "R.drawZones",
+  "note": "Fire zone pool at z.r = 100, a = 1 (scale z.r/100). Drawn flat on the floor (y squashed by 0.45).",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/zone_flame_0.png",
+  "w": 52,
+  "h": 76,
+  "pivot": [
+   0.5,
+   0.0263
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -6.5,
+   -18.5
+  ],
+  "scale": 4,
+  "src": "R.drawZones flame lick",
+  "note": "Flame lick colour 0 (lick k uses k % 3), height 18; scale y = h/18 with h = 14 + 8*sin(12t + k*1.7). Pivot at the base.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/zone_flame_1.png",
+  "w": 52,
+  "h": 76,
+  "pivot": [
+   0.5,
+   0.0263
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -6.5,
+   -18.5
+  ],
+  "scale": 4,
+  "src": "R.drawZones flame lick",
+  "note": "Flame lick colour 1 (lick k uses k % 3), height 18; scale y = h/18 with h = 14 + 8*sin(12t + k*1.7). Pivot at the base.",
+  "group": "fx"
+ },
+ {
+  "file": "Fx/zone_flame_2.png",
+  "w": 52,
+  "h": 76,
+  "pivot": [
+   0.5,
+   0.0263
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -6.5,
+   -18.5
+  ],
+  "scale": 4,
+  "src": "R.drawZones flame lick",
+  "note": "Flame lick colour 2 (lick k uses k % 3), height 18; scale y = h/18 with h = 14 + 8*sin(12t + k*1.7). Pivot at the base.",
+  "group": "fx"
+ },
+ {
+  "file": "Icons/chapter_crypt.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "CFG.CHAPTERS icon",
+  "note": "🏰 U+1f3f0",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/chapter_lair.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "CFG.CHAPTERS icon",
+  "note": "🐉 U+1f409",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/chapter_mine.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "CFG.CHAPTERS icon",
+  "note": "⛏️ U+26cf-fe0f",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/chapter_tomb.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "CFG.CHAPTERS icon",
+  "note": "⚰️ U+26b0-fe0f",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/enemy_archer.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "menu.js foeArt",
+  "note": "Portrait fitted to the square like the bestiary card. Unknown = tint dark (#2a1c18) + \"?\".",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/enemy_bard.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "menu.js foeArt",
+  "note": "Portrait fitted to the square like the bestiary card. Unknown = tint dark (#2a1c18) + \"?\".",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/enemy_berserker.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "menu.js foeArt",
+  "note": "Portrait fitted to the square like the bestiary card. Unknown = tint dark (#2a1c18) + \"?\".",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/enemy_cleric.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "menu.js foeArt",
+  "note": "Portrait fitted to the square like the bestiary card. Unknown = tint dark (#2a1c18) + \"?\".",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/enemy_deathknight.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "menu.js foeArt",
+  "note": "Portrait fitted to the square like the bestiary card. Unknown = tint dark (#2a1c18) + \"?\".",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/enemy_driller.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "menu.js foeArt",
+  "note": "Portrait fitted to the square like the bestiary card. Unknown = tint dark (#2a1c18) + \"?\".",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/enemy_dwarfking.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "menu.js foeArt",
+  "note": "Portrait fitted to the square like the bestiary card. Unknown = tint dark (#2a1c18) + \"?\".",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/enemy_ghost.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "menu.js foeArt",
+  "note": "Portrait fitted to the square like the bestiary card. Unknown = tint dark (#2a1c18) + \"?\".",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/enemy_golem.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "menu.js foeArt",
+  "note": "Portrait fitted to the square like the bestiary card. Unknown = tint dark (#2a1c18) + \"?\".",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/enemy_gunner.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "menu.js foeArt",
+  "note": "Portrait fitted to the square like the bestiary card. Unknown = tint dark (#2a1c18) + \"?\".",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/enemy_hero.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "menu.js foeArt",
+  "note": "Portrait fitted to the square like the bestiary card. Unknown = tint dark (#2a1c18) + \"?\".",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/enemy_huntress.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "menu.js foeArt",
+  "note": "Portrait fitted to the square like the bestiary card. Unknown = tint dark (#2a1c18) + \"?\".",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/enemy_knight.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "menu.js foeArt",
+  "note": "Portrait fitted to the square like the bestiary card. Unknown = tint dark (#2a1c18) + \"?\".",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/enemy_lich.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "menu.js foeArt",
+  "note": "Portrait fitted to the square like the bestiary card. Unknown = tint dark (#2a1c18) + \"?\".",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/enemy_mage.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "menu.js foeArt",
+  "note": "Portrait fitted to the square like the bestiary card. Unknown = tint dark (#2a1c18) + \"?\".",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/enemy_miner.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "menu.js foeArt",
+  "note": "Portrait fitted to the square like the bestiary card. Unknown = tint dark (#2a1c18) + \"?\".",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/enemy_necro.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "menu.js foeArt",
+  "note": "Portrait fitted to the square like the bestiary card. Unknown = tint dark (#2a1c18) + \"?\".",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/enemy_ogre.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "menu.js foeArt",
+  "note": "Portrait fitted to the square like the bestiary card. Unknown = tint dark (#2a1c18) + \"?\".",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/enemy_paladin.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "menu.js foeArt",
+  "note": "Portrait fitted to the square like the bestiary card. Unknown = tint dark (#2a1c18) + \"?\".",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/enemy_plague.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "menu.js foeArt",
+  "note": "Portrait fitted to the square like the bestiary card. Unknown = tint dark (#2a1c18) + \"?\".",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/enemy_pyro.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "menu.js foeArt",
+  "note": "Portrait fitted to the square like the bestiary card. Unknown = tint dark (#2a1c18) + \"?\".",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/enemy_rider.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "menu.js foeArt",
+  "note": "Portrait fitted to the square like the bestiary card. Unknown = tint dark (#2a1c18) + \"?\".",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/enemy_sapper.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "menu.js foeArt",
+  "note": "Portrait fitted to the square like the bestiary card. Unknown = tint dark (#2a1c18) + \"?\".",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/enemy_shieldbearer.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "menu.js foeArt",
+  "note": "Portrait fitted to the square like the bestiary card. Unknown = tint dark (#2a1c18) + \"?\".",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/enemy_skeleton.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "menu.js foeArt",
+  "note": "Portrait fitted to the square like the bestiary card. Unknown = tint dark (#2a1c18) + \"?\".",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/enemy_slayer.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "menu.js foeArt",
+  "note": "Portrait fitted to the square like the bestiary card. Unknown = tint dark (#2a1c18) + \"?\".",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/enemy_thief.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "menu.js foeArt",
+  "note": "Portrait fitted to the square like the bestiary card. Unknown = tint dark (#2a1c18) + \"?\".",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/enemy_warrior.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "menu.js foeArt",
+  "note": "Portrait fitted to the square like the bestiary card. Unknown = tint dark (#2a1c18) + \"?\".",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/item_axe.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "item_art.js ITEM_ART",
+  "note": "Picture of the 2x2 item, 53 px per cell, fitted to 106 px.",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/item_bell.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "item_art.js ITEM_ART",
+  "note": "Picture of the 3x2 item, 35 px per cell, fitted to 106 px.",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/item_bomb.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "item_art.js ITEM_ART",
+  "note": "Picture of the 1x1 item, 106 px per cell, fitted to 106 px.",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/item_bow.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "item_art.js ITEM_ART",
+  "note": "Picture of the 1x2 item, turned 45 deg, 50 px per cell, fitted to 106 px.",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/item_candle.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "item_art.js ITEM_ART",
+  "note": "Picture of the 1x2 item, 53 px per cell, fitted to 106 px.",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/item_coin.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "item_art.js ITEM_ART",
+  "note": "Picture of the 1x1 item, 106 px per cell, fitted to 106 px.",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/item_dagger.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "item_art.js ITEM_ART",
+  "note": "Picture of the 1x1 item, 106 px per cell, fitted to 106 px.",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/item_fang.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "item_art.js ITEM_ART",
+  "note": "Picture of the 1x1 item, 106 px per cell, fitted to 106 px.",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/item_flame.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "item_art.js ITEM_ART",
+  "note": "Picture of the 1x3 item, turned 45 deg, 37 px per cell, fitted to 106 px.",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/item_gem.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "item_art.js ITEM_ART",
+  "note": "Picture of the 1x1 item, 106 px per cell, fitted to 106 px.",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/item_orb.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "item_art.js ITEM_ART",
+  "note": "Picture of the 1x1 item, 106 px per cell, fitted to 106 px.",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/item_pick.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "item_art.js ITEM_ART",
+  "note": "Picture of the 2x2 item, 53 px per cell, fitted to 106 px.",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/item_potion.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "item_art.js ITEM_ART",
+  "note": "Picture of the 1x1 item, 106 px per cell, fitted to 106 px.",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/item_pouch.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "item_art.js ITEM_ART",
+  "note": "Picture of the 1x1 item, 106 px per cell, fitted to 106 px.",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/item_scale.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "item_art.js ITEM_ART",
+  "note": "Picture of the 2x1 item, 53 px per cell, fitted to 106 px.",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/item_shield.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "item_art.js ITEM_ART",
+  "note": "Picture of the 2x2 item, 53 px per cell, fitted to 106 px.",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/item_skull.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "item_art.js ITEM_ART",
+  "note": "Picture of the 1x1 item, 106 px per cell, fitted to 106 px.",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/item_sword.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "item_art.js ITEM_ART",
+  "note": "Picture of the 1x3 item, turned 45 deg, 37 px per cell, fitted to 106 px.",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/item_target.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "item_art.js ITEM_ART",
+  "note": "Picture of the 1x2 item, 53 px per cell, fitted to 106 px.",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/item_tnt.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "item_art.js ITEM_ART",
+  "note": "Picture of the 2x1 item, 53 px per cell, fitted to 106 px.",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/item_tome.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "item_art.js ITEM_ART",
+  "note": "Picture of the 2x1 item, 53 px per cell, fitted to 106 px.",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/item_trident.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "item_art.js ITEM_ART",
+  "note": "Picture of the 3x2 item, 35 px per cell, fitted to 106 px.",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/item_whet.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "item_art.js ITEM_ART",
+  "note": "Picture of the 2x1 item, 53 px per cell, fitted to 106 px.",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/mut_acid.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "mutation_art.js MUTATION_ART",
+  "note": "Picture fitted to 106 px like a 1x1 item.",
+  "group": "icons-mutation"
+ },
+ {
+  "file": "Icons/mut_burp.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "mutation_art.js MUTATION_ART",
+  "note": "Picture fitted to 106 px like a 1x1 item.",
+  "group": "icons-mutation"
+ },
+ {
+  "file": "Icons/mut_chew.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "mutation_art.js MUTATION_ART",
+  "note": "Picture fitted to 106 px like a 1x1 item.",
+  "group": "icons-mutation"
+ },
+ {
+  "file": "Icons/mut_greed.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "mutation_art.js MUTATION_ART",
+  "note": "Picture fitted to 106 px like a 1x1 item.",
+  "group": "icons-mutation"
+ },
+ {
+  "file": "Icons/mut_grow.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "mutation_art.js MUTATION_ART",
+  "note": "Picture fitted to 106 px like a 1x1 item.",
+  "group": "icons-mutation"
+ },
+ {
+  "file": "Icons/mut_gut.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "mutation_art.js MUTATION_ART",
+  "note": "Picture fitted to 106 px like a 1x1 item.",
+  "group": "icons-mutation"
+ },
+ {
+  "file": "Icons/mut_hide.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "mutation_art.js MUTATION_ART",
+  "note": "Picture fitted to 106 px like a 1x1 item.",
+  "group": "icons-mutation"
+ },
+ {
+  "file": "Icons/mut_magnet.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "mutation_art.js MUTATION_ART",
+  "note": "Picture fitted to 106 px like a 1x1 item.",
+  "group": "icons-mutation"
+ },
+ {
+  "file": "Icons/mut_critrate.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "mutation_art.js MUTATION_ART",
+  "note": "Picture fitted to 106 px like a 1x1 item.",
+  "group": "icons-mutation"
+ },
+ {
+  "file": "Icons/mut_critdmg.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "mutation_art.js MUTATION_ART",
+  "note": "Picture fitted to 106 px like a 1x1 item.",
+  "group": "icons-mutation"
+ },
+ {
+  "file": "Icons/mut_nap.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "mutation_art.js MUTATION_ART",
+  "note": "Picture fitted to 106 px like a 1x1 item.",
+  "group": "icons-mutation"
+ },
+ {
+  "file": "Icons/mut_owl.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "mutation_art.js MUTATION_ART",
+  "note": "Picture fitted to 106 px like a 1x1 item.",
+  "group": "icons-mutation"
+ },
+ {
+  "file": "Icons/mut_shark.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "mutation_art.js MUTATION_ART",
+  "note": "Picture fitted to 106 px like a 1x1 item.",
+  "group": "icons-mutation"
+ },
+ {
+  "file": "Icons/mut_thorns.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "mutation_art.js MUTATION_ART",
+  "note": "Picture fitted to 106 px like a 1x1 item.",
+  "group": "icons-mutation"
+ },
+ {
+  "file": "Icons/mut_tongue.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "mutation_art.js MUTATION_ART",
+  "note": "Picture fitted to 106 px like a 1x1 item.",
+  "group": "icons-mutation"
+ },
+ {
+  "file": "Icons/quest_b12.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "CFG.QUESTS icon",
+  "note": "💀 U+1f480",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/quest_b3.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "CFG.QUESTS icon",
+  "note": "👑 U+1f451",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/quest_e15.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "CFG.QUESTS icon",
+  "note": "🌈 U+1f308",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/quest_e3.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "CFG.QUESTS icon",
+  "note": "🧬 U+1f9ec",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/quest_eat150.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "CFG.QUESTS icon",
+  "note": "👅 U+1f445",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/quest_hard1.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "CFG.QUESTS icon",
+  "note": "😈 U+1f608",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/quest_items.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "CFG.QUESTS icon",
+  "note": "🎒 U+1f392",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/quest_k100.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "CFG.QUESTS icon",
+  "note": "⚔️ U+2694-fe0f",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/quest_k1000.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "CFG.QUESTS icon",
+  "note": "🍖 U+1f356",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/quest_lv12.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "CFG.QUESTS icon",
+  "note": "👑 U+1f451",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/quest_lv5.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "CFG.QUESTS icon",
+  "note": "U+265B as the vector crown, gold.",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/quest_m25.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "CFG.QUESTS icon",
+  "note": "⭐ U+2b50",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/quest_s30.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "CFG.QUESTS icon",
+  "note": "🤮 U+1f92e",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/quest_wcrypt.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "CFG.QUESTS icon",
+  "note": "🏰 U+1f3f0",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/quest_wlair.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "CFG.QUESTS icon",
+  "note": "🐉 U+1f409",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/quest_wmine.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "CFG.QUESTS icon",
+  "note": "⛏️ U+26cf-fe0f",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/quest_wtomb.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "CFG.QUESTS icon",
+  "note": "⚰️ U+26b0-fe0f",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/talent_cells.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "talent_art.js TALENT_ART",
+  "note": "Picture fitted to 106 px like a 1x1 item.",
+  "group": "icons-talent"
+ },
+ {
+  "file": "Icons/talent_critdmg.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "talent_art.js TALENT_ART",
+  "note": "Picture fitted to 106 px like a 1x1 item.",
+  "group": "icons-talent"
+ },
+ {
+  "file": "Icons/talent_critrate.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "talent_art.js TALENT_ART",
+  "note": "Picture fitted to 106 px like a 1x1 item.",
+  "group": "icons-talent"
+ },
+ {
+  "file": "Icons/talent_defense.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "talent_art.js TALENT_ART",
+  "note": "Picture fitted to 106 px like a 1x1 item.",
+  "group": "icons-talent"
+ },
+ {
+  "file": "Icons/talent_dmg.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "talent_art.js TALENT_ART",
+  "note": "Picture fitted to 106 px like a 1x1 item.",
+  "group": "icons-talent"
+ },
+ {
+  "file": "Icons/talent_dodge.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "talent_art.js TALENT_ART",
+  "note": "Picture fitted to 106 px like a 1x1 item.",
+  "group": "icons-talent"
+ },
+ {
+  "file": "Icons/talent_gift.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "talent_art.js TALENT_ART",
+  "note": "Picture fitted to 106 px like a 1x1 item.",
+  "group": "icons-talent"
+ },
+ {
+  "file": "Icons/talent_hp.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "talent_art.js TALENT_ART",
+  "note": "Picture fitted to 106 px like a 1x1 item.",
+  "group": "icons-talent"
+ },
+ {
+  "file": "Icons/talent_lifesteal.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "talent_art.js TALENT_ART",
+  "note": "Picture fitted to 106 px like a 1x1 item.",
+  "group": "icons-talent"
+ },
+ {
+  "file": "Icons/talent_magnet.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "talent_art.js TALENT_ART",
+  "note": "Picture fitted to 106 px like a 1x1 item.",
+  "group": "icons-talent"
+ },
+ {
+  "file": "Icons/talent_purse.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "talent_art.js TALENT_ART",
+  "note": "Picture fitted to 106 px like a 1x1 item.",
+  "group": "icons-talent"
+ },
+ {
+  "file": "Icons/talent_reroll.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "talent_art.js TALENT_ART",
+  "note": "Picture fitted to 106 px like a 1x1 item.",
+  "group": "icons-talent"
+ },
+ {
+  "file": "Icons/talent_spd.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "talent_art.js TALENT_ART",
+  "note": "Picture fitted to 106 px like a 1x1 item.",
+  "group": "icons-talent"
+ },
+ {
+  "file": "Icons/talent_tray.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "talent_art.js TALENT_ART",
+  "note": "Picture fitted to 106 px like a 1x1 item.",
+  "group": "icons-talent"
+ },
+ {
+  "file": "Icons/tele_burn.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "CFG.TELE icon",
+  "note": "🔥 U+1f525",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/tele_curse.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "CFG.TELE icon",
+  "note": "💀 U+1f480",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/tele_drill.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "CFG.TELE icon",
+  "note": "⛏️ U+26cf-fe0f",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/tele_hex.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "CFG.TELE icon",
+  "note": "🌀 U+1f300",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/tele_judge.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "CFG.TELE icon",
+  "note": "⚖️ U+2696-fe0f",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/tele_net.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "CFG.TELE icon",
+  "note": "🕸️ U+1f578-fe0f",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/tele_reap.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "CFG.TELE icon",
+  "note": "⚰️ U+26b0-fe0f",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/tele_rot.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "CFG.TELE icon",
+  "note": "☠️ U+2620-fe0f",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/tele_shard.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "CFG.TELE icon",
+  "note": "💎 U+1f48e",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/tele_slash.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "CFG.TELE icon",
+  "note": "💢 U+1f4a2",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/ui_dice.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "UI emoji (index.html / menu.js / ui.js / render.js)",
+  "note": "🎲 U+1f3b2",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/ui_lips.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "UI emoji (index.html / menu.js / ui.js / render.js)",
+  "note": "👄 U+1f444",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/ui_lost.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "UI emoji (index.html / menu.js / ui.js / render.js)",
+  "note": "💸 U+1f4b8",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/ui_pause.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "UI emoji (index.html / menu.js / ui.js / render.js)",
+  "note": "⏸️ U+23f8-fe0f",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/ui_rotate.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "UI emoji (index.html / menu.js / ui.js / render.js)",
+  "note": "🔄 U+1f504",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/ui_sick.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "UI emoji (index.html / menu.js / ui.js / render.js)",
+  "note": "☠️ U+2620-fe0f",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/ui_spit.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "jobs_icons.js UI_DRAWN",
+  "note": "Picture fitted to 106 px like a 1x1 item.",
+  "group": "icons-drawn"
+ },
+ {
+  "file": "Icons/ui_stolen.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "UI emoji (index.html / menu.js / ui.js / render.js)",
+  "note": "🦹 U+1f9b9",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/ui_tap.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "UI emoji (index.html / menu.js / ui.js / render.js)",
+  "note": "👆 U+1f446",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/ui_unlock.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "UI emoji (index.html / menu.js / ui.js / render.js)",
+  "note": "🔓 U+1f513",
+  "group": "icons"
+ },
+ {
+  "file": "Icons/ui_xp.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "jobs_icons.js UI_DRAWN",
+  "note": "Picture fitted to 106 px like a 1x1 item.",
+  "group": "icons-drawn"
+ },
+ {
+  "file": "Icons/ui_yum.png",
+  "w": 256,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   64,
+   64
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "UI emoji (index.html / menu.js / ui.js / render.js)",
+  "note": "😋 U+1f60b",
+  "group": "icons"
+ },
+ {
+  "file": "Items/block_boost_1x1_1.png",
+  "w": 208,
+  "h": 208,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   44,
+   44
+  ],
+  "origin": [
+   -8,
+   -8
+  ],
+  "scale": 2,
+  "src": "jobs_items drawBlock",
+  "note": "cells [[0,0]] (1x1), tile boost #d0559e. Used by coin, gem.",
+  "group": "items"
+ },
+ {
+  "file": "Items/block_boost_1x2_11.png",
+  "w": 208,
+  "h": 384,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   44,
+   88
+  ],
+  "origin": [
+   -8,
+   -8
+  ],
+  "scale": 2,
+  "src": "jobs_items drawBlock",
+  "note": "cells [[0,0],[0,1]] (1x2), tile boost #d0559e. Used by target, tome (turned 270), whet (turned 270).",
+  "group": "items"
+ },
+ {
+  "file": "Items/block_defense_1x2_11.png",
+  "w": 208,
+  "h": 384,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   44,
+   88
+  ],
+  "origin": [
+   -8,
+   -8
+  ],
+  "scale": 2,
+  "src": "jobs_items drawBlock",
+  "note": "cells [[0,0],[0,1]] (1x2), tile defense #2fae9a. Used by scale (turned 270).",
+  "group": "items"
+ },
+ {
+  "file": "Items/block_defense_2x2_1111.png",
+  "w": 384,
+  "h": 384,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   88,
+   88
+  ],
+  "origin": [
+   -8,
+   -8
+  ],
+  "scale": 2,
+  "src": "jobs_items drawBlock",
+  "note": "cells [[0,0],[1,0],[0,1],[1,1]] (2x2), tile defense #2fae9a. Used by shield.",
+  "group": "items"
+ },
+ {
+  "file": "Items/block_explosion_1x1_1.png",
+  "w": 208,
+  "h": 208,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   44,
+   44
+  ],
+  "origin": [
+   -8,
+   -8
+  ],
+  "scale": 2,
+  "src": "jobs_items drawBlock",
+  "note": "cells [[0,0]] (1x1), tile explosion #f08a2e. Used by bomb.",
+  "group": "items"
+ },
+ {
+  "file": "Items/block_explosion_1x2_11.png",
+  "w": 208,
+  "h": 384,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   44,
+   88
+  ],
+  "origin": [
+   -8,
+   -8
+  ],
+  "scale": 2,
+  "src": "jobs_items drawBlock",
+  "note": "cells [[0,0],[0,1]] (1x2), tile explosion #f08a2e. Used by tnt (turned 270).",
+  "group": "items"
+ },
+ {
+  "file": "Items/block_heal_1x1_1.png",
+  "w": 208,
+  "h": 208,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   44,
+   44
+  ],
+  "origin": [
+   -8,
+   -8
+  ],
+  "scale": 2,
+  "src": "jobs_items drawBlock",
+  "note": "cells [[0,0]] (1x1), tile heal #e06666. Used by potion.",
+  "group": "items"
+ },
+ {
+  "file": "Items/block_heal_1x2_11.png",
+  "w": 208,
+  "h": 384,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   44,
+   88
+  ],
+  "origin": [
+   -8,
+   -8
+  ],
+  "scale": 2,
+  "src": "jobs_items drawBlock",
+  "note": "cells [[0,0],[0,1]] (1x2), tile heal #e06666. Used by candle.",
+  "group": "items"
+ },
+ {
+  "file": "Items/block_holy_2x3_011101.png",
+  "w": 384,
+  "h": 560,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   88,
+   132
+  ],
+  "origin": [
+   -8,
+   -8
+  ],
+  "scale": 2,
+  "src": "jobs_items drawBlock",
+  "note": "cells [[0,1],[1,2],[1,1],[1,0]] (2x3), tile holy #e9e1c6. Used by bell (turned 90).",
+  "group": "items"
+ },
+ {
+  "file": "Items/block_magic_1x1_1.png",
+  "w": 208,
+  "h": 208,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   44,
+   44
+  ],
+  "origin": [
+   -8,
+   -8
+  ],
+  "scale": 2,
+  "src": "jobs_items drawBlock",
+  "note": "cells [[0,0]] (1x1), tile magic #9b6ad8. Used by orb, skull.",
+  "group": "items"
+ },
+ {
+  "file": "Items/block_magic_1x3_111.png",
+  "w": 208,
+  "h": 560,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   44,
+   132
+  ],
+  "origin": [
+   -8,
+   -8
+  ],
+  "scale": 2,
+  "src": "jobs_items drawBlock",
+  "note": "cells [[0,0],[0,1],[0,2]] (1x3), tile magic #9b6ad8. Used by flame.",
+  "group": "items"
+ },
+ {
+  "file": "Items/block_melee_1x1_1.png",
+  "w": 208,
+  "h": 208,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   44,
+   44
+  ],
+  "origin": [
+   -8,
+   -8
+  ],
+  "scale": 2,
+  "src": "jobs_items drawBlock",
+  "note": "cells [[0,0]] (1x1), tile melee #3d85c6. Used by fang, dagger.",
+  "group": "items"
+ },
+ {
+  "file": "Items/block_melee_1x3_111.png",
+  "w": 208,
+  "h": 560,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   44,
+   132
+  ],
+  "origin": [
+   -8,
+   -8
+  ],
+  "scale": 2,
+  "src": "jobs_items drawBlock",
+  "note": "cells [[0,0],[0,1],[0,2]] (1x3), tile melee #3d85c6. Used by sword.",
+  "group": "items"
+ },
+ {
+  "file": "Items/block_melee_2x2_0111.png",
+  "w": 384,
+  "h": 384,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   88,
+   88
+  ],
+  "origin": [
+   -8,
+   -8
+  ],
+  "scale": 2,
+  "src": "jobs_items drawBlock",
+  "note": "cells [[1,1],[0,1],[1,0]] (2x2), tile melee #3d85c6. Used by axe (turned 180), pick (turned 270).",
+  "group": "items"
+ },
+ {
+  "file": "Items/block_ranged_1x2_11.png",
+  "w": 208,
+  "h": 384,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   44,
+   88
+  ],
+  "origin": [
+   -8,
+   -8
+  ],
+  "scale": 2,
+  "src": "jobs_items drawBlock",
+  "note": "cells [[0,0],[0,1]] (1x2), tile ranged #5cb848. Used by bow.",
+  "group": "items"
+ },
+ {
+  "file": "Items/block_ranged_2x3_011101.png",
+  "w": 384,
+  "h": 560,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   88,
+   132
+  ],
+  "origin": [
+   -8,
+   -8
+  ],
+  "scale": 2,
+  "src": "jobs_items drawBlock",
+  "note": "cells [[1,0],[1,1],[1,2],[0,1]] (2x3), tile ranged #5cb848. Used by trident (turned 270).",
+  "group": "items"
+ },
+ {
+  "file": "Items/block_resource_1x1_1.png",
+  "w": 208,
+  "h": 208,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   44,
+   44
+  ],
+  "origin": [
+   -8,
+   -8
+  ],
+  "scale": 2,
+  "src": "jobs_items drawBlock",
+  "note": "cells [[0,0]] (1x1), tile resource #9c6438. Used by pouch.",
+  "group": "items"
+ },
+ {
+  "file": "Items/evo_badge_4.png",
+  "w": 154,
+  "h": 146,
+  "pivot": [
+   0.5,
+   0.4521
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -19.25,
+   -20
+  ],
+  "scale": 4,
+  "src": "R.evoBadge",
+  "note": "Base cs = 88 (r = 17.6). Without the aura-coloured blur. Pivot = badge centre = top-left of the first cell (top row, leftmost) + cs*0.22.",
+  "group": "items"
+ },
+ {
+  "file": "Items/evo_badge_5.png",
+  "w": 154,
+  "h": 146,
+  "pivot": [
+   0.5,
+   0.4521
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -19.25,
+   -20
+  ],
+  "scale": 4,
+  "src": "R.evoBadge",
+  "note": "Base cs = 88 (r = 17.6). Without the aura-coloured blur. Pivot = badge centre = top-left of the first cell (top row, leftmost) + cs*0.22.",
+  "group": "items"
+ },
+ {
+  "file": "Items/item_axe_art.png",
+  "w": 384,
+  "h": 384,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   88,
+   88
+  ],
+  "origin": [
+   -8,
+   -8
+  ],
+  "scale": 2,
+  "src": "item_art.js ITEM_ART",
+  "note": "Picture over the rotation-0 shape; the views turn it with the item.",
+  "group": "items"
+ },
+ {
+  "file": "Items/item_bell_art.png",
+  "w": 560,
+  "h": 384,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   132,
+   88
+  ],
+  "origin": [
+   -8,
+   -8
+  ],
+  "scale": 2,
+  "src": "item_art.js ITEM_ART",
+  "note": "Picture over the rotation-0 shape; the views turn it with the item.",
+  "group": "items"
+ },
+ {
+  "file": "Items/item_bomb_art.png",
+  "w": 208,
+  "h": 208,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   44,
+   44
+  ],
+  "origin": [
+   -8,
+   -8
+  ],
+  "scale": 2,
+  "src": "item_art.js ITEM_ART",
+  "note": "Picture over the rotation-0 shape; the views turn it with the item.",
+  "group": "items"
+ },
+ {
+  "file": "Items/item_bow_art.png",
+  "w": 208,
+  "h": 384,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   44,
+   88
+  ],
+  "origin": [
+   -8,
+   -8
+  ],
+  "scale": 2,
+  "src": "item_art.js ITEM_ART",
+  "note": "Picture over the rotation-0 shape; the views turn it with the item.",
+  "group": "items"
+ },
+ {
+  "file": "Items/item_candle_art.png",
+  "w": 208,
+  "h": 384,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   44,
+   88
+  ],
+  "origin": [
+   -8,
+   -8
+  ],
+  "scale": 2,
+  "src": "item_art.js ITEM_ART",
+  "note": "Picture over the rotation-0 shape; the views turn it with the item.",
+  "group": "items"
+ },
+ {
+  "file": "Items/item_coin_art.png",
+  "w": 208,
+  "h": 208,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   44,
+   44
+  ],
+  "origin": [
+   -8,
+   -8
+  ],
+  "scale": 2,
+  "src": "item_art.js ITEM_ART",
+  "note": "Picture over the rotation-0 shape; the views turn it with the item.",
+  "group": "items"
+ },
+ {
+  "file": "Items/item_dagger_art.png",
+  "w": 208,
+  "h": 208,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   44,
+   44
+  ],
+  "origin": [
+   -8,
+   -8
+  ],
+  "scale": 2,
+  "src": "item_art.js ITEM_ART",
+  "note": "Picture over the rotation-0 shape; the views turn it with the item.",
+  "group": "items"
+ },
+ {
+  "file": "Items/item_fang_art.png",
+  "w": 208,
+  "h": 208,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   44,
+   44
+  ],
+  "origin": [
+   -8,
+   -8
+  ],
+  "scale": 2,
+  "src": "item_art.js ITEM_ART",
+  "note": "Picture over the rotation-0 shape; the views turn it with the item.",
+  "group": "items"
+ },
+ {
+  "file": "Items/item_flame_art.png",
+  "w": 208,
+  "h": 560,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   44,
+   132
+  ],
+  "origin": [
+   -8,
+   -8
+  ],
+  "scale": 2,
+  "src": "item_art.js ITEM_ART",
+  "note": "Picture over the rotation-0 shape; the views turn it with the item.",
+  "group": "items"
+ },
+ {
+  "file": "Items/item_gem_art.png",
+  "w": 208,
+  "h": 208,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   44,
+   44
+  ],
+  "origin": [
+   -8,
+   -8
+  ],
+  "scale": 2,
+  "src": "item_art.js ITEM_ART",
+  "note": "Picture over the rotation-0 shape; the views turn it with the item.",
+  "group": "items"
+ },
+ {
+  "file": "Items/item_orb_art.png",
+  "w": 208,
+  "h": 208,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   44,
+   44
+  ],
+  "origin": [
+   -8,
+   -8
+  ],
+  "scale": 2,
+  "src": "item_art.js ITEM_ART",
+  "note": "Picture over the rotation-0 shape; the views turn it with the item.",
+  "group": "items"
+ },
+ {
+  "file": "Items/item_pick_art.png",
+  "w": 384,
+  "h": 384,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   88,
+   88
+  ],
+  "origin": [
+   -8,
+   -8
+  ],
+  "scale": 2,
+  "src": "item_art.js ITEM_ART",
+  "note": "Picture over the rotation-0 shape; the views turn it with the item.",
+  "group": "items"
+ },
+ {
+  "file": "Items/item_potion_art.png",
+  "w": 208,
+  "h": 208,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   44,
+   44
+  ],
+  "origin": [
+   -8,
+   -8
+  ],
+  "scale": 2,
+  "src": "item_art.js ITEM_ART",
+  "note": "Picture over the rotation-0 shape; the views turn it with the item.",
+  "group": "items"
+ },
+ {
+  "file": "Items/item_pouch_art.png",
+  "w": 208,
+  "h": 208,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   44,
+   44
+  ],
+  "origin": [
+   -8,
+   -8
+  ],
+  "scale": 2,
+  "src": "item_art.js ITEM_ART",
+  "note": "Picture over the rotation-0 shape; the views turn it with the item.",
+  "group": "items"
+ },
+ {
+  "file": "Items/item_scale_art.png",
+  "w": 384,
+  "h": 208,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   88,
+   44
+  ],
+  "origin": [
+   -8,
+   -8
+  ],
+  "scale": 2,
+  "src": "item_art.js ITEM_ART",
+  "note": "Picture over the rotation-0 shape; the views turn it with the item.",
+  "group": "items"
+ },
+ {
+  "file": "Items/item_shield_art.png",
+  "w": 384,
+  "h": 384,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   88,
+   88
+  ],
+  "origin": [
+   -8,
+   -8
+  ],
+  "scale": 2,
+  "src": "item_art.js ITEM_ART",
+  "note": "Picture over the rotation-0 shape; the views turn it with the item.",
+  "group": "items"
+ },
+ {
+  "file": "Items/item_skull_art.png",
+  "w": 208,
+  "h": 208,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   44,
+   44
+  ],
+  "origin": [
+   -8,
+   -8
+  ],
+  "scale": 2,
+  "src": "item_art.js ITEM_ART",
+  "note": "Picture over the rotation-0 shape; the views turn it with the item.",
+  "group": "items"
+ },
+ {
+  "file": "Items/item_sword_art.png",
+  "w": 208,
+  "h": 560,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   44,
+   132
+  ],
+  "origin": [
+   -8,
+   -8
+  ],
+  "scale": 2,
+  "src": "item_art.js ITEM_ART",
+  "note": "Picture over the rotation-0 shape; the views turn it with the item.",
+  "group": "items"
+ },
+ {
+  "file": "Items/item_target_art.png",
+  "w": 208,
+  "h": 384,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   44,
+   88
+  ],
+  "origin": [
+   -8,
+   -8
+  ],
+  "scale": 2,
+  "src": "item_art.js ITEM_ART",
+  "note": "Picture over the rotation-0 shape; the views turn it with the item.",
+  "group": "items"
+ },
+ {
+  "file": "Items/item_tnt_art.png",
+  "w": 384,
+  "h": 208,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   88,
+   44
+  ],
+  "origin": [
+   -8,
+   -8
+  ],
+  "scale": 2,
+  "src": "item_art.js ITEM_ART",
+  "note": "Picture over the rotation-0 shape; the views turn it with the item.",
+  "group": "items"
+ },
+ {
+  "file": "Items/item_tome_art.png",
+  "w": 384,
+  "h": 208,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   88,
+   44
+  ],
+  "origin": [
+   -8,
+   -8
+  ],
+  "scale": 2,
+  "src": "item_art.js ITEM_ART",
+  "note": "Picture over the rotation-0 shape; the views turn it with the item.",
+  "group": "items"
+ },
+ {
+  "file": "Items/item_trident_art.png",
+  "w": 560,
+  "h": 384,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   132,
+   88
+  ],
+  "origin": [
+   -8,
+   -8
+  ],
+  "scale": 2,
+  "src": "item_art.js ITEM_ART",
+  "note": "Picture over the rotation-0 shape; the views turn it with the item.",
+  "group": "items"
+ },
+ {
+  "file": "Items/item_whet_art.png",
+  "w": 384,
+  "h": 208,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   88,
+   44
+  ],
+  "origin": [
+   -8,
+   -8
+  ],
+  "scale": 2,
+  "src": "item_art.js ITEM_ART",
+  "note": "Picture over the rotation-0 shape; the views turn it with the item.",
+  "group": "items"
+ },
+ {
+  "file": "Items/shape_1x1_1_glow.png",
+  "w": 222,
+  "h": 222,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   44,
+   44
+  ],
+  "origin": [
+   -11.5,
+   -11.5
+  ],
+  "scale": 2,
+  "src": "R.drawAura",
+  "note": "White stroke cs*0.05 (the demo: cs*0.08) with blur cs*0.25 (the demo pulses blur 0.13-0.37 cs: pulse alpha/scale). Purple #c77dff at star 4, rainbow at 5, gold #f0c04e for merge glow. Used by fang, dagger, orb, potion, coin, gem, bomb, skull, pouch.",
+  "group": "items"
+ },
+ {
+  "file": "Items/shape_1x1_1_ring.png",
+  "w": 178,
+  "h": 178,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   44,
+   44
+  ],
+  "origin": [
+   -0.5,
+   -0.5
+  ],
+  "scale": 2,
+  "src": "R.drawItem evo outline",
+  "note": "White band from 2.5 px inside the edge to cs*0.035 outside (hides the block rim; the demo: cs*0.1). Used by fang, dagger, orb, potion, coin, gem, bomb, skull, pouch.",
+  "group": "items"
+ },
+ {
+  "file": "Items/shape_1x1_1_stone.png",
+  "w": 164,
+  "h": 164,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   44,
+   44
+  ],
+  "origin": [
+   3,
+   3
+  ],
+  "scale": 2,
+  "src": "R.drawItem stun overlay",
+  "note": "Timer pill + text are runtime. Used by fang, dagger, orb, potion, coin, gem, bomb, skull, pouch.",
+  "group": "items"
+ },
+ {
+  "file": "Items/shape_1x1_1.png",
+  "w": 164,
+  "h": 164,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   44,
+   44
+  ],
+  "origin": [
+   3,
+   3
+  ],
+  "scale": 2,
+  "src": "jobs_items blockPath",
+  "note": "White silhouette. Used by fang, dagger, orb, potion, coin, gem, bomb, skull, pouch.",
+  "group": "items"
+ },
+ {
+  "file": "Items/shape_1x2_11_glow.png",
+  "w": 222,
+  "h": 398,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   44,
+   88
+  ],
+  "origin": [
+   -11.5,
+   -11.5
+  ],
+  "scale": 2,
+  "src": "R.drawAura",
+  "note": "White stroke cs*0.05 (the demo: cs*0.08) with blur cs*0.25 (the demo pulses blur 0.13-0.37 cs: pulse alpha/scale). Purple #c77dff at star 4, rainbow at 5, gold #f0c04e for merge glow. Used by bow, target, tome (turned 270), whet (turned 270), tnt (turned 270), candle, scale (turned 270).",
+  "group": "items"
+ },
+ {
+  "file": "Items/shape_1x2_11_ring.png",
+  "w": 178,
+  "h": 354,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   44,
+   88
+  ],
+  "origin": [
+   -0.5,
+   -0.5
+  ],
+  "scale": 2,
+  "src": "R.drawItem evo outline",
+  "note": "White band from 2.5 px inside the edge to cs*0.035 outside (hides the block rim; the demo: cs*0.1). Used by bow, target, tome (turned 270), whet (turned 270), tnt (turned 270), candle, scale (turned 270).",
+  "group": "items"
+ },
+ {
+  "file": "Items/shape_1x2_11_stone.png",
+  "w": 164,
+  "h": 340,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   44,
+   88
+  ],
+  "origin": [
+   3,
+   3
+  ],
+  "scale": 2,
+  "src": "R.drawItem stun overlay",
+  "note": "Timer pill + text are runtime. Used by bow, target, tome (turned 270), whet (turned 270), tnt (turned 270), candle, scale (turned 270).",
+  "group": "items"
+ },
+ {
+  "file": "Items/shape_1x2_11.png",
+  "w": 164,
+  "h": 340,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   44,
+   88
+  ],
+  "origin": [
+   3,
+   3
+  ],
+  "scale": 2,
+  "src": "jobs_items blockPath",
+  "note": "White silhouette. Used by bow, target, tome (turned 270), whet (turned 270), tnt (turned 270), candle, scale (turned 270).",
+  "group": "items"
+ },
+ {
+  "file": "Items/shape_1x3_111_glow.png",
+  "w": 222,
+  "h": 574,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   44,
+   132
+  ],
+  "origin": [
+   -11.5,
+   -11.5
+  ],
+  "scale": 2,
+  "src": "R.drawAura",
+  "note": "White stroke cs*0.05 (the demo: cs*0.08) with blur cs*0.25 (the demo pulses blur 0.13-0.37 cs: pulse alpha/scale). Purple #c77dff at star 4, rainbow at 5, gold #f0c04e for merge glow. Used by sword, flame.",
+  "group": "items"
+ },
+ {
+  "file": "Items/shape_1x3_111_ring.png",
+  "w": 178,
+  "h": 530,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   44,
+   132
+  ],
+  "origin": [
+   -0.5,
+   -0.5
+  ],
+  "scale": 2,
+  "src": "R.drawItem evo outline",
+  "note": "White band from 2.5 px inside the edge to cs*0.035 outside (hides the block rim; the demo: cs*0.1). Used by sword, flame.",
+  "group": "items"
+ },
+ {
+  "file": "Items/shape_1x3_111_stone.png",
+  "w": 164,
+  "h": 516,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   44,
+   132
+  ],
+  "origin": [
+   3,
+   3
+  ],
+  "scale": 2,
+  "src": "R.drawItem stun overlay",
+  "note": "Timer pill + text are runtime. Used by sword, flame.",
+  "group": "items"
+ },
+ {
+  "file": "Items/shape_1x3_111.png",
+  "w": 164,
+  "h": 516,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   44,
+   132
+  ],
+  "origin": [
+   3,
+   3
+  ],
+  "scale": 2,
+  "src": "jobs_items blockPath",
+  "note": "White silhouette. Used by sword, flame.",
+  "group": "items"
+ },
+ {
+  "file": "Items/shape_2x2_0111_glow.png",
+  "w": 398,
+  "h": 398,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   88,
+   88
+  ],
+  "origin": [
+   -11.5,
+   -11.5
+  ],
+  "scale": 2,
+  "src": "R.drawAura",
+  "note": "White stroke cs*0.05 (the demo: cs*0.08) with blur cs*0.25 (the demo pulses blur 0.13-0.37 cs: pulse alpha/scale). Purple #c77dff at star 4, rainbow at 5, gold #f0c04e for merge glow. Used by axe (turned 180), pick (turned 270).",
+  "group": "items"
+ },
+ {
+  "file": "Items/shape_2x2_0111_ring.png",
+  "w": 354,
+  "h": 354,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   88,
+   88
+  ],
+  "origin": [
+   -0.5,
+   -0.5
+  ],
+  "scale": 2,
+  "src": "R.drawItem evo outline",
+  "note": "White band from 2.5 px inside the edge to cs*0.035 outside (hides the block rim; the demo: cs*0.1). Used by axe (turned 180), pick (turned 270).",
+  "group": "items"
+ },
+ {
+  "file": "Items/shape_2x2_0111_stone.png",
+  "w": 340,
+  "h": 340,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   88,
+   88
+  ],
+  "origin": [
+   3,
+   3
+  ],
+  "scale": 2,
+  "src": "R.drawItem stun overlay",
+  "note": "Timer pill + text are runtime. Used by axe (turned 180), pick (turned 270).",
+  "group": "items"
+ },
+ {
+  "file": "Items/shape_2x2_0111.png",
+  "w": 340,
+  "h": 340,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   88,
+   88
+  ],
+  "origin": [
+   3,
+   3
+  ],
+  "scale": 2,
+  "src": "jobs_items blockPath",
+  "note": "White silhouette. Used by axe (turned 180), pick (turned 270).",
+  "group": "items"
+ },
+ {
+  "file": "Items/shape_2x2_1111_glow.png",
+  "w": 398,
+  "h": 398,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   88,
+   88
+  ],
+  "origin": [
+   -11.5,
+   -11.5
+  ],
+  "scale": 2,
+  "src": "R.drawAura",
+  "note": "White stroke cs*0.05 (the demo: cs*0.08) with blur cs*0.25 (the demo pulses blur 0.13-0.37 cs: pulse alpha/scale). Purple #c77dff at star 4, rainbow at 5, gold #f0c04e for merge glow. Used by shield.",
+  "group": "items"
+ },
+ {
+  "file": "Items/shape_2x2_1111_ring.png",
+  "w": 354,
+  "h": 354,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   88,
+   88
+  ],
+  "origin": [
+   -0.5,
+   -0.5
+  ],
+  "scale": 2,
+  "src": "R.drawItem evo outline",
+  "note": "White band from 2.5 px inside the edge to cs*0.035 outside (hides the block rim; the demo: cs*0.1). Used by shield.",
+  "group": "items"
+ },
+ {
+  "file": "Items/shape_2x2_1111_stone.png",
+  "w": 340,
+  "h": 340,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   88,
+   88
+  ],
+  "origin": [
+   3,
+   3
+  ],
+  "scale": 2,
+  "src": "R.drawItem stun overlay",
+  "note": "Timer pill + text are runtime. Used by shield.",
+  "group": "items"
+ },
+ {
+  "file": "Items/shape_2x2_1111.png",
+  "w": 340,
+  "h": 340,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   88,
+   88
+  ],
+  "origin": [
+   3,
+   3
+  ],
+  "scale": 2,
+  "src": "jobs_items blockPath",
+  "note": "White silhouette. Used by shield.",
+  "group": "items"
+ },
+ {
+  "file": "Items/shape_2x3_011101_glow.png",
+  "w": 398,
+  "h": 574,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   88,
+   132
+  ],
+  "origin": [
+   -11.5,
+   -11.5
+  ],
+  "scale": 2,
+  "src": "R.drawAura",
+  "note": "White stroke cs*0.05 (the demo: cs*0.08) with blur cs*0.25 (the demo pulses blur 0.13-0.37 cs: pulse alpha/scale). Purple #c77dff at star 4, rainbow at 5, gold #f0c04e for merge glow. Used by trident (turned 270), bell (turned 90).",
+  "group": "items"
+ },
+ {
+  "file": "Items/shape_2x3_011101_ring.png",
+  "w": 354,
+  "h": 530,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   88,
+   132
+  ],
+  "origin": [
+   -0.5,
+   -0.5
+  ],
+  "scale": 2,
+  "src": "R.drawItem evo outline",
+  "note": "White band from 2.5 px inside the edge to cs*0.035 outside (hides the block rim; the demo: cs*0.1). Used by trident (turned 270), bell (turned 90).",
+  "group": "items"
+ },
+ {
+  "file": "Items/shape_2x3_011101_stone.png",
+  "w": 340,
+  "h": 516,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   88,
+   132
+  ],
+  "origin": [
+   3,
+   3
+  ],
+  "scale": 2,
+  "src": "R.drawItem stun overlay",
+  "note": "Timer pill + text are runtime. Used by trident (turned 270), bell (turned 90).",
+  "group": "items"
+ },
+ {
+  "file": "Items/shape_2x3_011101.png",
+  "w": 340,
+  "h": 516,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   88,
+   132
+  ],
+  "origin": [
+   3,
+   3
+  ],
+  "scale": 2,
+  "src": "jobs_items blockPath",
+  "note": "White silhouette. Used by trident (turned 270), bell (turned 90).",
+  "group": "items"
+ },
+ {
+  "file": "Menu/menu_crypt.png",
+  "w": 1080,
+  "h": 924,
+  "pivot": [
+   0,
+   1
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 1.5,
+  "src": "render.js drawMenuScene (wood strip, painted corridor + flames; no showcase enemies)",
+  "note": "Static frame (time 0.6). Locked chapter: dim with rgba(6,4,10,.72) over y hudH..viewBot, under menu_jaws. Baked at 1.5 px per logical px.",
+  "group": "menu"
+ },
+ {
+  "file": "Menu/menu_jaws.png",
+  "w": 1080,
+  "h": 984,
+  "pivot": [
+   0,
+   1
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 1.5,
+  "src": "R.drawJaws at rest",
+  "note": "Vignette, cheeks, tongue, both jaws and the rim, mouth at rest. Over menu_{chapter}. Baked at 1.5 px per logical px.",
+  "group": "menu"
+ },
+ {
+  "file": "Menu/menu_lair.png",
+  "w": 1080,
+  "h": 924,
+  "pivot": [
+   0,
+   1
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 1.5,
+  "src": "render.js drawMenuScene (wood strip, painted corridor + flames; no showcase enemies)",
+  "note": "Static frame (time 0.6). Locked chapter: dim with rgba(6,4,10,.72) over y hudH..viewBot, under menu_jaws. Baked at 1.5 px per logical px.",
+  "group": "menu"
+ },
+ {
+  "file": "Menu/menu_mine.png",
+  "w": 1080,
+  "h": 924,
+  "pivot": [
+   0,
+   1
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 1.5,
+  "src": "render.js drawMenuScene (wood strip, painted corridor + flames; no showcase enemies)",
+  "note": "Static frame (time 0.6). Locked chapter: dim with rgba(6,4,10,.72) over y hudH..viewBot, under menu_jaws. Baked at 1.5 px per logical px.",
+  "group": "menu"
+ },
+ {
+  "file": "Menu/menu_tomb.png",
+  "w": 1080,
+  "h": 924,
+  "pivot": [
+   0,
+   1
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 1.5,
+  "src": "render.js drawMenuScene (wood strip, painted corridor + flames; no showcase enemies)",
+  "note": "Static frame (time 0.6). Locked chapter: dim with rgba(6,4,10,.72) over y hudH..viewBot, under menu_jaws. Baked at 1.5 px per logical px.",
+  "group": "menu"
+ },
+ {
+  "file": "Mimic/belly_breathe.png",
+  "w": 1092,
+  "h": 744,
+  "pivot": [
+   0.0018,
+   0.9973
+  ],
+  "anchor": [
+   88,
+   630
+  ],
+  "origin": [
+   87,
+   629
+  ],
+  "scale": 2,
+  "src": "jobs_mimic breathe glow",
+  "note": "Warm glow over the board (the belly breathing). Alpha = breathe = 0.5 + 0.5*sin(1.6t). Same pivot as belly.",
+  "group": "mimic"
+ },
+ {
+  "file": "Mimic/belly_hurt.png",
+  "w": 1098,
+  "h": 750,
+  "pivot": [
+   0.0046,
+   0.9933
+  ],
+  "anchor": [
+   88,
+   630
+  ],
+  "origin": [
+   85.5,
+   627.5
+  ],
+  "scale": 2,
+  "src": "jobs_mimic darkBoard",
+  "note": "Dark board under the cells, shadow under the top edge, ink. Pivot = top-left of the board (88, 630). Red, shown while hurtFlash > 0.",
+  "group": "mimic"
+ },
+ {
+  "file": "Mimic/belly.png",
+  "w": 1098,
+  "h": 750,
+  "pivot": [
+   0.0046,
+   0.9933
+  ],
+  "anchor": [
+   88,
+   630
+  ],
+  "origin": [
+   85.5,
+   627.5
+  ],
+  "scale": 2,
+  "src": "jobs_mimic darkBoard",
+  "note": "Dark board under the cells, shadow under the top edge, ink. Pivot = top-left of the board (88, 630).",
+  "group": "mimic"
+ },
+ {
+  "file": "Mimic/carpet_dungeon.png",
+  "w": 628,
+  "h": 440,
+  "pivot": [
+   0,
+   1
+  ],
+  "anchor": [
+   46,
+   596
+  ],
+  "origin": [
+   46,
+   596
+  ],
+  "scale": 1,
+  "src": "R.buildBg carpet",
+  "note": "The red carpet under the chest, cut from the full stage (its vignette and theme tint). A child of the chest; pivot = its top-left (46, 596). 1 px per logical px.",
+  "group": "mimic"
+ },
+ {
+  "file": "Mimic/carpet_lair.png",
+  "w": 628,
+  "h": 440,
+  "pivot": [
+   0,
+   1
+  ],
+  "anchor": [
+   46,
+   596
+  ],
+  "origin": [
+   46,
+   596
+  ],
+  "scale": 1,
+  "src": "R.buildBg carpet",
+  "note": "The red carpet under the chest, cut from the full stage (its vignette and theme tint). A child of the chest; pivot = its top-left (46, 596). 1 px per logical px.",
+  "group": "mimic"
+ },
+ {
+  "file": "Mimic/carpet_mine.png",
+  "w": 628,
+  "h": 440,
+  "pivot": [
+   0,
+   1
+  ],
+  "anchor": [
+   46,
+   596
+  ],
+  "origin": [
+   46,
+   596
+  ],
+  "scale": 1,
+  "src": "R.buildBg carpet",
+  "note": "The red carpet under the chest, cut from the full stage (its vignette and theme tint). A child of the chest; pivot = its top-left (46, 596). 1 px per logical px.",
+  "group": "mimic"
+ },
+ {
+  "file": "Mimic/carpet_tomb.png",
+  "w": 628,
+  "h": 440,
+  "pivot": [
+   0,
+   1
+  ],
+  "anchor": [
+   46,
+   596
+  ],
+  "origin": [
+   46,
+   596
+  ],
+  "scale": 1,
+  "src": "R.buildBg carpet",
+  "note": "The red carpet under the chest, cut from the full stage (its vignette and theme tint). A child of the chest; pivot = its top-left (46, 596). 1 px per logical px.",
+  "group": "mimic"
+ },
+ {
+  "file": "Mimic/cell_locked.png",
+  "w": 173,
+  "h": 173,
+  "pivot": [
+   0,
+   1
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "jobs_mimic cellTile + lock",
+  "note": "Closed cell: a dark plank with a sunken lock. Pivot = cell top-left.",
+  "group": "mimic"
+ },
+ {
+  "file": "Mimic/cell_plank.png",
+  "w": 173,
+  "h": 173,
+  "pivot": [
+   0,
+   1
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "jobs_mimic cellTile (plank)",
+  "note": "cell_locked without its lock: the plank under the unlock. Pivot = cell top-left.",
+  "group": "lockfx"
+ },
+ {
+  "file": "Mimic/chest_body_hurt.png",
+  "w": 1164,
+  "h": 812,
+  "pivot": [
+   0.0052,
+   0.9926
+  ],
+  "anchor": [
+   72,
+   616
+  ],
+  "origin": [
+   69,
+   613
+  ],
+  "scale": 2,
+  "src": "jobs_mimic woodFrame",
+  "note": "Light wooden frame, bevel, ink. Absolute: pivot = top-left of the chest (72, 616). Red wood, shown while hurtFlash > 0.",
+  "group": "mimic"
+ },
+ {
+  "file": "Mimic/chest_body.png",
+  "w": 1164,
+  "h": 812,
+  "pivot": [
+   0.0052,
+   0.9926
+  ],
+  "anchor": [
+   72,
+   616
+  ],
+  "origin": [
+   69,
+   613
+  ],
+  "scale": 2,
+  "src": "jobs_mimic woodFrame",
+  "note": "Light wooden frame, bevel, ink. Absolute: pivot = top-left of the chest (72, 616).",
+  "group": "mimic"
+ },
+ {
+  "file": "Mimic/chest_shadow.png",
+  "w": 658,
+  "h": 84,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   360,
+   1020
+  ],
+  "origin": [
+   31,
+   978
+  ],
+  "scale": 1,
+  "src": "R.drawMimic shadow",
+  "note": "Floor shadow under the chest. Pivot = (360, 1020).",
+  "group": "mimic"
+ },
+ {
+  "file": "Mimic/corner.png",
+  "w": 101,
+  "h": 101,
+  "pivot": [
+   0.0495,
+   0.9505
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -2.5,
+   -2.5
+  ],
+  "scale": 2,
+  "src": "jobs_mimic corner cap",
+  "note": "Top-left gold cap round the frame's 26 px corner. Four copies: (72, 616) as is, (648, 616) flip X, (72, 1016) flip Y, (648, 1016) flip both.",
+  "group": "mimic"
+ },
+ {
+  "file": "Mimic/eye_brow_angry.png",
+  "w": 146,
+  "h": 86,
+  "pivot": [
+   0.5548,
+   0.0116
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -40.5,
+   -42.5
+  ],
+  "scale": 2,
+  "src": "R.eye",
+  "note": "Angry brow for the right eye (side = +1); mirror X for the left.",
+  "group": "mimic"
+ },
+ {
+  "file": "Mimic/eye_brow.png",
+  "w": 146,
+  "h": 86,
+  "pivot": [
+   0.5,
+   0.0116
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -36.5,
+   -42.5
+  ],
+  "scale": 2,
+  "src": "R.eye",
+  "note": "Brow.",
+  "group": "mimic"
+ },
+ {
+  "file": "Mimic/eye_iris_angry.png",
+  "w": 64,
+  "h": 64,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -16,
+   -16
+  ],
+  "scale": 2,
+  "src": "R.eye",
+  "note": "Iris r 15; offset (eyeX*12, eyeY*7).",
+  "group": "mimic"
+ },
+ {
+  "file": "Mimic/eye_iris.png",
+  "w": 64,
+  "h": 64,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -16,
+   -16
+  ],
+  "scale": 2,
+  "src": "R.eye",
+  "note": "Iris r 15; offset (eyeX*12, eyeY*7).",
+  "group": "mimic"
+ },
+ {
+  "file": "Mimic/eye_lid.png",
+  "w": 140,
+  "h": 104,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -35,
+   -26
+  ],
+  "scale": 2,
+  "src": "R.eye",
+  "note": "Closed wooden lid, shown while blinking (0.14 s every 2.2-5 s).",
+  "group": "mimic"
+ },
+ {
+  "file": "Mimic/eye_pupil.png",
+  "w": 22,
+  "h": 52,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -5.5,
+   -13
+  ],
+  "scale": 2,
+  "src": "R.eye",
+  "note": "Slit 4.5 x 12 (width + mouthOpen*1.5: scale X); with the iris offset.",
+  "group": "mimic"
+ },
+ {
+  "file": "Mimic/eye_shine.png",
+  "w": 38,
+  "h": 42,
+  "pivot": [
+   0.5789,
+   0.4286
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -11,
+   -12
+  ],
+  "scale": 2,
+  "src": "R.eye",
+  "note": "Two highlights; with the iris offset.",
+  "group": "mimic"
+ },
+ {
+  "file": "Mimic/eye_socket_angry.png",
+  "w": 202,
+  "h": 168,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -50.5,
+   -42
+  ],
+  "scale": 2,
+  "src": "R.eye",
+  "note": "Glowing dark socket.",
+  "group": "mimic"
+ },
+ {
+  "file": "Mimic/eye_socket.png",
+  "w": 180,
+  "h": 144,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -45,
+   -36
+  ],
+  "scale": 2,
+  "src": "R.eye",
+  "note": "Glowing dark socket.",
+  "group": "mimic"
+ },
+ {
+  "file": "Mimic/eye_white.png",
+  "w": 132,
+  "h": 96,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -33,
+   -24
+  ],
+  "scale": 2,
+  "src": "R.eye",
+  "note": "Eyeball with red veins.",
+  "group": "mimic"
+ },
+ {
+  "file": "Mimic/gold_band_5.png",
+  "w": 128,
+  "h": 18,
+  "pivot": [
+   0.0313,
+   0.7778
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -2,
+   -2
+  ],
+  "scale": 2,
+  "src": "R.goldBand",
+  "note": "Gold band of height 5, 9-slice horizontally (keep the height). Pivot = left end top (x, y of goldBand) + 2 px margin.",
+  "group": "mimic",
+  "border": [
+   9,
+   0,
+   9,
+   0
+  ]
+ },
+ {
+  "file": "Mimic/gold_band_6.png",
+  "w": 128,
+  "h": 20,
+  "pivot": [
+   0.0313,
+   0.8
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -2,
+   -2
+  ],
+  "scale": 2,
+  "src": "R.goldBand",
+  "note": "Gold band of height 6, 9-slice horizontally (keep the height). Pivot = left end top (x, y of goldBand) + 2 px margin.",
+  "group": "mimic",
+  "border": [
+   10,
+   0,
+   10,
+   0
+  ]
+ },
+ {
+  "file": "Mimic/gold_band_8.png",
+  "w": 128,
+  "h": 24,
+  "pivot": [
+   0.0313,
+   0.8333
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -2,
+   -2
+  ],
+  "scale": 2,
+  "src": "R.goldBand",
+  "note": "Gold band of height 8, 9-slice horizontally (keep the height). Pivot = left end top (x, y of goldBand) + 2 px margin.",
+  "group": "mimic",
+  "border": [
+   12,
+   0,
+   12,
+   0
+  ]
+ },
+ {
+  "file": "Mimic/jaw_lower.png",
+  "w": 1558,
+  "h": 212,
+  "pivot": [
+   0.5,
+   0.2925
+  ],
+  "anchor": [
+   360,
+   0
+  ],
+  "origin": [
+   -29.5,
+   -75
+  ],
+  "scale": 2,
+  "src": "R.drawJaws lower jaw: gum + teeth",
+  "note": "Pivot = (360, bot), bot = viewBot - close + open. Clip to the view rect (the gum runs to bot + 30).",
+  "group": "mimic"
+ },
+ {
+  "file": "Mimic/jaw_upper_wood.png",
+  "w": 720,
+  "h": 32,
+  "pivot": [
+   0.5,
+   1
+  ],
+  "anchor": [
+   360,
+   0
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 1,
+  "src": "R.drawJaws lid wood",
+  "note": "Wood of the lid edge, gradient woodLo -> wood. Stretch vertically from y = hudH to top + 16 (top = hudH + close - open). Pivot = top centre.",
+  "group": "mimic"
+ },
+ {
+  "file": "Mimic/jaw_upper.png",
+  "w": 1598,
+  "h": 226,
+  "pivot": [
+   0.5,
+   0.9956
+  ],
+  "anchor": [
+   360,
+   0
+  ],
+  "origin": [
+   -39.5,
+   -0.5
+  ],
+  "scale": 2,
+  "src": "R.drawJaws upper jaw: goldBand + gum + teeth",
+  "note": "Pivot = (360, top), top = hudH + close - open, close = jawClose()*jawSnap (95), open = mouthOpen*12. Clip to the view rect.",
+  "group": "mimic"
+ },
+ {
+  "file": "Mimic/lock_body.png",
+  "w": 74,
+  "h": 60,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   44,
+   56.5
+  ],
+  "origin": [
+   25.5,
+   41.5
+  ],
+  "scale": 2,
+  "src": "jobs_mimic lockBody",
+  "note": "cell_locked's lock body. Pivot = its centre, (44, 56.5) from the cell's top-left.",
+  "group": "lockfx"
+ },
+ {
+  "file": "Mimic/lock_plate.png",
+  "w": 108,
+  "h": 94,
+  "pivot": [
+   0.5,
+   0.4362
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -27,
+   -26.5
+  ],
+  "scale": 2,
+  "src": "R.lockPlate",
+  "note": "Gold lock plate, pivot = keyhole centre.",
+  "group": "mimic"
+ },
+ {
+  "file": "Mimic/lock_shackle.png",
+  "w": 64,
+  "h": 52,
+  "pivot": [
+   0.8125,
+   0.2308
+  ],
+  "anchor": [
+   54,
+   46
+  ],
+  "origin": [
+   28,
+   26
+  ],
+  "scale": 2,
+  "src": "jobs_mimic lockShackle",
+  "note": "cell_locked's shackle. Pivot = the foot of its right leg, (54, 46) from the cell's top-left.",
+  "group": "lockfx"
+ },
+ {
+  "file": "Mimic/rim.png",
+  "w": 1196,
+  "h": 64,
+  "pivot": [
+   0.5,
+   0.8438
+  ],
+  "anchor": [
+   360,
+   616
+  ],
+  "origin": [
+   61,
+   611
+  ],
+  "scale": 2,
+  "src": "R.drawJaws lower wood rim",
+  "note": "Wood rim (the belly frame's wood) + gold band joining the view to the chest. Pivot = (360, viewBot). Not clipped.",
+  "group": "mimic"
+ },
+ {
+  "file": "Mimic/socket.png",
+  "w": 173,
+  "h": 173,
+  "pivot": [
+   0,
+   1
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 2,
+  "src": "jobs_mimic cellTile",
+  "note": "Open belly cell: a sunken tan tile, the size of an item tile. Pivot = cell top-left (Combat.cellXY).",
+  "group": "mimic"
+ },
+ {
+  "file": "Mimic/stage_bg_dungeon.png",
+  "w": 720,
+  "h": 1280,
+  "pivot": [
+   0,
+   1
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 1,
+  "src": "R.buildBg without the carpet",
+  "note": "Full-frame stage behind the chest (slabs, side walls, vignette, theme tint; no carpet). Mostly covered; visible at the sides and around the tray. Pivot = frame top-left. 1 px per logical px.",
+  "group": "mimic"
+ },
+ {
+  "file": "Mimic/stage_bg_lair.png",
+  "w": 720,
+  "h": 1280,
+  "pivot": [
+   0,
+   1
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 1,
+  "src": "R.buildBg without the carpet",
+  "note": "Full-frame stage behind the chest (slabs, side walls, vignette, theme tint; no carpet). Mostly covered; visible at the sides and around the tray. Pivot = frame top-left. 1 px per logical px.",
+  "group": "mimic"
+ },
+ {
+  "file": "Mimic/stage_bg_mine.png",
+  "w": 720,
+  "h": 1280,
+  "pivot": [
+   0,
+   1
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 1,
+  "src": "R.buildBg without the carpet",
+  "note": "Full-frame stage behind the chest (slabs, side walls, vignette, theme tint; no carpet). Mostly covered; visible at the sides and around the tray. Pivot = frame top-left. 1 px per logical px.",
+  "group": "mimic"
+ },
+ {
+  "file": "Mimic/stage_bg_tomb.png",
+  "w": 720,
+  "h": 1280,
+  "pivot": [
+   0,
+   1
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   0,
+   0
+  ],
+  "scale": 1,
+  "src": "R.buildBg without the carpet",
+  "note": "Full-frame stage behind the chest (slabs, side walls, vignette, theme tint; no carpet). Mostly covered; visible at the sides and around the tray. Pivot = frame top-left. 1 px per logical px.",
+  "group": "mimic"
+ },
+ {
+  "file": "Mimic/stat_bar.png",
+  "w": 376,
+  "h": 144,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -94,
+   -36
+  ],
+  "scale": 2,
+  "src": "jobs_mimic woodFrame + darkBoard",
+  "note": "Stats bar: wooden frame 160x44 r 14 round a dark board, drop shadow, 9-slice horizontally (keep the height; the borders hold the 14 px margin, the wood and the round ends). Pivot = centre.",
+  "group": "mimic",
+  "border": [
+   72,
+   64,
+   72,
+   64
+  ]
+ },
+ {
+  "file": "Mimic/tongue_big.png",
+  "w": 810,
+  "h": 127,
+  "pivot": [
+   0.5,
+   0.4252
+  ],
+  "anchor": [
+   360,
+   0
+  ],
+  "origin": [
+   157.5,
+   -36.5
+  ],
+  "scale": 2,
+  "src": "R.drawJaws tongue",
+  "note": "Pivot = (360 + tw, bot), tw = sin(tongueT*2.2)*18, bot = viewBot - close + open. Drawn before the lower jaw. Clip to the view rect.",
+  "group": "mimic"
+ },
+ {
+  "file": "Mimic/tray_slot_hot.png",
+  "w": 216,
+  "h": 216,
+  "pivot": [
+   0.0185,
+   0.9815
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -2,
+   -2
+  ],
+  "scale": 2,
+  "src": "jobs_mimic tray slot",
+  "note": "Tray slot 104x104 (shrinks with more slots: 9-slice): a sunken dark tile. Pivot = slot top-left - 2 px margin. Drop target highlight.",
+  "group": "mimic",
+  "border": [
+   44,
+   44,
+   44,
+   44
+  ]
+ },
+ {
+  "file": "Mimic/tray_slot.png",
+  "w": 216,
+  "h": 216,
+  "pivot": [
+   0.0185,
+   0.9815
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -2,
+   -2
+  ],
+  "scale": 2,
+  "src": "jobs_mimic tray slot",
+  "note": "Tray slot 104x104 (shrinks with more slots: 9-slice): a sunken dark tile. Pivot = slot top-left - 2 px margin.",
+  "group": "mimic",
+  "border": [
+   44,
+   44,
+   44,
+   44
+  ]
+ },
+ {
+  "file": "Mimic/tray.png",
+  "w": 1440,
+  "h": 404,
+  "pivot": [
+   0.5,
+   0.8812
+  ],
+  "anchor": [
+   360,
+   1120
+  ],
+  "origin": [
+   0,
+   1096
+  ],
+  "scale": 2,
+  "src": "jobs_mimic woodFrame + darkBoard",
+  "note": "Loot tray: wooden frame, dark well, 9-slice. Pivot = (360, 1120) (frame top centre). Plaque \"LOOT\" at (360, 1134) = Ui/ribbon_gold + text.",
+  "group": "mimic",
+  "border": [
+   96,
+   104,
+   96,
+   144
+  ]
+ },
+ {
+  "file": "Mimic/view_vignette.png",
+  "w": 720,
+  "h": 532,
+  "pivot": [
+   0.5,
+   1
+  ],
+  "anchor": [
+   360,
+   84
+  ],
+  "origin": [
+   0,
+   84
+  ],
+  "scale": 1,
+  "src": "R.drawJaws mouth vignette + cheeks",
+  "note": "Over the corridor, under the jaws. Pivot = (360, hudH). Baked at 1 px per logical px (gradients).",
+  "group": "mimic"
+ },
+ {
+  "file": "Ui/box_fill.png",
+  "w": 136,
+  "h": 136,
+  "pivot": [
+   0.0294,
+   0.9706
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -2,
+   -2
+  ],
+  "scale": 2,
+  "src": "jobs_ui box",
+  "note": "White rounded box r 12, 9-slice. Tinted in the info card: the item slot (dark, toward the type colour) and the band (white, 8 %).",
+  "group": "ui",
+  "border": [
+   36,
+   36,
+   36,
+   36
+  ]
+ },
+ {
+  "file": "Ui/box_frame.png",
+  "w": 136,
+  "h": 136,
+  "pivot": [
+   0.0294,
+   0.9706
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -2,
+   -2
+  ],
+  "scale": 2,
+  "src": "jobs_ui box frame",
+  "note": "White 3 px frame r 12 over Ui/box_fill, 9-slice. Tint: the item type colour (the info card slot).",
+  "group": "ui",
+  "border": [
+   36,
+   36,
+   36,
+   36
+  ]
+ },
+ {
+  "file": "Ui/merge_tag.png",
+  "w": 272,
+  "h": 136,
+  "pivot": [
+   0.1324,
+   0.7353
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -18,
+   -18
+  ],
+  "scale": 2,
+  "src": "R.mergeTag",
+  "note": "Merge / evolve tag 100 x 32 with gold glow, 9-slice (width = text + 24). Text: TMP over it (Afacad Flux).",
+  "group": "ui",
+  "border": [
+   68,
+   68,
+   68,
+   68
+  ]
+ },
+ {
+  "file": "Ui/panel_fill.png",
+  "w": 328,
+  "h": 248,
+  "pivot": [
+   0.0122,
+   0.9839
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -2,
+   -2
+  ],
+  "scale": 2,
+  "src": "R.panel fill",
+  "note": "Dark panel with the inner highlight line, 9-slice. Drop shadow = Ui/soft_shadow.",
+  "group": "ui",
+  "border": [
+   52,
+   52,
+   52,
+   52
+  ]
+ },
+ {
+  "file": "Ui/panel_frame.png",
+  "w": 328,
+  "h": 248,
+  "pivot": [
+   0.0122,
+   0.9839
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -2,
+   -2
+  ],
+  "scale": 2,
+  "src": "R.panel border",
+  "note": "White 3 px frame r 20, 9-slice. Tint: gold #f0c04e, item type colour, aura colour.",
+  "group": "ui",
+  "border": [
+   52,
+   52,
+   52,
+   52
+  ]
+ },
+ {
+  "file": "Ui/panel_wash.png",
+  "w": 328,
+  "h": 248,
+  "pivot": [
+   0.0122,
+   0.9839
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -2,
+   -2
+  ],
+  "scale": 2,
+  "src": "jobs_ui panel wash",
+  "note": "White panel r 20 over Ui/panel_fill, alpha 1 at the top fading to .25 at the bottom, 9-slice. Tint: the item type colour.",
+  "group": "ui",
+  "border": [
+   52,
+   52,
+   52,
+   52
+  ]
+ },
+ {
+  "file": "Ui/ribbon_gold.png",
+  "w": 360,
+  "h": 136,
+  "pivot": [
+   0.5,
+   0.6029
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -90,
+   -27
+  ],
+  "scale": 2,
+  "src": "jobs_ui plaque",
+  "note": "Gold plaque with side tabs, bevel and dark ink, 9-slice horizontally (the borders hold the rounded ends). Pivot = centre. Text: TMP over it, dark brown.",
+  "group": "ui",
+  "border": [
+   168,
+   0,
+   168,
+   0
+  ]
+ },
+ {
+  "file": "Ui/soft_shadow.png",
+  "w": 416,
+  "h": 336,
+  "pivot": [
+   0.1154,
+   0.8571
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -24,
+   -24
+  ],
+  "scale": 2,
+  "src": "R.panel shadow",
+  "note": "Blurred black rounded rect (blur 20), 9-slice; place 24 px outside the panel and 8 px lower.",
+  "group": "ui",
+  "border": [
+   96,
+   96,
+   96,
+   96
+  ]
+ },
+ {
+  "file": "Ui/stat_arrow.png",
+  "w": 56,
+  "h": 64,
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "anchor": [
+   0,
+   0
+  ],
+  "origin": [
+   -14,
+   -16
+  ],
+  "scale": 2,
+  "src": "jobs_ui stat arrow",
+  "note": "Chunky up arrow 18 x 22, white with a grey lower half and dark ink, for the stats bar: tinted green (up) or red with flipY (down). Pivot = centre.",
+  "group": "ui"
+ }
+]

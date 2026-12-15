@@ -1,0 +1,709 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c5f4f0da5184df4fb8583cdf89c5e1f, type: 3}
+  m_Name: BellyArt
+  m_EditorClassIdentifier: 
+  _items:
+  - Id: axe
+    Picture: {fileID: 21300000, guid: bca32610fed02d941823175195f84872, type: 3}
+    PictureMax: {fileID: 21300000, guid: 0859e002f1fe42aa93d1390bcd5c2afc, type: 3}
+    Turn: 2
+    Block: {fileID: 21300000, guid: e05fac3acd0f8d341b7666ea18ee1a00, type: 3}
+    Shape: {fileID: 21300000, guid: 2cea5a9871dae4043841996095e69637, type: 3}
+    Ring: {fileID: 21300000, guid: d487f360000e80045a8f58399d6e29eb, type: 3}
+    Glow: {fileID: 21300000, guid: 957fce388bba5b641980e1c9f2709ebe, type: 3}
+    Stone: {fileID: 21300000, guid: fcf5ff9b50952404aa0e2942612e01be, type: 3}
+    Ice: {fileID: 21300000, guid: 46cda0b0a96575e4e8316f850afbef00, type: 3}
+    Mud: {fileID: 21300000, guid: a08d84c521cf5754da02a851c9e63902, type: 3}
+    Vine: {fileID: 21300000, guid: 03e106441451b4648aacc4a3574fc2b1, type: 3}
+    Blood: {fileID: 21300000, guid: a5e0a476800ecd64b8419a3aa5d8172b, type: 3}
+  - Id: bell
+    Picture: {fileID: 21300000, guid: bfb272a63848eaa46899f71722976948, type: 3}
+    PictureMax: {fileID: 21300000, guid: a3d9ff51190e49c48e4ca0760e4157a7, type: 3}
+    Turn: 1
+    Block: {fileID: 21300000, guid: 6078199b34b1a2e4bb175e2d4b8ced68, type: 3}
+    Shape: {fileID: 21300000, guid: 4ca49aa35cce9fd4a9837ec7c89ca544, type: 3}
+    Ring: {fileID: 21300000, guid: c3d45057d4625d74cb8252836a6cba32, type: 3}
+    Glow: {fileID: 21300000, guid: 0f37285554fd11c4586573cacf7b9227, type: 3}
+    Stone: {fileID: 21300000, guid: a238f6ea933e42540ab591f720ac9579, type: 3}
+    Ice: {fileID: 21300000, guid: 42abf91bd015d3a4b99f422ce8cf8cc6, type: 3}
+    Mud: {fileID: 21300000, guid: 1146a74f414fa724497f80aaea5f1743, type: 3}
+    Vine: {fileID: 21300000, guid: bee1e07a6c7542d4f93f20bcd7e18120, type: 3}
+    Blood: {fileID: 21300000, guid: b25a03a593439cc45bd790b4259f6af8, type: 3}
+  - Id: bomb
+    Picture: {fileID: 21300000, guid: 0f602da7aaa422a4bbb6f183a9b92614, type: 3}
+    PictureMax: {fileID: 21300000, guid: f420e73b2e1b4bdca12fc75ba31d8fd6, type: 3}
+    Turn: 0
+    Block: {fileID: 21300000, guid: 2c8ad8289ae77c748a474ee9319f7ae6, type: 3}
+    Shape: {fileID: 21300000, guid: bac76f9b49571b9408160c1d4e18b6b6, type: 3}
+    Ring: {fileID: 21300000, guid: 0db987ce8c2181946993a11034f32693, type: 3}
+    Glow: {fileID: 21300000, guid: 671f8a0af957f264ab9ca436d7586496, type: 3}
+    Stone: {fileID: 21300000, guid: 0ee6e2187609b1743afa8d2c4eb96b45, type: 3}
+    Ice: {fileID: 21300000, guid: b5a73c4c208b80a4096d6f89ae1260e1, type: 3}
+    Mud: {fileID: 21300000, guid: 9748e8c32aa248f448df1a466225fe59, type: 3}
+    Vine: {fileID: 21300000, guid: e38cd0882502f1c46a46102b659bdd0d, type: 3}
+    Blood: {fileID: 21300000, guid: c0e7616b9041e0b4ab1eb1e3f809f95c, type: 3}
+  - Id: bow
+    Picture: {fileID: 21300000, guid: 4b15e955dc39821449aa760f93b16439, type: 3}
+    PictureMax: {fileID: 21300000, guid: ee05c03a39a047f38aaded24077bb2a3, type: 3}
+    Turn: 0
+    Block: {fileID: 21300000, guid: bb5994564bb7ab649833d358825585be, type: 3}
+    Shape: {fileID: 21300000, guid: 637e143fc0cc260438a1332770a9550a, type: 3}
+    Ring: {fileID: 21300000, guid: 4312d321394f1134a97da6528e772500, type: 3}
+    Glow: {fileID: 21300000, guid: 50a9ffcb63ebecf40b167c5e701f76ec, type: 3}
+    Stone: {fileID: 21300000, guid: c315ea422a9423543957daee7ece6fc8, type: 3}
+    Ice: {fileID: 21300000, guid: fe8342e1c7a272646a941ac7bbd516d1, type: 3}
+    Mud: {fileID: 21300000, guid: c5e16aad4b5de7b4ab0dffd13a085bc4, type: 3}
+    Vine: {fileID: 21300000, guid: 130e48dd25fe1a84f8dd60cb8ab18fe8, type: 3}
+    Blood: {fileID: 21300000, guid: 98b3be5a31d2abf4595cda10666f3ae8, type: 3}
+  - Id: candle
+    Picture: {fileID: 21300000, guid: 467b86a7b5e109f4092d95028528bbc4, type: 3}
+    PictureMax: {fileID: 21300000, guid: 4ba846d3e19c437eb5474d5ea3f66ab9, type: 3}
+    Turn: 0
+    Block: {fileID: 21300000, guid: 1df8ba298b58a6240bb7bc963c2e2b4d, type: 3}
+    Shape: {fileID: 21300000, guid: 637e143fc0cc260438a1332770a9550a, type: 3}
+    Ring: {fileID: 21300000, guid: 4312d321394f1134a97da6528e772500, type: 3}
+    Glow: {fileID: 21300000, guid: 50a9ffcb63ebecf40b167c5e701f76ec, type: 3}
+    Stone: {fileID: 21300000, guid: c315ea422a9423543957daee7ece6fc8, type: 3}
+    Ice: {fileID: 21300000, guid: fe8342e1c7a272646a941ac7bbd516d1, type: 3}
+    Mud: {fileID: 21300000, guid: c5e16aad4b5de7b4ab0dffd13a085bc4, type: 3}
+    Vine: {fileID: 21300000, guid: 130e48dd25fe1a84f8dd60cb8ab18fe8, type: 3}
+    Blood: {fileID: 21300000, guid: 98b3be5a31d2abf4595cda10666f3ae8, type: 3}
+  - Id: coin
+    Picture: {fileID: 21300000, guid: 944a792d71d7ce04ab1875571cd72a7a, type: 3}
+    PictureMax: {fileID: 21300000, guid: 76406cc8a96d4019bcf47d00ab6b3768, type: 3}
+    Turn: 0
+    Block: {fileID: 21300000, guid: 3b1f0e2d1cca25240acfc3ea46f108ce, type: 3}
+    Shape: {fileID: 21300000, guid: bac76f9b49571b9408160c1d4e18b6b6, type: 3}
+    Ring: {fileID: 21300000, guid: 0db987ce8c2181946993a11034f32693, type: 3}
+    Glow: {fileID: 21300000, guid: 671f8a0af957f264ab9ca436d7586496, type: 3}
+    Stone: {fileID: 21300000, guid: 0ee6e2187609b1743afa8d2c4eb96b45, type: 3}
+    Ice: {fileID: 21300000, guid: b5a73c4c208b80a4096d6f89ae1260e1, type: 3}
+    Mud: {fileID: 21300000, guid: 9748e8c32aa248f448df1a466225fe59, type: 3}
+    Vine: {fileID: 21300000, guid: e38cd0882502f1c46a46102b659bdd0d, type: 3}
+    Blood: {fileID: 21300000, guid: c0e7616b9041e0b4ab1eb1e3f809f95c, type: 3}
+  - Id: croctooth
+    Picture: {fileID: 21300000, guid: dea60d190cdabf540954faeab0ee353a, type: 3}
+    PictureMax: {fileID: 21300000, guid: 29688142a1be30748849b05486ab1e57, type: 3}
+    Turn: 0
+    Block: {fileID: 21300000, guid: ee4a0ba4d940f0743b267556db137d8d, type: 3}
+    Shape: {fileID: 21300000, guid: 637e143fc0cc260438a1332770a9550a, type: 3}
+    Ring: {fileID: 21300000, guid: 4312d321394f1134a97da6528e772500, type: 3}
+    Glow: {fileID: 21300000, guid: 50a9ffcb63ebecf40b167c5e701f76ec, type: 3}
+    Stone: {fileID: 21300000, guid: c315ea422a9423543957daee7ece6fc8, type: 3}
+    Ice: {fileID: 21300000, guid: fe8342e1c7a272646a941ac7bbd516d1, type: 3}
+    Mud: {fileID: 21300000, guid: c5e16aad4b5de7b4ab0dffd13a085bc4, type: 3}
+    Vine: {fileID: 21300000, guid: 130e48dd25fe1a84f8dd60cb8ab18fe8, type: 3}
+    Blood: {fileID: 21300000, guid: 98b3be5a31d2abf4595cda10666f3ae8, type: 3}
+  - Id: crossbow
+    Picture: {fileID: 21300000, guid: 149424a5541bd3346b9d6d7893cf8049, type: 3}
+    PictureMax: {fileID: 21300000, guid: 592429aa266e2cb43886d70699df50a6, type: 3}
+    Turn: 3
+    Block: {fileID: 21300000, guid: 8c009ab0c14a4b744a3af0a19e18b399, type: 3}
+    Shape: {fileID: 21300000, guid: 4ca49aa35cce9fd4a9837ec7c89ca544, type: 3}
+    Ring: {fileID: 21300000, guid: c3d45057d4625d74cb8252836a6cba32, type: 3}
+    Glow: {fileID: 21300000, guid: 0f37285554fd11c4586573cacf7b9227, type: 3}
+    Stone: {fileID: 21300000, guid: a238f6ea933e42540ab591f720ac9579, type: 3}
+    Ice: {fileID: 21300000, guid: 42abf91bd015d3a4b99f422ce8cf8cc6, type: 3}
+    Mud: {fileID: 21300000, guid: 1146a74f414fa724497f80aaea5f1743, type: 3}
+    Vine: {fileID: 21300000, guid: bee1e07a6c7542d4f93f20bcd7e18120, type: 3}
+    Blood: {fileID: 21300000, guid: b25a03a593439cc45bd790b4259f6af8, type: 3}
+  - Id: dagger
+    Picture: {fileID: 21300000, guid: cd7f92662a704ea478c5791f5a2cb737, type: 3}
+    PictureMax: {fileID: 21300000, guid: ea5eb74d1bfc4705912a3b10f05b9723, type: 3}
+    Turn: 0
+    Block: {fileID: 21300000, guid: 6594ba100d2143c498af7170cae87785, type: 3}
+    Shape: {fileID: 21300000, guid: bac76f9b49571b9408160c1d4e18b6b6, type: 3}
+    Ring: {fileID: 21300000, guid: 0db987ce8c2181946993a11034f32693, type: 3}
+    Glow: {fileID: 21300000, guid: 671f8a0af957f264ab9ca436d7586496, type: 3}
+    Stone: {fileID: 21300000, guid: 0ee6e2187609b1743afa8d2c4eb96b45, type: 3}
+    Ice: {fileID: 21300000, guid: b5a73c4c208b80a4096d6f89ae1260e1, type: 3}
+    Mud: {fileID: 21300000, guid: 9748e8c32aa248f448df1a466225fe59, type: 3}
+    Vine: {fileID: 21300000, guid: e38cd0882502f1c46a46102b659bdd0d, type: 3}
+    Blood: {fileID: 21300000, guid: c0e7616b9041e0b4ab1eb1e3f809f95c, type: 3}
+  - Id: elvenbow
+    Picture: {fileID: 21300000, guid: b116d144fe855fa47ba4b6491f38e239, type: 3}
+    PictureMax: {fileID: 21300000, guid: 00adfcf5776c2b94a8f0db667e27afe8, type: 3}
+    Turn: 0
+    Block: {fileID: 21300000, guid: 45ab546a8ddd347489e6590e0ed6a24c, type: 3}
+    Shape: {fileID: 21300000, guid: 4bcecad1700ed40419ef9a92e437f5de, type: 3}
+    Ring: {fileID: 21300000, guid: 1af7629a03ed5834cb101d3d8b7b6736, type: 3}
+    Glow: {fileID: 21300000, guid: fab3bb6a19b323440ab4b68241b754e0, type: 3}
+    Stone: {fileID: 21300000, guid: 0f4e27238cd45614f80dbda0c4bfb6e3, type: 3}
+    Ice: {fileID: 21300000, guid: c50b9670bec53464ca62c8c5c3fff2f5, type: 3}
+    Mud: {fileID: 21300000, guid: eda4de95025742749af38eb347530518, type: 3}
+    Vine: {fileID: 21300000, guid: ad9efdecb497e1c4f98672acfca91f96, type: 3}
+    Blood: {fileID: 21300000, guid: bd7cdcd67f02ad449b3a2cb118c29592, type: 3}
+  - Id: fang
+    Picture: {fileID: 21300000, guid: e49114f3a583ce24d8ab55dc2ab04d95, type: 3}
+    PictureMax: {fileID: 21300000, guid: 347fbe259d3a4e6ab65dcf3a6390d58d, type: 3}
+    Turn: 0
+    Block: {fileID: 21300000, guid: 6594ba100d2143c498af7170cae87785, type: 3}
+    Shape: {fileID: 21300000, guid: bac76f9b49571b9408160c1d4e18b6b6, type: 3}
+    Ring: {fileID: 21300000, guid: 0db987ce8c2181946993a11034f32693, type: 3}
+    Glow: {fileID: 21300000, guid: 671f8a0af957f264ab9ca436d7586496, type: 3}
+    Stone: {fileID: 21300000, guid: 0ee6e2187609b1743afa8d2c4eb96b45, type: 3}
+    Ice: {fileID: 21300000, guid: b5a73c4c208b80a4096d6f89ae1260e1, type: 3}
+    Mud: {fileID: 21300000, guid: 9748e8c32aa248f448df1a466225fe59, type: 3}
+    Vine: {fileID: 21300000, guid: e38cd0882502f1c46a46102b659bdd0d, type: 3}
+    Blood: {fileID: 21300000, guid: c0e7616b9041e0b4ab1eb1e3f809f95c, type: 3}
+  - Id: flame
+    Picture: {fileID: 21300000, guid: c15fe4f133bc3d14ea1c586f3700bec1, type: 3}
+    PictureMax: {fileID: 21300000, guid: 954a598b1abb40b392d1cc096997bdbd, type: 3}
+    Turn: 0
+    Block: {fileID: 21300000, guid: 43620a6202483d440a7c64dbefc33d89, type: 3}
+    Shape: {fileID: 21300000, guid: 4bcecad1700ed40419ef9a92e437f5de, type: 3}
+    Ring: {fileID: 21300000, guid: 1af7629a03ed5834cb101d3d8b7b6736, type: 3}
+    Glow: {fileID: 21300000, guid: fab3bb6a19b323440ab4b68241b754e0, type: 3}
+    Stone: {fileID: 21300000, guid: 0f4e27238cd45614f80dbda0c4bfb6e3, type: 3}
+    Ice: {fileID: 21300000, guid: c50b9670bec53464ca62c8c5c3fff2f5, type: 3}
+    Mud: {fileID: 21300000, guid: eda4de95025742749af38eb347530518, type: 3}
+    Vine: {fileID: 21300000, guid: ad9efdecb497e1c4f98672acfca91f96, type: 3}
+    Blood: {fileID: 21300000, guid: bd7cdcd67f02ad449b3a2cb118c29592, type: 3}
+  - Id: gem
+    Picture: {fileID: 21300000, guid: 8a2c98cec6ecd624cb092b267eb2ac7b, type: 3}
+    PictureMax: {fileID: 21300000, guid: bf2021fe9f674ee8a24c6f4da974805c, type: 3}
+    Turn: 0
+    Block: {fileID: 21300000, guid: 3b1f0e2d1cca25240acfc3ea46f108ce, type: 3}
+    Shape: {fileID: 21300000, guid: bac76f9b49571b9408160c1d4e18b6b6, type: 3}
+    Ring: {fileID: 21300000, guid: 0db987ce8c2181946993a11034f32693, type: 3}
+    Glow: {fileID: 21300000, guid: 671f8a0af957f264ab9ca436d7586496, type: 3}
+    Stone: {fileID: 21300000, guid: 0ee6e2187609b1743afa8d2c4eb96b45, type: 3}
+    Ice: {fileID: 21300000, guid: b5a73c4c208b80a4096d6f89ae1260e1, type: 3}
+    Mud: {fileID: 21300000, guid: 9748e8c32aa248f448df1a466225fe59, type: 3}
+    Vine: {fileID: 21300000, guid: e38cd0882502f1c46a46102b659bdd0d, type: 3}
+    Blood: {fileID: 21300000, guid: c0e7616b9041e0b4ab1eb1e3f809f95c, type: 3}
+  - Id: holywater
+    Picture: {fileID: 21300000, guid: d45247862a92aba438a415dd4577a0d6, type: 3}
+    PictureMax: {fileID: 21300000, guid: 1ce9fca553c2d0849bb6f4f88c9dd8f8, type: 3}
+    Turn: 0
+    Block: {fileID: 21300000, guid: 2c8ad8289ae77c748a474ee9319f7ae6, type: 3}
+    Shape: {fileID: 21300000, guid: bac76f9b49571b9408160c1d4e18b6b6, type: 3}
+    Ring: {fileID: 21300000, guid: 0db987ce8c2181946993a11034f32693, type: 3}
+    Glow: {fileID: 21300000, guid: 671f8a0af957f264ab9ca436d7586496, type: 3}
+    Stone: {fileID: 21300000, guid: 0ee6e2187609b1743afa8d2c4eb96b45, type: 3}
+    Ice: {fileID: 21300000, guid: b5a73c4c208b80a4096d6f89ae1260e1, type: 3}
+    Mud: {fileID: 21300000, guid: 9748e8c32aa248f448df1a466225fe59, type: 3}
+    Vine: {fileID: 21300000, guid: e38cd0882502f1c46a46102b659bdd0d, type: 3}
+    Blood: {fileID: 21300000, guid: c0e7616b9041e0b4ab1eb1e3f809f95c, type: 3}
+  - Id: icespear
+    Picture: {fileID: 21300000, guid: 7cae5e3e3f278254a9ce057a050e8194, type: 3}
+    PictureMax: {fileID: 21300000, guid: 6011c612e838aa548879fd2b193abacb, type: 3}
+    Turn: 0
+    Block: {fileID: 21300000, guid: 45ab546a8ddd347489e6590e0ed6a24c, type: 3}
+    Shape: {fileID: 21300000, guid: 4bcecad1700ed40419ef9a92e437f5de, type: 3}
+    Ring: {fileID: 21300000, guid: 1af7629a03ed5834cb101d3d8b7b6736, type: 3}
+    Glow: {fileID: 21300000, guid: fab3bb6a19b323440ab4b68241b754e0, type: 3}
+    Stone: {fileID: 21300000, guid: 0f4e27238cd45614f80dbda0c4bfb6e3, type: 3}
+    Ice: {fileID: 21300000, guid: c50b9670bec53464ca62c8c5c3fff2f5, type: 3}
+    Mud: {fileID: 21300000, guid: eda4de95025742749af38eb347530518, type: 3}
+    Vine: {fileID: 21300000, guid: ad9efdecb497e1c4f98672acfca91f96, type: 3}
+    Blood: {fileID: 21300000, guid: bd7cdcd67f02ad449b3a2cb118c29592, type: 3}
+  - Id: orb
+    Picture: {fileID: 21300000, guid: 2cb8886b17625ee41a8c933a0b83b087, type: 3}
+    PictureMax: {fileID: 21300000, guid: 93a42c4cb6cd4a61834dba717fe4a62f, type: 3}
+    Turn: 0
+    Block: {fileID: 21300000, guid: cd079921bb41ba24cbd4995da8284b26, type: 3}
+    Shape: {fileID: 21300000, guid: bac76f9b49571b9408160c1d4e18b6b6, type: 3}
+    Ring: {fileID: 21300000, guid: 0db987ce8c2181946993a11034f32693, type: 3}
+    Glow: {fileID: 21300000, guid: 671f8a0af957f264ab9ca436d7586496, type: 3}
+    Stone: {fileID: 21300000, guid: 0ee6e2187609b1743afa8d2c4eb96b45, type: 3}
+    Ice: {fileID: 21300000, guid: b5a73c4c208b80a4096d6f89ae1260e1, type: 3}
+    Mud: {fileID: 21300000, guid: 9748e8c32aa248f448df1a466225fe59, type: 3}
+    Vine: {fileID: 21300000, guid: e38cd0882502f1c46a46102b659bdd0d, type: 3}
+    Blood: {fileID: 21300000, guid: c0e7616b9041e0b4ab1eb1e3f809f95c, type: 3}
+  - Id: pick
+    Picture: {fileID: 21300000, guid: f445302a13144b5428f17dd76060459c, type: 3}
+    PictureMax: {fileID: 21300000, guid: 2452a9efab2d4013b616e88b2ef40601, type: 3}
+    Turn: 3
+    Block: {fileID: 21300000, guid: e05fac3acd0f8d341b7666ea18ee1a00, type: 3}
+    Shape: {fileID: 21300000, guid: 2cea5a9871dae4043841996095e69637, type: 3}
+    Ring: {fileID: 21300000, guid: d487f360000e80045a8f58399d6e29eb, type: 3}
+    Glow: {fileID: 21300000, guid: 957fce388bba5b641980e1c9f2709ebe, type: 3}
+    Stone: {fileID: 21300000, guid: fcf5ff9b50952404aa0e2942612e01be, type: 3}
+    Ice: {fileID: 21300000, guid: 46cda0b0a96575e4e8316f850afbef00, type: 3}
+    Mud: {fileID: 21300000, guid: a08d84c521cf5754da02a851c9e63902, type: 3}
+    Vine: {fileID: 21300000, guid: 03e106441451b4648aacc4a3574fc2b1, type: 3}
+    Blood: {fileID: 21300000, guid: a5e0a476800ecd64b8419a3aa5d8172b, type: 3}
+  - Id: potion
+    Picture: {fileID: 21300000, guid: 8c6665a127313e7418a5f075ba205c1d, type: 3}
+    PictureMax: {fileID: 21300000, guid: 5d004ad4f7864d3ba4f0bfcfcf043363, type: 3}
+    Turn: 0
+    Block: {fileID: 21300000, guid: 766846768de214f4190aac5096452a1e, type: 3}
+    Shape: {fileID: 21300000, guid: bac76f9b49571b9408160c1d4e18b6b6, type: 3}
+    Ring: {fileID: 21300000, guid: 0db987ce8c2181946993a11034f32693, type: 3}
+    Glow: {fileID: 21300000, guid: 671f8a0af957f264ab9ca436d7586496, type: 3}
+    Stone: {fileID: 21300000, guid: 0ee6e2187609b1743afa8d2c4eb96b45, type: 3}
+    Ice: {fileID: 21300000, guid: b5a73c4c208b80a4096d6f89ae1260e1, type: 3}
+    Mud: {fileID: 21300000, guid: 9748e8c32aa248f448df1a466225fe59, type: 3}
+    Vine: {fileID: 21300000, guid: e38cd0882502f1c46a46102b659bdd0d, type: 3}
+    Blood: {fileID: 21300000, guid: c0e7616b9041e0b4ab1eb1e3f809f95c, type: 3}
+  - Id: pouch
+    Picture: {fileID: 21300000, guid: 164fb897792d0af4a8d72103782463eb, type: 3}
+    PictureMax: {fileID: 21300000, guid: 737b98e1f6e6404980cc9352bf1b0dff, type: 3}
+    Turn: 0
+    Block: {fileID: 21300000, guid: 5fc9828fef952bc4289851d5c1b1691e, type: 3}
+    Shape: {fileID: 21300000, guid: bac76f9b49571b9408160c1d4e18b6b6, type: 3}
+    Ring: {fileID: 21300000, guid: 0db987ce8c2181946993a11034f32693, type: 3}
+    Glow: {fileID: 21300000, guid: 671f8a0af957f264ab9ca436d7586496, type: 3}
+    Stone: {fileID: 21300000, guid: 0ee6e2187609b1743afa8d2c4eb96b45, type: 3}
+    Ice: {fileID: 21300000, guid: b5a73c4c208b80a4096d6f89ae1260e1, type: 3}
+    Mud: {fileID: 21300000, guid: 9748e8c32aa248f448df1a466225fe59, type: 3}
+    Vine: {fileID: 21300000, guid: e38cd0882502f1c46a46102b659bdd0d, type: 3}
+    Blood: {fileID: 21300000, guid: c0e7616b9041e0b4ab1eb1e3f809f95c, type: 3}
+  - Id: scale
+    Picture: {fileID: 21300000, guid: c469e3e106183c64c9ccf8a6be05587f, type: 3}
+    PictureMax: {fileID: 21300000, guid: 99bdfd91595f4ebabd3844b96ed77f17, type: 3}
+    Turn: 3
+    Block: {fileID: 21300000, guid: 446e77f150a906f49b48b1f93644afd6, type: 3}
+    Shape: {fileID: 21300000, guid: 637e143fc0cc260438a1332770a9550a, type: 3}
+    Ring: {fileID: 21300000, guid: 4312d321394f1134a97da6528e772500, type: 3}
+    Glow: {fileID: 21300000, guid: 50a9ffcb63ebecf40b167c5e701f76ec, type: 3}
+    Stone: {fileID: 21300000, guid: c315ea422a9423543957daee7ece6fc8, type: 3}
+    Ice: {fileID: 21300000, guid: fe8342e1c7a272646a941ac7bbd516d1, type: 3}
+    Mud: {fileID: 21300000, guid: c5e16aad4b5de7b4ab0dffd13a085bc4, type: 3}
+    Vine: {fileID: 21300000, guid: 130e48dd25fe1a84f8dd60cb8ab18fe8, type: 3}
+    Blood: {fileID: 21300000, guid: 98b3be5a31d2abf4595cda10666f3ae8, type: 3}
+  - Id: shield
+    Picture: {fileID: 21300000, guid: 51c01e95298f3a546a1481e5c1c48a79, type: 3}
+    PictureMax: {fileID: 21300000, guid: fb2a70ca23364d7c96ad6a0d093c8298, type: 3}
+    Turn: 0
+    Block: {fileID: 21300000, guid: c1cee94343d6e8646af12b42f3a097e2, type: 3}
+    Shape: {fileID: 21300000, guid: a066fb2c0ca8bdd4bb62a0c65cabd95b, type: 3}
+    Ring: {fileID: 21300000, guid: f2a64184271363541817d73503f9ff16, type: 3}
+    Glow: {fileID: 21300000, guid: d6ad357cb20ed5a4ea68da4cc5e60b56, type: 3}
+    Stone: {fileID: 21300000, guid: 2d77aa4fa1e731c478da95c2d4ae1413, type: 3}
+    Ice: {fileID: 21300000, guid: 281c7dc9b3fe6494883f3da1180d8085, type: 3}
+    Mud: {fileID: 21300000, guid: b4e2fa695e6712f41a0f1422ee54e850, type: 3}
+    Vine: {fileID: 21300000, guid: 3a1e9626de63d2244aeaa32b47161056, type: 3}
+    Blood: {fileID: 21300000, guid: 766cf1ab25dce4942b16273dbbd6f95c, type: 3}
+  - Id: shovel
+    Picture: {fileID: 21300000, guid: 1241ebcaab567f24f92614592e099548, type: 3}
+    PictureMax: {fileID: 21300000, guid: 1ec9d73dfdd7cf44ca0039229fae34cf, type: 3}
+    Turn: 0
+    Block: {fileID: 21300000, guid: ee4a0ba4d940f0743b267556db137d8d, type: 3}
+    Shape: {fileID: 21300000, guid: 637e143fc0cc260438a1332770a9550a, type: 3}
+    Ring: {fileID: 21300000, guid: 4312d321394f1134a97da6528e772500, type: 3}
+    Glow: {fileID: 21300000, guid: 50a9ffcb63ebecf40b167c5e701f76ec, type: 3}
+    Stone: {fileID: 21300000, guid: c315ea422a9423543957daee7ece6fc8, type: 3}
+    Ice: {fileID: 21300000, guid: fe8342e1c7a272646a941ac7bbd516d1, type: 3}
+    Mud: {fileID: 21300000, guid: c5e16aad4b5de7b4ab0dffd13a085bc4, type: 3}
+    Vine: {fileID: 21300000, guid: 130e48dd25fe1a84f8dd60cb8ab18fe8, type: 3}
+    Blood: {fileID: 21300000, guid: 98b3be5a31d2abf4595cda10666f3ae8, type: 3}
+  - Id: skull
+    Picture: {fileID: 21300000, guid: f6852d2fae3e9aa449c86130cb61b1d6, type: 3}
+    PictureMax: {fileID: 21300000, guid: 1f1b700fdf324f368e693ddbbf610102, type: 3}
+    Turn: 0
+    Block: {fileID: 21300000, guid: cd079921bb41ba24cbd4995da8284b26, type: 3}
+    Shape: {fileID: 21300000, guid: bac76f9b49571b9408160c1d4e18b6b6, type: 3}
+    Ring: {fileID: 21300000, guid: 0db987ce8c2181946993a11034f32693, type: 3}
+    Glow: {fileID: 21300000, guid: 671f8a0af957f264ab9ca436d7586496, type: 3}
+    Stone: {fileID: 21300000, guid: 0ee6e2187609b1743afa8d2c4eb96b45, type: 3}
+    Ice: {fileID: 21300000, guid: b5a73c4c208b80a4096d6f89ae1260e1, type: 3}
+    Mud: {fileID: 21300000, guid: 9748e8c32aa248f448df1a466225fe59, type: 3}
+    Vine: {fileID: 21300000, guid: e38cd0882502f1c46a46102b659bdd0d, type: 3}
+    Blood: {fileID: 21300000, guid: c0e7616b9041e0b4ab1eb1e3f809f95c, type: 3}
+  - Id: snowball
+    Picture: {fileID: 21300000, guid: e439ae0050ab6ac4bb99ac0b72fa8a7b, type: 3}
+    PictureMax: {fileID: 21300000, guid: d59b286bcc7d05d4399479551f1b346b, type: 3}
+    Turn: 0
+    Block: {fileID: 21300000, guid: 06fadc15fd367d14a986d6ce6f9975af, type: 3}
+    Shape: {fileID: 21300000, guid: bac76f9b49571b9408160c1d4e18b6b6, type: 3}
+    Ring: {fileID: 21300000, guid: 0db987ce8c2181946993a11034f32693, type: 3}
+    Glow: {fileID: 21300000, guid: 671f8a0af957f264ab9ca436d7586496, type: 3}
+    Stone: {fileID: 21300000, guid: 0ee6e2187609b1743afa8d2c4eb96b45, type: 3}
+    Ice: {fileID: 21300000, guid: b5a73c4c208b80a4096d6f89ae1260e1, type: 3}
+    Mud: {fileID: 21300000, guid: 9748e8c32aa248f448df1a466225fe59, type: 3}
+    Vine: {fileID: 21300000, guid: e38cd0882502f1c46a46102b659bdd0d, type: 3}
+    Blood: {fileID: 21300000, guid: c0e7616b9041e0b4ab1eb1e3f809f95c, type: 3}
+  - Id: stake
+    Picture: {fileID: 21300000, guid: 172dca009876f924c9f79e4e0f49e204, type: 3}
+    PictureMax: {fileID: 21300000, guid: 6c0864d0d7d81b147ab8452df6e47f45, type: 3}
+    Turn: 0
+    Block: {fileID: 21300000, guid: ee4a0ba4d940f0743b267556db137d8d, type: 3}
+    Shape: {fileID: 21300000, guid: 637e143fc0cc260438a1332770a9550a, type: 3}
+    Ring: {fileID: 21300000, guid: 4312d321394f1134a97da6528e772500, type: 3}
+    Glow: {fileID: 21300000, guid: 50a9ffcb63ebecf40b167c5e701f76ec, type: 3}
+    Stone: {fileID: 21300000, guid: c315ea422a9423543957daee7ece6fc8, type: 3}
+    Ice: {fileID: 21300000, guid: fe8342e1c7a272646a941ac7bbd516d1, type: 3}
+    Mud: {fileID: 21300000, guid: c5e16aad4b5de7b4ab0dffd13a085bc4, type: 3}
+    Vine: {fileID: 21300000, guid: 130e48dd25fe1a84f8dd60cb8ab18fe8, type: 3}
+    Blood: {fileID: 21300000, guid: 98b3be5a31d2abf4595cda10666f3ae8, type: 3}
+  - Id: sword
+    Picture: {fileID: 21300000, guid: c4af2642fe7074243ad83292b30a70b6, type: 3}
+    PictureMax: {fileID: 21300000, guid: e2ef1368cb3941718220d711197e6341, type: 3}
+    Turn: 0
+    Block: {fileID: 21300000, guid: ef4cbf3c64c97fd44933f8a667e0df2d, type: 3}
+    Shape: {fileID: 21300000, guid: 4bcecad1700ed40419ef9a92e437f5de, type: 3}
+    Ring: {fileID: 21300000, guid: 1af7629a03ed5834cb101d3d8b7b6736, type: 3}
+    Glow: {fileID: 21300000, guid: fab3bb6a19b323440ab4b68241b754e0, type: 3}
+    Stone: {fileID: 21300000, guid: 0f4e27238cd45614f80dbda0c4bfb6e3, type: 3}
+    Ice: {fileID: 21300000, guid: c50b9670bec53464ca62c8c5c3fff2f5, type: 3}
+    Mud: {fileID: 21300000, guid: eda4de95025742749af38eb347530518, type: 3}
+    Vine: {fileID: 21300000, guid: ad9efdecb497e1c4f98672acfca91f96, type: 3}
+    Blood: {fileID: 21300000, guid: bd7cdcd67f02ad449b3a2cb118c29592, type: 3}
+  - Id: target
+    Picture: {fileID: 21300000, guid: 0583e29a8dc45ed4690076e7137e46fd, type: 3}
+    PictureMax: {fileID: 21300000, guid: dbf058bc0660435c9a2c66f6a41e3d59, type: 3}
+    Turn: 0
+    Block: {fileID: 21300000, guid: 2cd2145e1f2bf704e8d1c192fc81ce33, type: 3}
+    Shape: {fileID: 21300000, guid: 637e143fc0cc260438a1332770a9550a, type: 3}
+    Ring: {fileID: 21300000, guid: 4312d321394f1134a97da6528e772500, type: 3}
+    Glow: {fileID: 21300000, guid: 50a9ffcb63ebecf40b167c5e701f76ec, type: 3}
+    Stone: {fileID: 21300000, guid: c315ea422a9423543957daee7ece6fc8, type: 3}
+    Ice: {fileID: 21300000, guid: fe8342e1c7a272646a941ac7bbd516d1, type: 3}
+    Mud: {fileID: 21300000, guid: c5e16aad4b5de7b4ab0dffd13a085bc4, type: 3}
+    Vine: {fileID: 21300000, guid: 130e48dd25fe1a84f8dd60cb8ab18fe8, type: 3}
+    Blood: {fileID: 21300000, guid: 98b3be5a31d2abf4595cda10666f3ae8, type: 3}
+  - Id: thornwhip
+    Picture: {fileID: 21300000, guid: cbf7b6a3b8ab13d4aa537d3a2a29c7ed, type: 3}
+    PictureMax: {fileID: 21300000, guid: 6611f84a8f9df03458fc2782b983d081, type: 3}
+    Turn: 0
+    Block: {fileID: 21300000, guid: ef4cbf3c64c97fd44933f8a667e0df2d, type: 3}
+    Shape: {fileID: 21300000, guid: 4bcecad1700ed40419ef9a92e437f5de, type: 3}
+    Ring: {fileID: 21300000, guid: 1af7629a03ed5834cb101d3d8b7b6736, type: 3}
+    Glow: {fileID: 21300000, guid: fab3bb6a19b323440ab4b68241b754e0, type: 3}
+    Stone: {fileID: 21300000, guid: 0f4e27238cd45614f80dbda0c4bfb6e3, type: 3}
+    Ice: {fileID: 21300000, guid: c50b9670bec53464ca62c8c5c3fff2f5, type: 3}
+    Mud: {fileID: 21300000, guid: eda4de95025742749af38eb347530518, type: 3}
+    Vine: {fileID: 21300000, guid: ad9efdecb497e1c4f98672acfca91f96, type: 3}
+    Blood: {fileID: 21300000, guid: bd7cdcd67f02ad449b3a2cb118c29592, type: 3}
+  - Id: tnt
+    Picture: {fileID: 21300000, guid: b5b1f854d8d96fb4d9c683c5ef7afc4d, type: 3}
+    PictureMax: {fileID: 21300000, guid: f7f9a8029c4e4849a0807e008907aa39, type: 3}
+    Turn: 3
+    Block: {fileID: 21300000, guid: 1fa2c6b8b6a782e4b9be6bf72aabd0b9, type: 3}
+    Shape: {fileID: 21300000, guid: 637e143fc0cc260438a1332770a9550a, type: 3}
+    Ring: {fileID: 21300000, guid: 4312d321394f1134a97da6528e772500, type: 3}
+    Glow: {fileID: 21300000, guid: 50a9ffcb63ebecf40b167c5e701f76ec, type: 3}
+    Stone: {fileID: 21300000, guid: c315ea422a9423543957daee7ece6fc8, type: 3}
+    Ice: {fileID: 21300000, guid: fe8342e1c7a272646a941ac7bbd516d1, type: 3}
+    Mud: {fileID: 21300000, guid: c5e16aad4b5de7b4ab0dffd13a085bc4, type: 3}
+    Vine: {fileID: 21300000, guid: 130e48dd25fe1a84f8dd60cb8ab18fe8, type: 3}
+    Blood: {fileID: 21300000, guid: 98b3be5a31d2abf4595cda10666f3ae8, type: 3}
+  - Id: tome
+    Picture: {fileID: 21300000, guid: 542fe0529009fb2458c176f5ac6a4b9f, type: 3}
+    PictureMax: {fileID: 21300000, guid: cd179dd286d043dbbc7882ccfe9f3f82, type: 3}
+    Turn: 3
+    Block: {fileID: 21300000, guid: 2cd2145e1f2bf704e8d1c192fc81ce33, type: 3}
+    Shape: {fileID: 21300000, guid: 637e143fc0cc260438a1332770a9550a, type: 3}
+    Ring: {fileID: 21300000, guid: 4312d321394f1134a97da6528e772500, type: 3}
+    Glow: {fileID: 21300000, guid: 50a9ffcb63ebecf40b167c5e701f76ec, type: 3}
+    Stone: {fileID: 21300000, guid: c315ea422a9423543957daee7ece6fc8, type: 3}
+    Ice: {fileID: 21300000, guid: fe8342e1c7a272646a941ac7bbd516d1, type: 3}
+    Mud: {fileID: 21300000, guid: c5e16aad4b5de7b4ab0dffd13a085bc4, type: 3}
+    Vine: {fileID: 21300000, guid: 130e48dd25fe1a84f8dd60cb8ab18fe8, type: 3}
+    Blood: {fileID: 21300000, guid: 98b3be5a31d2abf4595cda10666f3ae8, type: 3}
+  - Id: trident
+    Picture: {fileID: 21300000, guid: ed587a7d23ed7934093e6a0d15593ca8, type: 3}
+    PictureMax: {fileID: 21300000, guid: dd64b8ac438448258528451fa72d05a8, type: 3}
+    Turn: 3
+    Block: {fileID: 21300000, guid: 8c009ab0c14a4b744a3af0a19e18b399, type: 3}
+    Shape: {fileID: 21300000, guid: 4ca49aa35cce9fd4a9837ec7c89ca544, type: 3}
+    Ring: {fileID: 21300000, guid: c3d45057d4625d74cb8252836a6cba32, type: 3}
+    Glow: {fileID: 21300000, guid: 0f37285554fd11c4586573cacf7b9227, type: 3}
+    Stone: {fileID: 21300000, guid: a238f6ea933e42540ab591f720ac9579, type: 3}
+    Ice: {fileID: 21300000, guid: 42abf91bd015d3a4b99f422ce8cf8cc6, type: 3}
+    Mud: {fileID: 21300000, guid: 1146a74f414fa724497f80aaea5f1743, type: 3}
+    Vine: {fileID: 21300000, guid: bee1e07a6c7542d4f93f20bcd7e18120, type: 3}
+    Blood: {fileID: 21300000, guid: b25a03a593439cc45bd790b4259f6af8, type: 3}
+  - Id: venom
+    Picture: {fileID: 21300000, guid: bbcfdfd932217d24798944577cb3974b, type: 3}
+    PictureMax: {fileID: 21300000, guid: 3db03035bd565de41afcceeba0d1295e, type: 3}
+    Turn: 0
+    Block: {fileID: 21300000, guid: cd079921bb41ba24cbd4995da8284b26, type: 3}
+    Shape: {fileID: 21300000, guid: bac76f9b49571b9408160c1d4e18b6b6, type: 3}
+    Ring: {fileID: 21300000, guid: 0db987ce8c2181946993a11034f32693, type: 3}
+    Glow: {fileID: 21300000, guid: 671f8a0af957f264ab9ca436d7586496, type: 3}
+    Stone: {fileID: 21300000, guid: 0ee6e2187609b1743afa8d2c4eb96b45, type: 3}
+    Ice: {fileID: 21300000, guid: b5a73c4c208b80a4096d6f89ae1260e1, type: 3}
+    Mud: {fileID: 21300000, guid: 9748e8c32aa248f448df1a466225fe59, type: 3}
+    Vine: {fileID: 21300000, guid: e38cd0882502f1c46a46102b659bdd0d, type: 3}
+    Blood: {fileID: 21300000, guid: c0e7616b9041e0b4ab1eb1e3f809f95c, type: 3}
+  - Id: whet
+    Picture: {fileID: 21300000, guid: d0ea43d1125688845aa07086329b5595, type: 3}
+    PictureMax: {fileID: 21300000, guid: 83d1ea824a7a40999ffec6262bf1edab, type: 3}
+    Turn: 3
+    Block: {fileID: 21300000, guid: 2cd2145e1f2bf704e8d1c192fc81ce33, type: 3}
+    Shape: {fileID: 21300000, guid: 637e143fc0cc260438a1332770a9550a, type: 3}
+    Ring: {fileID: 21300000, guid: 4312d321394f1134a97da6528e772500, type: 3}
+    Glow: {fileID: 21300000, guid: 50a9ffcb63ebecf40b167c5e701f76ec, type: 3}
+    Stone: {fileID: 21300000, guid: c315ea422a9423543957daee7ece6fc8, type: 3}
+    Ice: {fileID: 21300000, guid: fe8342e1c7a272646a941ac7bbd516d1, type: 3}
+    Mud: {fileID: 21300000, guid: c5e16aad4b5de7b4ab0dffd13a085bc4, type: 3}
+    Vine: {fileID: 21300000, guid: 130e48dd25fe1a84f8dd60cb8ab18fe8, type: 3}
+    Blood: {fileID: 21300000, guid: 98b3be5a31d2abf4595cda10666f3ae8, type: 3}
+  _teles:
+  - Id: avalanche
+    Icon: {fileID: 21300000, guid: 01f6a1373de29ba4a98539a2c79d89e7, type: 3}
+    CellFill: {fileID: 21300000, guid: 202af154de1b059479404011f9ebf6c2, type: 3}
+    CellBorder: {fileID: 21300000, guid: 1f4bd1c9e7d1e984f90a686bcb7f7980, type: 3}
+    Rune: {fileID: 21300000, guid: 67a80765868d32f4da6186014bbd2b83, type: 3}
+    Rects:
+    - W: 6
+      H: 1
+      Fill: {fileID: 21300000, guid: 169bd1b15624dce468ca6ba2fce19677, type: 3}
+      Border: {fileID: 21300000, guid: 38747645d6a2d1d4ca2cd6a4635ae7a4, type: 3}
+  - Id: blizzard
+    Icon: {fileID: 21300000, guid: 3adf99359e893314b966bc6e1723af1a, type: 3}
+    CellFill: {fileID: 21300000, guid: 3e43dd48120e9ea4ba460fc0443a08e8, type: 3}
+    CellBorder: {fileID: 21300000, guid: 804a824bede998a43a344c2b44855a8c, type: 3}
+    Rune: {fileID: 21300000, guid: cd9c392115a60c245bdb66556a6e7838, type: 3}
+    Rects: []
+  - Id: bloodcurse
+    Icon: {fileID: 21300000, guid: 9610cb4cf8af00f4eb9f8fa336f7d835, type: 3}
+    CellFill: {fileID: 21300000, guid: 7f283174636233c4da16d351f280f732, type: 3}
+    CellBorder: {fileID: 21300000, guid: 91e2a421dedaf5043ab25a96161c3f83, type: 3}
+    Rune: {fileID: 21300000, guid: 67e5e2aa2a86f18468e03a24b79b7d58, type: 3}
+    Rects:
+    - W: 2
+      H: 2
+      Fill: {fileID: 21300000, guid: 0115c905d83a2444cb3bdb1d3840a33c, type: 3}
+      Border: {fileID: 21300000, guid: 67ba7f117c2233e48b815a1bbfb7f5f3, type: 3}
+  - Id: burn
+    Icon: {fileID: 21300000, guid: e2f86ae247aaa044e92d61867d87bed6, type: 3}
+    CellFill: {fileID: 21300000, guid: aea7c21c8c45fe046bb1c2946f2c9fba, type: 3}
+    CellBorder: {fileID: 21300000, guid: 3a71eae5e5cb16246a8bd477035d4cd3, type: 3}
+    Rune: {fileID: 21300000, guid: 38f072799baee3e4997c2b00d7a5b8b7, type: 3}
+    Rects:
+    - W: 2
+      H: 2
+      Fill: {fileID: 21300000, guid: a1e9c4f41c26a5147afe18a52cf3ce23, type: 3}
+      Border: {fileID: 21300000, guid: e3fc80f8de43cc34ebb56d2b687d6948, type: 3}
+  - Id: crimson
+    Icon: {fileID: 21300000, guid: 155bb86b83168084a8a68da1dfd6c3de, type: 3}
+    CellFill: {fileID: 21300000, guid: c872fa43830d5b744b49dac865a3c39d, type: 3}
+    CellBorder: {fileID: 21300000, guid: 4f4dda63e2fe55f4c9697c6459492657, type: 3}
+    Rune: {fileID: 21300000, guid: 35dd0af95e237bc4f925fdb713fa9e37, type: 3}
+    Rects: []
+  - Id: curse
+    Icon: {fileID: 21300000, guid: 8b94e49854aeff1458e6dfc5c984461f, type: 3}
+    CellFill: {fileID: 21300000, guid: 4e9bda2646bacea4492db3ce8856bf59, type: 3}
+    CellBorder: {fileID: 21300000, guid: 60d819f5cd47b60408ac6c279885e541, type: 3}
+    Rune: {fileID: 21300000, guid: 3a54a0ef86f7a2849a75c1d39900931e, type: 3}
+    Rects: []
+  - Id: deepfreeze
+    Icon: {fileID: 21300000, guid: 345dd5fdd2547034598105e60ad6ab99, type: 3}
+    CellFill: {fileID: 21300000, guid: 726ee7c44f88ad94d91160dcb29548c0, type: 3}
+    CellBorder: {fileID: 21300000, guid: 731fb3893cc63254ba1d7e3e7650f4c8, type: 3}
+    Rune: {fileID: 21300000, guid: 52156b8f8f4b4744a815ca9fd8569d9f, type: 3}
+    Rects: []
+  - Id: drill
+    Icon: {fileID: 21300000, guid: c9abf828668181e408a46b7316725ad5, type: 3}
+    CellFill: {fileID: 21300000, guid: a185b4f5478a06644b68aa9830e8fdfc, type: 3}
+    CellBorder: {fileID: 21300000, guid: 56c9823298bc04545a38707ef541bd4c, type: 3}
+    Rune: {fileID: 21300000, guid: c0c3e77ea5590c6419037ccdf88ab044, type: 3}
+    Rects:
+    - W: 3
+      H: 1
+      Fill: {fileID: 21300000, guid: 72ccb00ffe8d70d448979194d9c1102a, type: 3}
+      Border: {fileID: 21300000, guid: a0d10bdaf6b59b7458c4111188830d8e, type: 3}
+    - W: 6
+      H: 1
+      Fill: {fileID: 21300000, guid: dac0aa4b6aa849b4094acda380836588, type: 3}
+      Border: {fileID: 21300000, guid: be8036876e6305c48b548dc60a1bd8c1, type: 3}
+  - Id: entangle
+    Icon: {fileID: 21300000, guid: da83cd540c72a2045be794bd70b5b78e, type: 3}
+    CellFill: {fileID: 21300000, guid: 00fbf40db479bc144a4c87ad789d43a3, type: 3}
+    CellBorder: {fileID: 21300000, guid: fa4b6e556771edd4baa6b874c6075b76, type: 3}
+    Rune: {fileID: 21300000, guid: bb0a5f01355931b4dad92c6c7a120d94, type: 3}
+    Rects:
+    - W: 2
+      H: 2
+      Fill: {fileID: 21300000, guid: 0eeb87205053b1d4bb1ad953926cbf48, type: 3}
+      Border: {fileID: 21300000, guid: ce7ee8634ca8fcf4daae98fcd633636f, type: 3}
+  - Id: frostbite
+    Icon: {fileID: 21300000, guid: 78c62e5ae3e26794a999ae7f5653c7c7, type: 3}
+    CellFill: {fileID: 21300000, guid: 65bb9bce016ed10419c19f36b36749d1, type: 3}
+    CellBorder: {fileID: 21300000, guid: c0ff2bdadf38197488595d7e98a41ea2, type: 3}
+    Rune: {fileID: 21300000, guid: f31b68cee3999c24e83516e406accba3, type: 3}
+    Rects:
+    - W: 2
+      H: 2
+      Fill: {fileID: 21300000, guid: 00b165e962dfb074b84cf03b49f5fff0, type: 3}
+      Border: {fileID: 21300000, guid: 13b8ea4b28e43784b865b10cf72aec88, type: 3}
+  - Id: gravegrasp
+    Icon: {fileID: 21300000, guid: 0a413ebeeaf12ab43ac0e9cfcf2ce65d, type: 3}
+    CellFill: {fileID: 21300000, guid: e6e0a25ca918ed242af33b0897a3626c, type: 3}
+    CellBorder: {fileID: 21300000, guid: 96e0c495e65423945ab751b41dfe901f, type: 3}
+    Rune: {fileID: 21300000, guid: b5f8a5e0b9e6e7e479b6033d90bcccbb, type: 3}
+    Rects:
+    - W: 1
+      H: 4
+      Fill: {fileID: 21300000, guid: a8b644f2d2fa4d9468841ada8a83c890, type: 3}
+      Border: {fileID: 21300000, guid: 80b0c1aa5a7c9ce4ea24edb9e3234ea2, type: 3}
+  - Id: hex
+    Icon: {fileID: 21300000, guid: cad42d5f2b15e624c9ad587abf2470e5, type: 3}
+    CellFill: {fileID: 21300000, guid: f29626841d92d1744b723be31bda329e, type: 3}
+    CellBorder: {fileID: 21300000, guid: 9f79f10da98d0824a8ed97dc0fd6cb8a, type: 3}
+    Rune: {fileID: 21300000, guid: 823735019b7fb564fb23959bc44b26f4, type: 3}
+    Rects:
+    - W: 2
+      H: 2
+      Fill: {fileID: 21300000, guid: 8799932712915eb47ad173711dc72dc0, type: 3}
+      Border: {fileID: 21300000, guid: 9a76cdac601d9b9438a47966b16d99f3, type: 3}
+  - Id: howl
+    Icon: {fileID: 21300000, guid: 905de03868ae972468cf782354b24226, type: 3}
+    CellFill: {fileID: 21300000, guid: b6347fde7a72f124bbe8b9bf40459449, type: 3}
+    CellBorder: {fileID: 21300000, guid: 54ec9ae099726804e985b5bccb751f31, type: 3}
+    Rune: {fileID: 21300000, guid: cfe8df80a83c2c245a284d4d05251474, type: 3}
+    Rects:
+    - W: 6
+      H: 1
+      Fill: {fileID: 21300000, guid: 3f407f96eeefe0c4fbdd6a47bd066133, type: 3}
+      Border: {fileID: 21300000, guid: 74058638dcad7dc4ca9ea76c76a75510, type: 3}
+  - Id: judge
+    Icon: {fileID: 21300000, guid: 52b0ed142ed18e542b448badc2c05911, type: 3}
+    CellFill: {fileID: 21300000, guid: 0731721f89d76a94ebfcc5da8bd8a9dd, type: 3}
+    CellBorder: {fileID: 21300000, guid: 6558d1835db5ee84b9b1d073a001228c, type: 3}
+    Rune: {fileID: 21300000, guid: 89eadd3ba58c19647bc0b72266b6330c, type: 3}
+    Rects:
+    - W: 1
+      H: 4
+      Fill: {fileID: 21300000, guid: 081503e619f1b824db91be57b4581cbb, type: 3}
+      Border: {fileID: 21300000, guid: 2429f538b7b0a3b4b802b91a322183a7, type: 3}
+  - Id: mud
+    Icon: {fileID: 21300000, guid: 5bd740ab70848ac43aa2a207966d4d70, type: 3}
+    CellFill: {fileID: 21300000, guid: 17afec3d494f2504da345aaaa7e980d9, type: 3}
+    CellBorder: {fileID: 21300000, guid: 047b7df713a70614995c8ef2e9feb900, type: 3}
+    Rune: {fileID: 21300000, guid: 0d48720848da6424fb9f6bff261f432d, type: 3}
+    Rects:
+    - W: 2
+      H: 2
+      Fill: {fileID: 21300000, guid: 1947e6d674c3e154181010123a5ff534, type: 3}
+      Border: {fileID: 21300000, guid: 0c5f89e9a13c936459a5a909532bc553, type: 3}
+  - Id: net
+    Icon: {fileID: 21300000, guid: 9f7e9be49e625a84a984f7ebb1aa35d2, type: 3}
+    CellFill: {fileID: 21300000, guid: 8b12e6431197c2c43bd37966e03ce1f8, type: 3}
+    CellBorder: {fileID: 21300000, guid: 9ecd2bd60da786c42998d0c317539ce2, type: 3}
+    Rune: {fileID: 21300000, guid: 4ae9e37ddfe4c524491791c4ccba7f7e, type: 3}
+    Rects:
+    - W: 3
+      H: 2
+      Fill: {fileID: 21300000, guid: 93909c4c956e6974887e5b0e3c452440, type: 3}
+      Border: {fileID: 21300000, guid: 562bf0f797d12074fb038818c0f292b3, type: 3}
+  - Id: pumpkinfire
+    Icon: {fileID: 21300000, guid: 724b38d23db093545aeb554ffa997d0a, type: 3}
+    CellFill: {fileID: 21300000, guid: 067f03970eb3024439f62e9f7bb5ac89, type: 3}
+    CellBorder: {fileID: 21300000, guid: e578be27551b6a24cbc97ffe26cd8ce5, type: 3}
+    Rune: {fileID: 21300000, guid: 92da38cace855804a95b3a0e577353e0, type: 3}
+    Rects: []
+  - Id: quagmire
+    Icon: {fileID: 21300000, guid: ec42f8b1278f283439ce003d8d82132a, type: 3}
+    CellFill: {fileID: 21300000, guid: 1e9b09b978597c942b7e9b3d72bc9e71, type: 3}
+    CellBorder: {fileID: 21300000, guid: baad19608e8d10149a05bb4adace10af, type: 3}
+    Rune: {fileID: 21300000, guid: ccd909d47700b4345b83a79338186a7a, type: 3}
+    Rects:
+    - W: 3
+      H: 2
+      Fill: {fileID: 21300000, guid: e8fc4b863a3e9e549b1a6ee39260611e, type: 3}
+      Border: {fileID: 21300000, guid: e3f911423eb8a264b884734bd32cf374, type: 3}
+  - Id: reap
+    Icon: {fileID: 21300000, guid: ac92763d30ffc684dbe895cadebbf7bb, type: 3}
+    CellFill: {fileID: 21300000, guid: b2637de4bbae29d47ab23be7958620ff, type: 3}
+    CellBorder: {fileID: 21300000, guid: e4972e7c2aa869343ac6ac3385de61ff, type: 3}
+    Rune: {fileID: 21300000, guid: 82b1a63a234193f44b673b7edbc5c254, type: 3}
+    Rects:
+    - W: 1
+      H: 4
+      Fill: {fileID: 21300000, guid: 7a6655c62e1f93a45ade59cd2994ad63, type: 3}
+      Border: {fileID: 21300000, guid: 0d2a9680e72d7734097ccbc94ff2f376, type: 3}
+  - Id: rootslam
+    Icon: {fileID: 21300000, guid: 6d28d0e7151f3a545960056a6bf6b22f, type: 3}
+    CellFill: {fileID: 21300000, guid: 32f8097bd25f8a0409f858e548ab206a, type: 3}
+    CellBorder: {fileID: 21300000, guid: 46165341a5a3c7c4da89a38d523b9956, type: 3}
+    Rune: {fileID: 21300000, guid: bd5f2b2d608bab0489a065a923467be3, type: 3}
+    Rects:
+    - W: 6
+      H: 1
+      Fill: {fileID: 21300000, guid: 180d7158161fa634e920916639e427dd, type: 3}
+      Border: {fileID: 21300000, guid: a97683e8f3932e4489f83fb02f771361, type: 3}
+  - Id: rot
+    Icon: {fileID: 21300000, guid: 05863a533bdcc8544a913af572a0aef5, type: 3}
+    CellFill: {fileID: 21300000, guid: e81f4e4d538e6644dae25d3371e6a18a, type: 3}
+    CellBorder: {fileID: 21300000, guid: ea03511b5db7f694fa3cb7ab21085466, type: 3}
+    Rune: {fileID: 21300000, guid: 31ea192748d4f474695b2609395af4bc, type: 3}
+    Rects:
+    - W: 2
+      H: 2
+      Fill: {fileID: 21300000, guid: 0df2cc911368b2c43ac926e519449c57, type: 3}
+      Border: {fileID: 21300000, guid: 5e0ef534ef5c8f141b510e767556f6bd, type: 3}
+  - Id: shard
+    Icon: {fileID: 21300000, guid: 9f617409f9d708a4b856f2ba701e4aca, type: 3}
+    CellFill: {fileID: 21300000, guid: 59d133836de60c34bbc53ca46f0393a0, type: 3}
+    CellBorder: {fileID: 21300000, guid: 0cd3f33bef4346b4fb2beac4105761db, type: 3}
+    Rune: {fileID: 21300000, guid: d1c73c639dd3d704e9d11c5701ad4595, type: 3}
+    Rects: []
+  - Id: slash
+    Icon: {fileID: 21300000, guid: 39c5223d2a56c33439bf504b0bcec013, type: 3}
+    CellFill: {fileID: 21300000, guid: b934783c12f0f7b409e22d672b36ca09, type: 3}
+    CellBorder: {fileID: 21300000, guid: de24498fd98b8724886e2039b0f1c9a2, type: 3}
+    Rune: {fileID: 21300000, guid: 4a0c048f2df8b9646b0304b75f4e5823, type: 3}
+    Rects:
+    - W: 3
+      H: 3
+      Fill: {fileID: 21300000, guid: 22fc00695a3b6c94ab02a723561d1702, type: 3}
+      Border: {fileID: 21300000, guid: 6f78dc32a84cbc043b05bbbad8375348, type: 3}
+  - Id: spores
+    Icon: {fileID: 21300000, guid: cf81c167cde37e3468b705714c170987, type: 3}
+    CellFill: {fileID: 21300000, guid: 393284dbe26fdfe4e9fe53ddce933870, type: 3}
+    CellBorder: {fileID: 21300000, guid: 76eaf6e62b3ec034cb9656c95058358e, type: 3}
+    Rune: {fileID: 21300000, guid: 3981a7e430c368649bc4bfa2f7b86771, type: 3}
+    Rects:
+    - W: 2
+      H: 2
+      Fill: {fileID: 21300000, guid: d65b95c6afdaa284897e70ce3a4fa6d4, type: 3}
+      Border: {fileID: 21300000, guid: f8209c3ad8b07bd4eaf5cbb1f22a6e92, type: 3}
+  - Id: sweep
+    Icon: {fileID: 21300000, guid: e2163982ffe5ef347bfdec9d6c79ba3a, type: 3}
+    CellFill: {fileID: 21300000, guid: 2d42cd6bf52f4774cab35b29806f6850, type: 3}
+    CellBorder: {fileID: 21300000, guid: 17870e8817bf5e549858fbc85044fcc3, type: 3}
+    Rune: {fileID: 21300000, guid: 446afe948261fbf4cbcf2b74bd68d5e4, type: 3}
+    Rects:
+    - W: 6
+      H: 1
+      Fill: {fileID: 21300000, guid: e4cd133f932013d41900a2f4e2cabcfa, type: 3}
+      Border: {fileID: 21300000, guid: 19054ed29710a0140bd1fb40c7ade598, type: 3}
+  - Id: thorns
+    Icon: {fileID: 21300000, guid: e087640407ab25a4da1df4d007d85a77, type: 3}
+    CellFill: {fileID: 21300000, guid: 2a2fb1656a20d934293c319bf9718c17, type: 3}
+    CellBorder: {fileID: 21300000, guid: 0ddccb2d85ee920409f06b96e031e80e, type: 3}
+    Rune: {fileID: 21300000, guid: a71bb0f71efe3e6438e3a61eb49aa6d9, type: 3}
+    Rects: []
+  _stages:
+  - Theme: dungeon
+    Sprite: {fileID: 21300000, guid: efa03de7d6c020d48aad7aee831f9d90, type: 3}
+    Carpet: {fileID: 21300000, guid: 73ae830d7f3fba54ea4b211e618b35bd, type: 3}
+  - Theme: mine
+    Sprite: {fileID: 21300000, guid: 898471637b2b78544b98500a32d6e022, type: 3}
+    Carpet: {fileID: 21300000, guid: 7fc3a0fa2636e9544a025dc2126a5053, type: 3}
+  - Theme: tomb
+    Sprite: {fileID: 21300000, guid: a3e3afbea13593a47be1f6d4c06d3f1c, type: 3}
+    Carpet: {fileID: 21300000, guid: b78458128aaeae643ac5229b9a53a6d7, type: 3}
+  - Theme: lair
+    Sprite: {fileID: 21300000, guid: 3054965c2c60fd64f8619deda2fe062f, type: 3}
+    Carpet: {fileID: 21300000, guid: 1369df1d95a1892479ca80b3e434bb39, type: 3}
+  - Theme: glacier
+    Sprite: {fileID: 21300000, guid: 0328e2fc18d968349a637c607999dc63, type: 3}
+    Carpet: {fileID: 21300000, guid: dbefe8f5b21722543b5d7723d1b060a7, type: 3}
+  - Theme: swamp
+    Sprite: {fileID: 21300000, guid: eec28b7ca656af94685e67a27c73fed8, type: 3}
+    Carpet: {fileID: 21300000, guid: 7bb1cc95454d39240a4d5ef57f8914fe, type: 3}
+  - Theme: forest
+    Sprite: {fileID: 21300000, guid: 7196466d18fc514478a20fe64ecb6c6e, type: 3}
+    Carpet: {fileID: 21300000, guid: 91720b80cdce0a04da24d97857a14d3e, type: 3}
+  - Theme: graveyard
+    Sprite: {fileID: 21300000, guid: 2389008cf54cfd04fa1823cd8c8843e5, type: 3}
+    Carpet: {fileID: 21300000, guid: d7e0822177cfc804d82a2fa4ccfb5498, type: 3}
+  - Theme: castle
+    Sprite: {fileID: 21300000, guid: 579ca547fb844ee40a5d787e2b411f77, type: 3}
+    Carpet: {fileID: 21300000, guid: dd0f4a0ab0ebeb44d8f0dd2238522c58, type: 3}

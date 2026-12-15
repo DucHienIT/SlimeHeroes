@@ -1,0 +1,5336 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 52bfc5fe0198d3a40b37f89a3d6954f8, type: 3}
+  m_Name: Items
+  m_EditorClassIdentifier: 
+  _items:
+  - Id: fang
+    Name: Fang
+    Desc: Bites the closest enemy at your mouth.
+    Tags: 1
+    Rarity: 0
+    Chapter: 0
+    Shape:
+    - X: 0
+      Y: 0
+    Act:
+      Type: 1
+      Cd: 1.1
+      Dmg: 15
+      Range: 120
+      Splash: 0
+      R: 0
+      ArmorBreak: 0
+      Width: 0
+      Jumps: 0
+      Magic: 0
+      Amount: 0
+      Cleanse: 0
+      OnHit:
+        SlowPct: 0
+        SlowDur: 0
+        Stun: 0
+        BleedDps: 0
+        BleedDur: 0
+        Shred: 0
+    Passive:
+      Stat: 0
+      Val: 0
+      ToAll: 0
+      ToTag: 0
+    Armor: 0
+    Bait: 0
+    Booby: 0
+    Reveal: 0
+    Coins: 0
+    Spit: 22
+    SpitR: 60
+    Evos:
+    - Star: 4
+      Name: Vampire Fang
+      Desc: Bites the closest enemy and heals you 35% of the damage.
+      Fx:
+        Lifesteal: 0.35
+        BiteAll: 0
+        Shots: 0
+        Fan: 0
+        Knock: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        Execute: 0
+        PierceArmor: 0
+        ZoneDps: 0
+        ZoneDur: 0
+        Jumps: 0
+        CleanseAll: 0
+        Phoenix: 0
+        Ward: 0
+        Reflect: 0
+        ShieldCap: 0
+        Diag: 0
+        ExtraStat: 0
+        ExtraVal: 0
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 0
+        Cd: 0
+        Dmg: 0
+        Range: 0
+        Splash: 0
+        R: 0
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    - Star: 5
+      Name: Leviathan Maw
+      Desc: Bites every enemy at your mouth and heals you 50% of the damage.
+      Fx:
+        Lifesteal: 0.5
+        BiteAll: 1
+        Shots: 0
+        Fan: 0
+        Knock: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        Execute: 0
+        PierceArmor: 0
+        ZoneDps: 0
+        ZoneDur: 0
+        Jumps: 0
+        CleanseAll: 0
+        Phoenix: 0
+        Ward: 0
+        Reflect: 0
+        ShieldCap: 0
+        Diag: 0
+        ExtraStat: 0
+        ExtraVal: 0
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 0
+        Cd: 0
+        Dmg: 0
+        Range: 0
+        Splash: 0
+        R: 0
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    PerStar: []
+  - Id: dagger
+    Name: Dagger
+    Desc: Throws a dagger at the closest enemy.
+    Tags: 1
+    Rarity: 1
+    Chapter: 0
+    Shape:
+    - X: 0
+      Y: 0
+    Act:
+      Type: 2
+      Cd: 0.75
+      Dmg: 7
+      Range: 362
+      Splash: 0
+      R: 0
+      ArmorBreak: 0
+      Width: 0
+      Jumps: 0
+      Magic: 0
+      Amount: 0
+      Cleanse: 0
+      OnHit:
+        SlowPct: 0
+        SlowDur: 0
+        Stun: 0
+        BleedDps: 0
+        BleedDur: 0
+        Shred: 0
+    Passive:
+      Stat: 0
+      Val: 0
+      ToAll: 0
+      ToTag: 0
+    Armor: 0
+    Bait: 0
+    Booby: 0
+    Reveal: 0
+    Coins: 0
+    Spit: 26
+    SpitR: 55
+    Evos:
+    - Star: 4
+      Name: Twin Shadow Blades
+      Desc: Throws 2 daggers that make enemies bleed.
+      Fx:
+        Lifesteal: 0
+        BiteAll: 0
+        Shots: 2
+        Fan: 0
+        Knock: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 5
+          BleedDur: 3
+          Shred: 0
+        Execute: 0
+        PierceArmor: 0
+        ZoneDps: 0
+        ZoneDur: 0
+        Jumps: 0
+        CleanseAll: 0
+        Phoenix: 0
+        Ward: 0
+        Reflect: 0
+        ShieldCap: 0
+        Diag: 0
+        ExtraStat: 0
+        ExtraVal: 0
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 0
+        Cd: 0
+        Dmg: 0
+        Range: 0
+        Splash: 0
+        R: 0
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    - Star: 5
+      Name: Thousand Blade Dance
+      Desc: Throws 4 daggers that pierce armor. Enemies bleed hard.
+      Fx:
+        Lifesteal: 0
+        BiteAll: 0
+        Shots: 4
+        Fan: 0
+        Knock: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 9
+          BleedDur: 3
+          Shred: 0
+        Execute: 0
+        PierceArmor: 1
+        ZoneDps: 0
+        ZoneDur: 0
+        Jumps: 0
+        CleanseAll: 0
+        Phoenix: 0
+        Ward: 0
+        Reflect: 0
+        ShieldCap: 0
+        Diag: 0
+        ExtraStat: 0
+        ExtraVal: 0
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 0
+        Cd: 0
+        Dmg: 0
+        Range: 0
+        Splash: 0
+        R: 0
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    PerStar: []
+  - Id: sword
+    Name: Sword
+    Desc: Slashes the closest enemy. Enemies near it take half damage.
+    Tags: 1
+    Rarity: 1
+    Chapter: 0
+    Shape:
+    - X: 0
+      Y: 0
+    - X: 0
+      Y: 1
+    - X: 0
+      Y: 2
+    Act:
+      Type: 3
+      Cd: 1.6
+      Dmg: 20
+      Range: 362
+      Splash: 0.5
+      R: 64
+      ArmorBreak: 0
+      Width: 0
+      Jumps: 0
+      Magic: 0
+      Amount: 0
+      Cleanse: 0
+      OnHit:
+        SlowPct: 0
+        SlowDur: 0
+        Stun: 0
+        BleedDps: 0
+        BleedDur: 0
+        Shred: 0
+    Passive:
+      Stat: 0
+      Val: 0
+      ToAll: 0
+      ToTag: 0
+    Armor: 0
+    Bait: 0
+    Booby: 0
+    Reveal: 0
+    Coins: 0
+    Spit: 48
+    SpitR: 75
+    Evos:
+    - Star: 4
+      Name: Whirlwind Blade
+      Desc: 'Big slash: enemies near the target take full damage.'
+      Fx:
+        Lifesteal: 0
+        BiteAll: 0
+        Shots: 0
+        Fan: 0
+        Knock: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        Execute: 0
+        PierceArmor: 0
+        ZoneDps: 0
+        ZoneDur: 0
+        Jumps: 0
+        CleanseAll: 0
+        Phoenix: 0
+        Ward: 0
+        Reflect: 0
+        ShieldCap: 0
+        Diag: 0
+        ExtraStat: 0
+        ExtraVal: 0
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 3
+        Cd: 1.6
+        Dmg: 20
+        Range: 362
+        Splash: 1
+        R: 95
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    - Star: 5
+      Name: Dawnbringer
+      Desc: 'Huge slash: full damage around the target, stuns 0.8s.'
+      Fx:
+        Lifesteal: 0
+        BiteAll: 0
+        Shots: 0
+        Fan: 0
+        Knock: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0.8
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        Execute: 0
+        PierceArmor: 0
+        ZoneDps: 0
+        ZoneDur: 0
+        Jumps: 0
+        CleanseAll: 0
+        Phoenix: 0
+        Ward: 0
+        Reflect: 0
+        ShieldCap: 0
+        Diag: 0
+        ExtraStat: 0
+        ExtraVal: 0
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 3
+        Cd: 1.6
+        Dmg: 20
+        Range: 362
+        Splash: 1
+        R: 110
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    PerStar: []
+  - Id: axe
+    Name: Armor-Breaker Axe
+    Desc: Throws a heavy axe that ignores armor.
+    Tags: 1
+    Rarity: 2
+    Chapter: 0
+    Shape:
+    - X: 0
+      Y: 0
+    - X: 1
+      Y: 0
+    - X: 0
+      Y: 1
+    Act:
+      Type: 2
+      Cd: 2.1
+      Dmg: 32
+      Range: 362
+      Splash: 0
+      R: 0
+      ArmorBreak: 1
+      Width: 0
+      Jumps: 0
+      Magic: 0
+      Amount: 0
+      Cleanse: 0
+      OnHit:
+        SlowPct: 0
+        SlowDur: 0
+        Stun: 0
+        BleedDps: 0
+        BleedDur: 0
+        Shred: 0
+    Passive:
+      Stat: 0
+      Val: 0
+      ToAll: 0
+      ToTag: 0
+    Armor: 0
+    Bait: 0
+    Booby: 0
+    Reveal: 0
+    Coins: 0
+    Spit: 64
+    SpitR: 75
+    Evos:
+    - Star: 4
+      Name: Executioner's Axe
+      Desc: Kills non-boss enemies under 25% HP. Each hit strips 1 armor.
+      Fx:
+        Lifesteal: 0
+        BiteAll: 0
+        Shots: 0
+        Fan: 0
+        Knock: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 1
+        Execute: 0.25
+        PierceArmor: 0
+        ZoneDps: 0
+        ZoneDur: 0
+        Jumps: 0
+        CleanseAll: 0
+        Phoenix: 0
+        Ward: 0
+        Reflect: 0
+        ShieldCap: 0
+        Diag: 0
+        ExtraStat: 0
+        ExtraVal: 0
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 0
+        Cd: 0
+        Dmg: 0
+        Range: 0
+        Splash: 0
+        R: 0
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    - Star: 5
+      Name: Doomsday Axe
+      Desc: Throws 2 axes. Kills non-boss enemies under 35% HP, strips 2 armor.
+      Fx:
+        Lifesteal: 0
+        BiteAll: 0
+        Shots: 2
+        Fan: 0
+        Knock: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 2
+        Execute: 0.35
+        PierceArmor: 0
+        ZoneDps: 0
+        ZoneDur: 0
+        Jumps: 0
+        CleanseAll: 0
+        Phoenix: 0
+        Ward: 0
+        Reflect: 0
+        ShieldCap: 0
+        Diag: 0
+        ExtraStat: 0
+        ExtraVal: 0
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 0
+        Cd: 0
+        Dmg: 0
+        Range: 0
+        Splash: 0
+        R: 0
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    PerStar: []
+  - Id: bow
+    Name: Bow
+    Desc: Shoots the farthest enemy.
+    Tags: 2
+    Rarity: 1
+    Chapter: 0
+    Shape:
+    - X: 0
+      Y: 0
+    - X: 0
+      Y: 1
+    Act:
+      Type: 4
+      Cd: 1.2
+      Dmg: 12
+      Range: 362
+      Splash: 0
+      R: 0
+      ArmorBreak: 0
+      Width: 0
+      Jumps: 0
+      Magic: 0
+      Amount: 0
+      Cleanse: 0
+      OnHit:
+        SlowPct: 0
+        SlowDur: 0
+        Stun: 0
+        BleedDps: 0
+        BleedDur: 0
+        Shred: 0
+    Passive:
+      Stat: 0
+      Val: 0
+      ToAll: 0
+      ToTag: 0
+    Armor: 0
+    Bait: 0
+    Booby: 0
+    Reveal: 0
+    Coins: 0
+    Spit: 30
+    SpitR: 55
+    Evos:
+    - Star: 4
+      Name: Triple-Shot Bow
+      Desc: Shoots the 3 farthest enemies. Arrows slow them 30%.
+      Fx:
+        Lifesteal: 0
+        BiteAll: 0
+        Shots: 3
+        Fan: 0
+        Knock: 0
+        OnHit:
+          SlowPct: 0.3
+          SlowDur: 2
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        Execute: 0
+        PierceArmor: 0
+        ZoneDps: 0
+        ZoneDur: 0
+        Jumps: 0
+        CleanseAll: 0
+        Phoenix: 0
+        Ward: 0
+        Reflect: 0
+        ShieldCap: 0
+        Diag: 0
+        ExtraStat: 0
+        ExtraVal: 0
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 0
+        Cd: 0
+        Dmg: 0
+        Range: 0
+        Splash: 0
+        R: 0
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    - Star: 5
+      Name: Moonlight Bow
+      Desc: Shoots 5 arrows that pierce armor and slow enemies 50%.
+      Fx:
+        Lifesteal: 0
+        BiteAll: 0
+        Shots: 5
+        Fan: 0
+        Knock: 0
+        OnHit:
+          SlowPct: 0.5
+          SlowDur: 2.5
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        Execute: 0
+        PierceArmor: 1
+        ZoneDps: 0
+        ZoneDur: 0
+        Jumps: 0
+        CleanseAll: 0
+        Phoenix: 0
+        Ward: 0
+        Reflect: 0
+        ShieldCap: 0
+        Diag: 0
+        ExtraStat: 0
+        ExtraVal: 0
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 0
+        Cd: 0
+        Dmg: 0
+        Range: 0
+        Splash: 0
+        R: 0
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    PerStar: []
+  - Id: trident
+    Name: Trident
+    Desc: Hits every enemy in a straight line.
+    Tags: 2
+    Rarity: 2
+    Chapter: 0
+    Shape:
+    - X: 0
+      Y: 0
+    - X: 1
+      Y: 0
+    - X: 2
+      Y: 0
+    - X: 1
+      Y: 1
+    Act:
+      Type: 5
+      Cd: 2.3
+      Dmg: 24
+      Range: 362
+      Splash: 0
+      R: 0
+      ArmorBreak: 0
+      Width: 30
+      Jumps: 0
+      Magic: 0
+      Amount: 0
+      Cleanse: 0
+      OnHit:
+        SlowPct: 0
+        SlowDur: 0
+        Stun: 0
+        BleedDps: 0
+        BleedDur: 0
+        Shred: 0
+    Passive:
+      Stat: 0
+      Val: 0
+      ToAll: 0
+      ToTag: 0
+    Armor: 0
+    Bait: 0
+    Booby: 0
+    Reveal: 0
+    Coins: 0
+    Spit: 60
+    SpitR: 80
+    Evos:
+    - Star: 4
+      Name: Tidal Trident
+      Desc: Hits every enemy in a line, pushes them back, slows 40%.
+      Fx:
+        Lifesteal: 0
+        BiteAll: 0
+        Shots: 0
+        Fan: 0
+        Knock: 60
+        OnHit:
+          SlowPct: 0.4
+          SlowDur: 2
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        Execute: 0
+        PierceArmor: 0
+        ZoneDps: 0
+        ZoneDur: 0
+        Jumps: 0
+        CleanseAll: 0
+        Phoenix: 0
+        Ward: 0
+        Reflect: 0
+        ShieldCap: 0
+        Diag: 0
+        ExtraStat: 0
+        ExtraVal: 0
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 0
+        Cd: 0
+        Dmg: 0
+        Range: 0
+        Splash: 0
+        R: 0
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    - Star: 5
+      Name: Sea King's Trident
+      Desc: Throws 3 bolts in a fan. Pushes enemies far back, stuns 0.5s.
+      Fx:
+        Lifesteal: 0
+        BiteAll: 0
+        Shots: 0
+        Fan: 3
+        Knock: 90
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0.5
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        Execute: 0
+        PierceArmor: 0
+        ZoneDps: 0
+        ZoneDur: 0
+        Jumps: 0
+        CleanseAll: 0
+        Phoenix: 0
+        Ward: 0
+        Reflect: 0
+        ShieldCap: 0
+        Diag: 0
+        ExtraStat: 0
+        ExtraVal: 0
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 0
+        Cd: 0
+        Dmg: 0
+        Range: 0
+        Splash: 0
+        R: 0
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    PerStar: []
+  - Id: target
+    Name: Bullseye
+    Desc: Ranged items next to it charge faster.
+    Tags: 16
+    Rarity: 1
+    Chapter: 0
+    Shape:
+    - X: 0
+      Y: 0
+    - X: 0
+      Y: 1
+    Act:
+      Type: 0
+      Cd: 0
+      Dmg: 0
+      Range: 0
+      Splash: 0
+      R: 0
+      ArmorBreak: 0
+      Width: 0
+      Jumps: 0
+      Magic: 0
+      Amount: 0
+      Cleanse: 0
+      OnHit:
+        SlowPct: 0
+        SlowDur: 0
+        Stun: 0
+        BleedDps: 0
+        BleedDur: 0
+        Shred: 0
+    Passive:
+      Stat: 1
+      Val: 0.35
+      ToAll: 0
+      ToTag: 2
+    Armor: 0
+    Bait: 0
+    Booby: 0
+    Reveal: 0
+    Coins: 0
+    Spit: 24
+    SpitR: 55
+    Evos:
+    - Star: 4
+      Name: Hawk Eye
+      Desc: Ranged items in the 8 cells around it charge faster.
+      Fx:
+        Lifesteal: 0
+        BiteAll: 0
+        Shots: 0
+        Fan: 0
+        Knock: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        Execute: 0
+        PierceArmor: 0
+        ZoneDps: 0
+        ZoneDur: 0
+        Jumps: 0
+        CleanseAll: 0
+        Phoenix: 0
+        Ward: 0
+        Reflect: 0
+        ShieldCap: 0
+        Diag: 1
+        ExtraStat: 0
+        ExtraVal: 0
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 0
+        Cd: 0
+        Dmg: 0
+        Range: 0
+        Splash: 0
+        R: 0
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    - Star: 5
+      Name: Eye of Heaven
+      Desc: Ranged items in the 8 cells around it charge faster, +30% damage.
+      Fx:
+        Lifesteal: 0
+        BiteAll: 0
+        Shots: 0
+        Fan: 0
+        Knock: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        Execute: 0
+        PierceArmor: 0
+        ZoneDps: 0
+        ZoneDur: 0
+        Jumps: 0
+        CleanseAll: 0
+        Phoenix: 0
+        Ward: 0
+        Reflect: 0
+        ShieldCap: 0
+        Diag: 1
+        ExtraStat: 0
+        ExtraVal: 0.3
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 0
+        Cd: 0
+        Dmg: 0
+        Range: 0
+        Splash: 0
+        R: 0
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    PerStar: []
+  - Id: flame
+    Name: Fire Staff
+    Desc: Shoots a fireball at the biggest crowd. Ignores armor.
+    Tags: 4
+    Rarity: 1
+    Chapter: 0
+    Shape:
+    - X: 0
+      Y: 0
+    - X: 0
+      Y: 1
+    - X: 0
+      Y: 2
+    Act:
+      Type: 6
+      Cd: 2.6
+      Dmg: 17
+      Range: 362
+      Splash: 0
+      R: 70
+      ArmorBreak: 0
+      Width: 0
+      Jumps: 0
+      Magic: 1
+      Amount: 0
+      Cleanse: 0
+      OnHit:
+        SlowPct: 0
+        SlowDur: 0
+        Stun: 0
+        BleedDps: 0
+        BleedDur: 0
+        Shred: 0
+    Passive:
+      Stat: 0
+      Val: 0
+      ToAll: 0
+      ToTag: 0
+    Armor: 0
+    Bait: 0
+    Booby: 0
+    Reveal: 0
+    Coins: 0
+    Spit: 55
+    SpitR: 95
+    Evos:
+    - Star: 4
+      Name: Hellfire Staff
+      Desc: Fireballs set the ground on fire for 3s. Ignores armor.
+      Fx:
+        Lifesteal: 0
+        BiteAll: 0
+        Shots: 0
+        Fan: 0
+        Knock: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        Execute: 0
+        PierceArmor: 0
+        ZoneDps: 12
+        ZoneDur: 3
+        Jumps: 0
+        CleanseAll: 0
+        Phoenix: 0
+        Ward: 0
+        Reflect: 0
+        ShieldCap: 0
+        Diag: 0
+        ExtraStat: 0
+        ExtraVal: 0
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 0
+        Cd: 0
+        Dmg: 0
+        Range: 0
+        Splash: 0
+        R: 0
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    - Star: 5
+      Name: Meteor Staff
+      Desc: Drops 2 meteors on the biggest crowds. Fire burns 5s.
+      Fx:
+        Lifesteal: 0
+        BiteAll: 0
+        Shots: 2
+        Fan: 0
+        Knock: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        Execute: 0
+        PierceArmor: 0
+        ZoneDps: 22
+        ZoneDur: 5
+        Jumps: 0
+        CleanseAll: 0
+        Phoenix: 0
+        Ward: 0
+        Reflect: 0
+        ShieldCap: 0
+        Diag: 0
+        ExtraStat: 0
+        ExtraVal: 0
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 0
+        Cd: 0
+        Dmg: 0
+        Range: 0
+        Splash: 0
+        R: 0
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    PerStar: []
+  - Id: orb
+    Name: Lightning Orb
+    Desc: Lightning jumps from enemy to enemy. Ignores armor.
+    Tags: 4
+    Rarity: 2
+    Chapter: 0
+    Shape:
+    - X: 0
+      Y: 0
+    Act:
+      Type: 7
+      Cd: 2
+      Dmg: 13
+      Range: 170
+      Splash: 0
+      R: 0
+      ArmorBreak: 0
+      Width: 0
+      Jumps: 3
+      Magic: 1
+      Amount: 0
+      Cleanse: 0
+      OnHit:
+        SlowPct: 0
+        SlowDur: 0
+        Stun: 0
+        BleedDps: 0
+        BleedDur: 0
+        Shred: 0
+    Passive:
+      Stat: 0
+      Val: 0
+      ToAll: 0
+      ToTag: 0
+    Armor: 0
+    Bait: 0
+    Booby: 0
+    Reveal: 0
+    Coins: 0
+    Spit: 45
+    SpitR: 70
+    Evos:
+    - Star: 4
+      Name: Storm Orb
+      Desc: Lightning jumps between 7 enemies and stuns them 0.4s.
+      Fx:
+        Lifesteal: 0
+        BiteAll: 0
+        Shots: 0
+        Fan: 0
+        Knock: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0.4
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        Execute: 0
+        PierceArmor: 0
+        ZoneDps: 0
+        ZoneDur: 0
+        Jumps: 7
+        CleanseAll: 0
+        Phoenix: 0
+        Ward: 0
+        Reflect: 0
+        ShieldCap: 0
+        Diag: 0
+        ExtraStat: 0
+        ExtraVal: 0
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 0
+        Cd: 0
+        Dmg: 0
+        Range: 0
+        Splash: 0
+        R: 0
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    - Star: 5
+      Name: Thunder Core
+      Desc: Thunder hits every enemy on the field. Stuns 0.6s.
+      Fx:
+        Lifesteal: 0
+        BiteAll: 0
+        Shots: 0
+        Fan: 0
+        Knock: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0.6
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        Execute: 0
+        PierceArmor: 0
+        ZoneDps: 0
+        ZoneDur: 0
+        Jumps: 99
+        CleanseAll: 0
+        Phoenix: 0
+        Ward: 0
+        Reflect: 0
+        ShieldCap: 0
+        Diag: 0
+        ExtraStat: 0
+        ExtraVal: 0
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 0
+        Cd: 0
+        Dmg: 0
+        Range: 0
+        Splash: 0
+        R: 0
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    PerStar: []
+  - Id: tome
+    Name: Spellbook
+    Desc: Magic items next to it hit harder.
+    Tags: 16
+    Rarity: 1
+    Chapter: 0
+    Shape:
+    - X: 0
+      Y: 0
+    - X: 1
+      Y: 0
+    Act:
+      Type: 0
+      Cd: 0
+      Dmg: 0
+      Range: 0
+      Splash: 0
+      R: 0
+      ArmorBreak: 0
+      Width: 0
+      Jumps: 0
+      Magic: 0
+      Amount: 0
+      Cleanse: 0
+      OnHit:
+        SlowPct: 0
+        SlowDur: 0
+        Stun: 0
+        BleedDps: 0
+        BleedDur: 0
+        Shred: 0
+    Passive:
+      Stat: 0
+      Val: 0.45
+      ToAll: 0
+      ToTag: 4
+    Armor: 0
+    Bait: 0
+    Booby: 0
+    Reveal: 0
+    Coins: 0
+    Spit: 30
+    SpitR: 55
+    Evos:
+    - Star: 4
+      Name: Ancient Grimoire
+      Desc: Magic items in the 8 cells around it hit harder.
+      Fx:
+        Lifesteal: 0
+        BiteAll: 0
+        Shots: 0
+        Fan: 0
+        Knock: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        Execute: 0
+        PierceArmor: 0
+        ZoneDps: 0
+        ZoneDur: 0
+        Jumps: 0
+        CleanseAll: 0
+        Phoenix: 0
+        Ward: 0
+        Reflect: 0
+        ShieldCap: 0
+        Diag: 1
+        ExtraStat: 0
+        ExtraVal: 0
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 0
+        Cd: 0
+        Dmg: 0
+        Range: 0
+        Splash: 0
+        R: 0
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    - Star: 5
+      Name: Celestial Tome
+      Desc: Magic items in the 8 cells around it hit harder, charge 25% faster.
+      Fx:
+        Lifesteal: 0
+        BiteAll: 0
+        Shots: 0
+        Fan: 0
+        Knock: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        Execute: 0
+        PierceArmor: 0
+        ZoneDps: 0
+        ZoneDur: 0
+        Jumps: 0
+        CleanseAll: 0
+        Phoenix: 0
+        Ward: 0
+        Reflect: 0
+        ShieldCap: 0
+        Diag: 1
+        ExtraStat: 1
+        ExtraVal: 0.25
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 0
+        Cd: 0
+        Dmg: 0
+        Range: 0
+        Splash: 0
+        R: 0
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    PerStar: []
+  - Id: shield
+    Name: Shield
+    Desc: Builds a shield that soaks up damage. Adds armor.
+    Tags: 8
+    Rarity: 1
+    Chapter: 0
+    Shape:
+    - X: 0
+      Y: 0
+    - X: 1
+      Y: 0
+    - X: 0
+      Y: 1
+    - X: 1
+      Y: 1
+    Act:
+      Type: 9
+      Cd: 6
+      Dmg: 0
+      Range: 0
+      Splash: 0
+      R: 0
+      ArmorBreak: 0
+      Width: 0
+      Jumps: 0
+      Magic: 0
+      Amount: 16
+      Cleanse: 0
+      OnHit:
+        SlowPct: 0
+        SlowDur: 0
+        Stun: 0
+        BleedDps: 0
+        BleedDur: 0
+        Shred: 0
+    Passive:
+      Stat: 0
+      Val: 0
+      ToAll: 0
+      ToTag: 0
+    Armor: 1
+    Bait: 0
+    Booby: 0
+    Reveal: 0
+    Coins: 0
+    Spit: 40
+    SpitR: 70
+    Evos:
+    - Star: 4
+      Name: Spiked Shield
+      Desc: Builds a shield and reflects 60% of melee damage.
+      Fx:
+        Lifesteal: 0
+        BiteAll: 0
+        Shots: 0
+        Fan: 0
+        Knock: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        Execute: 0
+        PierceArmor: 0
+        ZoneDps: 0
+        ZoneDur: 0
+        Jumps: 0
+        CleanseAll: 0
+        Phoenix: 0
+        Ward: 0
+        Reflect: 0.6
+        ShieldCap: 0
+        Diag: 0
+        ExtraStat: 0
+        ExtraVal: 0
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 0
+        Cd: 0
+        Dmg: 0
+        Range: 0
+        Splash: 0
+        R: 0
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    - Star: 5
+      Name: Unbreakable Bastion
+      Desc: Builds a shield up to your max HP. Reflects all melee damage.
+      Fx:
+        Lifesteal: 0
+        BiteAll: 0
+        Shots: 0
+        Fan: 0
+        Knock: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        Execute: 0
+        PierceArmor: 0
+        ZoneDps: 0
+        ZoneDur: 0
+        Jumps: 0
+        CleanseAll: 0
+        Phoenix: 0
+        Ward: 0
+        Reflect: 1
+        ShieldCap: 1
+        Diag: 0
+        ExtraStat: 0
+        ExtraVal: 0
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 0
+        Cd: 0
+        Dmg: 0
+        Range: 0
+        Splash: 0
+        R: 0
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    PerStar: []
+  - Id: potion
+    Name: Health Potion
+    Desc: Heals you when you're hurt.
+    Tags: 64
+    Rarity: 1
+    Chapter: 0
+    Shape:
+    - X: 0
+      Y: 0
+    Act:
+      Type: 8
+      Cd: 7
+      Dmg: 0
+      Range: 0
+      Splash: 0
+      R: 0
+      ArmorBreak: 0
+      Width: 0
+      Jumps: 0
+      Magic: 0
+      Amount: 13
+      Cleanse: 0
+      OnHit:
+        SlowPct: 0
+        SlowDur: 0
+        Stun: 0
+        BleedDps: 0
+        BleedDur: 0
+        Shred: 0
+    Passive:
+      Stat: 0
+      Val: 0
+      ToAll: 0
+      ToTag: 0
+    Armor: 0
+    Bait: 0
+    Booby: 0
+    Reveal: 0
+    Coins: 0
+    Spit: 22
+    SpitR: 55
+    Evos:
+    - Star: 4
+      Name: Cleansing Flask
+      Desc: Heals you and cures stone and plague on all items.
+      Fx:
+        Lifesteal: 0
+        BiteAll: 0
+        Shots: 0
+        Fan: 0
+        Knock: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        Execute: 0
+        PierceArmor: 0
+        ZoneDps: 0
+        ZoneDur: 0
+        Jumps: 0
+        CleanseAll: 1
+        Phoenix: 0
+        Ward: 0
+        Reflect: 0
+        ShieldCap: 0
+        Diag: 0
+        ExtraStat: 0
+        ExtraVal: 0
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 0
+        Cd: 0
+        Dmg: 0
+        Range: 0
+        Splash: 0
+        R: 0
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    - Star: 5
+      Name: Phoenix Tear
+      Desc: Heals and cures all items. Once a wave, revives you at 50% HP.
+      Fx:
+        Lifesteal: 0
+        BiteAll: 0
+        Shots: 0
+        Fan: 0
+        Knock: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        Execute: 0
+        PierceArmor: 0
+        ZoneDps: 0
+        ZoneDur: 0
+        Jumps: 0
+        CleanseAll: 1
+        Phoenix: 0.5
+        Ward: 0
+        Reflect: 0
+        ShieldCap: 0
+        Diag: 0
+        ExtraStat: 0
+        ExtraVal: 0
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 0
+        Cd: 0
+        Dmg: 0
+        Range: 0
+        Splash: 0
+        R: 0
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    PerStar: []
+  - Id: bell
+    Name: Holy Bell
+    Desc: Rings to hurt and stun enemies near you. Cures items next to it.
+    Tags: 128
+    Rarity: 3
+    Chapter: 0
+    Shape:
+    - X: 1
+      Y: 0
+    - X: 0
+      Y: 1
+    - X: 1
+      Y: 1
+    - X: 2
+      Y: 1
+    Act:
+      Type: 11
+      Cd: 4
+      Dmg: 8
+      Range: 180
+      Splash: 0
+      R: 0
+      ArmorBreak: 1
+      Width: 0
+      Jumps: 0
+      Magic: 1
+      Amount: 0
+      Cleanse: 1
+      OnHit:
+        SlowPct: 0
+        SlowDur: 0
+        Stun: 0.5
+        BleedDps: 0
+        BleedDur: 0
+        Shred: 0
+    Passive:
+      Stat: 0
+      Val: 0
+      ToAll: 0
+      ToTag: 0
+    Armor: 0
+    Bait: 0
+    Booby: 0
+    Reveal: 0
+    Coins: 0
+    Spit: 70
+    SpitR: 90
+    Evos:
+    - Star: 4
+      Name: Grand Holy Bell
+      Desc: Rings to hurt and stun enemies near you. Cures all items.
+      Fx:
+        Lifesteal: 0
+        BiteAll: 0
+        Shots: 0
+        Fan: 0
+        Knock: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0.7
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        Execute: 0
+        PierceArmor: 0
+        ZoneDps: 0
+        ZoneDur: 0
+        Jumps: 0
+        CleanseAll: 1
+        Phoenix: 0
+        Ward: 0
+        Reflect: 0
+        ShieldCap: 0
+        Diag: 0
+        ExtraStat: 0
+        ExtraVal: 0
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 0
+        Cd: 0
+        Dmg: 0
+        Range: 0
+        Splash: 0
+        R: 0
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    - Star: 5
+      Name: Angel's Bell
+      Desc: Rings to stun enemies and cure all items. Items next to it are immune.
+      Fx:
+        Lifesteal: 0
+        BiteAll: 0
+        Shots: 0
+        Fan: 0
+        Knock: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 1
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        Execute: 0
+        PierceArmor: 0
+        ZoneDps: 0
+        ZoneDur: 0
+        Jumps: 0
+        CleanseAll: 1
+        Phoenix: 0
+        Ward: 1
+        Reflect: 0
+        ShieldCap: 0
+        Diag: 0
+        ExtraStat: 0
+        ExtraVal: 0
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 0
+        Cd: 0
+        Dmg: 0
+        Range: 0
+        Splash: 0
+        R: 0
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    PerStar: []
+  - Id: coin
+    Name: War Crown
+    Desc: All items next to it hit harder. Thieves go for it.
+    Tags: 16
+    Rarity: 1
+    Chapter: 0
+    Shape:
+    - X: 0
+      Y: 0
+    Act:
+      Type: 0
+      Cd: 0
+      Dmg: 0
+      Range: 0
+      Splash: 0
+      R: 0
+      ArmorBreak: 0
+      Width: 0
+      Jumps: 0
+      Magic: 0
+      Amount: 0
+      Cleanse: 0
+      OnHit:
+        SlowPct: 0
+        SlowDur: 0
+        Stun: 0
+        BleedDps: 0
+        BleedDur: 0
+        Shred: 0
+    Passive:
+      Stat: 0
+      Val: 0.15
+      ToAll: 1
+      ToTag: 0
+    Armor: 0
+    Bait: 1
+    Booby: 0
+    Reveal: 0
+    Coins: 0
+    Spit: 25
+    SpitR: 55
+    Evos:
+    - Star: 4
+      Name: Conqueror's Crown
+      Desc: Items in the 8 cells around it hit harder. Thieves go for it.
+      Fx:
+        Lifesteal: 0
+        BiteAll: 0
+        Shots: 0
+        Fan: 0
+        Knock: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        Execute: 0
+        PierceArmor: 0
+        ZoneDps: 0
+        ZoneDur: 0
+        Jumps: 0
+        CleanseAll: 0
+        Phoenix: 0
+        Ward: 0
+        Reflect: 0
+        ShieldCap: 0
+        Diag: 1
+        ExtraStat: 0
+        ExtraVal: 0
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 0
+        Cd: 0
+        Dmg: 0
+        Range: 0
+        Splash: 0
+        R: 0
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    - Star: 5
+      Name: Dragon King's Crown
+      Desc: Items in the 8 cells around it hit harder. 20% chance for +1 star loot.
+      Fx:
+        Lifesteal: 0
+        BiteAll: 0
+        Shots: 0
+        Fan: 0
+        Knock: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        Execute: 0
+        PierceArmor: 0
+        ZoneDps: 0
+        ZoneDur: 0
+        Jumps: 0
+        CleanseAll: 0
+        Phoenix: 0
+        Ward: 0
+        Reflect: 0
+        ShieldCap: 0
+        Diag: 1
+        ExtraStat: 0
+        ExtraVal: 0
+        Magnet: 0.2
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 0
+        Cd: 0
+        Dmg: 0
+        Range: 0
+        Splash: 0
+        R: 0
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    PerStar: []
+  - Id: gem
+    Name: Golden Pocket Watch
+    Desc: All items next to it charge faster. Thieves go for it.
+    Tags: 16
+    Rarity: 2
+    Chapter: 0
+    Shape:
+    - X: 0
+      Y: 0
+    Act:
+      Type: 0
+      Cd: 0
+      Dmg: 0
+      Range: 0
+      Splash: 0
+      R: 0
+      ArmorBreak: 0
+      Width: 0
+      Jumps: 0
+      Magic: 0
+      Amount: 0
+      Cleanse: 0
+      OnHit:
+        SlowPct: 0
+        SlowDur: 0
+        Stun: 0
+        BleedDps: 0
+        BleedDur: 0
+        Shred: 0
+    Passive:
+      Stat: 1
+      Val: 0.18
+      ToAll: 1
+      ToTag: 0
+    Armor: 0
+    Bait: 1
+    Booby: 0
+    Reveal: 0
+    Coins: 0
+    Spit: 36
+    SpitR: 60
+    Evos:
+    - Star: 4
+      Name: Chronomancer's Watch
+      Desc: Items in the 8 cells around it charge faster. Thieves go for it.
+      Fx:
+        Lifesteal: 0
+        BiteAll: 0
+        Shots: 0
+        Fan: 0
+        Knock: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        Execute: 0
+        PierceArmor: 0
+        ZoneDps: 0
+        ZoneDur: 0
+        Jumps: 0
+        CleanseAll: 0
+        Phoenix: 0
+        Ward: 0
+        Reflect: 0
+        ShieldCap: 0
+        Diag: 1
+        ExtraStat: 0
+        ExtraVal: 0
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 0
+        Cd: 0
+        Dmg: 0
+        Range: 0
+        Splash: 0
+        R: 0
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    - Star: 5
+      Name: Watch of Eternity
+      Desc: Items in the 8 cells around it charge faster and deal +20% damage.
+      Fx:
+        Lifesteal: 0
+        BiteAll: 0
+        Shots: 0
+        Fan: 0
+        Knock: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        Execute: 0
+        PierceArmor: 0
+        ZoneDps: 0
+        ZoneDur: 0
+        Jumps: 0
+        CleanseAll: 0
+        Phoenix: 0
+        Ward: 0
+        Reflect: 0
+        ShieldCap: 0
+        Diag: 1
+        ExtraStat: 0
+        ExtraVal: 0.2
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 0
+        Cd: 0
+        Dmg: 0
+        Range: 0
+        Splash: 0
+        R: 0
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    PerStar: []
+  - Id: whet
+    Name: Anvil
+    Desc: Melee items next to it hit harder.
+    Tags: 16
+    Rarity: 1
+    Chapter: 0
+    Shape:
+    - X: 0
+      Y: 0
+    - X: 1
+      Y: 0
+    Act:
+      Type: 0
+      Cd: 0
+      Dmg: 0
+      Range: 0
+      Splash: 0
+      R: 0
+      ArmorBreak: 0
+      Width: 0
+      Jumps: 0
+      Magic: 0
+      Amount: 0
+      Cleanse: 0
+      OnHit:
+        SlowPct: 0
+        SlowDur: 0
+        Stun: 0
+        BleedDps: 0
+        BleedDur: 0
+        Shred: 0
+    Passive:
+      Stat: 0
+      Val: 0.4
+      ToAll: 0
+      ToTag: 1
+    Armor: 0
+    Bait: 0
+    Booby: 0
+    Reveal: 0
+    Coins: 0
+    Spit: 30
+    SpitR: 55
+    Evos:
+    - Star: 4
+      Name: Hellfire Anvil
+      Desc: Melee items in the 8 cells around it hit harder and cause bleed.
+      Fx:
+        Lifesteal: 0
+        BiteAll: 0
+        Shots: 0
+        Fan: 0
+        Knock: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        Execute: 0
+        PierceArmor: 0
+        ZoneDps: 0
+        ZoneDur: 0
+        Jumps: 0
+        CleanseAll: 0
+        Phoenix: 0
+        Ward: 0
+        Reflect: 0
+        ShieldCap: 0
+        Diag: 1
+        ExtraStat: 0
+        ExtraVal: 0
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 6
+          BleedDur: 3
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 0
+        Cd: 0
+        Dmg: 0
+        Range: 0
+        Splash: 0
+        R: 0
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    - Star: 5
+      Name: Smith God's Anvil
+      Desc: Melee items in the 8 cells around it hit harder, bleed, pierce armor.
+      Fx:
+        Lifesteal: 0
+        BiteAll: 0
+        Shots: 0
+        Fan: 0
+        Knock: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        Execute: 0
+        PierceArmor: 0
+        ZoneDps: 0
+        ZoneDur: 0
+        Jumps: 0
+        CleanseAll: 0
+        Phoenix: 0
+        Ward: 0
+        Reflect: 0
+        ShieldCap: 0
+        Diag: 1
+        ExtraStat: 0
+        ExtraVal: 0
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 10
+          BleedDur: 3
+          Shred: 0
+        GrantPierce: 1
+      Act:
+        Type: 0
+        Cd: 0
+        Dmg: 0
+        Range: 0
+        Splash: 0
+        R: 0
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    PerStar: []
+  - Id: bomb
+    Name: Bomb
+    Desc: Never attacks. Throw it for a huge blast. Thieves who grab it go boom.
+    Tags: 32
+    Rarity: 2
+    Chapter: 0
+    Shape:
+    - X: 0
+      Y: 0
+    Act:
+      Type: 0
+      Cd: 0
+      Dmg: 0
+      Range: 0
+      Splash: 0
+      R: 0
+      ArmorBreak: 0
+      Width: 0
+      Jumps: 0
+      Magic: 0
+      Amount: 0
+      Cleanse: 0
+      OnHit:
+        SlowPct: 0
+        SlowDur: 0
+        Stun: 0
+        BleedDps: 0
+        BleedDur: 0
+        Shred: 0
+    Passive:
+      Stat: 0
+      Val: 0
+      ToAll: 0
+      ToTag: 0
+    Armor: 0
+    Bait: 0
+    Booby: 1
+    Reveal: 0
+    Coins: 0
+    Spit: 120
+    SpitR: 120
+    Evos:
+    - Star: 4
+      Name: Cluster Bomb
+      Desc: Throws a bomb by itself every 9s.
+      Fx:
+        Lifesteal: 0
+        BiteAll: 0
+        Shots: 0
+        Fan: 0
+        Knock: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        Execute: 0
+        PierceArmor: 0
+        ZoneDps: 0
+        ZoneDur: 0
+        Jumps: 0
+        CleanseAll: 0
+        Phoenix: 0
+        Ward: 0
+        Reflect: 0
+        ShieldCap: 0
+        Diag: 0
+        ExtraStat: 0
+        ExtraVal: 0
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 10
+        Cd: 9
+        Dmg: 14
+        Range: 362
+        Splash: 0
+        R: 95
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    - Star: 5
+      Name: Mini Nuke
+      Desc: Throws a bigger bomb by itself every 6.5s.
+      Fx:
+        Lifesteal: 0
+        BiteAll: 0
+        Shots: 0
+        Fan: 0
+        Knock: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        Execute: 0
+        PierceArmor: 0
+        ZoneDps: 0
+        ZoneDur: 0
+        Jumps: 0
+        CleanseAll: 0
+        Phoenix: 0
+        Ward: 0
+        Reflect: 0
+        ShieldCap: 0
+        Diag: 0
+        ExtraStat: 0
+        ExtraVal: 0
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 10
+        Cd: 6.5
+        Dmg: 18
+        Range: 362
+        Splash: 0
+        R: 135
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    PerStar: []
+  - Id: pick
+    Name: Pickaxe
+    Desc: Throws a pick at the closest enemy. Each hit strips 1 armor.
+    Tags: 1
+    Rarity: 1
+    Chapter: 1
+    Shape:
+    - X: 0
+      Y: 0
+    - X: 1
+      Y: 0
+    - X: 1
+      Y: 1
+    Act:
+      Type: 2
+      Cd: 1.4
+      Dmg: 13
+      Range: 362
+      Splash: 0
+      R: 0
+      ArmorBreak: 0
+      Width: 0
+      Jumps: 0
+      Magic: 0
+      Amount: 0
+      Cleanse: 0
+      OnHit:
+        SlowPct: 0
+        SlowDur: 0
+        Stun: 0
+        BleedDps: 0
+        BleedDur: 0
+        Shred: 1
+    Passive:
+      Stat: 0
+      Val: 0
+      ToAll: 0
+      ToTag: 0
+    Armor: 0
+    Bait: 0
+    Booby: 0
+    Reveal: 0
+    Coins: 0
+    Spit: 40
+    SpitR: 65
+    Evos:
+    - Star: 4
+      Name: Diamond Pickaxe
+      Desc: Throws 2 picks. Each hit strips 2 armor.
+      Fx:
+        Lifesteal: 0
+        BiteAll: 0
+        Shots: 2
+        Fan: 0
+        Knock: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 2
+        Execute: 0
+        PierceArmor: 0
+        ZoneDps: 0
+        ZoneDur: 0
+        Jumps: 0
+        CleanseAll: 0
+        Phoenix: 0
+        Ward: 0
+        Reflect: 0
+        ShieldCap: 0
+        Diag: 0
+        ExtraStat: 0
+        ExtraVal: 0
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 0
+        Cd: 0
+        Dmg: 0
+        Range: 0
+        Splash: 0
+        R: 0
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    - Star: 5
+      Name: Earth-Core Drill
+      Desc: Throws 3 picks that ignore armor. Strips 2 armor, stuns 0.3s.
+      Fx:
+        Lifesteal: 0
+        BiteAll: 0
+        Shots: 3
+        Fan: 0
+        Knock: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0.3
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 2
+        Execute: 0
+        PierceArmor: 1
+        ZoneDps: 0
+        ZoneDur: 0
+        Jumps: 0
+        CleanseAll: 0
+        Phoenix: 0
+        Ward: 0
+        Reflect: 0
+        ShieldCap: 0
+        Diag: 0
+        ExtraStat: 0
+        ExtraVal: 0
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 0
+        Cd: 0
+        Dmg: 0
+        Range: 0
+        Splash: 0
+        R: 0
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    PerStar: []
+  - Id: tnt
+    Name: Dynamite
+    Desc: Every 8s, flies at the biggest crowd and blows up.
+    Tags: 32
+    Rarity: 2
+    Chapter: 1
+    Shape:
+    - X: 0
+      Y: 0
+    - X: 1
+      Y: 0
+    Act:
+      Type: 10
+      Cd: 8
+      Dmg: 11
+      Range: 362
+      Splash: 0
+      R: 85
+      ArmorBreak: 0
+      Width: 0
+      Jumps: 0
+      Magic: 0
+      Amount: 0
+      Cleanse: 0
+      OnHit:
+        SlowPct: 0
+        SlowDur: 0
+        Stun: 0
+        BleedDps: 0
+        BleedDur: 0
+        Shred: 0
+    Passive:
+      Stat: 0
+      Val: 0
+      ToAll: 0
+      ToTag: 0
+    Armor: 0
+    Bait: 0
+    Booby: 0
+    Reveal: 0
+    Coins: 0
+    Spit: 90
+    SpitR: 105
+    Evos:
+    - Star: 4
+      Name: Chain Detonator
+      Desc: Every 8s, 2 sticks fly at the 2 biggest crowds.
+      Fx:
+        Lifesteal: 0
+        BiteAll: 0
+        Shots: 2
+        Fan: 0
+        Knock: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        Execute: 0
+        PierceArmor: 0
+        ZoneDps: 0
+        ZoneDur: 0
+        Jumps: 0
+        CleanseAll: 0
+        Phoenix: 0
+        Ward: 0
+        Reflect: 0
+        ShieldCap: 0
+        Diag: 0
+        ExtraStat: 0
+        ExtraVal: 0
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 0
+        Cd: 0
+        Dmg: 0
+        Range: 0
+        Splash: 0
+        R: 0
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    - Star: 5
+      Name: Cave-In
+      Desc: Every 8s, 3 sticks fly out. Each leaves fire for 3s.
+      Fx:
+        Lifesteal: 0
+        BiteAll: 0
+        Shots: 3
+        Fan: 0
+        Knock: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        Execute: 0
+        PierceArmor: 0
+        ZoneDps: 14
+        ZoneDur: 3
+        Jumps: 0
+        CleanseAll: 0
+        Phoenix: 0
+        Ward: 0
+        Reflect: 0
+        ShieldCap: 0
+        Diag: 0
+        ExtraStat: 0
+        ExtraVal: 0
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 0
+        Cd: 0
+        Dmg: 0
+        Range: 0
+        Splash: 0
+        R: 0
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    PerStar: []
+  - Id: skull
+    Name: Cursed Skull
+    Desc: Hits the farthest enemy through armor and slows it 25%.
+    Tags: 4
+    Rarity: 2
+    Chapter: 2
+    Shape:
+    - X: 0
+      Y: 0
+    Act:
+      Type: 4
+      Cd: 1.8
+      Dmg: 14
+      Range: 362
+      Splash: 0
+      R: 0
+      ArmorBreak: 1
+      Width: 0
+      Jumps: 0
+      Magic: 0
+      Amount: 0
+      Cleanse: 0
+      OnHit:
+        SlowPct: 0.25
+        SlowDur: 1.5
+        Stun: 0
+        BleedDps: 0
+        BleedDur: 0
+        Shred: 0
+    Passive:
+      Stat: 0
+      Val: 0
+      ToAll: 0
+      ToTag: 0
+    Armor: 0
+    Bait: 0
+    Booby: 0
+    Reveal: 0
+    Coins: 0
+    Spit: 45
+    SpitR: 65
+    Evos:
+    - Star: 4
+      Name: Lich Skull
+      Desc: Curses the 2 farthest enemies and slows them 40%.
+      Fx:
+        Lifesteal: 0
+        BiteAll: 0
+        Shots: 2
+        Fan: 0
+        Knock: 0
+        OnHit:
+          SlowPct: 0.4
+          SlowDur: 2
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        Execute: 0
+        PierceArmor: 0
+        ZoneDps: 0
+        ZoneDur: 0
+        Jumps: 0
+        CleanseAll: 0
+        Phoenix: 0
+        Ward: 0
+        Reflect: 0
+        ShieldCap: 0
+        Diag: 0
+        ExtraStat: 0
+        ExtraVal: 0
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 0
+        Cd: 0
+        Dmg: 0
+        Range: 0
+        Splash: 0
+        R: 0
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    - Star: 5
+      Name: Crown of the Dead
+      Desc: Curses 3 enemies and slows them 50%. Kills non-boss enemies under 20%
+        HP.
+      Fx:
+        Lifesteal: 0
+        BiteAll: 0
+        Shots: 3
+        Fan: 0
+        Knock: 0
+        OnHit:
+          SlowPct: 0.5
+          SlowDur: 2
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        Execute: 0.2
+        PierceArmor: 0
+        ZoneDps: 0
+        ZoneDur: 0
+        Jumps: 0
+        CleanseAll: 0
+        Phoenix: 0
+        Ward: 0
+        Reflect: 0
+        ShieldCap: 0
+        Diag: 0
+        ExtraStat: 0
+        ExtraVal: 0
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 0
+        Cd: 0
+        Dmg: 0
+        Range: 0
+        Splash: 0
+        R: 0
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    PerStar: []
+  - Id: candle
+    Name: Holy Candle
+    Desc: Heals you and shows invisible enemies.
+    Tags: 192
+    Rarity: 1
+    Chapter: 2
+    Shape:
+    - X: 0
+      Y: 0
+    - X: 0
+      Y: 1
+    Act:
+      Type: 8
+      Cd: 6
+      Dmg: 0
+      Range: 0
+      Splash: 0
+      R: 0
+      ArmorBreak: 0
+      Width: 0
+      Jumps: 0
+      Magic: 0
+      Amount: 7
+      Cleanse: 0
+      OnHit:
+        SlowPct: 0
+        SlowDur: 0
+        Stun: 0
+        BleedDps: 0
+        BleedDur: 0
+        Shred: 0
+    Passive:
+      Stat: 0
+      Val: 0
+      ToAll: 0
+      ToTag: 0
+    Armor: 0
+    Bait: 0
+    Booby: 0
+    Reveal: 1
+    Coins: 0
+    Spit: 30
+    SpitR: 60
+    Evos:
+    - Star: 4
+      Name: Cathedral Lamp
+      Desc: Heals you, cures all items, shows invisible enemies.
+      Fx:
+        Lifesteal: 0
+        BiteAll: 0
+        Shots: 0
+        Fan: 0
+        Knock: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        Execute: 0
+        PierceArmor: 0
+        ZoneDps: 0
+        ZoneDur: 0
+        Jumps: 0
+        CleanseAll: 1
+        Phoenix: 0
+        Ward: 0
+        Reflect: 0
+        ShieldCap: 0
+        Diag: 0
+        ExtraStat: 0
+        ExtraVal: 0
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 0
+        Cd: 0
+        Dmg: 0
+        Range: 0
+        Splash: 0
+        R: 0
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    - Star: 5
+      Name: Eternal Flame
+      Desc: Heals, cures all items, shows invisible enemies. Items next to it are
+        immune.
+      Fx:
+        Lifesteal: 0
+        BiteAll: 0
+        Shots: 0
+        Fan: 0
+        Knock: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        Execute: 0
+        PierceArmor: 0
+        ZoneDps: 0
+        ZoneDur: 0
+        Jumps: 0
+        CleanseAll: 1
+        Phoenix: 0
+        Ward: 1
+        Reflect: 0
+        ShieldCap: 0
+        Diag: 0
+        ExtraStat: 0
+        ExtraVal: 0
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 0
+        Cd: 0
+        Dmg: 0
+        Range: 0
+        Splash: 0
+        R: 0
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    PerStar: []
+  - Id: scale
+    Name: Dragon Scale
+    Desc: Never attacks. Its armor makes every hit on you weaker.
+    Tags: 8
+    Rarity: 2
+    Chapter: 3
+    Shape:
+    - X: 0
+      Y: 0
+    - X: 1
+      Y: 0
+    Act:
+      Type: 0
+      Cd: 0
+      Dmg: 0
+      Range: 0
+      Splash: 0
+      R: 0
+      ArmorBreak: 0
+      Width: 0
+      Jumps: 0
+      Magic: 0
+      Amount: 0
+      Cleanse: 0
+      OnHit:
+        SlowPct: 0
+        SlowDur: 0
+        Stun: 0
+        BleedDps: 0
+        BleedDur: 0
+        Shred: 0
+    Passive:
+      Stat: 0
+      Val: 0
+      ToAll: 0
+      ToTag: 0
+    Armor: 1.5
+    Bait: 0
+    Booby: 0
+    Reveal: 0
+    Coins: 0
+    Spit: 50
+    SpitR: 70
+    Evos:
+    - Star: 4
+      Name: Dragonscale Armor
+      Desc: Armor that weakens every hit and reflects 40% of melee.
+      Fx:
+        Lifesteal: 0
+        BiteAll: 0
+        Shots: 0
+        Fan: 0
+        Knock: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        Execute: 0
+        PierceArmor: 0
+        ZoneDps: 0
+        ZoneDur: 0
+        Jumps: 0
+        CleanseAll: 0
+        Phoenix: 0
+        Ward: 0
+        Reflect: 0.4
+        ShieldCap: 0
+        Diag: 0
+        ExtraStat: 0
+        ExtraVal: 0
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 0
+        Cd: 0
+        Dmg: 0
+        Range: 0
+        Splash: 0
+        R: 0
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    - Star: 5
+      Name: Dragon God's Aegis
+      Desc: Armor that reflects 80% of melee. Items next to it are immune.
+      Fx:
+        Lifesteal: 0
+        BiteAll: 0
+        Shots: 0
+        Fan: 0
+        Knock: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        Execute: 0
+        PierceArmor: 0
+        ZoneDps: 0
+        ZoneDur: 0
+        Jumps: 0
+        CleanseAll: 0
+        Phoenix: 0
+        Ward: 1
+        Reflect: 0.8
+        ShieldCap: 0
+        Diag: 0
+        ExtraStat: 0
+        ExtraVal: 0
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 0
+        Cd: 0
+        Dmg: 0
+        Range: 0
+        Splash: 0
+        R: 0
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    PerStar: []
+  - Id: pouch
+    Name: Coin Pouch
+    Desc: Never attacks. Makes coins after every wave.
+    Tags: 256
+    Rarity: 1
+    Chapter: 0
+    Shape:
+    - X: 0
+      Y: 0
+    Act:
+      Type: 0
+      Cd: 0
+      Dmg: 0
+      Range: 0
+      Splash: 0
+      R: 0
+      ArmorBreak: 0
+      Width: 0
+      Jumps: 0
+      Magic: 0
+      Amount: 0
+      Cleanse: 0
+      OnHit:
+        SlowPct: 0
+        SlowDur: 0
+        Stun: 0
+        BleedDps: 0
+        BleedDur: 0
+        Shred: 0
+    Passive:
+      Stat: 0
+      Val: 0
+      ToAll: 0
+      ToTag: 0
+    Armor: 0
+    Bait: 0
+    Booby: 0
+    Reveal: 0
+    Coins: 1
+    Spit: 20
+    SpitR: 55
+    Evos:
+    - Star: 4
+      Name: Treasure Sack
+      Desc: Never attacks. Makes more coins after every wave.
+      Fx:
+        Lifesteal: 0
+        BiteAll: 0
+        Shots: 0
+        Fan: 0
+        Knock: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        Execute: 0
+        PierceArmor: 0
+        ZoneDps: 0
+        ZoneDur: 0
+        Jumps: 0
+        CleanseAll: 0
+        Phoenix: 0
+        Ward: 0
+        Reflect: 0
+        ShieldCap: 0
+        Diag: 0
+        ExtraStat: 0
+        ExtraVal: 0
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 0
+        Cd: 0
+        Dmg: 0
+        Range: 0
+        Splash: 0
+        R: 0
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    - Star: 5
+      Name: Bottomless Purse
+      Desc: Never attacks. Makes a heap of coins after every wave.
+      Fx:
+        Lifesteal: 0
+        BiteAll: 0
+        Shots: 0
+        Fan: 0
+        Knock: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        Execute: 0
+        PierceArmor: 0
+        ZoneDps: 0
+        ZoneDur: 0
+        Jumps: 0
+        CleanseAll: 0
+        Phoenix: 0
+        Ward: 0
+        Reflect: 0
+        ShieldCap: 0
+        Diag: 0
+        ExtraStat: 0
+        ExtraVal: 0
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 0
+        Cd: 0
+        Dmg: 0
+        Range: 0
+        Splash: 0
+        R: 0
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    PerStar: []
+  - Id: icespear
+    Name: Frost Spear
+    Desc: Hits every enemy in a straight line and slows them.
+    Tags: 2
+    Rarity: 2
+    Chapter: 4
+    Shape:
+    - X: 0
+      Y: 0
+    - X: 0
+      Y: 1
+    - X: 0
+      Y: 2
+    Act:
+      Type: 5
+      Cd: 2
+      Dmg: 18
+      Range: 362
+      Splash: 0
+      R: 0
+      ArmorBreak: 0
+      Width: 26
+      Jumps: 0
+      Magic: 0
+      Amount: 0
+      Cleanse: 0
+      OnHit:
+        SlowPct: 0.3
+        SlowDur: 1.5
+        Stun: 0
+        BleedDps: 0
+        BleedDur: 0
+        Shred: 0
+    Passive:
+      Stat: 0
+      Val: 0
+      ToAll: 0
+      ToTag: 0
+    Armor: 0
+    Bait: 0
+    Booby: 0
+    Reveal: 0
+    Coins: 0
+    Spit: 50
+    SpitR: 75
+    Evos:
+    - Star: 4
+      Name: Glacier Pike
+      Desc: Hits every enemy in a line and slows them 45%.
+      Fx:
+        Lifesteal: 0
+        BiteAll: 0
+        Shots: 0
+        Fan: 0
+        Knock: 0
+        OnHit:
+          SlowPct: 0.45
+          SlowDur: 2
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        Execute: 0
+        PierceArmor: 0
+        ZoneDps: 0
+        ZoneDur: 0
+        Jumps: 0
+        CleanseAll: 0
+        Phoenix: 0
+        Ward: 0
+        Reflect: 0
+        ShieldCap: 0
+        Diag: 0
+        ExtraStat: 0
+        ExtraVal: 0
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 0
+        Cd: 0
+        Dmg: 0
+        Range: 0
+        Splash: 0
+        R: 0
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    - Star: 5
+      Name: Everfrost Lance
+      Desc: Throws 3 icy bolts in a fan that freeze enemies for 0.5s.
+      Fx:
+        Lifesteal: 0
+        BiteAll: 0
+        Shots: 0
+        Fan: 3
+        Knock: 0
+        OnHit:
+          SlowPct: 0.5
+          SlowDur: 2
+          Stun: 0.5
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        Execute: 0
+        PierceArmor: 0
+        ZoneDps: 0
+        ZoneDur: 0
+        Jumps: 0
+        CleanseAll: 0
+        Phoenix: 0
+        Ward: 0
+        Reflect: 0
+        ShieldCap: 0
+        Diag: 0
+        ExtraStat: 0
+        ExtraVal: 0
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 0
+        Cd: 0
+        Dmg: 0
+        Range: 0
+        Splash: 0
+        R: 0
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    PerStar: []
+  - Id: snowball
+    Name: Snowball
+    Desc: Throws a snowball that slows the closest enemy.
+    Tags: 2
+    Rarity: 1
+    Chapter: 4
+    Shape:
+    - X: 0
+      Y: 0
+    Act:
+      Type: 2
+      Cd: 0.9
+      Dmg: 6
+      Range: 362
+      Splash: 0
+      R: 0
+      ArmorBreak: 0
+      Width: 0
+      Jumps: 0
+      Magic: 0
+      Amount: 0
+      Cleanse: 0
+      OnHit:
+        SlowPct: 0.35
+        SlowDur: 1.5
+        Stun: 0
+        BleedDps: 0
+        BleedDur: 0
+        Shred: 0
+    Passive:
+      Stat: 0
+      Val: 0
+      ToAll: 0
+      ToTag: 0
+    Armor: 0
+    Bait: 0
+    Booby: 0
+    Reveal: 0
+    Coins: 0
+    Spit: 26
+    SpitR: 55
+    Evos:
+    - Star: 4
+      Name: Ice Boulder
+      Desc: Throws 2 snowballs that slow enemies 45%.
+      Fx:
+        Lifesteal: 0
+        BiteAll: 0
+        Shots: 2
+        Fan: 0
+        Knock: 0
+        OnHit:
+          SlowPct: 0.45
+          SlowDur: 2
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        Execute: 0
+        PierceArmor: 0
+        ZoneDps: 0
+        ZoneDur: 0
+        Jumps: 0
+        CleanseAll: 0
+        Phoenix: 0
+        Ward: 0
+        Reflect: 0
+        ShieldCap: 0
+        Diag: 0
+        ExtraStat: 0
+        ExtraVal: 0
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 0
+        Cd: 0
+        Dmg: 0
+        Range: 0
+        Splash: 0
+        R: 0
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    - Star: 5
+      Name: Frozen Comet
+      Desc: Throws 3 frozen balls that stop enemies for 0.4s.
+      Fx:
+        Lifesteal: 0
+        BiteAll: 0
+        Shots: 3
+        Fan: 0
+        Knock: 0
+        OnHit:
+          SlowPct: 0.5
+          SlowDur: 2
+          Stun: 0.4
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        Execute: 0
+        PierceArmor: 0
+        ZoneDps: 0
+        ZoneDur: 0
+        Jumps: 0
+        CleanseAll: 0
+        Phoenix: 0
+        Ward: 0
+        Reflect: 0
+        ShieldCap: 0
+        Diag: 0
+        ExtraStat: 0
+        ExtraVal: 0
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 0
+        Cd: 0
+        Dmg: 0
+        Range: 0
+        Splash: 0
+        R: 0
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    PerStar: []
+  - Id: croctooth
+    Name: Croc Tooth
+    Desc: Bites the closest enemy at your mouth. Each bite strips 1 armor.
+    Tags: 1
+    Rarity: 2
+    Chapter: 5
+    Shape:
+    - X: 0
+      Y: 0
+    - X: 0
+      Y: 1
+    Act:
+      Type: 1
+      Cd: 1.3
+      Dmg: 24
+      Range: 120
+      Splash: 0
+      R: 0
+      ArmorBreak: 0
+      Width: 0
+      Jumps: 0
+      Magic: 0
+      Amount: 0
+      Cleanse: 0
+      OnHit:
+        SlowPct: 0
+        SlowDur: 0
+        Stun: 0
+        BleedDps: 0
+        BleedDur: 0
+        Shred: 1
+    Passive:
+      Stat: 0
+      Val: 0
+      ToAll: 0
+      ToTag: 0
+    Armor: 0
+    Bait: 0
+    Booby: 0
+    Reveal: 0
+    Coins: 0
+    Spit: 34
+    SpitR: 60
+    Evos:
+    - Star: 4
+      Name: Croc Jaw
+      Desc: Bites the closest enemy. Each bite strips 2 armor.
+      Fx:
+        Lifesteal: 0
+        BiteAll: 0
+        Shots: 0
+        Fan: 0
+        Knock: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 2
+        Execute: 0
+        PierceArmor: 0
+        ZoneDps: 0
+        ZoneDur: 0
+        Jumps: 0
+        CleanseAll: 0
+        Phoenix: 0
+        Ward: 0
+        Reflect: 0
+        ShieldCap: 0
+        Diag: 0
+        ExtraStat: 0
+        ExtraVal: 0
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 0
+        Cd: 0
+        Dmg: 0
+        Range: 0
+        Splash: 0
+        R: 0
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    - Star: 5
+      Name: Kingjaw
+      Desc: Bites every enemy at your mouth. Each bite strips 3 armor.
+      Fx:
+        Lifesteal: 0
+        BiteAll: 1
+        Shots: 0
+        Fan: 0
+        Knock: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 3
+        Execute: 0
+        PierceArmor: 0
+        ZoneDps: 0
+        ZoneDur: 0
+        Jumps: 0
+        CleanseAll: 0
+        Phoenix: 0
+        Ward: 0
+        Reflect: 0
+        ShieldCap: 0
+        Diag: 0
+        ExtraStat: 0
+        ExtraVal: 0
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 0
+        Cd: 0
+        Dmg: 0
+        Range: 0
+        Splash: 0
+        R: 0
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    PerStar: []
+  - Id: venom
+    Name: Venom Flask
+    Desc: Throws poison at the closest enemy. It keeps hurting for 3s.
+    Tags: 4
+    Rarity: 1
+    Chapter: 5
+    Shape:
+    - X: 0
+      Y: 0
+    Act:
+      Type: 2
+      Cd: 1.1
+      Dmg: 5
+      Range: 362
+      Splash: 0
+      R: 0
+      ArmorBreak: 0
+      Width: 0
+      Jumps: 0
+      Magic: 0
+      Amount: 0
+      Cleanse: 0
+      OnHit:
+        SlowPct: 0
+        SlowDur: 0
+        Stun: 0
+        BleedDps: 6
+        BleedDur: 3
+        Shred: 0
+    Passive:
+      Stat: 0
+      Val: 0
+      ToAll: 0
+      ToTag: 0
+    Armor: 0
+    Bait: 0
+    Booby: 0
+    Reveal: 0
+    Coins: 0
+    Spit: 26
+    SpitR: 55
+    Evos:
+    - Star: 4
+      Name: Toxic Brew
+      Desc: Throws 2 flasks. The poison hurts more.
+      Fx:
+        Lifesteal: 0
+        BiteAll: 0
+        Shots: 2
+        Fan: 0
+        Knock: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 9
+          BleedDur: 3
+          Shred: 0
+        Execute: 0
+        PierceArmor: 0
+        ZoneDps: 0
+        ZoneDur: 0
+        Jumps: 0
+        CleanseAll: 0
+        Phoenix: 0
+        Ward: 0
+        Reflect: 0
+        ShieldCap: 0
+        Diag: 0
+        ExtraStat: 0
+        ExtraVal: 0
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 0
+        Cd: 0
+        Dmg: 0
+        Range: 0
+        Splash: 0
+        R: 0
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    - Star: 5
+      Name: Witch's Venom
+      Desc: Throws 3 flasks that ignore armor. Deadly poison.
+      Fx:
+        Lifesteal: 0
+        BiteAll: 0
+        Shots: 3
+        Fan: 0
+        Knock: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 14
+          BleedDur: 3
+          Shred: 0
+        Execute: 0
+        PierceArmor: 1
+        ZoneDps: 0
+        ZoneDur: 0
+        Jumps: 0
+        CleanseAll: 0
+        Phoenix: 0
+        Ward: 0
+        Reflect: 0
+        ShieldCap: 0
+        Diag: 0
+        ExtraStat: 0
+        ExtraVal: 0
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 0
+        Cd: 0
+        Dmg: 0
+        Range: 0
+        Splash: 0
+        R: 0
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    PerStar: []
+  - Id: thornwhip
+    Name: Thorn Whip
+    Desc: Lashes the closest enemy and the ones near it. They bleed.
+    Tags: 1
+    Rarity: 2
+    Chapter: 6
+    Shape:
+    - X: 0
+      Y: 0
+    - X: 0
+      Y: 1
+    - X: 0
+      Y: 2
+    Act:
+      Type: 3
+      Cd: 1.5
+      Dmg: 16
+      Range: 362
+      Splash: 0.5
+      R: 64
+      ArmorBreak: 0
+      Width: 0
+      Jumps: 0
+      Magic: 0
+      Amount: 0
+      Cleanse: 0
+      OnHit:
+        SlowPct: 0
+        SlowDur: 0
+        Stun: 0
+        BleedDps: 5
+        BleedDur: 3
+        Shred: 0
+    Passive:
+      Stat: 0
+      Val: 0
+      ToAll: 0
+      ToTag: 0
+    Armor: 0
+    Bait: 0
+    Booby: 0
+    Reveal: 0
+    Coins: 0
+    Spit: 48
+    SpitR: 75
+    Evos:
+    - Star: 4
+      Name: Briar Lash
+      Desc: 'Big lash: full damage around the target. They bleed more.'
+      Fx:
+        Lifesteal: 0
+        BiteAll: 0
+        Shots: 0
+        Fan: 0
+        Knock: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 8
+          BleedDur: 3
+          Shred: 0
+        Execute: 0
+        PierceArmor: 0
+        ZoneDps: 0
+        ZoneDur: 0
+        Jumps: 0
+        CleanseAll: 0
+        Phoenix: 0
+        Ward: 0
+        Reflect: 0
+        ShieldCap: 0
+        Diag: 0
+        ExtraStat: 0
+        ExtraVal: 0
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 3
+        Cd: 1.5
+        Dmg: 16
+        Range: 362
+        Splash: 1
+        R: 95
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    - Star: 5
+      Name: Worldroot Whip
+      Desc: 'Huge lash: full damage around the target, roots them 0.4s, deep bleed.'
+      Fx:
+        Lifesteal: 0
+        BiteAll: 0
+        Shots: 0
+        Fan: 0
+        Knock: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0.4
+          BleedDps: 12
+          BleedDur: 3
+          Shred: 0
+        Execute: 0
+        PierceArmor: 0
+        ZoneDps: 0
+        ZoneDur: 0
+        Jumps: 0
+        CleanseAll: 0
+        Phoenix: 0
+        Ward: 0
+        Reflect: 0
+        ShieldCap: 0
+        Diag: 0
+        ExtraStat: 0
+        ExtraVal: 0
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 3
+        Cd: 1.5
+        Dmg: 16
+        Range: 362
+        Splash: 1
+        R: 110
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    PerStar: []
+  - Id: elvenbow
+    Name: Elven Longbow
+    Desc: Shoots the farthest enemy through its armor.
+    Tags: 2
+    Rarity: 2
+    Chapter: 6
+    Shape:
+    - X: 0
+      Y: 0
+    - X: 0
+      Y: 1
+    - X: 0
+      Y: 2
+    Act:
+      Type: 4
+      Cd: 1.6
+      Dmg: 22
+      Range: 362
+      Splash: 0
+      R: 0
+      ArmorBreak: 1
+      Width: 0
+      Jumps: 0
+      Magic: 0
+      Amount: 0
+      Cleanse: 0
+      OnHit:
+        SlowPct: 0
+        SlowDur: 0
+        Stun: 0
+        BleedDps: 0
+        BleedDur: 0
+        Shred: 0
+    Passive:
+      Stat: 0
+      Val: 0
+      ToAll: 0
+      ToTag: 0
+    Armor: 0
+    Bait: 0
+    Booby: 0
+    Reveal: 0
+    Coins: 0
+    Spit: 46
+    SpitR: 70
+    Evos:
+    - Star: 4
+      Name: Thornwood Bow
+      Desc: Shoots the 2 farthest enemies through their armor.
+      Fx:
+        Lifesteal: 0
+        BiteAll: 0
+        Shots: 2
+        Fan: 0
+        Knock: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        Execute: 0
+        PierceArmor: 0
+        ZoneDps: 0
+        ZoneDur: 0
+        Jumps: 0
+        CleanseAll: 0
+        Phoenix: 0
+        Ward: 0
+        Reflect: 0
+        ShieldCap: 0
+        Diag: 0
+        ExtraStat: 0
+        ExtraVal: 0
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 0
+        Cd: 0
+        Dmg: 0
+        Range: 0
+        Splash: 0
+        R: 0
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    - Star: 5
+      Name: Starsong Bow
+      Desc: Shoots 3 arrows through armor. Kills non-boss enemies under 15% HP.
+      Fx:
+        Lifesteal: 0
+        BiteAll: 0
+        Shots: 3
+        Fan: 0
+        Knock: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        Execute: 0.15
+        PierceArmor: 0
+        ZoneDps: 0
+        ZoneDur: 0
+        Jumps: 0
+        CleanseAll: 0
+        Phoenix: 0
+        Ward: 0
+        Reflect: 0
+        ShieldCap: 0
+        Diag: 0
+        ExtraStat: 0
+        ExtraVal: 0
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 0
+        Cd: 0
+        Dmg: 0
+        Range: 0
+        Splash: 0
+        R: 0
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    PerStar: []
+  - Id: holywater
+    Name: Holy Water
+    Desc: 'Throws a flask that bursts on a group. Holy: undead it kills stay down.'
+    Tags: 160
+    Rarity: 2
+    Chapter: 7
+    Shape:
+    - X: 0
+      Y: 0
+    Act:
+      Type: 10
+      Cd: 3.2
+      Dmg: 14
+      Range: 362
+      Splash: 0
+      R: 70
+      ArmorBreak: 0
+      Width: 0
+      Jumps: 0
+      Magic: 0
+      Amount: 0
+      Cleanse: 0
+      OnHit:
+        SlowPct: 0
+        SlowDur: 0
+        Stun: 0
+        BleedDps: 0
+        BleedDur: 0
+        Shred: 0
+    Passive:
+      Stat: 0
+      Val: 0
+      ToAll: 0
+      ToTag: 0
+    Armor: 0
+    Bait: 0
+    Booby: 0
+    Reveal: 0
+    Coins: 0
+    Spit: 60
+    SpitR: 90
+    Evos:
+    - Star: 4
+      Name: Blessed Vial
+      Desc: Throws 2 flasks.
+      Fx:
+        Lifesteal: 0
+        BiteAll: 0
+        Shots: 2
+        Fan: 0
+        Knock: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        Execute: 0
+        PierceArmor: 0
+        ZoneDps: 0
+        ZoneDur: 0
+        Jumps: 0
+        CleanseAll: 0
+        Phoenix: 0
+        Ward: 0
+        Reflect: 0
+        ShieldCap: 0
+        Diag: 0
+        ExtraStat: 0
+        ExtraVal: 0
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 0
+        Cd: 0
+        Dmg: 0
+        Range: 0
+        Splash: 0
+        R: 0
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    - Star: 5
+      Name: Saint's Grace
+      Desc: Throws 3 flasks.
+      Fx:
+        Lifesteal: 0
+        BiteAll: 0
+        Shots: 3
+        Fan: 0
+        Knock: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        Execute: 0
+        PierceArmor: 0
+        ZoneDps: 0
+        ZoneDur: 0
+        Jumps: 0
+        CleanseAll: 0
+        Phoenix: 0
+        Ward: 0
+        Reflect: 0
+        ShieldCap: 0
+        Diag: 0
+        ExtraStat: 0
+        ExtraVal: 0
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 0
+        Cd: 0
+        Dmg: 0
+        Range: 0
+        Splash: 0
+        R: 0
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    PerStar: []
+  - Id: shovel
+    Name: Grave Shovel
+    Desc: Throws a heavy shovel. The enemy it hits is stunned.
+    Tags: 1
+    Rarity: 2
+    Chapter: 7
+    Shape:
+    - X: 0
+      Y: 0
+    - X: 0
+      Y: 1
+    Act:
+      Type: 2
+      Cd: 1.8
+      Dmg: 24
+      Range: 362
+      Splash: 0
+      R: 0
+      ArmorBreak: 0
+      Width: 0
+      Jumps: 0
+      Magic: 0
+      Amount: 0
+      Cleanse: 0
+      OnHit:
+        SlowPct: 0
+        SlowDur: 0
+        Stun: 0.35
+        BleedDps: 0
+        BleedDur: 0
+        Shred: 0
+    Passive:
+      Stat: 0
+      Val: 0
+      ToAll: 0
+      ToTag: 0
+    Armor: 0
+    Bait: 0
+    Booby: 0
+    Reveal: 0
+    Coins: 0
+    Spit: 64
+    SpitR: 75
+    Evos:
+    - Star: 4
+      Name: Iron Spade
+      Desc: The enemy it hits is stunned longer.
+      Fx:
+        Lifesteal: 0
+        BiteAll: 0
+        Shots: 0
+        Fan: 0
+        Knock: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0.6
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        Execute: 0
+        PierceArmor: 0
+        ZoneDps: 0
+        ZoneDur: 0
+        Jumps: 0
+        CleanseAll: 0
+        Phoenix: 0
+        Ward: 0
+        Reflect: 0
+        ShieldCap: 0
+        Diag: 0
+        ExtraStat: 0
+        ExtraVal: 0
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 0
+        Cd: 0
+        Dmg: 0
+        Range: 0
+        Splash: 0
+        R: 0
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    - Star: 5
+      Name: Gravewarden's Spade
+      Desc: Throws 2 shovels that stun even longer.
+      Fx:
+        Lifesteal: 0
+        BiteAll: 0
+        Shots: 2
+        Fan: 0
+        Knock: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0.8
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        Execute: 0
+        PierceArmor: 0
+        ZoneDps: 0
+        ZoneDur: 0
+        Jumps: 0
+        CleanseAll: 0
+        Phoenix: 0
+        Ward: 0
+        Reflect: 0
+        ShieldCap: 0
+        Diag: 0
+        ExtraStat: 0
+        ExtraVal: 0
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 0
+        Cd: 0
+        Dmg: 0
+        Range: 0
+        Splash: 0
+        R: 0
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    PerStar: []
+  - Id: stake
+    Name: Wooden Stake
+    Desc: 'Stabs every enemy in a straight line. Holy: undead it kills stay down.'
+    Tags: 129
+    Rarity: 2
+    Chapter: 8
+    Shape:
+    - X: 0
+      Y: 0
+    - X: 0
+      Y: 1
+    Act:
+      Type: 5
+      Cd: 2
+      Dmg: 26
+      Range: 362
+      Splash: 0
+      R: 0
+      ArmorBreak: 0
+      Width: 30
+      Jumps: 0
+      Magic: 0
+      Amount: 0
+      Cleanse: 0
+      OnHit:
+        SlowPct: 0
+        SlowDur: 0
+        Stun: 0
+        BleedDps: 0
+        BleedDur: 0
+        Shred: 0
+    Passive:
+      Stat: 0
+      Val: 0
+      ToAll: 0
+      ToTag: 0
+    Armor: 0
+    Bait: 0
+    Booby: 0
+    Reveal: 0
+    Coins: 0
+    Spit: 60
+    SpitR: 80
+    Evos:
+    - Star: 4
+      Name: Ashwood Stake
+      Desc: Stabs a line. Kills non-boss enemies under 15% HP.
+      Fx:
+        Lifesteal: 0
+        BiteAll: 0
+        Shots: 0
+        Fan: 0
+        Knock: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        Execute: 0.15
+        PierceArmor: 0
+        ZoneDps: 0
+        ZoneDur: 0
+        Jumps: 0
+        CleanseAll: 0
+        Phoenix: 0
+        Ward: 0
+        Reflect: 0
+        ShieldCap: 0
+        Diag: 0
+        ExtraStat: 0
+        ExtraVal: 0
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 0
+        Cd: 0
+        Dmg: 0
+        Range: 0
+        Splash: 0
+        R: 0
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    - Star: 5
+      Name: Sunpiercer
+      Desc: Stabs 3 lines in a fan. Kills non-boss enemies under 25% HP.
+      Fx:
+        Lifesteal: 0
+        BiteAll: 0
+        Shots: 0
+        Fan: 3
+        Knock: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        Execute: 0.25
+        PierceArmor: 0
+        ZoneDps: 0
+        ZoneDur: 0
+        Jumps: 0
+        CleanseAll: 0
+        Phoenix: 0
+        Ward: 0
+        Reflect: 0
+        ShieldCap: 0
+        Diag: 0
+        ExtraStat: 0
+        ExtraVal: 0
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 0
+        Cd: 0
+        Dmg: 0
+        Range: 0
+        Splash: 0
+        R: 0
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    PerStar: []
+  - Id: crossbow
+    Name: Silver Crossbow
+    Desc: Shoots the farthest enemy with a heavy silver bolt. Holy.
+    Tags: 130
+    Rarity: 2
+    Chapter: 8
+    Shape:
+    - X: 0
+      Y: 0
+    - X: 1
+      Y: 0
+    - X: 2
+      Y: 0
+    - X: 1
+      Y: 1
+    Act:
+      Type: 4
+      Cd: 2.4
+      Dmg: 46
+      Range: 362
+      Splash: 0
+      R: 0
+      ArmorBreak: 0
+      Width: 0
+      Jumps: 0
+      Magic: 0
+      Amount: 0
+      Cleanse: 0
+      OnHit:
+        SlowPct: 0
+        SlowDur: 0
+        Stun: 0
+        BleedDps: 0
+        BleedDur: 0
+        Shred: 0
+    Passive:
+      Stat: 0
+      Val: 0
+      ToAll: 0
+      ToTag: 0
+    Armor: 0
+    Bait: 0
+    Booby: 0
+    Reveal: 0
+    Coins: 0
+    Spit: 70
+    SpitR: 90
+    Evos:
+    - Star: 4
+      Name: Hunter's Crossbow
+      Desc: Shoots the 2 farthest enemies.
+      Fx:
+        Lifesteal: 0
+        BiteAll: 0
+        Shots: 2
+        Fan: 0
+        Knock: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        Execute: 0
+        PierceArmor: 0
+        ZoneDps: 0
+        ZoneDur: 0
+        Jumps: 0
+        CleanseAll: 0
+        Phoenix: 0
+        Ward: 0
+        Reflect: 0
+        ShieldCap: 0
+        Diag: 0
+        ExtraStat: 0
+        ExtraVal: 0
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 0
+        Cd: 0
+        Dmg: 0
+        Range: 0
+        Splash: 0
+        R: 0
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    - Star: 5
+      Name: Nightbane Crossbow
+      Desc: Shoots 3 bolts that pierce armor.
+      Fx:
+        Lifesteal: 0
+        BiteAll: 0
+        Shots: 3
+        Fan: 0
+        Knock: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        Execute: 0
+        PierceArmor: 1
+        ZoneDps: 0
+        ZoneDur: 0
+        Jumps: 0
+        CleanseAll: 0
+        Phoenix: 0
+        Ward: 0
+        Reflect: 0
+        ShieldCap: 0
+        Diag: 0
+        ExtraStat: 0
+        ExtraVal: 0
+        Magnet: 0
+        GrantOnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+        GrantPierce: 0
+      Act:
+        Type: 0
+        Cd: 0
+        Dmg: 0
+        Range: 0
+        Splash: 0
+        R: 0
+        ArmorBreak: 0
+        Width: 0
+        Jumps: 0
+        Magic: 0
+        Amount: 0
+        Cleanse: 0
+        OnHit:
+          SlowPct: 0
+          SlowDur: 0
+          Stun: 0
+          BleedDps: 0
+          BleedDur: 0
+          Shred: 0
+    PerStar: []

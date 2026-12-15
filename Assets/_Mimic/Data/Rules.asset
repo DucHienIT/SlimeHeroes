@@ -1,0 +1,418 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3b98a088fc266a498516f418ec8a5bd, type: 3}
+  m_Name: Rules
+  m_EditorClassIdentifier: 
+  _rules:
+    Layout:
+      W: 720
+      H: 1280
+      HudH: 84
+      FieldTop: 84
+      GateY: 112
+      MouthY: 520
+      LidTop: 528
+      MouthGapY: 606
+      BellyTop: 640
+      Cols: 6
+      Rows: 4
+      CellSize: 88
+      CellMax: 100
+      SpitLineY: 530
+      DragLift: 76
+      EnemyDraw: 1.4
+    Fpv:
+      H0: 172
+      F: 350
+      D0: 135
+      Hgt: 195
+      Kx: 0.55
+      Near: 40
+      DMin: -60
+      K0: 0.3
+      K1: 0.4
+      KExp: 1.5
+      WallH: 300
+      TorchH: 170
+      GateW: 190
+      GateH: 260
+      ViewBot: 616
+      JawSnap: 95
+      CamFollow: 0.25
+    Mimic:
+      Hp: 240
+      StartCells:
+      - X: 1
+        Y: 0
+      - X: 2
+        Y: 0
+      - X: 3
+        Y: 0
+      - X: 4
+        Y: 0
+      - X: 1
+        Y: 1
+      - X: 2
+        Y: 1
+      - X: 3
+        Y: 1
+      - X: 4
+        Y: 1
+      - X: 1
+        Y: 2
+      - X: 2
+        Y: 2
+      - X: 3
+        Y: 2
+      - X: 4
+        Y: 2
+      GrowOrder:
+      - X: 1
+        Y: 3
+      - X: 4
+        Y: 3
+      - X: 2
+        Y: 3
+      - X: 3
+        Y: 3
+      - X: 0
+        Y: 1
+      - X: 5
+        Y: 1
+      - X: 0
+        Y: 0
+      - X: 5
+        Y: 0
+      - X: 0
+        Y: 2
+      - X: 5
+        Y: 2
+      - X: 0
+        Y: 3
+      - X: 5
+        Y: 3
+      GrowPerWave: 1
+      TrayCap: 4
+      TrayMax: 6
+      TrayRows: 2
+      StarterTray:
+      - bow
+      Starter:
+      - Id: fang
+        X: 2
+        Y: 0
+      - Id: fang
+        X: 3
+        Y: 0
+      - Id: dagger
+        X: 1
+        Y: 1
+      - Id: coin
+        X: 2
+        Y: 1
+    Star:
+      Max: 5
+      EvolveAt: 4
+      Power:
+      - 0
+      - 1
+      - 1.85
+      - 3.2
+      - 5
+      - 7.5
+      Buff:
+      - 0
+      - 1
+      - 1.6
+      - 2.3
+      - 3
+      - 3.8
+    Scale:
+      HpPerWave: 0.19
+      DmgPerWave: 0.07
+      LateFrom: 2
+      HpLatePerWave: 0.1
+      DmgLatePerWave: 0.05
+    Hex:
+      Warn: 1.9
+      Stun: 6
+      SickSlow: 0.5
+    Thief:
+      FleeSpd: 0.72
+      ExitY: 70
+      SmallCells: 2
+    Spit:
+      Speed: 720
+      StarMul:
+      - 0
+      - 1
+      - 1.9
+      - 3.3
+      - 5.2
+      - 8
+    Loot:
+      RarityCommon: 10
+      RarityRareBase: 2.2
+      RarityRarePerWave: 0.7
+      RarityEpicPerWave: 0.35
+      Star2From: 4
+      Star2Per: 0.06
+      Star3From: 7
+      Star3Per: 0.04
+      MagnetMaxStar: 3
+      BossStar: 3
+      BossStarLate: 4
+      BossStarLateFrom: 9
+      OwnedChance: 0.55
+      OwnedStarCapAt: 020000000400000009000000
+      WaveDrops:
+      - From: 1
+        Min: 1
+        Max: 2
+      - From: 3
+        Min: 2
+        Max: 3
+      - From: 5
+        Min: 2
+        Max: 4
+      - From: 6
+        Min: 3
+        Max: 5
+      - From: 8
+        Min: 4
+        Max: 5
+      - From: 9
+        Min: 5
+        Max: 7
+      BossDrops: 1
+      DropOwned: 0
+      DropOwnedMaxStar: 2
+      TongueTime: 0.32
+      ShelfCoins: 000000000200000004000000080000001000000020000000
+    Hard:
+      Hp: 1.6
+      Atk: 1.35
+      Boss: 1.45
+    Loop:
+      Count: 10
+      Hp: 1.1
+      Dmg: 1.1
+      Reward: 1.1
+      UnlockWave: 5
+    MutVal:
+      GrowCells: 2
+      HideHp: 50
+      Acid: 0.5
+      Gut: 0.1
+      Greed: 0.5
+      SharkDmg: 0.6
+      SharkRange: 40
+      BurpCd: 7
+      BurpDmg: 25
+      BurpReach: 150
+      Owl: 1
+      Thorns: 6
+      Chew: 0.35
+      Magnet: 0.15
+      CritRate: 0.05
+      CritDmg: 0.5
+    Reward:
+      Cards: 3
+      ItemCards: 1
+      AdRerolls: 3
+      AdTakeAllFrom: 1
+      AdTakeAlls: 1
+    Meta:
+      XpBase: 120
+      XpStep: 70
+      LevelCoins: 40
+      WaveCoinsBase: 2
+      WaveCoinsPer: 1
+      WaveXpBase: 14
+      WaveXpPer: 5
+      BossCoins: 12
+      BossXp: 40
+      WinCoins: 40
+      WinXp: 160
+      HardMul: 2
+      HardChapter: 5
+      ChestAt: 03000000060000000a000000
+      ChestCoins: 46000000960000002c010000
+      UnlockFoeLevel: 2
+      QuestChapter: 3
+      TalentCostBase: 10
+      TalentCostStep: 10
+      ItemStarCoins: 10
+      FoeCoins: 10
+      DoubleFromChapter: 2
+      SpeedAdMinutes: 60
+    Combat:
+      SpawnSpread: 110
+      TargetMargin: 30
+      RangedTargetMargin: 140
+      StopJitter: 18
+      SpdJitter: 0.08
+      MouthStopRatio: 0.4
+      Separation: 1.05
+      ClampX: 60
+      LiveMargin: 6
+      AuraMinY: 20
+      SkillMinY: 150
+      ReviveLie: 1.4
+      ReviveLieBoss: 2
+      BossStunMul: 0.3
+      MouthMargin: 20
+      ThrowSpeed: 540
+      ThrowStep: 8
+      ArrowSpeed: 680
+      ArrowStep: 10
+      PierceSpeed: 600
+      PierceLife: 1.2
+      PierceOffscreen: 40
+      FanSpread: 0.28
+      LobSpeed: 400
+      FireballSpeed: 420
+      FireballStarGrow: 0.12
+      ProjHitSlack: 4
+      EnemyShotSpeed: 520
+      EnemyShotSpread: 40
+      EnemyShotMargin: 20
+      VolleySpeed: 480
+      VolleySpeedStep: 25
+      VolleyStep: 10
+      VolleyMargin: 30
+      ZoneRadiusFireball: 0.85
+      ZoneRadiusLob: 0.8
+      AoeBodyK: 0.5
+      ZoneBodyK: 0.4
+      KnockMinY: 20
+      PhoenixBlastDmg: 60
+      PhoenixBlastReach: 160
+      ReviveHp: 1
+      SummonSpread: 50
+      SummonClamp: 80
+      SummonBack: 30
+      CastJitter: 0.5
+      DropJitter: 24
+      CarryDropJitter: 20
+      FloorMouthGap: 20
+      TongueDelay: 0.25
+      LootFlyTime: 0.35
+      ClearDelay: 1.1
+      WinClearDelay: 2.4
+      WaveHealFrac: 0.1
+      ChewDelay: 0.6
+      ChargeCapAtWaveStart: 0.6
+      StartChargeMax: 0.3
+      WalkTime: 1.8
+      CritBase: 2
+    Haste:
+      FromChapter: 2
+      CdMul: 0.5
+      Time: 60
+    SlotAd:
+      FromChapter: 2
+      Waves: 0300000006000000
+      Chance: 0.5
+      Cells: 2
+      SureChapter: 2
+      SureWave: 3
+    Afk:
+      AfterChapter: 3
+      CapMinutes: 720
+      CoinsPerHour: 120
+      XpPerHour: 150
+      ItemMinutes: 240
+      BlueprintMinutes: 40
+      ReadyMinutes: 10
+      GreetMinutes: 60
+      QuickMinutes: 360
+      QuickPerDay: 3
+    Tower:
+      AfterChapter: 4
+      TicketMinutes: 480
+      MaxTickets: 3
+      AdTicketsPerDay: 2
+      Chapters: 4
+      FloorsPerChapter: 10
+      Picks: 3
+      HpBase: 0.6
+      HpPerFloor: 0.36
+      DmgBase: 0.7
+      DmgPerFloor: 0.18
+      CoinsBase: 120
+      CoinsPerFloor: 30
+      XpBase: 0
+      XpPerFloor: 0
+      BossMul: 2
+      Items: 1
+      BossItems: 2
+      RarityWeights:
+      - 80
+      - 20
+      BossRarityWeights:
+      - 0
+      - 70
+      - 30
+      BlueprintEvery: 2
+      Blueprints:
+      - 1
+      - 1
+      - 2
+      - 2
+      - 2
+      - 4
+      - 4
+      - 4
+      - 6
+      - 6
+      - 6
+      - 8
+      - 8
+      - 8
+      - 10
+      - 10
+      - 10
+      BlueprintStep: 2
+      BlueprintStepEvery: 3
+      DropItems: 0
+      FoeCoinBase: 1
+      FoeCoinPerFloor: 0.1
+      BossCoinMul: 10
+      DoubleCoins: 0
+      RapidFire: 0
+      TakeAll: 0
+      Foes: 45
+      SpawnSpeed: 2
+      ContinueTickets: 0
+      FightAtOnce: 1
+      BossDelay: 4
+      BossPool: []
+      FloorsPerBoss: 2
+      BossHpRef: 1200
+      PickStarCap: 3
+      Kit:
+      - Id: 
+        Star: 3
+        Belly: 2
+        Tray: 2
+      - Id: 
+        Star: 3
+        Belly: 1
+        Tray: 1
+      - Id: 
+        Star: 2
+        Belly: 2
+        Tray: 2
+      KitPool: []
+      KitMaxRarity: 2
+      KitMaxCells: 28

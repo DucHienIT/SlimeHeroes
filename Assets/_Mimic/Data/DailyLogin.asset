@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3db8f9014f97cef44bcc217395ee2927, type: 3}
+  m_Name: DailyLogin
+  m_EditorClassIdentifier: 
+  _days:
+  - Coins: 200
+    Gear: 0
+    GearRarity: 0
+    Blueprints: 0
+  - Coins: 0
+    Gear: 1
+    GearRarity: 1
+    Blueprints: 0
+  - Coins: 0
+    Gear: 0
+    GearRarity: 0
+    Blueprints: 10
+  - Coins: 500
+    Gear: 0
+    GearRarity: 0
+    Blueprints: 0
+  - Coins: 0
+    Gear: 2
+    GearRarity: 1
+    Blueprints: 0
+  - Coins: 0
+    Gear: 0
+    GearRarity: 0
+    Blueprints: 20
+  - Coins: 800
+    Gear: 1
+    GearRarity: 2
+    Blueprints: 30
+  _fromSession: 2
+  _sessionGapMinutes: 30

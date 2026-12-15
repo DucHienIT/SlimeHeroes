@@ -1,0 +1,235 @@
+{
+ "items": [
+  {
+   "id": "fang",
+   "art": "item_fang_art",
+   "block": "block_melee_1x1_1",
+   "shape": "shape_1x1_1",
+   "turn": 0
+  },
+  {
+   "id": "dagger",
+   "art": "item_dagger_art",
+   "block": "block_melee_1x1_1",
+   "shape": "shape_1x1_1",
+   "turn": 0
+  },
+  {
+   "id": "sword",
+   "art": "item_sword_art",
+   "block": "block_melee_1x3_111",
+   "shape": "shape_1x3_111",
+   "turn": 0
+  },
+  {
+   "id": "axe",
+   "art": "item_axe_art",
+   "block": "block_melee_2x2_0111",
+   "shape": "shape_2x2_0111",
+   "turn": 2
+  },
+  {
+   "id": "bow",
+   "art": "item_bow_art",
+   "block": "block_ranged_1x2_11",
+   "shape": "shape_1x2_11",
+   "turn": 0
+  },
+  {
+   "id": "trident",
+   "art": "item_trident_art",
+   "block": "block_ranged_2x3_011101",
+   "shape": "shape_2x3_011101",
+   "turn": 3
+  },
+  {
+   "id": "target",
+   "art": "item_target_art",
+   "block": "block_boost_1x2_11",
+   "shape": "shape_1x2_11",
+   "turn": 0
+  },
+  {
+   "id": "flame",
+   "art": "item_flame_art",
+   "block": "block_magic_1x3_111",
+   "shape": "shape_1x3_111",
+   "turn": 0
+  },
+  {
+   "id": "orb",
+   "art": "item_orb_art",
+   "block": "block_magic_1x1_1",
+   "shape": "shape_1x1_1",
+   "turn": 0
+  },
+  {
+   "id": "tome",
+   "art": "item_tome_art",
+   "block": "block_boost_1x2_11",
+   "shape": "shape_1x2_11",
+   "turn": 3
+  },
+  {
+   "id": "shield",
+   "art": "item_shield_art",
+   "block": "block_defense_2x2_1111",
+   "shape": "shape_2x2_1111",
+   "turn": 0
+  },
+  {
+   "id": "potion",
+   "art": "item_potion_art",
+   "block": "block_heal_1x1_1",
+   "shape": "shape_1x1_1",
+   "turn": 0
+  },
+  {
+   "id": "bell",
+   "art": "item_bell_art",
+   "block": "block_holy_2x3_011101",
+   "shape": "shape_2x3_011101",
+   "turn": 1
+  },
+  {
+   "id": "coin",
+   "art": "item_coin_art",
+   "block": "block_boost_1x1_1",
+   "shape": "shape_1x1_1",
+   "turn": 0
+  },
+  {
+   "id": "gem",
+   "art": "item_gem_art",
+   "block": "block_boost_1x1_1",
+   "shape": "shape_1x1_1",
+   "turn": 0
+  },
+  {
+   "id": "whet",
+   "art": "item_whet_art",
+   "block": "block_boost_1x2_11",
+   "shape": "shape_1x2_11",
+   "turn": 3
+  },
+  {
+   "id": "bomb",
+   "art": "item_bomb_art",
+   "block": "block_explosion_1x1_1",
+   "shape": "shape_1x1_1",
+   "turn": 0
+  },
+  {
+   "id": "pick",
+   "art": "item_pick_art",
+   "block": "block_melee_2x2_0111",
+   "shape": "shape_2x2_0111",
+   "turn": 3
+  },
+  {
+   "id": "tnt",
+   "art": "item_tnt_art",
+   "block": "block_explosion_1x2_11",
+   "shape": "shape_1x2_11",
+   "turn": 3
+  },
+  {
+   "id": "skull",
+   "art": "item_skull_art",
+   "block": "block_magic_1x1_1",
+   "shape": "shape_1x1_1",
+   "turn": 0
+  },
+  {
+   "id": "candle",
+   "art": "item_candle_art",
+   "block": "block_heal_1x2_11",
+   "shape": "shape_1x2_11",
+   "turn": 0
+  },
+  {
+   "id": "scale",
+   "art": "item_scale_art",
+   "block": "block_defense_1x2_11",
+   "shape": "shape_1x2_11",
+   "turn": 3
+  },
+  {
+   "id": "pouch",
+   "art": "item_pouch_art",
+   "block": "block_resource_1x1_1",
+   "shape": "shape_1x1_1",
+   "turn": 0
+  },
+  {
+   "id": "icespear",
+   "art": "item_icespear_art",
+   "block": "block_ranged_1x3_111",
+   "shape": "shape_1x3_111",
+   "turn": 0
+  },
+  {
+   "id": "snowball",
+   "art": "item_snowball_art",
+   "block": "block_ranged_1x1_1",
+   "shape": "shape_1x1_1",
+   "turn": 0
+  },
+  {
+   "id": "croctooth",
+   "art": "item_croctooth_art",
+   "block": "block_melee_1x2_11",
+   "shape": "shape_1x2_11",
+   "turn": 0
+  },
+  {
+   "id": "venom",
+   "art": "item_venom_art",
+   "block": "block_magic_1x1_1",
+   "shape": "shape_1x1_1",
+   "turn": 0
+  },
+  {
+   "id": "thornwhip",
+   "art": "item_thornwhip_art",
+   "block": "block_melee_1x3_111",
+   "shape": "shape_1x3_111",
+   "turn": 0
+  },
+  {
+   "id": "elvenbow",
+   "art": "item_elvenbow_art",
+   "block": "block_ranged_1x3_111",
+   "shape": "shape_1x3_111",
+   "turn": 0
+  },
+  {
+   "id": "holywater",
+   "art": "item_holywater_art",
+   "block": "block_explosion_1x1_1",
+   "shape": "shape_1x1_1",
+   "turn": 0
+  },
+  {
+   "id": "shovel",
+   "art": "item_shovel_art",
+   "block": "block_melee_1x2_11",
+   "shape": "shape_1x2_11",
+   "turn": 0
+  },
+  {
+   "id": "stake",
+   "art": "item_stake_art",
+   "block": "block_melee_1x2_11",
+   "shape": "shape_1x2_11",
+   "turn": 0
+  },
+  {
+   "id": "crossbow",
+   "art": "item_crossbow_art",
+   "block": "block_ranged_2x3_011101",
+   "shape": "shape_2x3_011101",
+   "turn": 3
+  }
+ ]
+}

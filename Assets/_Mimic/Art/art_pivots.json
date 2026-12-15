@@ -1,0 +1,13500 @@
+{
+ "entries": [
+  {
+   "file": "Corridor/corridor_castle.png",
+   "pivot": [
+    0.5,
+    0.9854
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Corridor/corridor_dungeon.png",
+   "pivot": [
+    0.5,
+    0.9854
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Corridor/corridor_forest.png",
+   "pivot": [
+    0.5,
+    0.9854
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Corridor/corridor_glacier.png",
+   "pivot": [
+    0.5,
+    0.9854
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Corridor/corridor_graveyard.png",
+   "pivot": [
+    0.5,
+    0.9854
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Corridor/corridor_lair.png",
+   "pivot": [
+    0.5,
+    0.9854
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Corridor/corridor_mine.png",
+   "pivot": [
+    0.5,
+    0.9854
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Corridor/corridor_swamp.png",
+   "pivot": [
+    0.5,
+    0.9854
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Corridor/corridor_tomb.png",
+   "pivot": [
+    0.5,
+    0.9854
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Corridor/torch_flame_castle_0.png",
+   "pivot": [
+    0.532,
+    0.0124
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Corridor/torch_flame_castle_1.png",
+   "pivot": [
+    0.5196,
+    0.0073
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Corridor/torch_flame_castle_2.png",
+   "pivot": [
+    0.5092,
+    0.0071
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Corridor/torch_flame_castle_3.png",
+   "pivot": [
+    0.4983,
+    0.0068
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Corridor/torch_flame_castle_4.png",
+   "pivot": [
+    0.487,
+    0.0066
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Corridor/torch_flame_castle_5.png",
+   "pivot": [
+    0.4751,
+    0.0103
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Corridor/torch_flame_castle_6.png",
+   "pivot": [
+    0.4627,
+    0.0061
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Corridor/torch_flame_dungeon_0.png",
+   "pivot": [
+    0.532,
+    0.0124
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Corridor/torch_flame_dungeon_1.png",
+   "pivot": [
+    0.5196,
+    0.0073
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Corridor/torch_flame_dungeon_2.png",
+   "pivot": [
+    0.5092,
+    0.0071
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Corridor/torch_flame_dungeon_3.png",
+   "pivot": [
+    0.4983,
+    0.0068
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Corridor/torch_flame_dungeon_4.png",
+   "pivot": [
+    0.487,
+    0.0066
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Corridor/torch_flame_dungeon_5.png",
+   "pivot": [
+    0.4751,
+    0.0103
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Corridor/torch_flame_dungeon_6.png",
+   "pivot": [
+    0.4627,
+    0.0061
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Corridor/torch_flame_lair_0.png",
+   "pivot": [
+    0.5295,
+    0.0077
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Corridor/torch_flame_lair_1.png",
+   "pivot": [
+    0.5196,
+    0.0073
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Corridor/torch_flame_lair_2.png",
+   "pivot": [
+    0.5092,
+    0.007
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Corridor/torch_flame_lair_3.png",
+   "pivot": [
+    0.5011,
+    0.0068
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Corridor/torch_flame_lair_4.png",
+   "pivot": [
+    0.487,
+    0.0066
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Corridor/torch_flame_lair_5.png",
+   "pivot": [
+    0.4751,
+    0.0063
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Corridor/torch_flame_lair_6.png",
+   "pivot": [
+    0.4659,
+    0.0061
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Corridor/torch_flame_mine_0.png",
+   "pivot": [
+    0.532,
+    0.0077
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Corridor/torch_flame_mine_1.png",
+   "pivot": [
+    0.5221,
+    0.0073
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Corridor/torch_flame_mine_2.png",
+   "pivot": [
+    0.5092,
+    0.0071
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Corridor/torch_flame_mine_3.png",
+   "pivot": [
+    0.4983,
+    0.0068
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Corridor/torch_flame_mine_4.png",
+   "pivot": [
+    0.487,
+    0.0066
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Corridor/torch_flame_mine_5.png",
+   "pivot": [
+    0.4782,
+    0.0063
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Corridor/torch_flame_mine_6.png",
+   "pivot": [
+    0.4659,
+    0.0061
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Corridor/torch_flame_tomb_0.png",
+   "pivot": [
+    0.5295,
+    0.0077
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Corridor/torch_flame_tomb_1.png",
+   "pivot": [
+    0.5196,
+    0.0073
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Corridor/torch_flame_tomb_2.png",
+   "pivot": [
+    0.5065,
+    0.007
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Corridor/torch_flame_tomb_3.png",
+   "pivot": [
+    0.4983,
+    0.0068
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Corridor/torch_flame_tomb_4.png",
+   "pivot": [
+    0.487,
+    0.0066
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Corridor/torch_flame_tomb_5.png",
+   "pivot": [
+    0.4751,
+    0.0063
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Corridor/torch_flame_tomb_6.png",
+   "pivot": [
+    0.4659,
+    0.0061
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/alpha/enemy_alpha_enraged_flash.png",
+   "pivot": [
+    0.502,
+    0.0061
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/alpha/enemy_alpha_enraged_stepA.png",
+   "pivot": [
+    0.502,
+    0.053
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/alpha/enemy_alpha_enraged_stepB.png",
+   "pivot": [
+    0.502,
+    0.053
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/alpha/enemy_alpha_enraged.png",
+   "pivot": [
+    0.502,
+    0.0061
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/alpha/enemy_alpha_flash.png",
+   "pivot": [
+    0.4992,
+    0.0061
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/alpha/enemy_alpha_stepA.png",
+   "pivot": [
+    0.4992,
+    0.053
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/alpha/enemy_alpha_stepB.png",
+   "pivot": [
+    0.4992,
+    0.053
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/alpha/enemy_alpha.png",
+   "pivot": [
+    0.4992,
+    0.0061
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/archer/enemy_archer_flash.png",
+   "pivot": [
+    0.563,
+    0.0225
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/archer/enemy_archer_stepA.png",
+   "pivot": [
+    0.569,
+    0.0671
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/archer/enemy_archer_stepB.png",
+   "pivot": [
+    0.569,
+    0.0671
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/archer/enemy_archer.png",
+   "pivot": [
+    0.569,
+    0.0149
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/bard/enemy_bard_flash.png",
+   "pivot": [
+    0.4759,
+    0.014
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/bard/enemy_bard_stepA.png",
+   "pivot": [
+    0.4754,
+    0.0633
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/bard/enemy_bard_stepB.png",
+   "pivot": [
+    0.4754,
+    0.0633
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/bard/enemy_bard.png",
+   "pivot": [
+    0.4754,
+    0.014
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/bat/enemy_bat_flash.png",
+   "pivot": [
+    0.5,
+    0.0037
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/bat/enemy_bat_stepA.png",
+   "pivot": [
+    0.5,
+    0.0037
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/bat/enemy_bat_stepB.png",
+   "pivot": [
+    0.5,
+    0.0037
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/bat/enemy_bat_wing_flash.png",
+   "pivot": [
+    0.0417,
+    0.2714
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/bat/enemy_bat_wing.png",
+   "pivot": [
+    0.0417,
+    0.2714
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/bat/enemy_bat.png",
+   "pivot": [
+    0.5,
+    0.0037
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/berserker/enemy_berserker_enraged_flash.png",
+   "pivot": [
+    0.4869,
+    0.0177
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/berserker/enemy_berserker_enraged_stepA.png",
+   "pivot": [
+    0.4869,
+    0.0598
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/berserker/enemy_berserker_enraged_stepB.png",
+   "pivot": [
+    0.4869,
+    0.0598
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/berserker/enemy_berserker_enraged.png",
+   "pivot": [
+    0.4869,
+    0.0122
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/berserker/enemy_berserker_flash.png",
+   "pivot": [
+    0.4997,
+    0.0201
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/berserker/enemy_berserker_stepA.png",
+   "pivot": [
+    0.4963,
+    0.0678
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/berserker/enemy_berserker_stepB.png",
+   "pivot": [
+    0.4963,
+    0.0678
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/berserker/enemy_berserker.png",
+   "pivot": [
+    0.4963,
+    0.014
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/bloodmage/enemy_bloodmage_flash.png",
+   "pivot": [
+    0.6011,
+    0.0136
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/bloodmage/enemy_bloodmage_stepA.png",
+   "pivot": [
+    0.6011,
+    0.0625
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/bloodmage/enemy_bloodmage_stepB.png",
+   "pivot": [
+    0.6011,
+    0.0625
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/bloodmage/enemy_bloodmage.png",
+   "pivot": [
+    0.6011,
+    0.0136
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/blowgun/enemy_blowgun_flash.png",
+   "pivot": [
+    0.4399,
+    0.0141
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/blowgun/enemy_blowgun_stepA.png",
+   "pivot": [
+    0.4399,
+    0.0647
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/blowgun/enemy_blowgun_stepB.png",
+   "pivot": [
+    0.4399,
+    0.0647
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/blowgun/enemy_blowgun.png",
+   "pivot": [
+    0.4399,
+    0.0141
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/bogwitch/enemy_bogwitch_flash.png",
+   "pivot": [
+    0.4736,
+    0.0056
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/bogwitch/enemy_bogwitch_stepA.png",
+   "pivot": [
+    0.4736,
+    0.0526
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/bogwitch/enemy_bogwitch_stepB.png",
+   "pivot": [
+    0.4736,
+    0.0526
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/bogwitch/enemy_bogwitch.png",
+   "pivot": [
+    0.4736,
+    0.0056
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/bride/enemy_bride_flash.png",
+   "pivot": [
+    0.4855,
+    0.0136
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/bride/enemy_bride_stepA.png",
+   "pivot": [
+    0.4855,
+    0.0625
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/bride/enemy_bride_stepB.png",
+   "pivot": [
+    0.4855,
+    0.0625
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/bride/enemy_bride.png",
+   "pivot": [
+    0.4855,
+    0.0136
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/cleric/enemy_cleric_flash.png",
+   "pivot": [
+    0.5153,
+    0.0217
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/cleric/enemy_cleric_stepA.png",
+   "pivot": [
+    0.5156,
+    0.0647
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/cleric/enemy_cleric_stepB.png",
+   "pivot": [
+    0.5156,
+    0.0647
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/cleric/enemy_cleric.png",
+   "pivot": [
+    0.5156,
+    0.0143
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/croc/enemy_croc_burrow0.png",
+   "pivot": [
+    0.4984,
+    0.4705
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/croc/enemy_croc_burrow1.png",
+   "pivot": [
+    0.5011,
+    0.4551
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/croc/enemy_croc_burrow2.png",
+   "pivot": [
+    0.4984,
+    0.4143
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/croc/enemy_croc_burrow3.png",
+   "pivot": [
+    0.5011,
+    0.3701
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/croc/enemy_croc_flash.png",
+   "pivot": [
+    0.5474,
+    0.01
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/croc/enemy_croc_stepA.png",
+   "pivot": [
+    0.5474,
+    0.0595
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/croc/enemy_croc_stepB.png",
+   "pivot": [
+    0.5474,
+    0.0595
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/croc/enemy_croc.png",
+   "pivot": [
+    0.5474,
+    0.01
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/crow/enemy_crow_flash.png",
+   "pivot": [
+    0.5,
+    0.007
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/crow/enemy_crow_stepA.png",
+   "pivot": [
+    0.5,
+    0.007
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/crow/enemy_crow_stepB.png",
+   "pivot": [
+    0.5,
+    0.007
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/crow/enemy_crow.png",
+   "pivot": [
+    0.5,
+    0.007
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/deathknight/enemy_deathknight_bones.png",
+   "pivot": [
+    0.4987,
+    0.1751
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/deathknight/enemy_deathknight_flash.png",
+   "pivot": [
+    0.427,
+    0.0079
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/deathknight/enemy_deathknight_stepA.png",
+   "pivot": [
+    0.427,
+    0.0537
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/deathknight/enemy_deathknight_stepB.png",
+   "pivot": [
+    0.427,
+    0.0537
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/deathknight/enemy_deathknight.png",
+   "pivot": [
+    0.427,
+    0.0079
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/driller/enemy_driller_flash.png",
+   "pivot": [
+    0.4553,
+    0.0192
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/driller/enemy_driller_stepA.png",
+   "pivot": [
+    0.4543,
+    0.0662
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/driller/enemy_driller_stepB.png",
+   "pivot": [
+    0.4543,
+    0.0662
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/driller/enemy_driller.png",
+   "pivot": [
+    0.4543,
+    0.0192
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/druid/enemy_druid_flash.png",
+   "pivot": [
+    0.4946,
+    0.0139
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/druid/enemy_druid_stepA.png",
+   "pivot": [
+    0.4946,
+    0.0638
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/druid/enemy_druid_stepB.png",
+   "pivot": [
+    0.4946,
+    0.0638
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/druid/enemy_druid.png",
+   "pivot": [
+    0.4946,
+    0.0139
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/dryad/enemy_dryad_flash.png",
+   "pivot": [
+    0.484,
+    0.0138
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/dryad/enemy_dryad_stepA.png",
+   "pivot": [
+    0.484,
+    0.0634
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/dryad/enemy_dryad_stepB.png",
+   "pivot": [
+    0.484,
+    0.0634
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/dryad/enemy_dryad.png",
+   "pivot": [
+    0.484,
+    0.0138
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/dwarfking/enemy_dwarfking_flash.png",
+   "pivot": [
+    0.5012,
+    0.0064
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/dwarfking/enemy_dwarfking_stepA.png",
+   "pivot": [
+    0.5012,
+    0.054
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/dwarfking/enemy_dwarfking_stepB.png",
+   "pivot": [
+    0.5012,
+    0.054
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/dwarfking/enemy_dwarfking.png",
+   "pivot": [
+    0.5012,
+    0.0064
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/eldertree/enemy_eldertree_flash.png",
+   "pivot": [
+    0.5011,
+    0.0063
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/eldertree/enemy_eldertree_stepA.png",
+   "pivot": [
+    0.5011,
+    0.0531
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/eldertree/enemy_eldertree_stepB.png",
+   "pivot": [
+    0.5011,
+    0.0531
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/eldertree/enemy_eldertree.png",
+   "pivot": [
+    0.5011,
+    0.0063
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/elfarcher/enemy_elfarcher_flash.png",
+   "pivot": [
+    0.5777,
+    0.0141
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/elfarcher/enemy_elfarcher_stepA.png",
+   "pivot": [
+    0.5777,
+    0.0647
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/elfarcher/enemy_elfarcher_stepB.png",
+   "pivot": [
+    0.5777,
+    0.0647
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/elfarcher/enemy_elfarcher.png",
+   "pivot": [
+    0.5777,
+    0.0141
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/elfqueen/enemy_elfqueen_flash.png",
+   "pivot": [
+    0.4605,
+    0.0056
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/elfqueen/enemy_elfqueen_stepA.png",
+   "pivot": [
+    0.4605,
+    0.0526
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/elfqueen/enemy_elfqueen_stepB.png",
+   "pivot": [
+    0.4605,
+    0.0526
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/elfqueen/enemy_elfqueen.png",
+   "pivot": [
+    0.4605,
+    0.0056
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/fledgling/enemy_fledgling_flash.png",
+   "pivot": [
+    0.4987,
+    0.0135
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/fledgling/enemy_fledgling_stepA.png",
+   "pivot": [
+    0.4987,
+    0.0633
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/fledgling/enemy_fledgling_stepB.png",
+   "pivot": [
+    0.4987,
+    0.0633
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/fledgling/enemy_fledgling.png",
+   "pivot": [
+    0.4987,
+    0.0135
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/froglet/enemy_froglet_flash.png",
+   "pivot": [
+    0.4992,
+    0.0183
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/froglet/enemy_froglet.png",
+   "pivot": [
+    0.4992,
+    0.0183
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/frogshaman/enemy_frogshaman_flash.png",
+   "pivot": [
+    0.4708,
+    0.0138
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/frogshaman/enemy_frogshaman_stepA.png",
+   "pivot": [
+    0.4708,
+    0.0634
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/frogshaman/enemy_frogshaman_stepB.png",
+   "pivot": [
+    0.4708,
+    0.0634
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/frogshaman/enemy_frogshaman.png",
+   "pivot": [
+    0.4708,
+    0.0138
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/gargoyle/enemy_gargoyle_flash.png",
+   "pivot": [
+    0.5,
+    0.0028
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/gargoyle/enemy_gargoyle_stepA.png",
+   "pivot": [
+    0.5,
+    0.0028
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/gargoyle/enemy_gargoyle_stepB.png",
+   "pivot": [
+    0.5,
+    0.0028
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/gargoyle/enemy_gargoyle.png",
+   "pivot": [
+    0.5,
+    0.0028
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/ghost/enemy_ghost_flash.png",
+   "pivot": [
+    0.5445,
+    0.0242
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/ghost/enemy_ghost.png",
+   "pivot": [
+    0.5456,
+    0.016
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/ghoulking/enemy_ghoulking_burrow0.png",
+   "pivot": [
+    0.4994,
+    0.1903
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/ghoulking/enemy_ghoulking_burrow1.png",
+   "pivot": [
+    0.4994,
+    0.1903
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/ghoulking/enemy_ghoulking_burrow2.png",
+   "pivot": [
+    0.4994,
+    0.1903
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/ghoulking/enemy_ghoulking_burrow3.png",
+   "pivot": [
+    0.4994,
+    0.1903
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/ghoulking/enemy_ghoulking_enraged_flash.png",
+   "pivot": [
+    0.4999,
+    0.0059
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/ghoulking/enemy_ghoulking_enraged_stepA.png",
+   "pivot": [
+    0.4999,
+    0.0507
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/ghoulking/enemy_ghoulking_enraged_stepB.png",
+   "pivot": [
+    0.4999,
+    0.0507
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/ghoulking/enemy_ghoulking_enraged.png",
+   "pivot": [
+    0.4999,
+    0.0059
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/ghoulking/enemy_ghoulking_flash.png",
+   "pivot": [
+    0.4984,
+    0.0061
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/ghoulking/enemy_ghoulking_stepA.png",
+   "pivot": [
+    0.4984,
+    0.053
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/ghoulking/enemy_ghoulking_stepB.png",
+   "pivot": [
+    0.4984,
+    0.053
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/ghoulking/enemy_ghoulking.png",
+   "pivot": [
+    0.4984,
+    0.0061
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/golem/enemy_golem_broken_flash.png",
+   "pivot": [
+    0.497,
+    0.009
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/golem/enemy_golem_broken_stepA.png",
+   "pivot": [
+    0.4994,
+    0.0749
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/golem/enemy_golem_broken_stepB.png",
+   "pivot": [
+    0.4994,
+    0.0749
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/golem/enemy_golem_broken.png",
+   "pivot": [
+    0.4994,
+    0.0091
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/golem/enemy_golem_flash.png",
+   "pivot": [
+    0.5011,
+    0.0064
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/golem/enemy_golem_stepA.png",
+   "pivot": [
+    0.4996,
+    0.0539
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/golem/enemy_golem_stepB.png",
+   "pivot": [
+    0.4996,
+    0.0539
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/golem/enemy_golem.png",
+   "pivot": [
+    0.4996,
+    0.0064
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/gunner/enemy_gunner_flash.png",
+   "pivot": [
+    0.4847,
+    0.0218
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/gunner/enemy_gunner_stepA.png",
+   "pivot": [
+    0.4796,
+    0.0647
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/gunner/enemy_gunner_stepB.png",
+   "pivot": [
+    0.4796,
+    0.0647
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/gunner/enemy_gunner.png",
+   "pivot": [
+    0.4796,
+    0.0143
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/hero/enemy_hero_flash.png",
+   "pivot": [
+    0.4935,
+    0.0062
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/hero/enemy_hero_stepA.png",
+   "pivot": [
+    0.4935,
+    0.0534
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/hero/enemy_hero_stepB.png",
+   "pivot": [
+    0.4935,
+    0.0534
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/hero/enemy_hero.png",
+   "pivot": [
+    0.4935,
+    0.0062
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/horseman/enemy_horseman_enraged_flash.png",
+   "pivot": [
+    0.5601,
+    0.0056
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/horseman/enemy_horseman_enraged_stepA.png",
+   "pivot": [
+    0.5601,
+    0.0526
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/horseman/enemy_horseman_enraged_stepB.png",
+   "pivot": [
+    0.5601,
+    0.0526
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/horseman/enemy_horseman_enraged.png",
+   "pivot": [
+    0.5601,
+    0.0056
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/horseman/enemy_horseman_flash.png",
+   "pivot": [
+    0.542,
+    0.0056
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/horseman/enemy_horseman_stepA.png",
+   "pivot": [
+    0.542,
+    0.0526
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/horseman/enemy_horseman_stepB.png",
+   "pivot": [
+    0.542,
+    0.0526
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/horseman/enemy_horseman.png",
+   "pivot": [
+    0.542,
+    0.0056
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/huntress/enemy_huntress_flash.png",
+   "pivot": [
+    0.5422,
+    0.0095
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/huntress/enemy_huntress_stepA.png",
+   "pivot": [
+    0.5422,
+    0.0559
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/huntress/enemy_huntress_stepB.png",
+   "pivot": [
+    0.5422,
+    0.0559
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/huntress/enemy_huntress.png",
+   "pivot": [
+    0.5422,
+    0.0095
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/icearcher/enemy_icearcher_flash.png",
+   "pivot": [
+    0.515,
+    0.0143
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/icearcher/enemy_icearcher_stepA.png",
+   "pivot": [
+    0.515,
+    0.0657
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/icearcher/enemy_icearcher_stepB.png",
+   "pivot": [
+    0.515,
+    0.0657
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/icearcher/enemy_icearcher.png",
+   "pivot": [
+    0.515,
+    0.0143
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/kingcroc/enemy_kingcroc_burrow0.png",
+   "pivot": [
+    0.5012,
+    0.4804
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/kingcroc/enemy_kingcroc_burrow1.png",
+   "pivot": [
+    0.4997,
+    0.4619
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/kingcroc/enemy_kingcroc_burrow2.png",
+   "pivot": [
+    0.5012,
+    0.4177
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/kingcroc/enemy_kingcroc_burrow3.png",
+   "pivot": [
+    0.4997,
+    0.3753
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/kingcroc/enemy_kingcroc_enraged_flash.png",
+   "pivot": [
+    0.497,
+    0.0064
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/kingcroc/enemy_kingcroc_enraged_stepA.png",
+   "pivot": [
+    0.497,
+    0.0537
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/kingcroc/enemy_kingcroc_enraged_stepB.png",
+   "pivot": [
+    0.497,
+    0.0537
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/kingcroc/enemy_kingcroc_enraged.png",
+   "pivot": [
+    0.497,
+    0.0064
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/kingcroc/enemy_kingcroc_flash.png",
+   "pivot": [
+    0.4961,
+    0.0065
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/kingcroc/enemy_kingcroc_stepA.png",
+   "pivot": [
+    0.4961,
+    0.0547
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/kingcroc/enemy_kingcroc_stepB.png",
+   "pivot": [
+    0.4961,
+    0.0547
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/kingcroc/enemy_kingcroc.png",
+   "pivot": [
+    0.4961,
+    0.0065
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/knight/enemy_knight_flash.png",
+   "pivot": [
+    0.5052,
+    0.0151
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/knight/enemy_knight_stepA.png",
+   "pivot": [
+    0.5052,
+    0.0566
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/knight/enemy_knight_stepB.png",
+   "pivot": [
+    0.5052,
+    0.0566
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/knight/enemy_knight.png",
+   "pivot": [
+    0.5052,
+    0.0152
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/lich/enemy_lich_flash.png",
+   "pivot": [
+    0.4926,
+    0.0089
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/lich/enemy_lich_stepA.png",
+   "pivot": [
+    0.4926,
+    0.0524
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/lich/enemy_lich_stepB.png",
+   "pivot": [
+    0.4926,
+    0.0524
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/lich/enemy_lich.png",
+   "pivot": [
+    0.4926,
+    0.0089
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/lizard/enemy_lizard_flash.png",
+   "pivot": [
+    0.4869,
+    0.0135
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/lizard/enemy_lizard_stepA.png",
+   "pivot": [
+    0.4869,
+    0.0633
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/lizard/enemy_lizard_stepB.png",
+   "pivot": [
+    0.4869,
+    0.0633
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/lizard/enemy_lizard.png",
+   "pivot": [
+    0.4869,
+    0.0135
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/mage/enemy_mage_flash.png",
+   "pivot": [
+    0.5398,
+    0.0213
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/mage/enemy_mage_stepA.png",
+   "pivot": [
+    0.5406,
+    0.0633
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/mage/enemy_mage_stepB.png",
+   "pivot": [
+    0.5406,
+    0.0633
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/mage/enemy_mage.png",
+   "pivot": [
+    0.5406,
+    0.014
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/miner/enemy_miner_burrow0.png",
+   "pivot": [
+    0.4975,
+    0.2436
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/miner/enemy_miner_burrow1.png",
+   "pivot": [
+    0.4975,
+    0.2409
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/miner/enemy_miner_burrow2.png",
+   "pivot": [
+    0.4975,
+    0.2436
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/miner/enemy_miner_burrow3.png",
+   "pivot": [
+    0.4975,
+    0.2436
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/miner/enemy_miner_flash.png",
+   "pivot": [
+    0.411,
+    0.0265
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/miner/enemy_miner_stepA.png",
+   "pivot": [
+    0.4095,
+    0.0699
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/miner/enemy_miner_stepB.png",
+   "pivot": [
+    0.4095,
+    0.0699
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/miner/enemy_miner.png",
+   "pivot": [
+    0.4095,
+    0.0191
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/necro/enemy_necro_flash.png",
+   "pivot": [
+    0.4691,
+    0.0177
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/necro/enemy_necro_stepA.png",
+   "pivot": [
+    0.4691,
+    0.0471
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/necro/enemy_necro_stepB.png",
+   "pivot": [
+    0.4691,
+    0.0527
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/necro/enemy_necro.png",
+   "pivot": [
+    0.4691,
+    0.0116
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/ogre/enemy_ogre_flash.png",
+   "pivot": [
+    0.5077,
+    0.0105
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/ogre/enemy_ogre_stepA.png",
+   "pivot": [
+    0.5077,
+    0.06
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/ogre/enemy_ogre_stepB.png",
+   "pivot": [
+    0.5077,
+    0.06
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/ogre/enemy_ogre.png",
+   "pivot": [
+    0.5077,
+    0.0105
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/paladin/enemy_paladin_flash.png",
+   "pivot": [
+    0.5069,
+    0.013
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/paladin/enemy_paladin_stepA.png",
+   "pivot": [
+    0.507,
+    0.0557
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/paladin/enemy_paladin_stepB.png",
+   "pivot": [
+    0.507,
+    0.0557
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/paladin/enemy_paladin.png",
+   "pivot": [
+    0.507,
+    0.0095
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/pixie/enemy_pixie_flash.png",
+   "pivot": [
+    0.5044,
+    0.0041
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/pixie/enemy_pixie_stepA.png",
+   "pivot": [
+    0.5044,
+    0.0058
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/pixie/enemy_pixie_stepB.png",
+   "pivot": [
+    0.5044,
+    0.0058
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/pixie/enemy_pixie.png",
+   "pivot": [
+    0.5044,
+    0.0041
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/plague/enemy_plague_flash.png",
+   "pivot": [
+    0.4221,
+    0.0215
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/plague/enemy_plague_stepA.png",
+   "pivot": [
+    0.4174,
+    0.0637
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/plague/enemy_plague_stepB.png",
+   "pivot": [
+    0.4174,
+    0.0637
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/plague/enemy_plague.png",
+   "pivot": [
+    0.4174,
+    0.0141
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/pumpkin/enemy_pumpkin_flash.png",
+   "pivot": [
+    0.5023,
+    0.0145
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/pumpkin/enemy_pumpkin_stepA.png",
+   "pivot": [
+    0.5023,
+    0.0667
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/pumpkin/enemy_pumpkin_stepB.png",
+   "pivot": [
+    0.5023,
+    0.0667
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/pumpkin/enemy_pumpkin.png",
+   "pivot": [
+    0.5023,
+    0.0145
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/pyro/enemy_pyro_flash.png",
+   "pivot": [
+    0.4734,
+    0.0204
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/pyro/enemy_pyro_stepA.png",
+   "pivot": [
+    0.4734,
+    0.0611
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/pyro/enemy_pyro_stepB.png",
+   "pivot": [
+    0.4734,
+    0.0611
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/pyro/enemy_pyro.png",
+   "pivot": [
+    0.4734,
+    0.0135
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/queen/enemy_queen_flash.png",
+   "pivot": [
+    0.4874,
+    0.0056
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/queen/enemy_queen_stepA.png",
+   "pivot": [
+    0.4874,
+    0.0526
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/queen/enemy_queen_stepB.png",
+   "pivot": [
+    0.4874,
+    0.0526
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/queen/enemy_queen.png",
+   "pivot": [
+    0.4874,
+    0.0056
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/raider/enemy_raider_flash.png",
+   "pivot": [
+    0.5388,
+    0.0135
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/raider/enemy_raider_stepA.png",
+   "pivot": [
+    0.5388,
+    0.0633
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/raider/enemy_raider_stepB.png",
+   "pivot": [
+    0.5388,
+    0.0633
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/raider/enemy_raider.png",
+   "pivot": [
+    0.5388,
+    0.0135
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/rider/enemy_rider_flash.png",
+   "pivot": [
+    0.5119,
+    0.0029
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/rider/enemy_rider_stepA.png",
+   "pivot": [
+    0.5119,
+    0.0029
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/rider/enemy_rider_stepB.png",
+   "pivot": [
+    0.5119,
+    0.0029
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/rider/enemy_rider_wing_flash.png",
+   "pivot": [
+    0.0338,
+    0.2114
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/rider/enemy_rider_wing.png",
+   "pivot": [
+    0.0246,
+    0.2114
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/rider/enemy_rider.png",
+   "pivot": [
+    0.5119,
+    0.0029
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/sapper/enemy_sapper_flash.png",
+   "pivot": [
+    0.5152,
+    0.026
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/sapper/enemy_sapper_stepA.png",
+   "pivot": [
+    0.5156,
+    0.0798
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/sapper/enemy_sapper_stepB.png",
+   "pivot": [
+    0.5156,
+    0.0798
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/sapper/enemy_sapper.png",
+   "pivot": [
+    0.5156,
+    0.0262
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/scout/enemy_scout_flash.png",
+   "pivot": [
+    0.4896,
+    0.0141
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/scout/enemy_scout_stepA.png",
+   "pivot": [
+    0.4896,
+    0.0647
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/scout/enemy_scout_stepB.png",
+   "pivot": [
+    0.4896,
+    0.0647
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/scout/enemy_scout.png",
+   "pivot": [
+    0.4896,
+    0.0141
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/shaman/enemy_shaman_flash.png",
+   "pivot": [
+    0.4923,
+    0.0136
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/shaman/enemy_shaman_stepA.png",
+   "pivot": [
+    0.4923,
+    0.0625
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/shaman/enemy_shaman_stepB.png",
+   "pivot": [
+    0.4923,
+    0.0625
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/shaman/enemy_shaman.png",
+   "pivot": [
+    0.4923,
+    0.0136
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/shieldbearer/enemy_shieldbearer_flash.png",
+   "pivot": [
+    0.4979,
+    0.0163
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/shieldbearer/enemy_shieldbearer_stepA.png",
+   "pivot": [
+    0.4979,
+    0.0611
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/shieldbearer/enemy_shieldbearer_stepB.png",
+   "pivot": [
+    0.4979,
+    0.0611
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/shieldbearer/enemy_shieldbearer.png",
+   "pivot": [
+    0.4979,
+    0.0164
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/skeleton/enemy_skeleton_bones.png",
+   "pivot": [
+    0.4994,
+    0.1749
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/skeleton/enemy_skeleton_flash.png",
+   "pivot": [
+    0.4262,
+    0.0217
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/skeleton/enemy_skeleton_stepA.png",
+   "pivot": [
+    0.4247,
+    0.0647
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/skeleton/enemy_skeleton_stepB.png",
+   "pivot": [
+    0.4247,
+    0.0647
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/skeleton/enemy_skeleton.png",
+   "pivot": [
+    0.4247,
+    0.0143
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/slayer/enemy_slayer_enraged_flash.png",
+   "pivot": [
+    0.5345,
+    0.0051
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/slayer/enemy_slayer_enraged_stepA.png",
+   "pivot": [
+    0.5345,
+    0.0431
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/slayer/enemy_slayer_enraged_stepB.png",
+   "pivot": [
+    0.5345,
+    0.0431
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/slayer/enemy_slayer_enraged.png",
+   "pivot": [
+    0.5345,
+    0.0051
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/slayer/enemy_slayer_flash.png",
+   "pivot": [
+    0.4791,
+    0.0064
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/slayer/enemy_slayer_stepA.png",
+   "pivot": [
+    0.4791,
+    0.0542
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/slayer/enemy_slayer_stepB.png",
+   "pivot": [
+    0.4791,
+    0.0542
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/slayer/enemy_slayer.png",
+   "pivot": [
+    0.4791,
+    0.0064
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/snowman/enemy_snowman_flash.png",
+   "pivot": [
+    0.4846,
+    0.0158
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/snowman/enemy_snowman.png",
+   "pivot": [
+    0.4846,
+    0.0158
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/thief/enemy_thief_flash.png",
+   "pivot": [
+    0.4902,
+    0.0285
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/thief/enemy_thief_stepA.png",
+   "pivot": [
+    0.4842,
+    0.069
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/thief/enemy_thief_stepB.png",
+   "pivot": [
+    0.4842,
+    0.069
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/thief/enemy_thief.png",
+   "pivot": [
+    0.4842,
+    0.02
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/thrall/enemy_thrall_flash.png",
+   "pivot": [
+    0.583,
+    0.0135
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/thrall/enemy_thrall_stepA.png",
+   "pivot": [
+    0.583,
+    0.0633
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/thrall/enemy_thrall_stepB.png",
+   "pivot": [
+    0.583,
+    0.0633
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/thrall/enemy_thrall.png",
+   "pivot": [
+    0.583,
+    0.0135
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/toad/enemy_toad_flash.png",
+   "pivot": [
+    0.4981,
+    0.0145
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/toad/enemy_toad.png",
+   "pivot": [
+    0.4981,
+    0.0145
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/treant/enemy_treant_flash.png",
+   "pivot": [
+    0.4981,
+    0.0097
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/treant/enemy_treant_stepA.png",
+   "pivot": [
+    0.4981,
+    0.0575
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/treant/enemy_treant_stepB.png",
+   "pivot": [
+    0.4981,
+    0.0575
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/treant/enemy_treant.png",
+   "pivot": [
+    0.4981,
+    0.0097
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/vampirelord/enemy_vampirelord_bones.png",
+   "pivot": [
+    0.4994,
+    0.1756
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/vampirelord/enemy_vampirelord_flash.png",
+   "pivot": [
+    0.4976,
+    0.0056
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/vampirelord/enemy_vampirelord_stepA.png",
+   "pivot": [
+    0.4976,
+    0.0347
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/vampirelord/enemy_vampirelord_stepB.png",
+   "pivot": [
+    0.4976,
+    0.0347
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/vampirelord/enemy_vampirelord.png",
+   "pivot": [
+    0.4976,
+    0.0056
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/warden/enemy_warden_flash.png",
+   "pivot": [
+    0.5222,
+    0.0135
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/warden/enemy_warden_stepA.png",
+   "pivot": [
+    0.5222,
+    0.0633
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/warden/enemy_warden_stepB.png",
+   "pivot": [
+    0.5222,
+    0.0633
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/warden/enemy_warden.png",
+   "pivot": [
+    0.5222,
+    0.0135
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/warrior/enemy_warrior_flash.png",
+   "pivot": [
+    0.5729,
+    0.0201
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/warrior/enemy_warrior_stepA.png",
+   "pivot": [
+    0.5729,
+    0.0642
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/warrior/enemy_warrior_stepB.png",
+   "pivot": [
+    0.5729,
+    0.0642
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/warrior/enemy_warrior.png",
+   "pivot": [
+    0.5729,
+    0.0136
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/werewolf/enemy_werewolf_enraged_flash.png",
+   "pivot": [
+    0.4994,
+    0.0129
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/werewolf/enemy_werewolf_enraged_stepA.png",
+   "pivot": [
+    0.4994,
+    0.0618
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/werewolf/enemy_werewolf_enraged_stepB.png",
+   "pivot": [
+    0.4994,
+    0.0618
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/werewolf/enemy_werewolf_enraged.png",
+   "pivot": [
+    0.4994,
+    0.0129
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/werewolf/enemy_werewolf_flash.png",
+   "pivot": [
+    0.4992,
+    0.0129
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/werewolf/enemy_werewolf_stepA.png",
+   "pivot": [
+    0.4992,
+    0.0618
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/werewolf/enemy_werewolf_stepB.png",
+   "pivot": [
+    0.4992,
+    0.0618
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/werewolf/enemy_werewolf.png",
+   "pivot": [
+    0.4992,
+    0.0129
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/wolfrider/enemy_wolfrider_flash.png",
+   "pivot": [
+    0.594,
+    0.0139
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/wolfrider/enemy_wolfrider_stepA.png",
+   "pivot": [
+    0.594,
+    0.0663
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/wolfrider/enemy_wolfrider_stepB.png",
+   "pivot": [
+    0.594,
+    0.0663
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/wolfrider/enemy_wolfrider.png",
+   "pivot": [
+    0.594,
+    0.0139
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/yeti/enemy_yeti_enraged_flash.png",
+   "pivot": [
+    0.4967,
+    0.0061
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/yeti/enemy_yeti_enraged_stepA.png",
+   "pivot": [
+    0.4967,
+    0.0511
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/yeti/enemy_yeti_enraged_stepB.png",
+   "pivot": [
+    0.4967,
+    0.0511
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/yeti/enemy_yeti_enraged.png",
+   "pivot": [
+    0.4967,
+    0.0061
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/yeti/enemy_yeti_flash.png",
+   "pivot": [
+    0.4961,
+    0.0063
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/yeti/enemy_yeti_stepA.png",
+   "pivot": [
+    0.4961,
+    0.0531
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/yeti/enemy_yeti_stepB.png",
+   "pivot": [
+    0.4961,
+    0.0531
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/yeti/enemy_yeti.png",
+   "pivot": [
+    0.4961,
+    0.0063
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/zombie/enemy_zombie_bones.png",
+   "pivot": [
+    0.4996,
+    0.1716
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/zombie/enemy_zombie_burrow0.png",
+   "pivot": [
+    0.4995,
+    0.2393
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/zombie/enemy_zombie_burrow1.png",
+   "pivot": [
+    0.4995,
+    0.2393
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/zombie/enemy_zombie_burrow2.png",
+   "pivot": [
+    0.4995,
+    0.2393
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/zombie/enemy_zombie_burrow3.png",
+   "pivot": [
+    0.4995,
+    0.2393
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/zombie/enemy_zombie_flash.png",
+   "pivot": [
+    0.5128,
+    0.0135
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/zombie/enemy_zombie_stepA.png",
+   "pivot": [
+    0.5128,
+    0.0633
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/zombie/enemy_zombie_stepB.png",
+   "pivot": [
+    0.5128,
+    0.0633
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/zombie/enemy_zombie.png",
+   "pivot": [
+    0.5128,
+    0.0135
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/aura_arc.png",
+   "pivot": [
+    0.5,
+    0.0083
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/aura_ring_150.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/aura_ring_200.png",
+   "pivot": [
+    0.4989,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/banner_rays_gold.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 100,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/banner_rays_purple.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 100,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/beam.png",
+   "pivot": [
+    0.0614,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/blast_green.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/blast_lime.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/blast_orange.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/blast_yellow.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/bleed_drop.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/bolt_0.png",
+   "pivot": [
+    0.0434,
+    0.3816
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/bolt_1.png",
+   "pivot": [
+    0.0455,
+    0.5408
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/bolt_2.png",
+   "pivot": [
+    0.0456,
+    0.4468
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/bolt_3.png",
+   "pivot": [
+    0.0456,
+    0.5263
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/burp.png",
+   "pivot": [
+    0.5,
+    0
+   ],
+   "ppu": 100,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/cell_glow.png",
+   "pivot": [
+    0.0769,
+    0.9231
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/chomp_lower.png",
+   "pivot": [
+    0.5,
+    0.4286
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/chomp_upper.png",
+   "pivot": [
+    0.5,
+    0.5714
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/dot.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/enemy_shadow.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/evo_rays.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/glow_linear.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/glow_torch.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/hurt_vignette.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 50,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/loot_glow.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/loot_rays.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/pill.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 400,
+   "border": [
+    32,
+    32,
+    32,
+    32
+   ]
+  },
+  {
+   "file": "Fx/power_down.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/power_up.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/proj_arrow.png",
+   "pivot": [
+    0.7193,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/proj_earrow.png",
+   "pivot": [
+    0.7193,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/proj_ebolt.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/proj_fireball.png",
+   "pivot": [
+    0.6644,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/proj_spit_trail.png",
+   "pivot": [
+    0.6861,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/proj_throw_trail.png",
+   "pivot": [
+    0.875,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/ring_glow.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/ring.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/slash.png",
+   "pivot": [
+    0.4809,
+    0.0054
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/slow_ring.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/square.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/star.png",
+   "pivot": [
+    0.5,
+    0.45
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/sweep.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_avalanche_6x1_border.png",
+   "pivot": [
+    0.0165,
+    0.919
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_avalanche_6x1_fill.png",
+   "pivot": [
+    0.0009,
+    0.9942
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_avalanche_arc.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_avalanche_cell_border.png",
+   "pivot": [
+    0.0769,
+    0.9272
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_avalanche_cell_fill.png",
+   "pivot": [
+    0.0058,
+    0.9942
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_avalanche_rune.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_blizzard_arc.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_blizzard_cell_border.png",
+   "pivot": [
+    0.0769,
+    0.9272
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_blizzard_cell_fill.png",
+   "pivot": [
+    0.0058,
+    0.9942
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_blizzard_rune.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_bloodcurse_2x2_border.png",
+   "pivot": [
+    0.0464,
+    0.956
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_bloodcurse_2x2_fill.png",
+   "pivot": [
+    0.0029,
+    0.9971
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_bloodcurse_arc.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_bloodcurse_cell_border.png",
+   "pivot": [
+    0.0769,
+    0.9272
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_bloodcurse_cell_fill.png",
+   "pivot": [
+    0.0058,
+    0.9942
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_bloodcurse_rune.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_burn_2x2_border.png",
+   "pivot": [
+    0.0464,
+    0.956
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_burn_2x2_fill.png",
+   "pivot": [
+    0.0029,
+    0.9971
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_burn_arc.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_burn_cell_border.png",
+   "pivot": [
+    0.0769,
+    0.9272
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_burn_cell_fill.png",
+   "pivot": [
+    0.0058,
+    0.9942
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_burn_rune.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_crimson_arc.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_crimson_cell_border.png",
+   "pivot": [
+    0.0769,
+    0.9272
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_crimson_cell_fill.png",
+   "pivot": [
+    0.0058,
+    0.9942
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_crimson_rune.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_curse_arc.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_curse_cell_border.png",
+   "pivot": [
+    0.0769,
+    0.9272
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_curse_cell_fill.png",
+   "pivot": [
+    0.0058,
+    0.9942
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_curse_rune.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_deepfreeze_arc.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_deepfreeze_cell_border.png",
+   "pivot": [
+    0.0769,
+    0.9272
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_deepfreeze_cell_fill.png",
+   "pivot": [
+    0.0058,
+    0.9942
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_deepfreeze_rune.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_drill_3x1_border.png",
+   "pivot": [
+    0.0319,
+    0.919
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_drill_3x1_fill.png",
+   "pivot": [
+    0.0019,
+    0.9942
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_drill_6x1_border.png",
+   "pivot": [
+    0.0165,
+    0.919
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_drill_6x1_fill.png",
+   "pivot": [
+    0.0009,
+    0.9942
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_drill_arc.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_drill_cell_border.png",
+   "pivot": [
+    0.0769,
+    0.9272
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_drill_cell_fill.png",
+   "pivot": [
+    0.0058,
+    0.9942
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_drill_rune.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_entangle_2x2_border.png",
+   "pivot": [
+    0.0464,
+    0.956
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_entangle_2x2_fill.png",
+   "pivot": [
+    0.0029,
+    0.9971
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_entangle_arc.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_entangle_cell_border.png",
+   "pivot": [
+    0.0769,
+    0.9272
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_entangle_cell_fill.png",
+   "pivot": [
+    0.0058,
+    0.9942
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_entangle_rune.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_frostbite_2x2_border.png",
+   "pivot": [
+    0.0464,
+    0.956
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_frostbite_2x2_fill.png",
+   "pivot": [
+    0.0029,
+    0.9971
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_frostbite_arc.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_frostbite_cell_border.png",
+   "pivot": [
+    0.0769,
+    0.9272
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_frostbite_cell_fill.png",
+   "pivot": [
+    0.0058,
+    0.9942
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_frostbite_rune.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_gravegrasp_1x4_border.png",
+   "pivot": [
+    0.0849,
+    0.977
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_gravegrasp_1x4_fill.png",
+   "pivot": [
+    0.0058,
+    0.9986
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_gravegrasp_arc.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_gravegrasp_cell_border.png",
+   "pivot": [
+    0.0769,
+    0.9272
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_gravegrasp_cell_fill.png",
+   "pivot": [
+    0.0058,
+    0.9942
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_gravegrasp_rune.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_hex_2x2_border.png",
+   "pivot": [
+    0.0464,
+    0.956
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_hex_2x2_fill.png",
+   "pivot": [
+    0.0029,
+    0.9971
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_hex_arc.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_hex_cell_border.png",
+   "pivot": [
+    0.0769,
+    0.9272
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_hex_cell_fill.png",
+   "pivot": [
+    0.0058,
+    0.9942
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_hex_rune.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_howl_6x1_border.png",
+   "pivot": [
+    0.0165,
+    0.919
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_howl_6x1_fill.png",
+   "pivot": [
+    0.0009,
+    0.9942
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_howl_arc.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_howl_cell_border.png",
+   "pivot": [
+    0.0769,
+    0.9272
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_howl_cell_fill.png",
+   "pivot": [
+    0.0058,
+    0.9942
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_howl_rune.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_judge_1x4_border.png",
+   "pivot": [
+    0.0849,
+    0.977
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_judge_1x4_fill.png",
+   "pivot": [
+    0.0058,
+    0.9986
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_judge_arc.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_judge_cell_border.png",
+   "pivot": [
+    0.0769,
+    0.9272
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_judge_cell_fill.png",
+   "pivot": [
+    0.0058,
+    0.9942
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_judge_rune.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_mud_2x2_border.png",
+   "pivot": [
+    0.0464,
+    0.956
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_mud_2x2_fill.png",
+   "pivot": [
+    0.0029,
+    0.9971
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_mud_arc.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_mud_cell_border.png",
+   "pivot": [
+    0.0769,
+    0.9272
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_mud_cell_fill.png",
+   "pivot": [
+    0.0058,
+    0.9942
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_mud_rune.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_net_3x2_border.png",
+   "pivot": [
+    0.0319,
+    0.956
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_net_3x2_fill.png",
+   "pivot": [
+    0.0019,
+    0.9971
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_net_arc.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_net_cell_border.png",
+   "pivot": [
+    0.0769,
+    0.9272
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_net_cell_fill.png",
+   "pivot": [
+    0.0058,
+    0.9942
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_net_rune.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_pumpkinfire_arc.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_pumpkinfire_cell_border.png",
+   "pivot": [
+    0.0769,
+    0.9272
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_pumpkinfire_cell_fill.png",
+   "pivot": [
+    0.0058,
+    0.9942
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_pumpkinfire_rune.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_quagmire_3x2_border.png",
+   "pivot": [
+    0.0319,
+    0.956
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_quagmire_3x2_fill.png",
+   "pivot": [
+    0.0019,
+    0.9971
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_quagmire_arc.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_quagmire_cell_border.png",
+   "pivot": [
+    0.0769,
+    0.9272
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_quagmire_cell_fill.png",
+   "pivot": [
+    0.0058,
+    0.9942
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_quagmire_rune.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_reap_1x4_border.png",
+   "pivot": [
+    0.0849,
+    0.977
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_reap_1x4_fill.png",
+   "pivot": [
+    0.0058,
+    0.9986
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_reap_arc.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_reap_cell_border.png",
+   "pivot": [
+    0.0769,
+    0.9272
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_reap_cell_fill.png",
+   "pivot": [
+    0.0058,
+    0.9942
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_reap_rune.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_rootslam_6x1_border.png",
+   "pivot": [
+    0.0165,
+    0.919
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_rootslam_6x1_fill.png",
+   "pivot": [
+    0.0009,
+    0.9942
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_rootslam_arc.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_rootslam_cell_border.png",
+   "pivot": [
+    0.0769,
+    0.9272
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_rootslam_cell_fill.png",
+   "pivot": [
+    0.0058,
+    0.9942
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_rootslam_rune.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_rot_2x2_border.png",
+   "pivot": [
+    0.0464,
+    0.956
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_rot_2x2_fill.png",
+   "pivot": [
+    0.0029,
+    0.9971
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_rot_arc.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_rot_cell_border.png",
+   "pivot": [
+    0.0769,
+    0.9272
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_rot_cell_fill.png",
+   "pivot": [
+    0.0058,
+    0.9942
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_rot_rune.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_shard_arc.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_shard_cell_border.png",
+   "pivot": [
+    0.0769,
+    0.9272
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_shard_cell_fill.png",
+   "pivot": [
+    0.0058,
+    0.9942
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_shard_rune.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_slash_3x3_border.png",
+   "pivot": [
+    0.0319,
+    0.9698
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_slash_3x3_fill.png",
+   "pivot": [
+    0.0019,
+    0.9981
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_slash_arc.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_slash_cell_border.png",
+   "pivot": [
+    0.0769,
+    0.9272
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_slash_cell_fill.png",
+   "pivot": [
+    0.0058,
+    0.9942
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_slash_rune.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_spores_2x2_border.png",
+   "pivot": [
+    0.0464,
+    0.956
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_spores_2x2_fill.png",
+   "pivot": [
+    0.0029,
+    0.9971
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_spores_arc.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_spores_cell_border.png",
+   "pivot": [
+    0.0769,
+    0.9272
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_spores_cell_fill.png",
+   "pivot": [
+    0.0058,
+    0.9942
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_spores_rune.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_sweep_6x1_border.png",
+   "pivot": [
+    0.0165,
+    0.919
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_sweep_6x1_fill.png",
+   "pivot": [
+    0.0009,
+    0.9942
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_sweep_arc.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_sweep_cell_border.png",
+   "pivot": [
+    0.0769,
+    0.9272
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_sweep_cell_fill.png",
+   "pivot": [
+    0.0058,
+    0.9942
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_sweep_rune.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_thorns_arc.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_thorns_cell_border.png",
+   "pivot": [
+    0.0769,
+    0.9272
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_thorns_cell_fill.png",
+   "pivot": [
+    0.0058,
+    0.9942
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/Tele/tele_thorns_rune.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/tongue_seg_fill.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/tongue_seg_outline.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/twinkle.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/zone_base.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/zone_flame_0.png",
+   "pivot": [
+    0.5,
+    0.0263
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/zone_flame_1.png",
+   "pivot": [
+    0.5,
+    0.0263
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Fx/zone_flame_2.png",
+   "pivot": [
+    0.5,
+    0.0263
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/chapter_castle.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/chapter_crypt.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/chapter_forest.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/chapter_glacier.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/chapter_graveyard.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/chapter_lair.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/chapter_mine.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/chapter_swamp.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/chapter_tomb.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_alpha.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_archer.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_bard.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_bat.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_berserker.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_bloodmage.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_blowgun.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_bogwitch.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_bride.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_cleric.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_croc.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_crow.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_deathknight.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_driller.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_druid.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_dryad.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_dwarfking.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_eldertree.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_elfarcher.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_elfqueen.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_fledgling.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_froglet.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_frogshaman.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_gargoyle.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_ghost.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_ghoulking.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_golem.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_gunner.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_hero.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_horseman.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_huntress.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_icearcher.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_kingcroc.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_knight.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_lich.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_lizard.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_mage.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_miner.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_necro.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_ogre.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_paladin.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_pixie.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_plague.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_pumpkin.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_pyro.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_queen.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_raider.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_rider.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_sapper.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_scout.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_shaman.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_shieldbearer.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_skeleton.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_slayer.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_snowman.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_thief.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_thrall.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_toad.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_treant.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_vampirelord.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_warden.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_warrior.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_werewolf.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_wolfrider.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_yeti.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_zombie.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/item_axe.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/item_bell.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/item_bomb.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/item_bow.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/item_candle.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/item_coin.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/item_croctooth_max.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/item_croctooth.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/item_crossbow_max.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/item_crossbow.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/item_dagger.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/item_elvenbow_max.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/item_elvenbow.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/item_fang.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/item_flame.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/item_gem.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/item_holywater_max.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/item_holywater.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/item_icespear_max.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/item_icespear.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/item_orb.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/item_pick.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/item_potion.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/item_pouch.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/item_scale.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/item_shield.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/item_shovel_max.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/item_shovel.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/item_skull.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/item_snowball_max.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/item_snowball.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/item_stake_max.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/item_stake.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/item_sword.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/item_target.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/item_thornwhip_max.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/item_thornwhip.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/item_tnt.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/item_tome.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/item_trident.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/item_venom_max.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/item_venom.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/item_whet.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/mut_acid.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/mut_burp.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/mut_chew.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/mut_critdmg.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/mut_critrate.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/mut_greed.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/mut_grow.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/mut_gut.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/mut_hide.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/mut_magnet.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/mut_nap.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/mut_owl.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/mut_shark.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/mut_thorns.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/mut_tongue.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/quest_b12.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/quest_b3.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/quest_e15.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/quest_e3.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/quest_eat150.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/quest_hard1.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/quest_items.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/quest_k100.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/quest_k1000.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/quest_lv12.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/quest_lv5.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/quest_m25.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/quest_s30.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/quest_wcrypt.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/quest_wlair.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/quest_wmine.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/quest_wtomb.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/talent_cells.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/talent_critdmg.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/talent_critrate.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/talent_defense.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/talent_dmg.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/talent_dodge.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/talent_gift.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/talent_hp.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/talent_lifesteal.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/talent_magnet.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/talent_purse.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/talent_reroll.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/talent_spd.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/talent_tray.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/tele_avalanche.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/tele_blizzard.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/tele_bloodcurse.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/tele_burn.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/tele_crimson.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/tele_curse.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/tele_deepfreeze.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/tele_drill.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/tele_entangle.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/tele_frostbite.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/tele_gravegrasp.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/tele_hex.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/tele_howl.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/tele_judge.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/tele_mud.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/tele_net.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/tele_pumpkinfire.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/tele_quagmire.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/tele_reap.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/tele_rootslam.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/tele_rot.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/tele_shard.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/tele_slash.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/tele_spores.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/tele_sweep.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/tele_thorns.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/ui_blood.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/ui_dice.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/ui_frost.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/ui_lips.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/ui_lost.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/ui_mud.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/ui_pause.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/ui_rotate.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/ui_sick.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/ui_spit.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/ui_spore.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/ui_stolen.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/ui_tap.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/ui_unlock.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/ui_xp.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/ui_yum.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/block_boost_1x1_1.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/block_boost_1x2_11.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/block_defense_1x2_11.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/block_defense_2x2_1111.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/block_explosion_1x1_1.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/block_explosion_1x2_11.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/block_heal_1x1_1.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/block_heal_1x2_11.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/block_holy_2x3_011101.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/block_magic_1x1_1.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/block_magic_1x3_111.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/block_melee_1x1_1.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/block_melee_1x2_11.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/block_melee_1x3_111.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/block_melee_2x2_0111.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/block_ranged_1x1_1.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/block_ranged_1x2_11.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/block_ranged_1x3_111.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/block_ranged_2x2_1111.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/block_ranged_2x3_011101.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/block_resource_1x1_1.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/evo_badge_4.png",
+   "pivot": [
+    0.5,
+    0.4521
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/evo_badge_5.png",
+   "pivot": [
+    0.5,
+    0.4521
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/item_axe_art.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/item_bell_art.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/item_bomb_art.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/item_bow_art.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/item_candle_art.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/item_coin_art.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/item_croctooth_art.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/item_crossbow_art.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/item_dagger_art.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/item_elvenbow_art.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/item_fang_art.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/item_flame_art.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/item_gem_art.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/item_holywater_art.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/item_icespear_art.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/item_orb_art.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/item_pick_art.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/item_potion_art.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/item_pouch_art.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/item_scale_art.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/item_shield_art.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/item_shovel_art.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/item_skull_art.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/item_snowball_art.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/item_stake_art.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/item_sword_art.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/item_target_art.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/item_thornwhip_art.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/item_tnt_art.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/item_tome_art.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/item_trident_art.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/item_venom_art.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/item_whet_art.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/Max/item_croctooth_max_art.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/Max/item_crossbow_max_art.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/Max/item_elvenbow_max_art.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/Max/item_holywater_max_art.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/Max/item_icespear_max_art.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/Max/item_shovel_max_art.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/Max/item_snowball_max_art.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/Max/item_stake_max_art.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/Max/item_thornwhip_max_art.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/Max/item_venom_max_art.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/shape_1x1_1_blood.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/shape_1x1_1_glow.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/shape_1x1_1_ice.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/shape_1x1_1_mud.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/shape_1x1_1_ring.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/shape_1x1_1_stone.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/shape_1x1_1_vine.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/shape_1x1_1.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/shape_1x2_11_blood.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/shape_1x2_11_glow.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/shape_1x2_11_ice.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/shape_1x2_11_mud.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/shape_1x2_11_ring.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/shape_1x2_11_stone.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/shape_1x2_11_vine.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/shape_1x2_11.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/shape_1x3_111_blood.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/shape_1x3_111_glow.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/shape_1x3_111_ice.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/shape_1x3_111_mud.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/shape_1x3_111_ring.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/shape_1x3_111_stone.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/shape_1x3_111_vine.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/shape_1x3_111.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/shape_2x2_0111_blood.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/shape_2x2_0111_glow.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/shape_2x2_0111_ice.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/shape_2x2_0111_mud.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/shape_2x2_0111_ring.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/shape_2x2_0111_stone.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/shape_2x2_0111_vine.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/shape_2x2_0111.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/shape_2x2_1111_blood.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/shape_2x2_1111_glow.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/shape_2x2_1111_ice.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/shape_2x2_1111_mud.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/shape_2x2_1111_ring.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/shape_2x2_1111_stone.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/shape_2x2_1111_vine.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/shape_2x2_1111.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/shape_2x3_011101_blood.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/shape_2x3_011101_glow.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/shape_2x3_011101_ice.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/shape_2x3_011101_mud.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/shape_2x3_011101_ring.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/shape_2x3_011101_stone.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/shape_2x3_011101_vine.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/shape_2x3_011101.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Menu/menu_castle.png",
+   "pivot": [
+    0,
+    1
+   ],
+   "ppu": 150,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Menu/menu_crypt.png",
+   "pivot": [
+    0,
+    1
+   ],
+   "ppu": 150,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Menu/menu_forest.png",
+   "pivot": [
+    0,
+    1
+   ],
+   "ppu": 150,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Menu/menu_glacier.png",
+   "pivot": [
+    0,
+    1
+   ],
+   "ppu": 150,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Menu/menu_graveyard.png",
+   "pivot": [
+    0,
+    1
+   ],
+   "ppu": 150,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Menu/menu_jaws.png",
+   "pivot": [
+    0,
+    1
+   ],
+   "ppu": 150,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Menu/menu_lair.png",
+   "pivot": [
+    0,
+    1
+   ],
+   "ppu": 150,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Menu/menu_mine.png",
+   "pivot": [
+    0,
+    1
+   ],
+   "ppu": 150,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Menu/menu_swamp.png",
+   "pivot": [
+    0,
+    1
+   ],
+   "ppu": 150,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Menu/menu_tomb.png",
+   "pivot": [
+    0,
+    1
+   ],
+   "ppu": 150,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Mimic/belly_breathe.png",
+   "pivot": [
+    0.0018,
+    0.9973
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Mimic/belly_hurt.png",
+   "pivot": [
+    0.0046,
+    0.9933
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Mimic/belly.png",
+   "pivot": [
+    0.0046,
+    0.9933
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Mimic/carpet_castle.png",
+   "pivot": [
+    0,
+    1
+   ],
+   "ppu": 100,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Mimic/carpet_dungeon.png",
+   "pivot": [
+    0,
+    1
+   ],
+   "ppu": 100,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Mimic/carpet_forest.png",
+   "pivot": [
+    0,
+    1
+   ],
+   "ppu": 100,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Mimic/carpet_glacier.png",
+   "pivot": [
+    0,
+    1
+   ],
+   "ppu": 100,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Mimic/carpet_graveyard.png",
+   "pivot": [
+    0,
+    1
+   ],
+   "ppu": 100,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Mimic/carpet_lair.png",
+   "pivot": [
+    0,
+    1
+   ],
+   "ppu": 100,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Mimic/carpet_mine.png",
+   "pivot": [
+    0,
+    1
+   ],
+   "ppu": 100,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Mimic/carpet_swamp.png",
+   "pivot": [
+    0,
+    1
+   ],
+   "ppu": 100,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Mimic/carpet_tomb.png",
+   "pivot": [
+    0,
+    1
+   ],
+   "ppu": 100,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Mimic/cell_locked.png",
+   "pivot": [
+    0,
+    1
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Mimic/cell_plank.png",
+   "pivot": [
+    0,
+    1
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Mimic/chest_body_hurt.png",
+   "pivot": [
+    0.0052,
+    0.9926
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Mimic/chest_body.png",
+   "pivot": [
+    0.0052,
+    0.9926
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Mimic/chest_shadow.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 100,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Mimic/corner.png",
+   "pivot": [
+    0.0495,
+    0.9505
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Mimic/eye_brow_angry.png",
+   "pivot": [
+    0.5548,
+    0.0116
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Mimic/eye_brow.png",
+   "pivot": [
+    0.5,
+    0.0116
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Mimic/eye_iris_angry.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Mimic/eye_iris.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Mimic/eye_lid.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Mimic/eye_pupil.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Mimic/eye_shine.png",
+   "pivot": [
+    0.5789,
+    0.4286
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Mimic/eye_socket_angry.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Mimic/eye_socket.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Mimic/eye_white.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Mimic/gold_band_5.png",
+   "pivot": [
+    0.0313,
+    0.7778
+   ],
+   "ppu": 200,
+   "border": [
+    9,
+    0,
+    9,
+    0
+   ]
+  },
+  {
+   "file": "Mimic/gold_band_6.png",
+   "pivot": [
+    0.0313,
+    0.8
+   ],
+   "ppu": 200,
+   "border": [
+    10,
+    0,
+    10,
+    0
+   ]
+  },
+  {
+   "file": "Mimic/gold_band_8.png",
+   "pivot": [
+    0.0313,
+    0.8333
+   ],
+   "ppu": 200,
+   "border": [
+    12,
+    0,
+    12,
+    0
+   ]
+  },
+  {
+   "file": "Mimic/jaw_lower.png",
+   "pivot": [
+    0.5,
+    0.2925
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Mimic/jaw_upper_wood.png",
+   "pivot": [
+    0.5,
+    1
+   ],
+   "ppu": 100,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Mimic/jaw_upper.png",
+   "pivot": [
+    0.5,
+    0.9956
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Mimic/lock_body.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Mimic/lock_plate.png",
+   "pivot": [
+    0.5,
+    0.4362
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Mimic/lock_shackle.png",
+   "pivot": [
+    0.8125,
+    0.2308
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Mimic/rim.png",
+   "pivot": [
+    0.5,
+    0.8438
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Mimic/socket.png",
+   "pivot": [
+    0,
+    1
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Mimic/stage_bg_castle.png",
+   "pivot": [
+    0,
+    1
+   ],
+   "ppu": 100,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Mimic/stage_bg_dungeon.png",
+   "pivot": [
+    0,
+    1
+   ],
+   "ppu": 100,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Mimic/stage_bg_forest.png",
+   "pivot": [
+    0,
+    1
+   ],
+   "ppu": 100,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Mimic/stage_bg_glacier.png",
+   "pivot": [
+    0,
+    1
+   ],
+   "ppu": 100,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Mimic/stage_bg_graveyard.png",
+   "pivot": [
+    0,
+    1
+   ],
+   "ppu": 100,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Mimic/stage_bg_lair.png",
+   "pivot": [
+    0,
+    1
+   ],
+   "ppu": 100,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Mimic/stage_bg_mine.png",
+   "pivot": [
+    0,
+    1
+   ],
+   "ppu": 100,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Mimic/stage_bg_swamp.png",
+   "pivot": [
+    0,
+    1
+   ],
+   "ppu": 100,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Mimic/stage_bg_tomb.png",
+   "pivot": [
+    0,
+    1
+   ],
+   "ppu": 100,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Mimic/stat_bar.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    72,
+    64,
+    72,
+    64
+   ]
+  },
+  {
+   "file": "Mimic/tongue_big.png",
+   "pivot": [
+    0.5,
+    0.4252
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Mimic/tray_slot_hot.png",
+   "pivot": [
+    0.0185,
+    0.9815
+   ],
+   "ppu": 200,
+   "border": [
+    44,
+    44,
+    44,
+    44
+   ]
+  },
+  {
+   "file": "Mimic/tray_slot.png",
+   "pivot": [
+    0.0185,
+    0.9815
+   ],
+   "ppu": 200,
+   "border": [
+    44,
+    44,
+    44,
+    44
+   ]
+  },
+  {
+   "file": "Mimic/tray.png",
+   "pivot": [
+    0.5,
+    0.8812
+   ],
+   "ppu": 200,
+   "border": [
+    96,
+    104,
+    96,
+    144
+   ]
+  },
+  {
+   "file": "Mimic/view_vignette.png",
+   "pivot": [
+    0.5,
+    1
+   ],
+   "ppu": 100,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Ui/box_fill.png",
+   "pivot": [
+    0.0294,
+    0.9706
+   ],
+   "ppu": 200,
+   "border": [
+    36,
+    36,
+    36,
+    36
+   ]
+  },
+  {
+   "file": "Ui/box_frame.png",
+   "pivot": [
+    0.0294,
+    0.9706
+   ],
+   "ppu": 200,
+   "border": [
+    36,
+    36,
+    36,
+    36
+   ]
+  },
+  {
+   "file": "Ui/merge_tag.png",
+   "pivot": [
+    0.1324,
+    0.7353
+   ],
+   "ppu": 200,
+   "border": [
+    68,
+    68,
+    68,
+    68
+   ]
+  },
+  {
+   "file": "Ui/panel_fill.png",
+   "pivot": [
+    0.0122,
+    0.9839
+   ],
+   "ppu": 200,
+   "border": [
+    52,
+    52,
+    52,
+    52
+   ]
+  },
+  {
+   "file": "Ui/panel_frame.png",
+   "pivot": [
+    0.0122,
+    0.9839
+   ],
+   "ppu": 200,
+   "border": [
+    52,
+    52,
+    52,
+    52
+   ]
+  },
+  {
+   "file": "Ui/panel_wash.png",
+   "pivot": [
+    0.0122,
+    0.9839
+   ],
+   "ppu": 200,
+   "border": [
+    52,
+    52,
+    52,
+    52
+   ]
+  },
+  {
+   "file": "Ui/ribbon_gold.png",
+   "pivot": [
+    0.5,
+    0.6029
+   ],
+   "ppu": 200,
+   "border": [
+    168,
+    0,
+    168,
+    0
+   ]
+  },
+  {
+   "file": "Ui/soft_shadow.png",
+   "pivot": [
+    0.1154,
+    0.8571
+   ],
+   "ppu": 200,
+   "border": [
+    96,
+    96,
+    96,
+    96
+   ]
+  },
+  {
+   "file": "Ui/stat_arrow.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/brute/enemy_brute.png",
+   "pivot": [
+    0.5066,
+    0.0105
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/brute/enemy_brute_flash.png",
+   "pivot": [
+    0.5066,
+    0.0105
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/brute/enemy_brute_stepA.png",
+   "pivot": [
+    0.5066,
+    0.0583
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/brute/enemy_brute_stepB.png",
+   "pivot": [
+    0.5066,
+    0.0583
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_brute.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/banshee/enemy_banshee.png",
+   "pivot": [
+    0.5,
+    0.016
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/banshee/enemy_banshee_flash.png",
+   "pivot": [
+    0.5,
+    0.016
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_banshee.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/bloat/enemy_bloat.png",
+   "pivot": [
+    0.4779,
+    0.0145
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/bloat/enemy_bloat_flash.png",
+   "pivot": [
+    0.4779,
+    0.0145
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/bloat/enemy_bloat_stepA.png",
+   "pivot": [
+    0.4779,
+    0.0116
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/bloat/enemy_bloat_stepB.png",
+   "pivot": [
+    0.4779,
+    0.0116
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Icons/enemy_bloat.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ ]
+}

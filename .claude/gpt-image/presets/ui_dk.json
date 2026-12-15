@@ -1,0 +1,13 @@
+{
+  "description": "Mimic UI refresh, Dragon Knight 'ember' skin: redraw ONE existing UI sprite (button, tab, frame, bar, ribbon) at its exact shape. Use with edit --image <sprite upscaled onto a 2:3 / 3:2 canvas> (tools: scratch reskin wrapper).",
+  "size": "1024x1536",
+  "background": "transparent",
+  "fit": "trim",
+  "margin": 0.0,
+  "out_dir": "ui_dk",
+  "prefix": "dk",
+  "refs": [
+    ".claude/gpt-image/refs/ui_dk/concept_menu_dk_ember.png"
+  ],
+  "system_prompt": "Redraw the given mobile-game UI sprite (the image being edited) as a piece of the 'Dragon Ember' UI skin shown in the reference screenshot (the Dragon Knight menu with crimson and gold chrome). The skin is a refresh of a casual fantasy mobile RPG UI: chunky bevelled shapes, a thick very dark maroon outline (#2A0F14), a glossy top highlight and a darker bottom lip, polished gold and ember-orange metal trims, small curved dragon-horn ornaments only where the original already has corners or notches. Keep EXACTLY the same canvas, silhouette size, proportions, padding and empty areas as the original so it replaces it 1:1 in a 9-slice: the middle of every side must stay plain and uniform (it is stretched in the game), details live only in the corners. Keep the original's main colour unless asked otherwise. No text, no icons, no new objects. Transparent background, no drop shadow outside the shape."
+}

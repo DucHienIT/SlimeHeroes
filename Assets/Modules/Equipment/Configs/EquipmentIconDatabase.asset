@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e7cebe4a7b0464d9f0e89d9b2cea542, type: 3}
+  m_Name: EquipmentIconDatabase
+  m_EditorClassIdentifier: 
+  imageKeyLength: 2
+  icons:
+  - key: 01
+    sprite: {fileID: 21300000, guid: fe50115e031ddaa4395031f281cee315, type: 3}
+  - key: 02
+    sprite: {fileID: 21300000, guid: 55c3bfbf3626fa74d9f7397a89b49a9d, type: 3}
+  - key: 03
+    sprite: {fileID: 21300000, guid: cfeda7c7745d36546b0978a4ffa0682b, type: 3}
+  - key: 04
+    sprite: {fileID: 21300000, guid: 6f502b669fbf8aa45afd23419c955f49, type: 3}
+  - key: 05
+    sprite: {fileID: 21300000, guid: 4df611c499c3e4b4086fdfbc9ccdb2b7, type: 3}
+  - key: 06
+    sprite: {fileID: 21300000, guid: 37eb2d7a8993d1c4d920d5e4be97736b, type: 3}
+  - key: 07
+    sprite: {fileID: 21300000, guid: 9d2ca21fbc5f81d4c84485c21a126e9c, type: 3}
+  - key: 08
+    sprite: {fileID: 21300000, guid: e6ec2afb6cc62d84a8a3d098847b7cdc, type: 3}
+  - key: 09
+    sprite: {fileID: 21300000, guid: d471731078603b446b9d308578359b64, type: 3}
+  - key: 10
+    sprite: {fileID: 21300000, guid: 102c74850d708cd42bf04a7ff7441b04, type: 3}
+  - key: 10112
+    sprite: {fileID: 21300000, guid: 12a8cd55d9d1f1c488a95baca20665a3, type: 3}
+  - key: 11
+    sprite: {fileID: 21300000, guid: 90dae9318df0be74497707d46a9c8f69, type: 3}
+  - key: 12
+    sprite: {fileID: 21300000, guid: 155889118feada54f801b3bea9695466, type: 3}
+  - key: 13
+    sprite: {fileID: 21300000, guid: 55a4a76da724bd841b99458c5eba4c81, type: 3}
+  - key: 14
+    sprite: {fileID: 21300000, guid: b600e08ecef53cc419f30aa17e07f616, type: 3}
+  - key: 15
+    sprite: {fileID: 21300000, guid: 935b0f9ef372d6d4b89ded44958b6509, type: 3}
+  - key: 16
+    sprite: {fileID: 21300000, guid: d307543555c04c547879d68066e8d4b6, type: 3}
+  - key: 17
+    sprite: {fileID: 21300000, guid: 1a324fed839d44744ab2fbc47f9c3923, type: 3}
+  - key: 18
+    sprite: {fileID: 21300000, guid: a3a17235332164d43919a7e4c0271fb1, type: 3}
+  - key: cup
+    sprite: {fileID: 21300000, guid: 58b00f974c41a5b419b50c18adae2aa9, type: 3}

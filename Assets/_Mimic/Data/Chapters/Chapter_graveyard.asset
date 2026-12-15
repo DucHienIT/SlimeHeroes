@@ -1,0 +1,284 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4fbe348c0814d6458dcf9179f5dec17, type: 3}
+  m_Name: Chapter_graveyard
+  m_EditorClassIdentifier: 
+  _chapter:
+    Id: graveyard
+    Name: Gravemoor
+    Horde: The Restless Dead
+    Blurb: Crooked tombstones, thick fog, a full moon. The dead dig their way out
+      to take your gold.
+    Theme: graveyard
+    HpMul: 1.85
+    DmgMul: 0.95
+    Reward: 8.6
+    UnlockChapter: forest
+    UnlockWave: 5
+    FirstWaves: 0
+    OwnKit: 0
+    Starter: []
+    StarterTray: []
+    Waves:
+    - Name: Fresh Graves
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: zombie
+        N: 6
+        Gap: 2.2
+        HpMul: 1
+      - T: 5
+        Type: skeleton
+        N: 3
+        Gap: 3
+        HpMul: 1
+    - Name: A Murder of Crows
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: zombie
+        N: 6
+        Gap: 2.2
+        HpMul: 1
+      - T: 4
+        Type: crow
+        N: 6
+        Gap: 1.6
+        HpMul: 1
+      - T: 9
+        Type: skeleton
+        N: 2
+        Gap: 3
+        HpMul: 1
+    - Name: Restless Spirits
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: zombie
+        N: 6
+        Gap: 2
+        HpMul: 1
+      - T: 3
+        Type: ghost
+        N: 4
+        Gap: 3
+        HpMul: 1
+      - T: 7
+        Type: banshee
+        N: 1
+        Gap: 0
+        HpMul: 1
+      - T: 10
+        Type: crow
+        N: 2
+        Gap: 3
+        HpMul: 1
+    - Name: The Raiser
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: zombie
+        N: 6
+        Gap: 2
+        HpMul: 1
+      - T: 4
+        Type: necro
+        N: 1
+        Gap: 0
+        HpMul: 1
+      - T: 6
+        Type: pumpkin
+        N: 3
+        Gap: 3
+        HpMul: 1
+      - T: 9
+        Type: skeleton
+        N: 3
+        Gap: 3
+        HpMul: 1
+    - Name: 'BOSS: The Ghoul King'
+      Boss: ghoulking
+      Spawns:
+      - T: 1
+        Type: zombie
+        N: 5
+        Gap: 2.5
+        HpMul: 1
+      - T: 6
+        Type: ghoulking
+        N: 1
+        Gap: 0
+        HpMul: 1
+      - T: 12
+        Type: crow
+        N: 3
+        Gap: 3
+        HpMul: 1
+      - T: 16
+        Type: skeleton
+        N: 2
+        Gap: 4
+        HpMul: 1
+    - Name: Plague Night
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: zombie
+        N: 8
+        Gap: 1.8
+        HpMul: 1
+      - T: 3
+        Type: plague
+        N: 2
+        Gap: 8
+        HpMul: 1
+      - T: 6
+        Type: crow
+        N: 4
+        Gap: 2.5
+        HpMul: 1
+      - T: 10
+        Type: pumpkin
+        N: 2
+        Gap: 4
+        HpMul: 1
+      - T: 12
+        Type: bloat
+        N: 1
+        Gap: 0
+        HpMul: 1
+    - Name: Pumpkin Patch
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: pumpkin
+        N: 5
+        Gap: 2.5
+        HpMul: 1
+      - T: 2
+        Type: zombie
+        N: 6
+        Gap: 2
+        HpMul: 1
+      - T: 5
+        Type: ghost
+        N: 3
+        Gap: 3
+        HpMul: 1
+      - T: 10
+        Type: bloat
+        N: 2
+        Gap: 4
+        HpMul: 1
+    - Name: Grave Robbers
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: zombie
+        N: 6
+        Gap: 2
+        HpMul: 1
+      - T: 3
+        Type: thief
+        N: 3
+        Gap: 3
+        HpMul: 1
+      - T: 6
+        Type: ghost
+        N: 3
+        Gap: 3
+        HpMul: 1
+      - T: 8
+        Type: crow
+        N: 4
+        Gap: 2.5
+        HpMul: 1
+      - T: 11
+        Type: banshee
+        N: 1
+        Gap: 0
+        HpMul: 1
+    - Name: The Dead Rise
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: zombie
+        N: 12
+        Gap: 1.4
+        HpMul: 1
+      - T: 3
+        Type: skeleton
+        N: 4
+        Gap: 3
+        HpMul: 1
+      - T: 5
+        Type: crow
+        N: 6
+        Gap: 2.5
+        HpMul: 1
+      - T: 7
+        Type: ghost
+        N: 3
+        Gap: 4
+        HpMul: 1
+      - T: 9
+        Type: banshee
+        N: 2
+        Gap: 4
+        HpMul: 1
+      - T: 11
+        Type: plague
+        N: 2
+        Gap: 8
+        HpMul: 1
+      - T: 13
+        Type: bloat
+        N: 2
+        Gap: 4
+        HpMul: 1
+    - Name: 'BOSS: The Headless Horseman'
+      Boss: horseman
+      Spawns:
+      - T: 1
+        Type: zombie
+        N: 8
+        Gap: 1.6
+        HpMul: 1
+      - T: 4
+        Type: skeleton
+        N: 3
+        Gap: 4
+        HpMul: 1
+      - T: 8
+        Type: horseman
+        N: 1
+        Gap: 0
+        HpMul: 1
+      - T: 12
+        Type: crow
+        N: 4
+        Gap: 3
+        HpMul: 1
+      - T: 14
+        Type: banshee
+        N: 1
+        Gap: 0
+        HpMul: 1
+      - T: 16
+        Type: bloat
+        N: 1
+        Gap: 0
+        HpMul: 1
+    Gifts:
+    - holywater
+    - shovel

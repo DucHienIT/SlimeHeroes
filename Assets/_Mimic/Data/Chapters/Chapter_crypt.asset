@@ -1,0 +1,314 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4fbe348c0814d6458dcf9179f5dec17, type: 3}
+  m_Name: Chapter_crypt
+  m_EditorClassIdentifier: 
+  _chapter:
+    Id: crypt
+    Name: Ancient Dungeon
+    Horde: The Adventuring Party
+    Blurb: Damp stone halls, flickering torches. Rookie adventurers come down to
+      dig for treasure.
+    Theme: dungeon
+    HpMul: 0.5
+    DmgMul: 0.6
+    Reward: 1
+    UnlockChapter: 
+    UnlockWave: 0
+    FirstWaves: 5
+    OwnKit: 1
+    Starter: []
+    StarterTray:
+    - bow
+    - dagger
+    - coin
+    Waves:
+    - Name: Rookie Squad
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: warrior
+        N: 2
+        Gap: 2.6
+        HpMul: 2.5
+      - T: 10
+        Type: archer
+        N: 2
+        Gap: 4
+        HpMul: 1
+    - Name: The First Thief
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: warrior
+        N: 3
+        Gap: 2.2
+        HpMul: 2.5
+      - T: 5
+        Type: archer
+        N: 4
+        Gap: 4
+        HpMul: 1
+      - T: 10
+        Type: thief
+        N: 3
+        Gap: 5
+        HpMul: 1
+    - Name: Curious Mage
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: warrior
+        N: 5
+        Gap: 2
+        HpMul: 2.5
+      - T: 4
+        Type: archer
+        N: 4
+        Gap: 4
+        HpMul: 1
+      - T: 8
+        Type: mage
+        N: 2
+        Gap: 12
+        HpMul: 1
+      - T: 14
+        Type: thief
+        N: 2
+        Gap: 4
+        HpMul: 1
+    - Name: Iron Helmets
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: knight
+        N: 3
+        Gap: 6
+        HpMul: 1
+      - T: 2
+        Type: warrior
+        N: 5
+        Gap: 1.8
+        HpMul: 2.5
+      - T: 6
+        Type: archer
+        N: 5
+        Gap: 3
+        HpMul: 1
+      - T: 10
+        Type: cleric
+        N: 1
+        Gap: 0
+        HpMul: 1
+      - T: 14
+        Type: thief
+        N: 3
+        Gap: 3
+        HpMul: 1
+      - T: 18
+        Type: mage
+        N: 1
+        Gap: 0
+        HpMul: 1
+    - Name: 'BOSS: Paladin of Light'
+      Boss: paladin
+      Spawns:
+      - T: 1
+        Type: warrior
+        N: 4
+        Gap: 2
+        HpMul: 2.5
+      - T: 6
+        Type: paladin
+        N: 1
+        Gap: 0
+        HpMul: 1
+      - T: 10
+        Type: archer
+        N: 3
+        Gap: 4
+        HpMul: 1
+      - T: 16
+        Type: mage
+        N: 1
+        Gap: 0
+        HpMul: 1
+      - T: 20
+        Type: cleric
+        N: 1
+        Gap: 0
+        HpMul: 1
+    - Name: Reinforcements
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: knight
+        N: 4
+        Gap: 5
+        HpMul: 1
+      - T: 2
+        Type: warrior
+        N: 7
+        Gap: 1.6
+        HpMul: 2.5
+      - T: 6
+        Type: mage
+        N: 2
+        Gap: 8
+        HpMul: 1
+      - T: 10
+        Type: cleric
+        N: 2
+        Gap: 10
+        HpMul: 1
+      - T: 12
+        Type: thief
+        N: 3
+        Gap: 3
+        HpMul: 1
+      - T: 15
+        Type: archer
+        N: 4
+        Gap: 3
+        HpMul: 1
+    - Name: Sellswords
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: ogre
+        N: 3
+        Gap: 9
+        HpMul: 1
+      - T: 2
+        Type: archer
+        N: 3
+        Gap: 2.5
+        HpMul: 1
+      - T: 6
+        Type: knight
+        N: 3
+        Gap: 5
+        HpMul: 1
+      - T: 9
+        Type: mage
+        N: 2
+        Gap: 7
+        HpMul: 1
+      - T: 14
+        Type: thief
+        N: 4
+        Gap: 2.5
+        HpMul: 1
+      - T: 20
+        Type: warrior
+        N: 6
+        Gap: 1.5
+        HpMul: 2.5
+    - Name: Grand Expedition
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: warrior
+        N: 13
+        Gap: 1.2
+        HpMul: 2.5
+      - T: 4
+        Type: knight
+        N: 5
+        Gap: 4
+        HpMul: 1
+      - T: 8
+        Type: cleric
+        N: 2
+        Gap: 6
+        HpMul: 1
+      - T: 9
+        Type: mage
+        N: 3
+        Gap: 5
+        HpMul: 1
+      - T: 12
+        Type: thief
+        N: 4
+        Gap: 2.5
+        HpMul: 1
+      - T: 22
+        Type: ogre
+        N: 1
+        Gap: 0
+        HpMul: 1
+    - Name: The Siege
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: ogre
+        N: 4
+        Gap: 7
+        HpMul: 1
+      - T: 2
+        Type: knight
+        N: 6
+        Gap: 4
+        HpMul: 1
+      - T: 3
+        Type: archer
+        N: 5
+        Gap: 2
+        HpMul: 1
+      - T: 8
+        Type: mage
+        N: 3
+        Gap: 5
+        HpMul: 1
+      - T: 10
+        Type: cleric
+        N: 2
+        Gap: 8
+        HpMul: 1
+      - T: 14
+        Type: thief
+        N: 5
+        Gap: 3
+        HpMul: 1
+      - T: 20
+        Type: warrior
+        N: 3
+        Gap: 1.2
+        HpMul: 2.5
+    - Name: 'BOSS: Legendary Hero'
+      Boss: hero
+      Spawns:
+      - T: 1
+        Type: warrior
+        N: 8
+        Gap: 1.6
+        HpMul: 2.5
+      - T: 4
+        Type: archer
+        N: 5
+        Gap: 2.5
+        HpMul: 1
+      - T: 8
+        Type: hero
+        N: 1
+        Gap: 0
+        HpMul: 1
+      - T: 14
+        Type: knight
+        N: 2
+        Gap: 5
+        HpMul: 1
+      - T: 22
+        Type: mage
+        N: 1
+        Gap: 0
+        HpMul: 1

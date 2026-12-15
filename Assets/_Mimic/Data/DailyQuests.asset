@@ -1,0 +1,148 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7b5fe64c8c38c54783d544233c92665, type: 3}
+  m_Name: DailyQuests
+  m_EditorClassIdentifier: 
+  _slots:
+  - 10
+  - 10
+  - 15
+  - 15
+  - 15
+  - 20
+  - 20
+  _quests:
+  - Id: kills
+    Desc: Defeat 300 enemies
+    Stat: kills
+    Goal: 300
+    Points: 15
+    Coins: 0
+    MinLevel: 0
+    Icon: {fileID: 21300000, guid: bae21cd8000f741699b9ba1f7c3b060b, type: 3}
+  - Id: waves
+    Desc: Clear 30 waves
+    Stat: waves
+    Goal: 30
+    Points: 20
+    Coins: 0
+    MinLevel: 0
+    Icon: {fileID: 21300000, guid: 01bd77f19ce144c74893287748a66c5b, type: 3}
+  - Id: merges
+    Desc: Merge 30 times
+    Stat: merges
+    Goal: 30
+    Points: 15
+    Coins: 0
+    MinLevel: 0
+    Icon: {fileID: 21300000, guid: 11a5a8331f9e8dbe6e5827ed5a17dde9, type: 3}
+  - Id: spits
+    Desc: Spit 5 times
+    Stat: spits
+    Goal: 5
+    Points: 10
+    Coins: 0
+    MinLevel: 0
+    Icon: {fileID: 21300000, guid: f1929ec118111e04b818a8288cceb22f, type: 3}
+  - Id: eaten
+    Desc: Pick up 60 dropped items
+    Stat: eaten
+    Goal: 60
+    Points: 15
+    Coins: 0
+    MinLevel: 0
+    Icon: {fileID: 21300000, guid: 709bec7881b85f02ce5d28c42680e8e1, type: 3}
+  - Id: bosses
+    Desc: Defeat 4 bosses
+    Stat: bosses
+    Goal: 4
+    Points: 20
+    Coins: 0
+    MinLevel: 0
+    Icon: {fileID: 21300000, guid: 42242a725ce7bdc795dfc92815e5c2b7, type: 3}
+  - Id: evolves
+    Desc: Evolve an item to 4 stars
+    Stat: evolves
+    Goal: 1
+    Points: 20
+    Coins: 0
+    MinLevel: 4
+    Icon: {fileID: 21300000, guid: f68f87b483b7bc147925f0b8306af934, type: 3}
+  - Id: wins
+    Desc: Win 2 chapters
+    Stat: wins
+    Goal: 2
+    Points: 20
+    Coins: 0
+    MinLevel: 0
+    Icon: {fileID: 21300000, guid: fdcd31f6c3f3d60b375327a8c9ea8d11, type: 3}
+  - Id: runs
+    Desc: Play 4 runs
+    Stat: runs
+    Goal: 4
+    Points: 10
+    Coins: 0
+    MinLevel: 0
+    Icon: {fileID: 21300000, guid: cebce4f8d1f260f7c5b82acbe959d8d6, type: 3}
+  - Id: coins
+    Desc: Earn 200 coins in runs
+    Stat: coins
+    Goal: 200
+    Points: 15
+    Coins: 0
+    MinLevel: 0
+    Icon: {fileID: 21300000, guid: 3128c59d19000094fe07d0b8589e3189, type: 3}
+  - Id: stored
+    Desc: Put 40 items in your belly
+    Stat: stored
+    Goal: 40
+    Points: 10
+    Coins: 0
+    MinLevel: 0
+    Icon: {fileID: 21300000, guid: b43ebd95db330e160c4f29567f750244, type: 3}
+  - Id: upgrades
+    Desc: Upgrade equipment 2 times
+    Stat: upgrades
+    Goal: 2
+    Points: 10
+    Coins: 0
+    MinLevel: 0
+    Icon: {fileID: 21300000, guid: f1a486ff4d4294b4087deb7a3442a9f0, type: 3}
+  - Id: gearMerges
+    Desc: Merge equipment 1 time
+    Stat: gearMerges
+    Goal: 1
+    Points: 15
+    Coins: 0
+    MinLevel: 0
+    Icon: {fileID: 21300000, guid: 6cdbb6a2f67744f11ad8c060d9a7f593, type: 3}
+  _chests:
+  - Points: 20
+    Coins: 300
+    Gear: 0
+    GearRarity: 0
+    Blueprints: 0
+  - Points: 50
+    Coins: 0
+    Gear: 1
+    GearRarity: 1
+    Blueprints: 0
+  - Points: 80
+    Coins: 0
+    Gear: 0
+    GearRarity: 0
+    Blueprints: 20
+  - Points: 100
+    Coins: 0
+    Gear: 1
+    GearRarity: 2
+    Blueprints: 0

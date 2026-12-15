@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "445440069546",
+    "project_id": "mimic-munch",
+    "storage_bucket": "mimic-munch.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:445440069546:android:ac0bd43cae3fa390f8e5d3",
+        "android_client_info": {
+          "package_name": "co.imba.mimicmunch"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDKrD1NGgb5fdn_L9ywkPDpHZ8oVTxXGZY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

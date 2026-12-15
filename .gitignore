@@ -1,0 +1,129 @@
+# ---------------------------------------------------------------------
+# Unity generated folders
+# ---------------------------------------------------------------------
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# Asset meta data should only be ignored when the corresponding asset is also ignored
+!/[Aa]ssets/**/*.meta
+
+# ---------------------------------------------------------------------
+# IDE / solution files (Unity regenerates these on asset refresh)
+# ---------------------------------------------------------------------
+ExportedObj/
+.consulo/
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# Unity3D generated meta files
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+
+# ...but anything shipped inside Assets/ is a real asset, not build output.
+# Third-party packages (EDM4U, SensorToolkit) ship .pdb / .unitypackage files
+# with .meta siblings — ignoring them would make Unity regenerate the metas.
+!/[Aa]ssets/**/*.pdb
+!/[Aa]ssets/**/*.pdb.meta
+!/[Aa]ssets/**/*.mdb
+!/[Aa]ssets/**/*.mdb.meta
+
+.vs/
+.vscode/
+.idea/
+*.iml
+
+# ---------------------------------------------------------------------
+# Unity3D generated file on crash reports
+# ---------------------------------------------------------------------
+sysinfo.txt
+
+# ---------------------------------------------------------------------
+# Builds
+# ---------------------------------------------------------------------
+*.apk
+*.aab
+*.app
+*.unitypackage
+*.ipa
+
+# SensorToolkit ships integration .unitypackage files inside Assets/ — keep those.
+!/[Aa]ssets/**/*.unitypackage
+!/[Aa]ssets/**/*.unitypackage.meta
+
+# Crashlytics generated file
+crashlytics-build.properties
+
+# Packed Addressables
+/[Aa]ssets/[Aa]ddressable[Aa]ssets[Dd]ata/*/*.bin*
+/[Ss]erver[Dd]ata/
+
+# Temporary auto-generated Android Assets
+/[Aa]ssets/[Ss]treamingAssets/aa.meta
+/[Aa]ssets/[Ss]treamingAssets/aa/*
+
+# External Dependency Manager (EDM4U) local artifacts
+/[Aa]ssets/GeneratedLocalRepo/
+/[Aa]ssets/**/*.srcaar.meta.tmp
+
+# ---------------------------------------------------------------------
+# Signing / secrets — never commit these
+# ---------------------------------------------------------------------
+*.jks
+*.p12
+*.mobileprovision
+*.cer
+
+# ---------------------------------------------------------------------
+# Firebase: google-services.json / GoogleService-Info.plist are committed
+# (client config, not a secret; every build needs them). These are
+# generated from them by the Firebase editor plugin.
+# ---------------------------------------------------------------------
+/[Aa]ssets/Plugins/Android/FirebaseApp.androidlib/
+/[Aa]ssets/Plugins/Android/FirebaseApp.androidlib.meta
+/[Aa]ssets/StreamingAssets/google-services-desktop.json
+/[Aa]ssets/StreamingAssets/google-services-desktop.json.meta
+
+# External Dependency Manager backups of the gradle templates
+/[Aa]ssets/Plugins/Android/*.gradle.backup*
+
+# ---------------------------------------------------------------------
+# OS noise
+# ---------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------------------------------------------------------------------
+# Claude Code local overrides (shared settings.json stays tracked)
+# ---------------------------------------------------------------------
+.claude/settings.local.json
+
+# gpt-image: the 9router API key, and the drafts (promoted into Assets only when approved)
+.claude/gpt-image/.env
+/GPTImage/
+
+# CPI director preview screenshots (editor only)
+Captures/
+
+# Python bytecode from tools/
+__pycache__/

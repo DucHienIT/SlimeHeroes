@@ -1,0 +1,119 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 833a6d736496470469c27b7ec060c917, type: 3}
+  m_Name: Hexes
+  m_EditorClassIdentifier: 
+  _tele:
+  - Id: hex
+    Name: Petrify
+    Eff: 0
+    Look: 0
+  - Id: judge
+    Name: Judgment
+    Eff: 0
+    Look: 0
+  - Id: slash
+    Name: Slash
+    Eff: 0
+    Look: 0
+  - Id: drill
+    Name: Drill
+    Eff: 0
+    Look: 0
+  - Id: shard
+    Name: Crystal Shard
+    Eff: 0
+    Look: 0
+  - Id: rot
+    Name: Plague
+    Eff: 1
+    Look: 0
+  - Id: curse
+    Name: Curse
+    Eff: 0
+    Look: 0
+  - Id: reap
+    Name: Scythe
+    Eff: 0
+    Look: 0
+  - Id: burn
+    Name: Burn
+    Eff: 2
+    Look: 0
+  - Id: net
+    Name: Net
+    Eff: 0
+    Look: 0
+  - Id: frostbite
+    Name: Frostbite
+    Eff: 1
+    Look: 1
+  - Id: avalanche
+    Name: Avalanche
+    Eff: 0
+    Look: 1
+  - Id: deepfreeze
+    Name: Deep Freeze
+    Eff: 0
+    Look: 1
+  - Id: blizzard
+    Name: Blizzard
+    Eff: 0
+    Look: 1
+  - Id: mud
+    Name: Mud Bomb
+    Eff: 0
+    Look: 2
+  - Id: sweep
+    Name: Tail Sweep
+    Eff: 0
+    Look: 2
+  - Id: quagmire
+    Name: Quagmire
+    Eff: 1
+    Look: 2
+  - Id: entangle
+    Name: Entangle
+    Eff: 0
+    Look: 3
+  - Id: spores
+    Name: Spore Cloud
+    Eff: 1
+    Look: 3
+  - Id: rootslam
+    Name: Root Slam
+    Eff: 0
+    Look: 3
+  - Id: thorns
+    Name: Thorn Storm
+    Eff: 0
+    Look: 3
+  - Id: gravegrasp
+    Name: Grave Grasp
+    Eff: 0
+    Look: 0
+  - Id: pumpkinfire
+    Name: Pumpkin Blaze
+    Eff: 2
+    Look: 0
+  - Id: bloodcurse
+    Name: Blood Curse
+    Eff: 1
+    Look: 4
+  - Id: howl
+    Name: Howl
+    Eff: 0
+    Look: 4
+  - Id: crimson
+    Name: Crimson Night
+    Eff: 0
+    Look: 4

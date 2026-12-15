@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3683fcc19193d7a4dac282875c5f3a38, type: 3}
+  m_Name: UiArt
+  m_EditorClassIdentifier: 
+  _items: {fileID: 11400000, guid: 7e0ad07e8bfa9a6438e2a63c7db67946, type: 2}
+  _entries:
+  - Key: scene_castle
+    Sprite: {fileID: 21300000, guid: 08f7479e116cdd246b9586dd63cbb6f2, type: 3}
+  - Key: scene_crypt
+    Sprite: {fileID: 21300000, guid: 22ff3fe621f365c4ea858c106424d73a, type: 3}
+  - Key: scene_forest
+    Sprite: {fileID: 21300000, guid: b33db57a6bfb3064780706390b624cc3, type: 3}
+  - Key: scene_glacier
+    Sprite: {fileID: 21300000, guid: 037189b6d2ab7b44e95fb1dca4df2227, type: 3}
+  - Key: scene_graveyard
+    Sprite: {fileID: 21300000, guid: f7f5f7e1494a3aa4ab45faa34677a7fd, type: 3}
+  - Key: scene_lair
+    Sprite: {fileID: 21300000, guid: 5809e04a7d624154b919f0345fbad8a3, type: 3}
+  - Key: scene_mine
+    Sprite: {fileID: 21300000, guid: 6407379b847c8fc448ce8d20f21143c3, type: 3}
+  - Key: scene_swamp
+    Sprite: {fileID: 21300000, guid: 0888bf5b33c263c40bfeca30ec80614e, type: 3}
+  - Key: scene_tomb
+    Sprite: {fileID: 21300000, guid: 9f9b0c726fcc9af4a98ef262379fc88c, type: 3}
+  - Key: stage_castle
+    Sprite: {fileID: 21300000, guid: 4c28b0f38f3812a489424c4687836427, type: 3}
+  - Key: stage_crypt
+    Sprite: {fileID: 21300000, guid: 4f014dfc726dffa44a12aae657fc93eb, type: 3}
+  - Key: stage_forest
+    Sprite: {fileID: 21300000, guid: d663de76ba94ce44284face9a4ee60c6, type: 3}
+  - Key: stage_glacier
+    Sprite: {fileID: 21300000, guid: aa6deb30697a9ad41aae34ced8922484, type: 3}
+  - Key: stage_graveyard
+    Sprite: {fileID: 21300000, guid: 52de4f7f1f35a924db2a92f5c8e0d763, type: 3}
+  - Key: stage_lair
+    Sprite: {fileID: 21300000, guid: eac94fa4816f3d44f9ff1d9a6c82e899, type: 3}
+  - Key: stage_mine
+    Sprite: {fileID: 21300000, guid: 26e837d140f815740853ada609a9ae09, type: 3}
+  - Key: stage_swamp
+    Sprite: {fileID: 21300000, guid: 2152a8ea26e83b6469a65567d646ae5c, type: 3}
+  - Key: stage_tomb
+    Sprite: {fileID: 21300000, guid: c3a7e57c1a78ddb4c92ac7ee5dbebf0c, type: 3}

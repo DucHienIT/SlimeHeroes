@@ -1,0 +1,295 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4fbe348c0814d6458dcf9179f5dec17, type: 3}
+  m_Name: Chapter_lair
+  m_EditorClassIdentifier: 
+  _chapter:
+    Id: lair
+    Name: Sleeping Dragon's Lair
+    Horde: The Dragon Hunters
+    Blurb: An old dragon's mountain of gold, glowing lava cracks. The hunters are
+      here, and they don't know that chest bites.
+    Theme: lair
+    HpMul: 0.6
+    DmgMul: 0.8
+    Reward: 3.2
+    UnlockChapter: tomb
+    UnlockWave: 5
+    FirstWaves: 0
+    Waves:
+    - Name: Apprentice Hunters
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: warrior
+        N: 6
+        Gap: 2.2
+        HpMul: 2
+      - T: 5
+        Type: berserker
+        N: 3
+        Gap: 5
+        HpMul: 1
+      - T: 9
+        Type: archer
+        N: 3
+        Gap: 4
+        HpMul: 1
+    - Name: Battle Song
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: berserker
+        N: 5
+        Gap: 3
+        HpMul: 1
+      - T: 5
+        Type: bard
+        N: 1
+        Gap: 0
+        HpMul: 1
+      - T: 6
+        Type: warrior
+        N: 6
+        Gap: 2
+        HpMul: 2
+      - T: 10
+        Type: archer
+        N: 3
+        Gap: 4
+        HpMul: 1
+    - Name: Shield Wall
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: shieldbearer
+        N: 2
+        Gap: 8
+        HpMul: 1
+      - T: 3
+        Type: berserker
+        N: 5
+        Gap: 3
+        HpMul: 1
+      - T: 6
+        Type: archer
+        N: 4
+        Gap: 3
+        HpMul: 1
+      - T: 10
+        Type: pyro
+        N: 1
+        Gap: 0
+        HpMul: 1
+      - T: 14
+        Type: thief
+        N: 2
+        Gap: 4
+        HpMul: 1
+    - Name: Wings Overhead
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: rider
+        N: 4
+        Gap: 4
+        HpMul: 1
+      - T: 3
+        Type: berserker
+        N: 6
+        Gap: 2.5
+        HpMul: 1
+      - T: 8
+        Type: bard
+        N: 1
+        Gap: 0
+        HpMul: 1
+      - T: 10
+        Type: pyro
+        N: 2
+        Gap: 8
+        HpMul: 1
+      - T: 12
+        Type: shieldbearer
+        N: 1
+        Gap: 0
+        HpMul: 1
+    - Name: 'BOSS: Dragon Huntress'
+      Boss: huntress
+      Spawns:
+      - T: 1
+        Type: berserker
+        N: 5
+        Gap: 2.5
+        HpMul: 1
+      - T: 6
+        Type: huntress
+        N: 1
+        Gap: 0
+        HpMul: 1
+      - T: 12
+        Type: rider
+        N: 3
+        Gap: 4
+        HpMul: 1
+      - T: 16
+        Type: bard
+        N: 1
+        Gap: 0
+        HpMul: 1
+    - Name: Fire Breath
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: pyro
+        N: 2
+        Gap: 8
+        HpMul: 1
+      - T: 2
+        Type: berserker
+        N: 8
+        Gap: 2
+        HpMul: 1
+      - T: 6
+        Type: rider
+        N: 4
+        Gap: 3
+        HpMul: 1
+      - T: 9
+        Type: shieldbearer
+        N: 2
+        Gap: 6
+        HpMul: 1
+      - T: 14
+        Type: thief
+        N: 3
+        Gap: 3
+        HpMul: 1
+    - Name: War Drums
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: bard
+        N: 2
+        Gap: 10
+        HpMul: 1
+      - T: 2
+        Type: shieldbearer
+        N: 3
+        Gap: 5
+        HpMul: 1
+      - T: 3
+        Type: berserker
+        N: 10
+        Gap: 1.6
+        HpMul: 1
+      - T: 8
+        Type: rider
+        N: 4
+        Gap: 3
+        HpMul: 1
+      - T: 12
+        Type: pyro
+        N: 2
+        Gap: 6
+        HpMul: 1
+    - Name: Dragon Cavalry
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: rider
+        N: 8
+        Gap: 2.2
+        HpMul: 1
+      - T: 3
+        Type: berserker
+        N: 8
+        Gap: 1.8
+        HpMul: 1
+      - T: 6
+        Type: pyro
+        N: 3
+        Gap: 5
+        HpMul: 1
+      - T: 10
+        Type: bard
+        N: 1
+        Gap: 0
+        HpMul: 1
+      - T: 12
+        Type: ogre
+        N: 2
+        Gap: 6
+        HpMul: 1
+    - Name: Lair Siege
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: shieldbearer
+        N: 4
+        Gap: 4
+        HpMul: 1
+      - T: 2
+        Type: berserker
+        N: 12
+        Gap: 1.4
+        HpMul: 1
+      - T: 5
+        Type: rider
+        N: 6
+        Gap: 2.5
+        HpMul: 1
+      - T: 8
+        Type: pyro
+        N: 3
+        Gap: 5
+        HpMul: 1
+      - T: 10
+        Type: bard
+        N: 2
+        Gap: 8
+        HpMul: 1
+      - T: 16
+        Type: thief
+        N: 4
+        Gap: 3
+        HpMul: 1
+    - Name: 'BOSS: Dragonslayer'
+      Boss: slayer
+      Spawns:
+      - T: 1
+        Type: berserker
+        N: 8
+        Gap: 1.6
+        HpMul: 1
+      - T: 4
+        Type: rider
+        N: 4
+        Gap: 3
+        HpMul: 1
+      - T: 8
+        Type: slayer
+        N: 1
+        Gap: 0
+        HpMul: 1
+      - T: 14
+        Type: pyro
+        N: 2
+        Gap: 6
+        HpMul: 1
+      - T: 20
+        Type: shieldbearer
+        N: 2
+        Gap: 5
+        HpMul: 1
+    Gifts:
+    - scale

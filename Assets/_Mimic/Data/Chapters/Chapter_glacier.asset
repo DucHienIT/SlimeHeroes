@@ -1,0 +1,269 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4fbe348c0814d6458dcf9179f5dec17, type: 3}
+  m_Name: Chapter_glacier
+  m_EditorClassIdentifier: 
+  _chapter:
+    Id: glacier
+    Name: Frostfang Caverns
+    Horde: The Winter Host
+    Blurb: Walls of blue ice, icicles overhead. The Ice Queen's raiders want your
+      gold.
+    Theme: glacier
+    HpMul: 2
+    DmgMul: 0.85
+    Reward: 4.2
+    UnlockChapter: lair
+    UnlockWave: 5
+    FirstWaves: 0
+    OwnKit: 0
+    Starter: []
+    StarterTray: []
+    Waves:
+    - Name: First Frost
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: raider
+        N: 6
+        Gap: 2.2
+        HpMul: 1
+      - T: 6
+        Type: icearcher
+        N: 2
+        Gap: 4
+        HpMul: 1
+    - Name: Howling Pack
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: raider
+        N: 6
+        Gap: 2.2
+        HpMul: 1
+      - T: 5
+        Type: wolfrider
+        N: 3
+        Gap: 3
+        HpMul: 1
+      - T: 9
+        Type: icearcher
+        N: 2
+        Gap: 4
+        HpMul: 1
+    - Name: Cold Spell
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: raider
+        N: 6
+        Gap: 2
+        HpMul: 1
+      - T: 5
+        Type: icearcher
+        N: 3
+        Gap: 3
+        HpMul: 1
+      - T: 8
+        Type: shaman
+        N: 1
+        Gap: 0
+        HpMul: 1
+      - T: 12
+        Type: thief
+        N: 2
+        Gap: 4
+        HpMul: 1
+    - Name: Snow Party
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: snowman
+        N: 3
+        Gap: 4
+        HpMul: 1
+      - T: 3
+        Type: wolfrider
+        N: 4
+        Gap: 3
+        HpMul: 1
+      - T: 5
+        Type: raider
+        N: 6
+        Gap: 2
+        HpMul: 1
+      - T: 9
+        Type: shaman
+        N: 1
+        Gap: 0
+        HpMul: 1
+    - Name: 'BOSS: Great Yeti'
+      Boss: yeti
+      Spawns:
+      - T: 1
+        Type: raider
+        N: 5
+        Gap: 2.5
+        HpMul: 1
+      - T: 6
+        Type: yeti
+        N: 1
+        Gap: 0
+        HpMul: 1
+      - T: 12
+        Type: wolfrider
+        N: 3
+        Gap: 4
+        HpMul: 1
+      - T: 16
+        Type: shaman
+        N: 1
+        Gap: 0
+        HpMul: 1
+    - Name: White Wolves
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: wolfrider
+        N: 8
+        Gap: 2.2
+        HpMul: 1
+      - T: 3
+        Type: raider
+        N: 6
+        Gap: 2
+        HpMul: 1
+      - T: 6
+        Type: icearcher
+        N: 3
+        Gap: 3
+        HpMul: 1
+      - T: 10
+        Type: snowman
+        N: 2
+        Gap: 6
+        HpMul: 1
+    - Name: Whiteout
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: shaman
+        N: 2
+        Gap: 8
+        HpMul: 1
+      - T: 2
+        Type: snowman
+        N: 4
+        Gap: 4
+        HpMul: 1
+      - T: 3
+        Type: raider
+        N: 8
+        Gap: 1.8
+        HpMul: 1
+      - T: 8
+        Type: icearcher
+        N: 3
+        Gap: 4
+        HpMul: 1
+      - T: 14
+        Type: thief
+        N: 3
+        Gap: 3
+        HpMul: 1
+    - Name: Mountain Ogres
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: raider
+        N: 10
+        Gap: 1.6
+        HpMul: 1
+      - T: 5
+        Type: wolfrider
+        N: 4
+        Gap: 3
+        HpMul: 1
+      - T: 8
+        Type: shaman
+        N: 2
+        Gap: 8
+        HpMul: 1
+      - T: 12
+        Type: ogre
+        N: 2
+        Gap: 6
+        HpMul: 1
+    - Name: The Long Winter
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: snowman
+        N: 4
+        Gap: 4
+        HpMul: 1
+      - T: 2
+        Type: raider
+        N: 12
+        Gap: 1.4
+        HpMul: 1
+      - T: 5
+        Type: wolfrider
+        N: 6
+        Gap: 2.5
+        HpMul: 1
+      - T: 8
+        Type: icearcher
+        N: 4
+        Gap: 4
+        HpMul: 1
+      - T: 10
+        Type: shaman
+        N: 2
+        Gap: 8
+        HpMul: 1
+      - T: 16
+        Type: thief
+        N: 3
+        Gap: 3
+        HpMul: 1
+    - Name: 'BOSS: The Ice Queen'
+      Boss: queen
+      Spawns:
+      - T: 1
+        Type: raider
+        N: 8
+        Gap: 1.6
+        HpMul: 1
+      - T: 4
+        Type: wolfrider
+        N: 4
+        Gap: 3
+        HpMul: 1
+      - T: 8
+        Type: queen
+        N: 1
+        Gap: 0
+        HpMul: 1
+      - T: 14
+        Type: shaman
+        N: 2
+        Gap: 8
+        HpMul: 1
+      - T: 18
+        Type: snowman
+        N: 2
+        Gap: 5
+        HpMul: 1
+    Gifts:
+    - icespear
+    - snowball

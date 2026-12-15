@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4a248543a5b11b40b31ceaf9602cc2c, type: 3}
+  m_Name: MimicDatabase
+  m_EditorClassIdentifier: 
+  _rules: {fileID: 11400000, guid: 4673f77271cb23b46993a2d31a170951, type: 2}
+  _items: {fileID: 11400000, guid: ffe8c4bf3ff3d6c42988415e9e187633, type: 2}
+  _enemies: {fileID: 11400000, guid: c8e10d52b29a1bf4994c097f6950f54c, type: 2}
+  _tele: {fileID: 11400000, guid: 555402733d8ddb64d9446460fb21d471, type: 2}
+  _mutations: {fileID: 11400000, guid: 68ca8e5c6e307a44484e0c2fe0756909, type: 2}
+  _talents: {fileID: 11400000, guid: 51dba8857c6241c43bf6c4bc7a93963b, type: 2}
+  _quests: {fileID: 11400000, guid: 2eff1f3eef63aee48b09d108c91179f0, type: 2}
+  _chapters:
+  - {fileID: 11400000, guid: 91d9081bed7b6c94fac6d4c56522b397, type: 2}
+  - {fileID: 11400000, guid: 79a26aa7fa26ddc46988f908a1a4dd2b, type: 2}
+  - {fileID: 11400000, guid: c84f76085c84d3e47a8dc19865c1f29d, type: 2}
+  - {fileID: 11400000, guid: ca707f82de1c6b1489a436ab714c8696, type: 2}
+  - {fileID: 11400000, guid: bbe7437e8cd186e40b21f34be3789787, type: 2}
+  - {fileID: 11400000, guid: c85cf9fe3768b0a47bcced47c8378e15, type: 2}
+  - {fileID: 11400000, guid: 15449ca8c9c8bb846a7077696b42fb04, type: 2}
+  - {fileID: 11400000, guid: 2547d9de8df649d44949873cc7f4246f, type: 2}
+  - {fileID: 11400000, guid: f689dacb759a7024f876eb7caf9627c9, type: 2}

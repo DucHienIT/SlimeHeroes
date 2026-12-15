@@ -1,0 +1,3915 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a878f35f3d12d1a4fb7503298a02780c, type: 3}
+  m_Name: Enemies
+  m_EditorClassIdentifier: 
+  _enemies:
+  - Id: warrior
+    Name: Warrior
+    Intro: 
+    Hp: 56
+    Spd: 46
+    Armor: 0
+    R: 19
+    StopAtMouth: 1
+    StopY: 0
+    Atk:
+      Kind: 0
+      Dmg: 7
+      Cd: 1.2
+      Heal: 0
+      Range: 0
+    Drop: 0.35
+    Loot:
+    - sword
+    - shield
+    - potion
+    - whet
+    - dagger
+    - axe
+    Boss: 0
+    Ranged: 0
+    Thief: 0
+    Burrow: 0
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 0
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0
+    EnrageSpd: 1
+    EnrageAtk: 1
+    EnrageArmor: -1
+    Skills: []
+  - Id: archer
+    Name: Archer
+    Intro: 
+    Hp: 38
+    Spd: 50
+    Armor: 0
+    R: 17
+    StopAtMouth: 0
+    StopY: 300
+    Atk:
+      Kind: 1
+      Dmg: 5
+      Cd: 1.7
+      Heal: 0
+      Range: 0
+    Drop: 0.35
+    Loot:
+    - bow
+    - target
+    - dagger
+    - trident
+    Boss: 0
+    Ranged: 0
+    Thief: 0
+    Burrow: 0
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 0
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0
+    EnrageSpd: 1
+    EnrageAtk: 1
+    EnrageArmor: -1
+    Skills: []
+  - Id: thief
+    Name: Thief
+    Intro: 
+    Hp: 34
+    Spd: 96
+    Armor: 0
+    R: 16
+    StopAtMouth: 1
+    StopY: 0
+    Atk:
+      Kind: 0
+      Dmg: 4
+      Cd: 1
+      Heal: 0
+      Range: 0
+    Drop: 0.55
+    Loot:
+    - dagger
+    - coin
+    - gem
+    - bomb
+    Boss: 0
+    Ranged: 0
+    Thief: 1
+    Burrow: 0
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 0
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0
+    EnrageSpd: 1
+    EnrageAtk: 1
+    EnrageArmor: -1
+    Skills: []
+  - Id: knight
+    Name: Knight
+    Intro: 
+    Hp: 150
+    Spd: 31
+    Armor: 4
+    R: 22
+    StopAtMouth: 1
+    StopY: 0
+    Atk:
+      Kind: 0
+      Dmg: 12
+      Cd: 1.4
+      Heal: 0
+      Range: 0
+    Drop: 0.5
+    Loot:
+    - shield
+    - axe
+    - trident
+    - whet
+    - sword
+    Boss: 0
+    Ranged: 0
+    Thief: 0
+    Burrow: 0
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 0
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0
+    EnrageSpd: 1
+    EnrageAtk: 1
+    EnrageArmor: -1
+    Skills: []
+  - Id: mage
+    Name: Mage
+    Intro: 
+    Hp: 44
+    Spd: 40
+    Armor: 0
+    R: 17
+    StopAtMouth: 0
+    StopY: 235
+    Atk:
+      Kind: 2
+      Dmg: 4
+      Cd: 2.2
+      Heal: 0
+      Range: 0
+    Drop: 0.5
+    Loot:
+    - flame
+    - orb
+    - tome
+    - gem
+    Boss: 0
+    Ranged: 1
+    Thief: 0
+    Burrow: 0
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 0
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0
+    EnrageSpd: 1
+    EnrageAtk: 1
+    EnrageArmor: -1
+    Skills:
+    - Kind: 0
+      CdMin: 6.5
+      CdMax: 9
+      First: 0.5
+      Msg: 
+      Tele: hex
+      Shape: 0
+      W: 2
+      H: 2
+      Warn: 0
+      Stun: 0
+      Burn: 0
+      N: 0
+      SummonType: 
+      At: []
+      Types: []
+      Dmg: 0
+  - Id: cleric
+    Name: Cleric
+    Intro: 
+    Hp: 52
+    Spd: 38
+    Armor: 0
+    R: 17
+    StopAtMouth: 0
+    StopY: 205
+    Atk:
+      Kind: 3
+      Dmg: 0
+      Cd: 2.4
+      Heal: 15
+      Range: 230
+    Drop: 0.5
+    Loot:
+    - potion
+    - bell
+    - coin
+    - shield
+    Boss: 0
+    Ranged: 1
+    Thief: 0
+    Burrow: 0
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 0
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0
+    EnrageSpd: 1
+    EnrageAtk: 1
+    EnrageArmor: -1
+    Skills: []
+  - Id: ogre
+    Name: Ogre Mercenary
+    Intro: 
+    Hp: 330
+    Spd: 24
+    Armor: 2
+    R: 30
+    StopAtMouth: 1
+    StopY: 0
+    Atk:
+      Kind: 0
+      Dmg: 22
+      Cd: 1.8
+      Heal: 0
+      Range: 0
+    Drop: 0.8
+    Loot:
+    - axe
+    - bomb
+    - shield
+    - bell
+    Boss: 0
+    Ranged: 0
+    Thief: 0
+    Burrow: 0
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 0
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0
+    EnrageSpd: 1
+    EnrageAtk: 1
+    EnrageArmor: -1
+    Skills: []
+  - Id: paladin
+    Name: Paladin of Light
+    Intro: Judges a whole belly column, calls his guards.
+    Hp: 750
+    Spd: 22
+    Armor: 5
+    R: 34
+    StopAtMouth: 1
+    StopY: 0
+    Atk:
+      Kind: 0
+      Dmg: 20
+      Cd: 1.6
+      Heal: 0
+      Range: 0
+    Drop: 1
+    Loot:
+    - bell
+    - shield
+    - trident
+    Boss: 1
+    Ranged: 0
+    Thief: 0
+    Burrow: 0
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 0
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0
+    EnrageSpd: 1
+    EnrageAtk: 1
+    EnrageArmor: -1
+    Skills:
+    - Kind: 0
+      CdMin: 8.5
+      CdMax: 8.5
+      First: 0.6
+      Msg: 
+      Tele: judge
+      Shape: 2
+      W: 2
+      H: 2
+      Warn: 2.2
+      Stun: 5
+      Burn: 0
+      N: 0
+      SummonType: 
+      At: []
+      Types: []
+      Dmg: 0
+    - Kind: 1
+      CdMin: 13
+      CdMax: 13
+      First: 1
+      Msg: The Paladin calls his guards!
+      Tele: 
+      Shape: 0
+      W: 2
+      H: 2
+      Warn: 0
+      Stun: 0
+      Burn: 0
+      N: 2
+      SummonType: warrior
+      At: []
+      Types: []
+      Dmg: 0
+  - Id: hero
+    Name: Legendary Hero
+    Intro: Slashes 3x3 to stone, steals your highest-star item, calls the party.
+    Hp: 1800
+    Spd: 26
+    Armor: 6
+    R: 36
+    StopAtMouth: 1
+    StopY: 0
+    Atk:
+      Kind: 0
+      Dmg: 26
+      Cd: 1.5
+      Heal: 0
+      Range: 0
+    Drop: 1
+    Loot:
+    - bell
+    Boss: 1
+    Ranged: 0
+    Thief: 0
+    Burrow: 0
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 0
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0
+    EnrageSpd: 1
+    EnrageAtk: 1
+    EnrageArmor: -1
+    Skills:
+    - Kind: 0
+      CdMin: 9.5
+      CdMax: 9.5
+      First: 0.6
+      Msg: 
+      Tele: slash
+      Shape: 0
+      W: 3
+      H: 3
+      Warn: 2
+      Stun: 5
+      Burn: 0
+      N: 0
+      SummonType: 
+      At: []
+      Types: []
+      Dmg: 0
+    - Kind: 2
+      CdMin: 11
+      CdMax: 11
+      First: 1
+      Msg: 
+      Tele: 
+      Shape: 0
+      W: 2
+      H: 2
+      Warn: 0
+      Stun: 0
+      Burn: 0
+      N: 0
+      SummonType: 
+      At: []
+      Types: []
+      Dmg: 0
+    - Kind: 3
+      CdMin: 10
+      CdMax: 10
+      First: 0.6
+      Msg: The Hero calls the party!
+      Tele: 
+      Shape: 0
+      W: 2
+      H: 2
+      Warn: 0
+      Stun: 0
+      Burn: 0
+      N: 0
+      SummonType: 
+      At:
+      - 0.66
+      - 0.33
+      Types:
+      - knight
+      - mage
+      - cleric
+      - thief
+      Dmg: 0
+  - Id: miner
+    Name: Dwarf Miner
+    Intro: 
+    Hp: 66
+    Spd: 36
+    Armor: 1
+    R: 18
+    StopAtMouth: 1
+    StopY: 0
+    Atk:
+      Kind: 0
+      Dmg: 9
+      Cd: 1.3
+      Heal: 0
+      Range: 0
+    Drop: 0.4
+    Loot:
+    - pick
+    - shield
+    - whet
+    - axe
+    - coin
+    Boss: 0
+    Ranged: 0
+    Thief: 0
+    Burrow: 0.5
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 0
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0
+    EnrageSpd: 1
+    EnrageAtk: 1
+    EnrageArmor: -1
+    Skills: []
+  - Id: sapper
+    Name: Bomb Goblin
+    Intro: 
+    Hp: 30
+    Spd: 82
+    Armor: 0
+    R: 15
+    StopAtMouth: 1
+    StopY: 0
+    Atk:
+      Kind: 0
+      Dmg: 14
+      Cd: 1
+      Heal: 0
+      Range: 0
+    Drop: 0.45
+    Loot:
+    - tnt
+    - bomb
+    - coin
+    - gem
+    Boss: 0
+    Ranged: 0
+    Thief: 0
+    Burrow: 0
+    Sapper: 1
+    SapperBlast: 40
+    SapperR: 80
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 0
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0
+    EnrageSpd: 1
+    EnrageAtk: 1
+    EnrageArmor: -1
+    Skills: []
+  - Id: gunner
+    Name: Musketeer
+    Intro: 
+    Hp: 44
+    Spd: 40
+    Armor: 0
+    R: 17
+    StopAtMouth: 0
+    StopY: 270
+    Atk:
+      Kind: 1
+      Dmg: 11
+      Cd: 2.8
+      Heal: 0
+      Range: 0
+    Drop: 0.4
+    Loot:
+    - bow
+    - target
+    - tnt
+    - trident
+    Boss: 0
+    Ranged: 1
+    Thief: 0
+    Burrow: 0
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 0
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0
+    EnrageSpd: 1
+    EnrageAtk: 1
+    EnrageArmor: -1
+    Skills: []
+  - Id: driller
+    Name: Gnome Engineer
+    Intro: 
+    Hp: 50
+    Spd: 40
+    Armor: 0
+    R: 16
+    StopAtMouth: 0
+    StopY: 240
+    Atk:
+      Kind: 2
+      Dmg: 3
+      Cd: 2.6
+      Heal: 0
+      Range: 0
+    Drop: 0.5
+    Loot:
+    - orb
+    - gem
+    - pick
+    - tome
+    Boss: 0
+    Ranged: 1
+    Thief: 0
+    Burrow: 0
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 0
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0
+    EnrageSpd: 1
+    EnrageAtk: 1
+    EnrageArmor: -1
+    Skills:
+    - Kind: 0
+      CdMin: 7
+      CdMax: 10
+      First: 0.5
+      Msg: 
+      Tele: drill
+      Shape: 0
+      W: 3
+      H: 1
+      Warn: 0
+      Stun: 0
+      Burn: 0
+      N: 0
+      SummonType: 
+      At: []
+      Types: []
+      Dmg: 0
+  - Id: golem
+    Name: Crystal Golem
+    Intro: 'Fires shards that turn 4 scattered cells to stone. Below 50% HP the shell
+      breaks: no armor, but fast.'
+    Hp: 1020
+    Spd: 17
+    Armor: 5
+    R: 38
+    StopAtMouth: 1
+    StopY: 0
+    Atk:
+      Kind: 0
+      Dmg: 24
+      Cd: 1.9
+      Heal: 0
+      Range: 0
+    Drop: 1
+    Loot:
+    - pick
+    - gem
+    - shield
+    Boss: 1
+    Ranged: 0
+    Thief: 0
+    Burrow: 0
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 0
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0.5
+    EnrageSpd: 1.7
+    EnrageAtk: 1.3
+    EnrageArmor: 1
+    Skills:
+    - Kind: 0
+      CdMin: 8
+      CdMax: 8
+      First: 0.6
+      Msg: 
+      Tele: shard
+      Shape: 4
+      W: 2
+      H: 2
+      Warn: 2
+      Stun: 4
+      Burn: 0
+      N: 4
+      SummonType: 
+      At: []
+      Types: []
+      Dmg: 0
+  - Id: dwarfking
+    Name: Drill King
+    Intro: Drills a whole belly ROW, drops pairs of bomb goblins, calls the whole
+      crew.
+    Hp: 2100
+    Spd: 24
+    Armor: 6
+    R: 38
+    StopAtMouth: 1
+    StopY: 0
+    Atk:
+      Kind: 0
+      Dmg: 28
+      Cd: 1.5
+      Heal: 0
+      Range: 0
+    Drop: 1
+    Loot:
+    - pick
+    - tnt
+    Boss: 1
+    Ranged: 0
+    Thief: 0
+    Burrow: 0
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 0
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0
+    EnrageSpd: 1
+    EnrageAtk: 1
+    EnrageArmor: -1
+    Skills:
+    - Kind: 0
+      CdMin: 9
+      CdMax: 9
+      First: 0.6
+      Msg: 
+      Tele: drill
+      Shape: 1
+      W: 2
+      H: 2
+      Warn: 2.2
+      Stun: 5
+      Burn: 0
+      N: 0
+      SummonType: 
+      At: []
+      Types: []
+      Dmg: 0
+    - Kind: 1
+      CdMin: 13
+      CdMax: 13
+      First: 0.6
+      Msg: The Drill King drops bomb goblins!
+      Tele: 
+      Shape: 0
+      W: 2
+      H: 2
+      Warn: 0
+      Stun: 0
+      Burn: 0
+      N: 2
+      SummonType: sapper
+      At: []
+      Types: []
+      Dmg: 0
+    - Kind: 3
+      CdMin: 10
+      CdMax: 10
+      First: 0.6
+      Msg: The whole mining crew charges in!
+      Tele: 
+      Shape: 0
+      W: 2
+      H: 2
+      Warn: 0
+      Stun: 0
+      Burn: 0
+      N: 0
+      SummonType: 
+      At:
+      - 0.66
+      - 0.33
+      Types:
+      - miner
+      - gunner
+      - driller
+      - miner
+      Dmg: 0
+  - Id: skeleton
+    Name: Skeleton
+    Intro: 
+    Hp: 38
+    Spd: 52
+    Armor: 0
+    R: 17
+    StopAtMouth: 1
+    StopY: 0
+    Atk:
+      Kind: 0
+      Dmg: 7
+      Cd: 1.1
+      Heal: 0
+      Range: 0
+    Drop: 0.3
+    Loot:
+    - dagger
+    - skull
+    - sword
+    - potion
+    Boss: 0
+    Ranged: 0
+    Thief: 0
+    Burrow: 0
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0.5
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 0
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0
+    EnrageSpd: 1
+    EnrageAtk: 1
+    EnrageArmor: -1
+    Skills: []
+  - Id: ghost
+    Name: Ghost
+    Intro: 
+    Hp: 36
+    Spd: 44
+    Armor: 0
+    R: 17
+    StopAtMouth: 1
+    StopY: 0
+    Atk:
+      Kind: 0
+      Dmg: 8
+      Cd: 1.3
+      Heal: 0
+      Range: 0
+    Drop: 0.4
+    Loot:
+    - orb
+    - gem
+    - candle
+    Boss: 0
+    Ranged: 0
+    Thief: 0
+    Burrow: 0
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0
+    PhaseShow: 2.4
+    PhaseHide: 1.4
+    Fly: 0
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0
+    EnrageSpd: 1
+    EnrageAtk: 1
+    EnrageArmor: -1
+    Skills: []
+  - Id: necro
+    Name: Necromancer
+    Intro: 
+    Hp: 58
+    Spd: 38
+    Armor: 0
+    R: 17
+    StopAtMouth: 0
+    StopY: 220
+    Atk:
+      Kind: 2
+      Dmg: 4
+      Cd: 2.4
+      Heal: 0
+      Range: 0
+    Drop: 0.5
+    Loot:
+    - skull
+    - tome
+    - orb
+    - candle
+    Boss: 0
+    Ranged: 1
+    Thief: 0
+    Burrow: 0
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 0
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0
+    EnrageSpd: 1
+    EnrageAtk: 1
+    EnrageArmor: -1
+    Skills:
+    - Kind: 1
+      CdMin: 9
+      CdMax: 9
+      First: 0.5
+      Msg: 
+      Tele: 
+      Shape: 0
+      W: 2
+      H: 2
+      Warn: 0
+      Stun: 0
+      Burn: 0
+      N: 2
+      SummonType: skeleton
+      At: []
+      Types: []
+      Dmg: 0
+  - Id: plague
+    Name: Plague Doctor
+    Intro: 
+    Hp: 66
+    Spd: 36
+    Armor: 0
+    R: 17
+    StopAtMouth: 0
+    StopY: 255
+    Atk:
+      Kind: 2
+      Dmg: 4
+      Cd: 2.6
+      Heal: 0
+      Range: 0
+    Drop: 0.5
+    Loot:
+    - potion
+    - candle
+    - bomb
+    - tome
+    Boss: 0
+    Ranged: 1
+    Thief: 0
+    Burrow: 0
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 0
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0
+    EnrageSpd: 1
+    EnrageAtk: 1
+    EnrageArmor: -1
+    Skills:
+    - Kind: 0
+      CdMin: 8
+      CdMax: 11
+      First: 0.5
+      Msg: 
+      Tele: rot
+      Shape: 0
+      W: 2
+      H: 2
+      Warn: 0
+      Stun: 7
+      Burn: 0
+      N: 0
+      SummonType: 
+      At: []
+      Types: []
+      Dmg: 0
+  - Id: lich
+    Name: Ancient Lich
+    Intro: Stays FAR back casting, raises skeletons, curses the belly in a cross.
+      Fangs can't reach it.
+    Hp: 1200
+    Spd: 18
+    Armor: 3
+    R: 34
+    StopAtMouth: 0
+    StopY: 290
+    Atk:
+      Kind: 2
+      Dmg: 10
+      Cd: 1.8
+      Heal: 0
+      Range: 0
+    Drop: 1
+    Loot:
+    - skull
+    - candle
+    - orb
+    Boss: 1
+    Ranged: 1
+    Thief: 0
+    Burrow: 0
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 0
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0
+    EnrageSpd: 1
+    EnrageAtk: 1
+    EnrageArmor: -1
+    Skills:
+    - Kind: 1
+      CdMin: 10
+      CdMax: 10
+      First: 0.6
+      Msg: The Lich raises the dead!
+      Tele: 
+      Shape: 0
+      W: 2
+      H: 2
+      Warn: 0
+      Stun: 0
+      Burn: 0
+      N: 3
+      SummonType: skeleton
+      At: []
+      Types: []
+      Dmg: 0
+    - Kind: 0
+      CdMin: 8
+      CdMax: 8
+      First: 0.6
+      Msg: 
+      Tele: curse
+      Shape: 3
+      W: 2
+      H: 2
+      Warn: 2.2
+      Stun: 4
+      Burn: 0
+      N: 0
+      SummonType: 
+      At: []
+      Types: []
+      Dmg: 0
+  - Id: deathknight
+    Name: Death Knight
+    Intro: Reaps a whole belly COLUMN, falls then rises once with 40% HP, calls ghosts.
+    Hp: 2200
+    Spd: 24
+    Armor: 7
+    R: 37
+    StopAtMouth: 1
+    StopY: 0
+    Atk:
+      Kind: 0
+      Dmg: 30
+      Cd: 1.6
+      Heal: 0
+      Range: 0
+    Drop: 1
+    Loot:
+    - skull
+    - sword
+    - shield
+    Boss: 1
+    Ranged: 0
+    Thief: 0
+    Burrow: 0
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0.4
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 0
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0
+    EnrageSpd: 1
+    EnrageAtk: 1
+    EnrageArmor: -1
+    Skills:
+    - Kind: 0
+      CdMin: 8.5
+      CdMax: 8.5
+      First: 0.6
+      Msg: 
+      Tele: reap
+      Shape: 2
+      W: 2
+      H: 2
+      Warn: 2.2
+      Stun: 5
+      Burn: 0
+      N: 0
+      SummonType: 
+      At: []
+      Types: []
+      Dmg: 0
+    - Kind: 3
+      CdMin: 10
+      CdMax: 10
+      First: 0.6
+      Msg: The Death Knight calls the spirits!
+      Tele: 
+      Shape: 0
+      W: 2
+      H: 2
+      Warn: 0
+      Stun: 0
+      Burn: 0
+      N: 0
+      SummonType: 
+      At:
+      - 0.66
+      - 0.33
+      Types:
+      - ghost
+      - ghost
+      - necro
+      - skeleton
+      Dmg: 0
+  - Id: berserker
+    Name: Berserker
+    Intro: 
+    Hp: 88
+    Spd: 46
+    Armor: 1
+    R: 21
+    StopAtMouth: 1
+    StopY: 0
+    Atk:
+      Kind: 0
+      Dmg: 13
+      Cd: 1.2
+      Heal: 0
+      Range: 0
+    Drop: 0.4
+    Loot:
+    - axe
+    - sword
+    - whet
+    - scale
+    Boss: 0
+    Ranged: 0
+    Thief: 0
+    Burrow: 0
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 0
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0.5
+    EnrageSpd: 1.5
+    EnrageAtk: 1.5
+    EnrageArmor: -1
+    Skills: []
+  - Id: shieldbearer
+    Name: Shieldbearer
+    Intro: 
+    Hp: 150
+    Spd: 30
+    Armor: 5
+    R: 22
+    StopAtMouth: 1
+    StopY: 0
+    Atk:
+      Kind: 0
+      Dmg: 10
+      Cd: 1.5
+      Heal: 0
+      Range: 0
+    Drop: 0.45
+    Loot:
+    - shield
+    - scale
+    - trident
+    - bell
+    Boss: 0
+    Ranged: 0
+    Thief: 0
+    Burrow: 0
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 0
+    AuraR: 150
+    AuraArmor: 2
+    AuraHaste: 0
+    EnrageAt: 0
+    EnrageSpd: 1
+    EnrageAtk: 1
+    EnrageArmor: -1
+    Skills: []
+  - Id: bard
+    Name: Wandering Bard
+    Intro: 
+    Hp: 52
+    Spd: 40
+    Armor: 0
+    R: 17
+    StopAtMouth: 0
+    StopY: 250
+    Atk:
+      Kind: 2
+      Dmg: 3
+      Cd: 2.4
+      Heal: 0
+      Range: 0
+    Drop: 0.5
+    Loot:
+    - gem
+    - coin
+    - tome
+    - bell
+    Boss: 0
+    Ranged: 1
+    Thief: 0
+    Burrow: 0
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 0
+    AuraR: 200
+    AuraArmor: 0
+    AuraHaste: 0.3
+    EnrageAt: 0
+    EnrageSpd: 1
+    EnrageAtk: 1
+    EnrageArmor: -1
+    Skills: []
+  - Id: rider
+    Name: Dragon Rider
+    Intro: 
+    Hp: 78
+    Spd: 72
+    Armor: 0
+    R: 22
+    StopAtMouth: 1
+    StopY: 0
+    Atk:
+      Kind: 0
+      Dmg: 12
+      Cd: 1.4
+      Heal: 0
+      Range: 0
+    Drop: 0.45
+    Loot:
+    - bow
+    - target
+    - trident
+    - scale
+    Boss: 0
+    Ranged: 0
+    Thief: 0
+    Burrow: 0
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 1
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0
+    EnrageSpd: 1
+    EnrageAtk: 1
+    EnrageArmor: -1
+    Skills: []
+  - Id: pyro
+    Name: Pyromancer
+    Intro: 
+    Hp: 56
+    Spd: 38
+    Armor: 0
+    R: 17
+    StopAtMouth: 0
+    StopY: 245
+    Atk:
+      Kind: 2
+      Dmg: 5
+      Cd: 2.4
+      Heal: 0
+      Range: 0
+    Drop: 0.5
+    Loot:
+    - flame
+    - tnt
+    - orb
+    - tome
+    Boss: 0
+    Ranged: 1
+    Thief: 0
+    Burrow: 0
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 0
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0
+    EnrageSpd: 1
+    EnrageAtk: 1
+    EnrageArmor: -1
+    Skills:
+    - Kind: 0
+      CdMin: 7
+      CdMax: 10
+      First: 0.5
+      Msg: 
+      Tele: burn
+      Shape: 0
+      W: 2
+      H: 2
+      Warn: 1.8
+      Stun: 3
+      Burn: 5
+      N: 0
+      SummonType: 
+      At: []
+      Types: []
+      Dmg: 0
+  - Id: huntress
+    Name: Dragon Huntress
+    Intro: Stays FAR back, fires 6-arrow volleys, throws a 3x2 stone net.
+    Hp: 1000
+    Spd: 30
+    Armor: 3
+    R: 34
+    StopAtMouth: 0
+    StopY: 285
+    Atk:
+      Kind: 1
+      Dmg: 7
+      Cd: 1.4
+      Heal: 0
+      Range: 0
+    Drop: 1
+    Loot:
+    - bow
+    - target
+    - scale
+    Boss: 1
+    Ranged: 1
+    Thief: 0
+    Burrow: 0
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 0
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0
+    EnrageSpd: 1
+    EnrageAtk: 1
+    EnrageArmor: -1
+    Skills:
+    - Kind: 4
+      CdMin: 8
+      CdMax: 8
+      First: 0.6
+      Msg: 
+      Tele: 
+      Shape: 0
+      W: 2
+      H: 2
+      Warn: 0
+      Stun: 0
+      Burn: 0
+      N: 6
+      SummonType: 
+      At: []
+      Types: []
+      Dmg: 4
+    - Kind: 0
+      CdMin: 9
+      CdMax: 9
+      First: 0.6
+      Msg: 
+      Tele: net
+      Shape: 0
+      W: 3
+      H: 2
+      Warn: 2
+      Stun: 4.5
+      Burn: 0
+      N: 0
+      SummonType: 
+      At: []
+      Types: []
+      Dmg: 0
+  - Id: slayer
+    Name: Dragonslayer
+    Intro: Slashes 3x3, steals your highest-star item, calls the whole hunt. Enrages
+      below 25% HP.
+    Hp: 4800
+    Spd: 26
+    Armor: 7
+    R: 38
+    StopAtMouth: 1
+    StopY: 0
+    Atk:
+      Kind: 0
+      Dmg: 30
+      Cd: 1.5
+      Heal: 0
+      Range: 0
+    Drop: 1
+    Loot:
+    - scale
+    - sword
+    - bell
+    Boss: 1
+    Ranged: 0
+    Thief: 0
+    Burrow: 0
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 0
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0.25
+    EnrageSpd: 1.4
+    EnrageAtk: 1.5
+    EnrageArmor: -1
+    Skills:
+    - Kind: 0
+      CdMin: 9.5
+      CdMax: 9.5
+      First: 0.6
+      Msg: 
+      Tele: slash
+      Shape: 0
+      W: 3
+      H: 3
+      Warn: 2
+      Stun: 5
+      Burn: 0
+      N: 0
+      SummonType: 
+      At: []
+      Types: []
+      Dmg: 0
+    - Kind: 2
+      CdMin: 11
+      CdMax: 11
+      First: 1
+      Msg: 
+      Tele: 
+      Shape: 0
+      W: 2
+      H: 2
+      Warn: 0
+      Stun: 0
+      Burn: 0
+      N: 0
+      SummonType: 
+      At: []
+      Types: []
+      Dmg: 0
+    - Kind: 3
+      CdMin: 10
+      CdMax: 10
+      First: 0.6
+      Msg: The Dragonslayer calls the whole hunt!
+      Tele: 
+      Shape: 0
+      W: 2
+      H: 2
+      Warn: 0
+      Stun: 0
+      Burn: 0
+      N: 0
+      SummonType: 
+      At:
+      - 0.66
+      - 0.33
+      Types:
+      - berserker
+      - shieldbearer
+      - bard
+      - rider
+      Dmg: 0
+  - Id: raider
+    Name: Frost Raider
+    Intro: 
+    Hp: 56
+    Spd: 46
+    Armor: 0
+    R: 19
+    StopAtMouth: 1
+    StopY: 0
+    Atk:
+      Kind: 0
+      Dmg: 7
+      Cd: 1.2
+      Heal: 0
+      Range: 0
+    Drop: 0.35
+    Loot:
+    - sword
+    - shield
+    - axe
+    - dagger
+    - icespear
+    Boss: 0
+    Ranged: 0
+    Thief: 0
+    Burrow: 0
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 0
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0
+    EnrageSpd: 1
+    EnrageAtk: 1
+    EnrageArmor: -1
+    Skills: []
+  - Id: icearcher
+    Name: Ice Archer
+    Intro: 
+    Hp: 38
+    Spd: 50
+    Armor: 0
+    R: 17
+    StopAtMouth: 0
+    StopY: 300
+    Atk:
+      Kind: 1
+      Dmg: 5
+      Cd: 1.7
+      Heal: 0
+      Range: 0
+    Drop: 0.35
+    Loot:
+    - bow
+    - target
+    - snowball
+    - icespear
+    Boss: 0
+    Ranged: 0
+    Thief: 0
+    Burrow: 0
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 0
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0
+    EnrageSpd: 1
+    EnrageAtk: 1
+    EnrageArmor: -1
+    Skills: []
+  - Id: wolfrider
+    Name: Wolf Rider
+    Intro: 
+    Hp: 46
+    Spd: 110
+    Armor: 0
+    R: 21
+    StopAtMouth: 1
+    StopY: 0
+    Atk:
+      Kind: 0
+      Dmg: 10
+      Cd: 1.2
+      Heal: 0
+      Range: 0
+    Drop: 0.4
+    Loot:
+    - dagger
+    - bow
+    - snowball
+    - coin
+    Boss: 0
+    Ranged: 0
+    Thief: 0
+    Burrow: 0
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 0
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0
+    EnrageSpd: 1
+    EnrageAtk: 1
+    EnrageArmor: -1
+    Skills: []
+  - Id: shaman
+    Name: Frost Shaman
+    Intro: 
+    Hp: 60
+    Spd: 36
+    Armor: 0
+    R: 17
+    StopAtMouth: 0
+    StopY: 255
+    Atk:
+      Kind: 2
+      Dmg: 4
+      Cd: 2.6
+      Heal: 0
+      Range: 0
+    Drop: 0.5
+    Loot:
+    - orb
+    - tome
+    - potion
+    - snowball
+    Boss: 0
+    Ranged: 1
+    Thief: 0
+    Burrow: 0
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 0
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0
+    EnrageSpd: 1
+    EnrageAtk: 1
+    EnrageArmor: -1
+    Skills:
+    - Kind: 0
+      CdMin: 8
+      CdMax: 11
+      First: 0.5
+      Msg: 
+      Tele: frostbite
+      Shape: 0
+      W: 2
+      H: 2
+      Warn: 0
+      Stun: 7
+      Burn: 0
+      N: 0
+      SummonType: 
+      At: []
+      Types: []
+      Dmg: 0
+  - Id: snowman
+    Name: Living Snowman
+    Intro: 
+    Hp: 34
+    Spd: 64
+    Armor: 0
+    R: 17
+    StopAtMouth: 1
+    StopY: 0
+    Atk:
+      Kind: 0
+      Dmg: 14
+      Cd: 1
+      Heal: 0
+      Range: 0
+    Drop: 0.45
+    Loot:
+    - snowball
+    - bomb
+    - coin
+    - gem
+    Boss: 0
+    Ranged: 0
+    Thief: 0
+    Burrow: 0
+    Sapper: 1
+    SapperBlast: 40
+    SapperR: 80
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 0
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0
+    EnrageSpd: 1
+    EnrageAtk: 1
+    EnrageArmor: -1
+    Skills: []
+  - Id: yeti
+    Name: Great Yeti
+    Intro: Huge and slow. Its avalanche freezes a whole belly ROW. Below 30% HP it
+      goes berserk.
+    Hp: 1100
+    Spd: 18
+    Armor: 4
+    R: 38
+    StopAtMouth: 1
+    StopY: 0
+    Atk:
+      Kind: 0
+      Dmg: 24
+      Cd: 1.9
+      Heal: 0
+      Range: 0
+    Drop: 1
+    Loot:
+    - icespear
+    - shield
+    - snowball
+    Boss: 1
+    Ranged: 0
+    Thief: 0
+    Burrow: 0
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 0
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0.3
+    EnrageSpd: 1.6
+    EnrageAtk: 1.4
+    EnrageArmor: -1
+    Skills:
+    - Kind: 0
+      CdMin: 9
+      CdMax: 9
+      First: 0.6
+      Msg: 
+      Tele: avalanche
+      Shape: 1
+      W: 2
+      H: 2
+      Warn: 2.2
+      Stun: 4
+      Burn: 0
+      N: 0
+      SummonType: 
+      At: []
+      Types: []
+      Dmg: 0
+  - Id: queen
+    Name: The Ice Queen
+    Intro: Stays FAR back. Freezes the belly in a cross and in a blizzard, calls
+      Living Snowmen.
+    Hp: 8000
+    Spd: 18
+    Armor: 4
+    R: 34
+    StopAtMouth: 0
+    StopY: 290
+    Atk:
+      Kind: 2
+      Dmg: 33
+      Cd: 1.8
+      Heal: 0
+      Range: 0
+    Drop: 1
+    Loot:
+    - icespear
+    - orb
+    - snowball
+    Boss: 1
+    Ranged: 1
+    Thief: 0
+    Burrow: 0
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 0
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0
+    EnrageSpd: 1
+    EnrageAtk: 1
+    EnrageArmor: -1
+    Skills:
+    - Kind: 0
+      CdMin: 9
+      CdMax: 9
+      First: 0.6
+      Msg: 
+      Tele: deepfreeze
+      Shape: 3
+      W: 2
+      H: 2
+      Warn: 2.2
+      Stun: 4
+      Burn: 0
+      N: 0
+      SummonType: 
+      At: []
+      Types: []
+      Dmg: 0
+    - Kind: 0
+      CdMin: 11
+      CdMax: 11
+      First: 1
+      Msg: 
+      Tele: blizzard
+      Shape: 4
+      W: 2
+      H: 2
+      Warn: 2.2
+      Stun: 3.5
+      Burn: 0
+      N: 5
+      SummonType: 
+      At: []
+      Types: []
+      Dmg: 0
+    - Kind: 1
+      CdMin: 14
+      CdMax: 14
+      First: 0.8
+      Msg: The Ice Queen calls the snow!
+      Tele: 
+      Shape: 0
+      W: 2
+      H: 2
+      Warn: 0
+      Stun: 0
+      Burn: 0
+      N: 2
+      SummonType: snowman
+      At: []
+      Types: []
+      Dmg: 0
+  - Id: lizard
+    Name: Lizard Warrior
+    Intro: 
+    Hp: 56
+    Spd: 46
+    Armor: 0
+    R: 19
+    StopAtMouth: 1
+    StopY: 0
+    Atk:
+      Kind: 0
+      Dmg: 7
+      Cd: 1.2
+      Heal: 0
+      Range: 0
+    Drop: 0.35
+    Loot:
+    - sword
+    - shield
+    - axe
+    - dagger
+    - croctooth
+    Boss: 0
+    Ranged: 0
+    Thief: 0
+    Burrow: 0
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 0
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0
+    EnrageSpd: 1
+    EnrageAtk: 1
+    EnrageArmor: -1
+    Skills: []
+  - Id: blowgun
+    Name: Blowgun Hunter
+    Intro: 
+    Hp: 36
+    Spd: 50
+    Armor: 0
+    R: 17
+    StopAtMouth: 0
+    StopY: 290
+    Atk:
+      Kind: 1
+      Dmg: 6
+      Cd: 1.8
+      Heal: 0
+      Range: 0
+    Drop: 0.35
+    Loot:
+    - bow
+    - target
+    - venom
+    - dagger
+    Boss: 0
+    Ranged: 0
+    Thief: 0
+    Burrow: 0
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 0
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0
+    EnrageSpd: 1
+    EnrageAtk: 1
+    EnrageArmor: -1
+    Skills: []
+  - Id: croc
+    Name: Croc Brute
+    Intro: 
+    Hp: 90
+    Spd: 34
+    Armor: 3
+    R: 22
+    StopAtMouth: 1
+    StopY: 0
+    Atk:
+      Kind: 0
+      Dmg: 12
+      Cd: 1.4
+      Heal: 0
+      Range: 0
+    Drop: 0.45
+    Loot:
+    - croctooth
+    - axe
+    - shield
+    - pick
+    Boss: 0
+    Ranged: 0
+    Thief: 0
+    Burrow: 0.7
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 0
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0
+    EnrageSpd: 1
+    EnrageAtk: 1
+    EnrageArmor: -1
+    Skills: []
+  - Id: frogshaman
+    Name: Frog Shaman
+    Intro: 
+    Hp: 56
+    Spd: 38
+    Armor: 0
+    R: 17
+    StopAtMouth: 0
+    StopY: 215
+    Atk:
+      Kind: 3
+      Dmg: 0
+      Cd: 2.4
+      Heal: 15
+      Range: 230
+    Drop: 0.5
+    Loot:
+    - orb
+    - tome
+    - potion
+    - venom
+    Boss: 0
+    Ranged: 1
+    Thief: 0
+    Burrow: 0
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 0
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0
+    EnrageSpd: 1
+    EnrageAtk: 1
+    EnrageArmor: -1
+    Skills:
+    - Kind: 0
+      CdMin: 8
+      CdMax: 11
+      First: 0.5
+      Msg: 
+      Tele: mud
+      Shape: 0
+      W: 2
+      H: 2
+      Warn: 0
+      Stun: 0
+      Burn: 0
+      N: 0
+      SummonType: 
+      At: []
+      Types: []
+      Dmg: 0
+  - Id: toad
+    Name: Bloated Toad
+    Intro: 
+    Hp: 120
+    Spd: 28
+    Armor: 0
+    R: 25
+    StopAtMouth: 1
+    StopY: 0
+    Atk:
+      Kind: 0
+      Dmg: 12
+      Cd: 1.5
+      Heal: 0
+      Range: 0
+    Drop: 0.5
+    Loot:
+    - venom
+    - potion
+    - coin
+    - shield
+    Boss: 0
+    Ranged: 0
+    Thief: 0
+    Burrow: 0
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: froglet
+    SplitN: 2
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 0
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0
+    EnrageSpd: 1
+    EnrageAtk: 1
+    EnrageArmor: -1
+    Skills: []
+  - Id: froglet
+    Name: Froglet
+    Intro: 
+    Hp: 20
+    Spd: 92
+    Armor: 0
+    R: 13
+    StopAtMouth: 1
+    StopY: 0
+    Atk:
+      Kind: 0
+      Dmg: 4
+      Cd: 0.9
+      Heal: 0
+      Range: 0
+    Drop: 0.15
+    Loot:
+    - coin
+    - venom
+    Boss: 0
+    Ranged: 0
+    Thief: 0
+    Burrow: 0
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 0
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0
+    EnrageSpd: 1
+    EnrageAtk: 1
+    EnrageArmor: -1
+    Skills: []
+  - Id: kingcroc
+    Name: King Croc
+    Intro: Swims UNDER the water most of the way. Its tail sweeps a whole belly ROW.
+      Below 30% HP it goes berserk.
+    Hp: 1200
+    Spd: 22
+    Armor: 5
+    R: 38
+    StopAtMouth: 1
+    StopY: 0
+    Atk:
+      Kind: 0
+      Dmg: 26
+      Cd: 1.8
+      Heal: 0
+      Range: 0
+    Drop: 1
+    Loot:
+    - croctooth
+    - shield
+    - venom
+    Boss: 1
+    Ranged: 0
+    Thief: 0
+    Burrow: 0.6
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 0
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0.3
+    EnrageSpd: 1.6
+    EnrageAtk: 1.4
+    EnrageArmor: -1
+    Skills:
+    - Kind: 0
+      CdMin: 9
+      CdMax: 9
+      First: 0.6
+      Msg: 
+      Tele: sweep
+      Shape: 1
+      W: 2
+      H: 2
+      Warn: 2.2
+      Stun: 4
+      Burn: 0
+      N: 0
+      SummonType: 
+      At: []
+      Types: []
+      Dmg: 0
+  - Id: bogwitch
+    Name: The Bog Witch
+    Intro: Stays FAR back. Her quagmire bogs down a big part of the belly, and she
+      calls Froglets.
+    Hp: 7000
+    Spd: 18
+    Armor: 4
+    R: 34
+    StopAtMouth: 0
+    StopY: 290
+    Atk:
+      Kind: 2
+      Dmg: 35
+      Cd: 1.8
+      Heal: 0
+      Range: 0
+    Drop: 1
+    Loot:
+    - venom
+    - orb
+    - croctooth
+    Boss: 1
+    Ranged: 1
+    Thief: 0
+    Burrow: 0
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 0
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0
+    EnrageSpd: 1
+    EnrageAtk: 1
+    EnrageArmor: -1
+    Skills:
+    - Kind: 0
+      CdMin: 10
+      CdMax: 10
+      First: 0.6
+      Msg: 
+      Tele: quagmire
+      Shape: 0
+      W: 3
+      H: 2
+      Warn: 2
+      Stun: 7
+      Burn: 0
+      N: 0
+      SummonType: 
+      At: []
+      Types: []
+      Dmg: 0
+    - Kind: 1
+      CdMin: 12
+      CdMax: 12
+      First: 0.8
+      Msg: The Bog Witch calls her froglets!
+      Tele: 
+      Shape: 0
+      W: 2
+      H: 2
+      Warn: 0
+      Stun: 0
+      Burn: 0
+      N: 2
+      SummonType: froglet
+      At: []
+      Types: []
+      Dmg: 0
+  - Id: warden
+    Name: Elf Warden
+    Intro: 
+    Hp: 56
+    Spd: 46
+    Armor: 0
+    R: 19
+    StopAtMouth: 1
+    StopY: 0
+    Atk:
+      Kind: 0
+      Dmg: 7
+      Cd: 1.2
+      Heal: 0
+      Range: 0
+    Drop: 0.35
+    Loot:
+    - sword
+    - shield
+    - dagger
+    - thornwhip
+    Boss: 0
+    Ranged: 0
+    Thief: 0
+    Burrow: 0
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: 
+    SplitN: 0
+    Dodge: 0.15
+    Lifesteal: 0
+    Revive: 0
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 0
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0
+    EnrageSpd: 1
+    EnrageAtk: 1
+    EnrageArmor: -1
+    Skills: []
+  - Id: elfarcher
+    Name: Elf Archer
+    Intro: 
+    Hp: 38
+    Spd: 50
+    Armor: 0
+    R: 17
+    StopAtMouth: 0
+    StopY: 300
+    Atk:
+      Kind: 1
+      Dmg: 6
+      Cd: 1.7
+      Heal: 0
+      Range: 0
+    Drop: 0.35
+    Loot:
+    - bow
+    - target
+    - elvenbow
+    Boss: 0
+    Ranged: 0
+    Thief: 0
+    Burrow: 0
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: 
+    SplitN: 0
+    Dodge: 0.15
+    Lifesteal: 0
+    Revive: 0
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 0
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0
+    EnrageSpd: 1
+    EnrageAtk: 1
+    EnrageArmor: -1
+    Skills: []
+  - Id: scout
+    Name: Elf Scout
+    Intro: 
+    Hp: 40
+    Spd: 80
+    Armor: 0
+    R: 17
+    StopAtMouth: 1
+    StopY: 0
+    Atk:
+      Kind: 0
+      Dmg: 7
+      Cd: 1.1
+      Heal: 0
+      Range: 0
+    Drop: 0.4
+    Loot:
+    - dagger
+    - bow
+    - candle
+    - coin
+    Boss: 0
+    Ranged: 0
+    Thief: 0
+    Burrow: 0
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0
+    PhaseShow: 2.4
+    PhaseHide: 1.4
+    Fly: 0
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0
+    EnrageSpd: 1
+    EnrageAtk: 1
+    EnrageArmor: -1
+    Skills: []
+  - Id: pixie
+    Name: Pixie
+    Intro: 
+    Hp: 28
+    Spd: 66
+    Armor: 0
+    R: 15
+    StopAtMouth: 1
+    StopY: 0
+    Atk:
+      Kind: 0
+      Dmg: 5
+      Cd: 1.1
+      Heal: 0
+      Range: 0
+    Drop: 0.3
+    Loot:
+    - orb
+    - gem
+    - coin
+    Boss: 0
+    Ranged: 0
+    Thief: 0
+    Burrow: 0
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 1
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0
+    EnrageSpd: 1
+    EnrageAtk: 1
+    EnrageArmor: -1
+    Skills: []
+  - Id: treant
+    Name: Treant
+    Intro: 
+    Hp: 170
+    Spd: 24
+    Armor: 3
+    R: 26
+    StopAtMouth: 1
+    StopY: 0
+    Atk:
+      Kind: 0
+      Dmg: 14
+      Cd: 1.6
+      Heal: 0
+      Range: 0
+    Drop: 0.5
+    Loot:
+    - shield
+    - axe
+    - thornwhip
+    Boss: 0
+    Ranged: 0
+    Thief: 0
+    Burrow: 0
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 0
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0
+    EnrageSpd: 1
+    EnrageAtk: 1
+    EnrageArmor: -1
+    Skills: []
+  - Id: dryad
+    Name: Dryad
+    Intro: 
+    Hp: 60
+    Spd: 36
+    Armor: 0
+    R: 17
+    StopAtMouth: 0
+    StopY: 235
+    Atk:
+      Kind: 2
+      Dmg: 4
+      Cd: 2.6
+      Heal: 0
+      Range: 0
+    Drop: 0.5
+    Loot:
+    - potion
+    - tome
+    - orb
+    - elvenbow
+    Boss: 0
+    Ranged: 1
+    Thief: 0
+    Burrow: 0
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 0
+    AuraR: 160
+    AuraArmor: 2
+    AuraHaste: 0
+    EnrageAt: 0
+    EnrageSpd: 1
+    EnrageAtk: 1
+    EnrageArmor: -1
+    Skills:
+    - Kind: 0
+      CdMin: 8
+      CdMax: 11
+      First: 0.5
+      Msg: 
+      Tele: spores
+      Shape: 0
+      W: 2
+      H: 2
+      Warn: 0
+      Stun: 7
+      Burn: 0
+      N: 0
+      SummonType: 
+      At: []
+      Types: []
+      Dmg: 0
+  - Id: druid
+    Name: Elf Druid
+    Intro: 
+    Hp: 48
+    Spd: 40
+    Armor: 0
+    R: 17
+    StopAtMouth: 0
+    StopY: 235
+    Atk:
+      Kind: 2
+      Dmg: 4
+      Cd: 2.2
+      Heal: 0
+      Range: 0
+    Drop: 0.5
+    Loot:
+    - orb
+    - flame
+    - tome
+    - thornwhip
+    Boss: 0
+    Ranged: 1
+    Thief: 0
+    Burrow: 0
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 0
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0
+    EnrageSpd: 1
+    EnrageAtk: 1
+    EnrageArmor: -1
+    Skills:
+    - Kind: 0
+      CdMin: 7
+      CdMax: 10
+      First: 0.5
+      Msg: 
+      Tele: entangle
+      Shape: 0
+      W: 2
+      H: 2
+      Warn: 0
+      Stun: 0
+      Burn: 0
+      N: 0
+      SummonType: 
+      At: []
+      Types: []
+      Dmg: 0
+  - Id: eldertree
+    Name: The Elder Treant
+    Intro: Huge, slow and thick-barked. Its roots wrap a whole belly ROW, and it
+      wakes Pixies.
+    Hp: 1300
+    Spd: 16
+    Armor: 5
+    R: 38
+    StopAtMouth: 1
+    StopY: 0
+    Atk:
+      Kind: 0
+      Dmg: 26
+      Cd: 2
+      Heal: 0
+      Range: 0
+    Drop: 1
+    Loot:
+    - thornwhip
+    - shield
+    - elvenbow
+    Boss: 1
+    Ranged: 0
+    Thief: 0
+    Burrow: 0
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 0
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0
+    EnrageSpd: 1
+    EnrageAtk: 1
+    EnrageArmor: -1
+    Skills:
+    - Kind: 0
+      CdMin: 9
+      CdMax: 9
+      First: 0.6
+      Msg: 
+      Tele: rootslam
+      Shape: 1
+      W: 2
+      H: 2
+      Warn: 2.2
+      Stun: 4
+      Burn: 0
+      N: 0
+      SummonType: 
+      At: []
+      Types: []
+      Dmg: 0
+    - Kind: 1
+      CdMin: 13
+      CdMax: 13
+      First: 0.8
+      Msg: The Elder Treant wakes the pixies!
+      Tele: 
+      Shape: 0
+      W: 2
+      H: 2
+      Warn: 0
+      Stun: 0
+      Burn: 0
+      N: 2
+      SummonType: pixie
+      At: []
+      Types: []
+      Dmg: 0
+  - Id: elfqueen
+    Name: The Elf Queen
+    Intro: Stays FAR back, fires 6-arrow volleys, wraps 5 belly cells in thorns,
+      calls Elf Wardens.
+    Hp: 8000
+    Spd: 30
+    Armor: 3
+    R: 34
+    StopAtMouth: 0
+    StopY: 290
+    Atk:
+      Kind: 1
+      Dmg: 34
+      Cd: 1.6
+      Heal: 0
+      Range: 0
+    Drop: 1
+    Loot:
+    - elvenbow
+    - thornwhip
+    - orb
+    Boss: 1
+    Ranged: 1
+    Thief: 0
+    Burrow: 0
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 0
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0
+    EnrageSpd: 1
+    EnrageAtk: 1
+    EnrageArmor: -1
+    Skills:
+    - Kind: 4
+      CdMin: 8
+      CdMax: 8
+      First: 0.6
+      Msg: 
+      Tele: 
+      Shape: 0
+      W: 2
+      H: 2
+      Warn: 0
+      Stun: 0
+      Burn: 0
+      N: 6
+      SummonType: 
+      At: []
+      Types: []
+      Dmg: 6
+    - Kind: 0
+      CdMin: 11
+      CdMax: 11
+      First: 1
+      Msg: 
+      Tele: thorns
+      Shape: 4
+      W: 2
+      H: 2
+      Warn: 2.2
+      Stun: 3.5
+      Burn: 0
+      N: 5
+      SummonType: 
+      At: []
+      Types: []
+      Dmg: 0
+    - Kind: 1
+      CdMin: 14
+      CdMax: 14
+      First: 0.8
+      Msg: The Elf Queen calls her wardens!
+      Tele: 
+      Shape: 0
+      W: 2
+      H: 2
+      Warn: 0
+      Stun: 0
+      Burn: 0
+      N: 2
+      SummonType: warden
+      At: []
+      Types: []
+      Dmg: 0
+  - Id: zombie
+    Name: Zombie
+    Intro: 
+    Hp: 84
+    Spd: 30
+    Armor: 0
+    R: 19
+    StopAtMouth: 1
+    StopY: 0
+    Atk:
+      Kind: 0
+      Dmg: 8
+      Cd: 1.4
+      Heal: 0
+      Range: 0
+    Drop: 0.35
+    Loot:
+    - sword
+    - shield
+    - potion
+    - skull
+    - holywater
+    - shovel
+    Boss: 0
+    Ranged: 0
+    Thief: 0
+    Burrow: 0.3
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0.4
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 0
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0
+    EnrageSpd: 1
+    EnrageAtk: 1
+    EnrageArmor: -1
+    Skills: []
+  - Id: crow
+    Name: Grave Crow
+    Intro: 
+    Hp: 24
+    Spd: 78
+    Armor: 0
+    R: 14
+    StopAtMouth: 1
+    StopY: 0
+    Atk:
+      Kind: 0
+      Dmg: 4
+      Cd: 1
+      Heal: 0
+      Range: 0
+    Drop: 0.25
+    Loot:
+    - coin
+    - gem
+    - dagger
+    Boss: 0
+    Ranged: 0
+    Thief: 0
+    Burrow: 0
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 1
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0
+    EnrageSpd: 1
+    EnrageAtk: 1
+    EnrageArmor: -1
+    Skills: []
+  - Id: pumpkin
+    Name: Pumpkin Head
+    Intro: 
+    Hp: 34
+    Spd: 68
+    Armor: 0
+    R: 17
+    StopAtMouth: 1
+    StopY: 0
+    Atk:
+      Kind: 0
+      Dmg: 14
+      Cd: 1
+      Heal: 0
+      Range: 0
+    Drop: 0.45
+    Loot:
+    - bomb
+    - candle
+    - coin
+    - holywater
+    Boss: 0
+    Ranged: 0
+    Thief: 0
+    Burrow: 0
+    Sapper: 1
+    SapperBlast: 40
+    SapperR: 80
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 0
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0
+    EnrageSpd: 1
+    EnrageAtk: 1
+    EnrageArmor: -1
+    Skills: []
+  - Id: banshee
+    Name: Banshee
+    Intro: 
+    Hp: 55
+    Spd: 38
+    Armor: 0
+    R: 17
+    StopAtMouth: 0
+    StopY: 240
+    Atk:
+      Kind: 2
+      Dmg: 3
+      Cd: 2.4
+      Heal: 0
+      Range: 0
+    Drop: 0.5
+    Loot:
+    - skull
+    - candle
+    - orb
+    Boss: 0
+    Ranged: 1
+    Thief: 0
+    Burrow: 0
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 0
+    AuraR: 180
+    AuraArmor: 0
+    AuraHaste: 0.25
+    EnrageAt: 0
+    EnrageSpd: 1
+    EnrageAtk: 1
+    EnrageArmor: -1
+    Skills: []
+  - Id: bloat
+    Name: Carrion Bloat
+    Intro: 
+    Hp: 130
+    Spd: 26
+    Armor: 0
+    R: 25
+    StopAtMouth: 1
+    StopY: 0
+    Atk:
+      Kind: 0
+      Dmg: 12
+      Cd: 1.5
+      Heal: 0
+      Range: 0
+    Drop: 0.5
+    Loot:
+    - skull
+    - potion
+    - shovel
+    - coin
+    Boss: 0
+    Ranged: 0
+    Thief: 0
+    Burrow: 0
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: crow
+    SplitN: 3
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 0
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0
+    EnrageSpd: 1
+    EnrageAtk: 1
+    EnrageArmor: -1
+    Skills: []
+  - Id: ghoulking
+    Name: The Ghoul King
+    Intro: Digs under the floor and comes up halfway. Grabs a whole belly COLUMN,
+      raises Zombies, goes berserk at 40% HP.
+    Hp: 1000
+    Spd: 22
+    Armor: 3
+    R: 36
+    StopAtMouth: 1
+    StopY: 0
+    Atk:
+      Kind: 0
+      Dmg: 26
+      Cd: 1.6
+      Heal: 0
+      Range: 0
+    Drop: 1
+    Loot:
+    - shovel
+    - holywater
+    - skull
+    Boss: 1
+    Ranged: 0
+    Thief: 0
+    Burrow: 0.5
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 0
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0.4
+    EnrageSpd: 1.6
+    EnrageAtk: 1.4
+    EnrageArmor: -1
+    Skills:
+    - Kind: 0
+      CdMin: 9
+      CdMax: 9
+      First: 0.6
+      Msg: 
+      Tele: gravegrasp
+      Shape: 2
+      W: 2
+      H: 2
+      Warn: 2.2
+      Stun: 4
+      Burn: 0
+      N: 0
+      SummonType: 
+      At: []
+      Types: []
+      Dmg: 0
+    - Kind: 1
+      CdMin: 13
+      CdMax: 13
+      First: 0.8
+      Msg: The Ghoul King raises the dead!
+      Tele: 
+      Shape: 0
+      W: 2
+      H: 2
+      Warn: 0
+      Stun: 0
+      Burn: 0
+      N: 2
+      SummonType: zombie
+      At: []
+      Types: []
+      Dmg: 0
+  - Id: horseman
+    Name: The Headless Horseman
+    Intro: Stays FAR back hurling fire pumpkins, sets 4 belly cells ablaze, calls
+      crows. Below 30% HP he goes berserk.
+    Hp: 10000
+    Spd: 30
+    Armor: 3
+    R: 34
+    StopAtMouth: 0
+    StopY: 290
+    Atk:
+      Kind: 2
+      Dmg: 34
+      Cd: 1.6
+      Heal: 0
+      Range: 0
+    Drop: 1
+    Loot:
+    - holywater
+    - shovel
+    - candle
+    Boss: 1
+    Ranged: 1
+    Thief: 0
+    Burrow: 0
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 0
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0.3
+    EnrageSpd: 1
+    EnrageAtk: 1.4
+    EnrageArmor: -1
+    Skills:
+    - Kind: 4
+      CdMin: 8
+      CdMax: 8
+      First: 0.6
+      Msg: 
+      Tele: 
+      Shape: 0
+      W: 2
+      H: 2
+      Warn: 0
+      Stun: 0
+      Burn: 0
+      N: 5
+      SummonType: 
+      At: []
+      Types: []
+      Dmg: 7
+    - Kind: 0
+      CdMin: 11
+      CdMax: 11
+      First: 1
+      Msg: 
+      Tele: pumpkinfire
+      Shape: 4
+      W: 2
+      H: 2
+      Warn: 2.2
+      Stun: 3
+      Burn: 5
+      N: 4
+      SummonType: 
+      At: []
+      Types: []
+      Dmg: 0
+    - Kind: 1
+      CdMin: 14
+      CdMax: 14
+      First: 0.8
+      Msg: The Headless Horseman calls the crows!
+      Tele: 
+      Shape: 0
+      W: 2
+      H: 2
+      Warn: 0
+      Stun: 0
+      Burn: 0
+      N: 3
+      SummonType: crow
+      At: []
+      Types: []
+      Dmg: 0
+  - Id: thrall
+    Name: Blood Thrall
+    Intro: 
+    Hp: 60
+    Spd: 46
+    Armor: 0
+    R: 19
+    StopAtMouth: 1
+    StopY: 0
+    Atk:
+      Kind: 0
+      Dmg: 7
+      Cd: 1.2
+      Heal: 0
+      Range: 0
+    Drop: 0.35
+    Loot:
+    - sword
+    - shield
+    - potion
+    - stake
+    Boss: 0
+    Ranged: 0
+    Thief: 0
+    Burrow: 0
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 0
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0
+    EnrageSpd: 1
+    EnrageAtk: 1
+    EnrageArmor: -1
+    Skills: []
+  - Id: bat
+    Name: Vampire Bat
+    Intro: 
+    Hp: 20
+    Spd: 82
+    Armor: 0
+    R: 13
+    StopAtMouth: 1
+    StopY: 0
+    Atk:
+      Kind: 0
+      Dmg: 4
+      Cd: 1
+      Heal: 0
+      Range: 0
+    Drop: 0.2
+    Loot:
+    - coin
+    - gem
+    - dagger
+    Boss: 0
+    Ranged: 0
+    Thief: 0
+    Burrow: 0
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0.5
+    Revive: 0
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 1
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0
+    EnrageSpd: 1
+    EnrageAtk: 1
+    EnrageArmor: -1
+    Skills: []
+  - Id: fledgling
+    Name: Fledgling Vampire
+    Intro: 
+    Hp: 64
+    Spd: 50
+    Armor: 0
+    R: 19
+    StopAtMouth: 1
+    StopY: 0
+    Atk:
+      Kind: 0
+      Dmg: 8
+      Cd: 1.2
+      Heal: 0
+      Range: 0
+    Drop: 0.35
+    Loot:
+    - dagger
+    - potion
+    - stake
+    - crossbow
+    Boss: 0
+    Ranged: 0
+    Thief: 0
+    Burrow: 0
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: bat
+    SplitN: 2
+    Dodge: 0
+    Lifesteal: 0.5
+    Revive: 0
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 0
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0
+    EnrageSpd: 1
+    EnrageAtk: 1
+    EnrageArmor: -1
+    Skills: []
+  - Id: werewolf
+    Name: Werewolf
+    Intro: 
+    Hp: 80
+    Spd: 72
+    Armor: 0
+    R: 21
+    StopAtMouth: 1
+    StopY: 0
+    Atk:
+      Kind: 0
+      Dmg: 11
+      Cd: 1.1
+      Heal: 0
+      Range: 0
+    Drop: 0.4
+    Loot:
+    - axe
+    - dagger
+    - crossbow
+    Boss: 0
+    Ranged: 0
+    Thief: 0
+    Burrow: 0
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 0
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0.5
+    EnrageSpd: 1.5
+    EnrageAtk: 1.5
+    EnrageArmor: -1
+    Skills: []
+  - Id: gargoyle
+    Name: Gargoyle
+    Intro: 
+    Hp: 90
+    Spd: 40
+    Armor: 3
+    R: 20
+    StopAtMouth: 1
+    StopY: 0
+    Atk:
+      Kind: 0
+      Dmg: 10
+      Cd: 1.4
+      Heal: 0
+      Range: 0
+    Drop: 0.45
+    Loot:
+    - shield
+    - gem
+    - pick
+    Boss: 0
+    Ranged: 0
+    Thief: 0
+    Burrow: 0
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 1
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0
+    EnrageSpd: 1
+    EnrageAtk: 1
+    EnrageArmor: -1
+    Skills: []
+  - Id: bloodmage
+    Name: Blood Mage
+    Intro: 
+    Hp: 60
+    Spd: 36
+    Armor: 0
+    R: 17
+    StopAtMouth: 0
+    StopY: 230
+    Atk:
+      Kind: 2
+      Dmg: 4
+      Cd: 2.6
+      Heal: 0
+      Range: 0
+    Drop: 0.5
+    Loot:
+    - orb
+    - tome
+    - potion
+    - crossbow
+    Boss: 0
+    Ranged: 1
+    Thief: 0
+    Burrow: 0
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 0
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0
+    EnrageSpd: 1
+    EnrageAtk: 1
+    EnrageArmor: -1
+    Skills:
+    - Kind: 0
+      CdMin: 8
+      CdMax: 11
+      First: 0.5
+      Msg: 
+      Tele: bloodcurse
+      Shape: 0
+      W: 2
+      H: 2
+      Warn: 0
+      Stun: 7
+      Burn: 0
+      N: 0
+      SummonType: 
+      At: []
+      Types: []
+      Dmg: 0
+  - Id: bride
+    Name: Vampire Bride
+    Intro: 
+    Hp: 54
+    Spd: 38
+    Armor: 0
+    R: 17
+    StopAtMouth: 0
+    StopY: 215
+    Atk:
+      Kind: 3
+      Dmg: 0
+      Cd: 2.4
+      Heal: 15
+      Range: 230
+    Drop: 0.5
+    Loot:
+    - potion
+    - gem
+    - bell
+    - stake
+    Boss: 0
+    Ranged: 1
+    Thief: 0
+    Burrow: 0
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0
+    PhaseShow: 2.4
+    PhaseHide: 1.4
+    Fly: 0
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0
+    EnrageSpd: 1
+    EnrageAtk: 1
+    EnrageArmor: -1
+    Skills: []
+  - Id: brute
+    Name: Stitched Brute
+    Intro: 
+    Hp: 240
+    Spd: 22
+    Armor: 2
+    R: 28
+    StopAtMouth: 1
+    StopY: 0
+    Atk:
+      Kind: 0
+      Dmg: 18
+      Cd: 2
+      Heal: 0
+      Range: 0
+    Drop: 0.7
+    Loot:
+    - axe
+    - shield
+    - bomb
+    - stake
+    Boss: 0
+    Ranged: 0
+    Thief: 0
+    Burrow: 0
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 0
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0
+    EnrageSpd: 1
+    EnrageAtk: 1
+    EnrageArmor: -1
+    Skills: []
+  - Id: alpha
+    Name: The Werewolf Alpha
+    Intro: Big and fast. Its howl stuns a whole belly ROW, it calls Werewolves, and
+      below 50% HP it goes berserk.
+    Hp: 650
+    Spd: 30
+    Armor: 3
+    R: 36
+    StopAtMouth: 1
+    StopY: 0
+    Atk:
+      Kind: 0
+      Dmg: 26
+      Cd: 1.4
+      Heal: 0
+      Range: 0
+    Drop: 1
+    Loot:
+    - crossbow
+    - stake
+    - axe
+    Boss: 1
+    Ranged: 0
+    Thief: 0
+    Burrow: 0
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0
+    Revive: 0
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 0
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0.5
+    EnrageSpd: 1.5
+    EnrageAtk: 1.4
+    EnrageArmor: -1
+    Skills:
+    - Kind: 0
+      CdMin: 9
+      CdMax: 9
+      First: 0.6
+      Msg: 
+      Tele: howl
+      Shape: 1
+      W: 2
+      H: 2
+      Warn: 2.2
+      Stun: 4
+      Burn: 0
+      N: 0
+      SummonType: 
+      At: []
+      Types: []
+      Dmg: 0
+    - Kind: 1
+      CdMin: 14
+      CdMax: 14
+      First: 0.8
+      Msg: The Werewolf Alpha calls the pack!
+      Tele: 
+      Shape: 0
+      W: 2
+      H: 2
+      Warn: 0
+      Stun: 0
+      Burn: 0
+      N: 2
+      SummonType: werewolf
+      At: []
+      Types: []
+      Dmg: 0
+  - Id: vampirelord
+    Name: The Vampire Lord
+    Intro: Hurls blood bolts that heal him, rains blood, stuns the belly in a cross,
+      calls bats. Rises once from his coffin.
+    Hp: 13000
+    Spd: 18
+    Armor: 3
+    R: 34
+    StopAtMouth: 0
+    StopY: 250
+    Atk:
+      Kind: 2
+      Dmg: 32
+      Cd: 1.6
+      Heal: 0
+      Range: 0
+    Drop: 1
+    Loot:
+    - crossbow
+    - stake
+    - gem
+    Boss: 1
+    Ranged: 1
+    Thief: 0
+    Burrow: 0
+    Sapper: 0
+    SapperBlast: 0
+    SapperR: 0
+    SplitType: 
+    SplitN: 0
+    Dodge: 0
+    Lifesteal: 0.5
+    Revive: 0.35
+    PhaseShow: 0
+    PhaseHide: 0
+    Fly: 0
+    AuraR: 0
+    AuraArmor: 0
+    AuraHaste: 0
+    EnrageAt: 0
+    EnrageSpd: 1
+    EnrageAtk: 1
+    EnrageArmor: -1
+    Skills:
+    - Kind: 4
+      CdMin: 8
+      CdMax: 8
+      First: 0.6
+      Msg: 
+      Tele: 
+      Shape: 0
+      W: 2
+      H: 2
+      Warn: 0
+      Stun: 0
+      Burn: 0
+      N: 6
+      SummonType: 
+      At: []
+      Types: []
+      Dmg: 6
+    - Kind: 0
+      CdMin: 9
+      CdMax: 9
+      First: 0.6
+      Msg: 
+      Tele: crimson
+      Shape: 3
+      W: 2
+      H: 2
+      Warn: 2.2
+      Stun: 4
+      Burn: 0
+      N: 0
+      SummonType: 
+      At: []
+      Types: []
+      Dmg: 0
+    - Kind: 1
+      CdMin: 14
+      CdMax: 14
+      First: 0.8
+      Msg: The Vampire Lord calls his bats!
+      Tele: 
+      Shape: 0
+      W: 2
+      H: 2
+      Warn: 0
+      Stun: 0
+      Burn: 0
+      N: 3
+      SummonType: bat
+      At: []
+      Types: []
+      Dmg: 0

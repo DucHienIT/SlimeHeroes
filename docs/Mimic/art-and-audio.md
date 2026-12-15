@@ -1,0 +1,644 @@
+# Art, audio and fonts
+
+Everything under `Assets/_Mimic/Art/` and `Sound/` is **generated or downloaded by a script**.
+Nothing is hand-drawn, and no PNG or WAV is edited by hand: change the job that makes it and re-run.
+The UI chrome and fonts are the exception: they come from the Layer Lab **GUI Pro-FantasyHero** pack
+(`Assets/Layer Lab/GUI Pro-FantasyHero/`, bought, never edited; see [ui.md](ui.md), "Look"), and so are the
+recorded ColorTD sounds in `Sound/ColorTD/` (see "Audio: the ColorTD clips" below). The per-file list (size, pivot, which demo function draws it) is
+[tools/mimic/bake/MANIFEST.md](../../tools/mimic/bake/MANIFEST.md).
+
+## Art: baked from the demo's canvas code
+
+```
+node tools/mimic/bake/bake.js [group]       # fx icons items enemies mimic corridor menu ui; ~7 s for all
+                                            # (a substring: `icons` = all icons, `icons-talent` / `icons-mutation` = one set)
+node tools/mimic/bake/manifest_md.js        # regenerate MANIFEST.md
+python tools/mimic/bake/contact_sheet.py    # tools/mimic/bake/out/contact_sheet.png + sheet_<Folder>.png
+```
+
+`bake.js` (Node, no npm packages) serves the repo root over HTTP on localhost, starts headless
+Chrome (or Edge) on `harness.html`, and writes each PNG the page posts back. The page loads the
+demo's own `mimic-gobble-fpv/js/*.js` unchanged, except for the two font constants in `render.js` and the
+belly's rows (`CFG.LAYOUT.rows = 4` in `harness.js`: the port's belly is 6 x 4, so the chest, its board, the carpet
+and the column hexes are baked for it).
+**What the port has and the demo does not** (2026-12-08, chapter 5 on) is in `port_config.js`, the first job file: it
+adds to the demo's tables only what a job reads (a theme's palette in `THEMES`, a hex's colour and icon in `CFG.TELE`,
+a foe's size, look and casts in `CFG.ENEMIES` (its casts give the hexes' rect warnings), an item's shape and type in
+`CFG.ITEMS`, a chapter's icon and theme in `CFG.CHAPTERS`). The Unity assets stay the
+source of truth for every number. The corridor job bakes only the themes in `CORRIDOR_TORCHES` (a theme whose painted
+corridor is not in `source/corridor/` yet is left out) and the menu job only the chapters whose theme has one. A
+theme's stage and carpet (`Mimic/stage_bg_{theme}`, `carpet_{theme}`) also need it in `ArtTables.Themes`.
+`jobs_*.js` say what to draw. `split.js` holds copies of `drawCorridor` and the mine/lair scenery
+with the time-driven lines taken out (see *Corridor* in the manifest). If the demo's corridor code
+changes, re-copy those functions.
+
+- **1 logical px = 0.01 unit, always.** The demo's frame is 720x1280 logical px. A sprite is baked at
+  k texture px per logical px (2 by default), and its PPU is `100 * k`. Both are recorded in
+  `Art/art_pivots.json` together with the pivot and the 9-slice border.
+- **Import settings come from `Scripts/Editor/UI/MimicArtPostprocessor.cs`** for every texture under
+  `Art/`: Sprite, Single, no mips, bilinear, clamp, alpha is transparency, plus the pivot / PPU /
+  border from the json, and the Android / WebGL compression rows (see *Texture compression* below).
+  Never set these by hand in the Inspector, because the next import overwrites
+  them. If a re-bake changes only the json, the postprocessor reimports the sprites whose settings
+  no longer match.
+- **No menu or HUD chrome is baked any more.** The `kit` group (the demo's CSS boxes), the HUD pieces
+  of the `ui` group, the chapter chests of `menu` and the `ui_*` icons the pack covers were dropped
+  on 2026-10-30 for GUI Pro-FantasyHero. `Ui/` keeps only what the belly draws in world space
+  (`panel_fill` / `panel_frame` / `soft_shadow` and `box_fill` / `box_frame` for the item card, `ribbon_red`, `merge_tag`):
+  `SpriteFit` reads the baked pivot as the art's margin, which the pack's sprites do not carry.
+- **Colours of foes and hexes are on `Data/MimicPalette.asset`**, tuned there. **Tools ▸ Mimic ▸ Build Catalogs** keeps every
+  foe and hex row it finds on the palette (2026-12-08; before, it rebuilt them from `config.json` and dropped the rows
+  of anything the demo did not have) and only adds the ids it lacks from `config.json` `visual`.
+- **White sprites are tinted from data.** When the demo picks a colour at runtime (glows, aura,
+  evolve ring, tele countdown, panel frames), the sprite is baked white. The colour is in
+  `tools/mimic/config.json` (`visual`), in `bake/out/tables/corridor_*.json`, or in the manifest note.
+
+**Item pictures are vector cartoons** (`item_art.js`, 2026-10-30), not emoji: one drawing per item in its
+rotation-0 cell box, baked once over the item's rotation-0 tile block (`Items/item_{id}_art`) and fitted to
+the icon square (`Icons/item_{id}`, used by the menu, reward cards, floor loot and thrown items). The tile
+colour is the item's type, its first tag (`TILE`: the demo's tags on the GD's types; `TILE_COLOR`: the GD's tag
+sheet, 2026-11-06, the same hexes as `MimicCatalogBuilder.TypeHex`). The bake reads the demo's `config.js` tags, so
+an item whose first tag in `Items.asset` is not the demo's gets a `PORT_TILE` entry (the Holy Bell: Holy, the demo
+heal; the Bullseye, the Anvil and the Spellbook: Boost since 2026-11-11, the demo ranged, blade and magic: every item
+that buffs its neighbours is Boost, on a pink block since 2026-11-12: the yellow one hid the yellow stars). A GD who changes an item's first
+tag in the Designer gets the new colour on the card at once, on the block only after that entry, `node
+tools/mimic/bake/bake.js items` (then `git checkout` the hand-made fang art, see below) and **Tools ▸ Mimic ▸ Art
+Tables ▸ Refresh Belly Art**. A new item needs an entry in `ITEM_ART`, or the bake fails. An item the port has and the
+demo does not still goes in the demo's `config.js` `ITEMS`, for the bake alone, at rarity 0 so the demo never drops it:
+the Coin Pouch (`pouch`, 2026-11-19, a burlap sack with a gold coin on a `resource` leather-brown `#9c6438` block; then
+`bake.js icons`, `git checkout` the fang icon too, and **Tools ▸ Mimic ▸ Build Catalogs** for its icon).
+In the belly the picture is shrunk to keep its ink `ART_FIT` inside its tiles; on an L / T shape draw it
+clear of the empty cell yourself (the shrink only looks at the bounding box). See the
+"Item pictures" decision in [MANIFEST.md](../../tools/mimic/bake/MANIFEST.md).
+
+**Every item sprite is baked once and turned with the item** (the user's call, 2026-11-02: no sprite per
+rotation). Each has its pivot on the centre of its cell box, so `ItemView` turns the SpriteRenderers 90 deg
+clockwise per quarter turn about it and they land on the rotation's box; the menu's `ItemArt` turns each
+Image and swaps its sides. The light turns too (the block's bevel and the stone gradient sit at the top at
+180 deg). Two kinds:
+
+- **The picture**, one per item (`item_{id}_art`), baked at the item's rotation 0: turned `Rot`.
+- **The block and the shape layers** depend on the cells alone, so `jobs_items.js` bakes them once per
+  shape, in its canonical turn (of its four rotations, the one with the smallest key, `canonOf`):
+  `block_{tile}_{fp}`, `shape_{fp}[_ring|_glow|_stone]`, `fp` = box size + cells row by row, e.g.
+  `2x2_0111` for every L of three cells. Every item with that shape shares them: turned `Turn + Rot`,
+  `Turn` being the item's own offset from the canonical turn.
+- **The coats** (job `coats`, 2026-12-08): `shape_{fp}_ice`, `shape_{fp}_mud`, `shape_{fp}_vine` (chapter 7: roots
+  crossing each cell both ways, a leaf on each, the item dim under them) and `shape_{fp}_blood` (chapter 9, 2026-12-10: a
+  glossy deep red, darker clots with a shine, a bubble per cell, the item dim under it), what a stunned item wears when its
+  hex's `Look` is not the stone ([sim.md](sim.md) "Hex coats"). Baked like `shape_{fp}_stone` (same box, pivot and
+  canonical turn) and turned the same way, so nothing in them points one way: clear blue ice with a frosted rim, a crack
+  and a glint per cell (the picture shows through), or wet mud with lumps and a bubble per cell. Their own job, so a run
+  of it leaves the hand-made item pictures alone. Refresh Belly Art picks them up (optional: a shape with none wears
+  the stone). The rim is a band, the shape less the shape inset, not a stroke of `shapePath` (see below).
+- **The sick marks** (job `icons-status`, 2026-12-08): `Icons/ui_frost` ❄️ and `Icons/ui_mud` 🐌, the corner mark of an
+  item a frost or mud Sick hex slowed down (`ItemView` `SickStyle.Mark`; the demo's plague keeps `ui_sick` ☠️). Their own
+  group, so a run of it leaves the hand-made icons alone.
+
+The bake writes `Art/item_sprites.json` (per item: picture, block, shape, turn) and `ArtTables` (Refresh
+Belly Art) fills `BellyArt` from it; `UiArt` reads the items from `BellyArt`.
+
+**The port's own pictures** (2026-11-05): id `coin` is drawn as a **war crown**, id `gem` as a **golden
+pocket watch** and id `whet` as an **anvil**, not the demo's money bag, cut gem and whetstone, so the picture fits
+the effect (all adjacent items +damage / +speed, adjacent blades +damage). The ids, shapes and tags stay the demo's.
+
+⚠️ **Some baked sprites were replaced by hand afterwards**: `Items/item_fang_art` + `Icons/item_fang` (34c6b21e),
+`Icons/ui_spit` (1076dc4c). The `items`, `icons` and `icons-drawn` jobs overwrite them: after a bake, `git checkout` those files (and `art_pivots.json` /
+`out/manifest.json` if only those entries changed). (The crit / defense / dodge / lifesteal talent icons were hand
+replaced too, 964eb5d9; since 2026-11-09 every talent icon is baked, see below.) Today: 22 pictures, 16 blocks,
+6 shapes x 4 layers, 2 evo badges (64 files, 530 before 2026-11-02), and 6 shapes x 3 coats (job `coats`). A block colour has a name
+(`TILE_COLOR`): its type (`block_melee_1x1_1`, ...; until 2026-11-06 a colour, `block_blue_*`).
+
+⚠️ **The bake never deletes a PNG.** A sprite a job stops baking stays on disk, in its atlas and in git.
+`bake.js` lists every PNG under `Art/` that is no longer in the manifest at the end of a run: delete
+those with their `.meta`, then run the Art Tables refresh, and grep the prefabs for their GUIDs (a
+prefab can hold one as a placeholder sprite).
+
+**Chapters 5 to 7's foes are ChatGPT pictures since 2026-12-09** (the user's call): three concept lineups drawn from
+a sheet of chapters 1-4's foes, cut apart and fitted into the old sprites by a local script (same height and feet, wider
+canvas where needed, so `art_pivots.json`'s pivot x moved); flash, stepA / stepB and the enraged frames (Yeti, King
+Croc) and the bestiary icons were rebuilt from them the way the bake builds them. The crocs' `burrow` ripples are
+unchanged (their pale rings were cut out later, see below). The rest of the paragraph below describes how they were first made.
+
+**Chapters 5 to 9's art is drawn in code for now** (2026-12-08, the user's call: no image service, "gen tạm"; for
+chapter 7, code first and painted pictures later): their foes and the bosses' enraged forms (`source/soldiers/`:
+chapter 5's seven and the Great Yeti's, chapter 6's eight and King Croc's, chapter 7's nine, chapter 8's five with the
+Ghoul King's and the Horseman's and the Zombie lying in its grave, `zombie_bones`, chapter 9's nine with the Werewolf's,
+the Werewolf Alpha's and the Vampire Lord's coffin, `vampirelord_bones`, which `soldier_art.js` lights red instead of the
+undead's green; the Vampire Bat's body and its right wing apart, `bat_wing`, baked like the Dragon Rider's wing at
+`SOLDIER_WING_R` 2r wide instead of 1.6r so the game can flap it), their two gift items each
+at star 1 and the top star (`source/items/`), and their corridors and flames (`source/corridor/`: chapter 1's in ice-cave
+colours with icicles and snow; in murky swamp colours with moss, vines, black pools, lily pads and reeds, an amber flame;
+in old-forest colours with a leaf canopy, roots down the walls' edges, shafts of sunlight, fallen leaves and glowing
+mushrooms, a pale gold flame; in cold moonlit stone with a round window on the full moon, headstones where chapter 1
+keeps its crates, an iron fence, cobwebs and low fog, a pale violet flame; as a vampire's hall in dark plum stone with a
+red carpet, a round window on a red moon, portraits, velvet curtains, upright coffins and candle stands, a crimson
+flame) were made by small Python scripts kept off the repo, in the foes' style (chibi, front view, thick dark-brown ink, flat fills with a shade
+and a light band). They go through the bake like painted ones (SOLDIER_TALL, `port_config.js`), so painted pictures
+replace them by replacing those files and baking again. An item with a picture instead of a drawing is in
+`PORT_ITEM_PICTURES` (`port_config.js`): `item_art.js` fits `source/items/{id}.png` into its box, and the bake also writes
+its top star's `Items/Max/item_{id}_max_art.png` and `Icons/item_{id}_max.png` from `{id}_max.png` (the demo's items get
+theirs from `tools/mimic/max_art`). A foe with `noLegs` gets no walk steps: the snowman, and the Bloated Toad and the
+Froglet, whose round bodies sit on the ground, so the leg cut would tear their bellies (they hop with the walk bob).
+The Bloated Toad's painted picture has its feet apart from its belly, so it got `enemy_toad_stepA/B` by hand on
+2026-12-14 (the user's call: it should move its legs): the bottom 44 px of each outer 72 px column, its foot, squeezed
+6 px up, left foot for A, right for B, same canvas and pivot as the idle; wired in `FoeArt`, with `Cadence` 0.55 there (a slower hop, the user's call). A rebake does not make
+them (`noLegs`), so keep the files. A
+swimmer (`ripple` in `port_config.js`: Croc Brute, King Croc) gets `_burrow0..3` drawn by `jobs_enemies.js paintRipple`
+instead of the miner's mound: its eyes and snout above a dark pool; `FoeArt.Burrow` takes them as it takes the mound.
+The pale halo, rings and bubble round the pool were cut out of the PNGs on 2026-12-14 (the user's call: they read
+as an odd fog); `paintRipple` is no longer in the repo, so the PNGs are the source now. The glacier and swamp flames are listed in the `Field` atlas like the other themes'.
+A sprite added to an atlas after its import keeps the compressed import a loose sprite gets: run **Tools ▸ Mimic ▸
+Build ▸ Apply Texture Overrides** after listing it (the glacier flames had missed it until chapter 6).
+
+**Every adventurer is a painted picture** (`soldier_art.js`, 2026-11-02/03): the common foes and bosses of
+all four chapters come from ChatGPT sheets (project "[Hybrid Team] Lion Fantasy Artstyle", chat "Create
+Character Sheet"), split into `tools/mimic/bake/source/soldiers/{name}.png`, instead of the demo's `drawEnemy`
+body. Each is placed with its feet at 0.95r and scaled to `SOLDIER_TALL[type]` r tall (about 2.7 for a common
+foe, 3 for a boss, which is also drawn with more detail), so pivot and hp-bar room stay the demo's.
+`SOLDIER_VARIANT` gives a foe its other pictures, drawn at its base picture's scale: `enraged` (golem's broken
+shell, berserker, slayer), `bones` (the pile skeleton and death knight lie in while `reviveT > 0`, with the
+demo's shadow and green glow) and `wing` (rider: root at the picture's left edge, baked apart as
+`enemy_rider_wing` and drawn behind the body only in whole-figure draws like the menu and bestiary). A flyer
+hangs 34 px over its feet like the demo's. Every foe is drawn in a strict front view with an angry face (2026-11-03: each sheet redrawn by ChatGPT
+from the previous one, front-facing, symmetric stance, feet apart). The walk steps
+step the legs like the demo's: the bottom `SOLDIER_LEG` r of the picture is cut at the gap between the feet
+(`soldierSplit`, the middle under a robe) and one half is stretched, the other shrunk, by `SOLDIER_STEP` r at the
+feet, so one foot goes down and the other up while the body stays; nothing tilts, so a foe always faces the player.
+Every foe but the ghost (it floats) gets the two step pictures, the golem's shell and broken form too since
+2026-11-13 (`jobs_enemies.js` used to skip the demo's leg-less forms); how fast each steps is `FoeArt`'s, see
+[field-view.md](field-view.md) "The walk". The hit flash whitens every pixel lighter than the ink. The file wraps `R.drawEnemy`, so `Enemies/`, the bestiary
+portraits (`Icons/enemy_{type}`) pick it up (the menu's chapter pictures hold no foes since 2026-11-03); the
+miner's burrow mound is still the demo's. To redo one, replace its source PNG (transparent, feet at the bottom)
+and re-bake `enemies` and `icons`; to add one, also give it a `SOLDIER_TALL` entry.
+
+**Each foe has its own folder** (the user's call, 2026-12-08: one flat `Enemies/` of 130 files was hard to browse):
+`Enemies/{type}/enemy_{type}[_{state}].png`, its variants (`_enraged`, `_broken`, `_bones`, `_burrow0..3`, `_wing`) with
+it. The bake writes there (`jobs_enemies.js`); the `Field` atlas packs `Art/Enemies` with its subfolders, and
+`FoeArt.asset` holds the sprites by GUID, so a move keeps them. The bestiary portraits stay in `Icons/enemy_{type}`.
+
+**Talent icons are pictures in the GUI Pro-FantasyHero pack's icon style** (`talent_art.js`, job `icons-talent`).
+They were cartoon pictures in the item style from 2026-11-09 (the emoji did not fit the concept), and were redrawn
+the same day in the pack's style (the user's call: they must not look like the roguelike's mutation icons, which
+are item-style pictures with a badge, and should follow the pack's icons, `Icon_ItemIcons/ItemIcon_*`). The
+painter is its own (`pkPart()`, `PK` colours), on the item painter's layers and mask builders:
+
+- **One object, no badge**, filling the square, fitted like a 1x1 item's icon (106 px).
+- **Flat bright colours cut into two-tone facets**: the lit half up and to the left, the shaded half down and to the
+  right (`leftOf`, `upLeftOf`, `side`), a shaded band of thickness along the bottom-right edge, a small white spot.
+- **The pack's thick navy ink** (`PK_INK` #151428) round the whole picture, navy only where one part must stand off
+  another (`PK_LINE`). The painted talents and every mutation get the same navy ink round them (see below).
+- **The pack's own symbol for a stat** where it has one (sword = damage, as the stats bar's `ItemIcon_Gear_Sword`;
+  sword and red slash = crit; red burst = crit damage; steel-and-blue shield = defense), otherwise a thing of the
+  game's world. ⚠️ Keep them simple (one object, two only when the second is the point) and check them at ~72-100 px.
+
+⚠️ **Talent and mutation icons show only things of the game's world** (the user's call, 2026-11-09: "why is there a
+shark?"): the Mimic and its parts, the game's items, loot, foes, and the UI's own symbols (the pack's, the REROLL's
+die, an item's stars). No outside objects or animals, even when a name is a metaphor: the demo's Shark Jaw and Treasure
+Magnet brought a shark and a magnet (now Long Fangs and Good Taste), a stove stood for Furnace Gut (now Attack Speed) and a drumstick for
+Hiccups before they were redrawn. The hourglass (Attack Speed) is a generic UI symbol, not the game's.
+
+**Six talents are painted, not drawn** (2026-11-10, the user's call: the drawn ones did not show the Mimic doing
+the thing): Belly Slot, Extra Star, Max Health, Dodge Chance, Lifesteal and Tray Column. ChatGPT drew them in this style
+from a sheet of the set (asked for simple: no sparkles, no splash drops), on white. Each was cut off the white ground,
+**stripped of its own outer ink**, and kept in `tools/mimic/bake/source/talents/{id}.png` (512 px square, the picture
+touching its edges). `talent_art.js` (`TALENT_PAINTED`, `pkPainted`) draws it in the 1 x 1 box like a drawn one, and
+the bake puts the same navy outline (`PK_EDGE`) round every talent, so the set's outlines match. ⚠️ A new painted
+source must lose its outer ink the same way (find the ink's width from the outside in, rings while most pixels are
+dark, plus one ring for the blend), or it gets a double outline. Thin dark parts that stand alone (a speed line) go
+with it. To redo one, replace its source picture and bake `icons-talent`.
+
+| Talent | Picture |
+|---|---|
+| `cells` Belly Slot | painted: the open chest, its belly of tan cells with a new green column, two green arrows out |
+| `magnet` Extra Star | painted: the open chest, a wavy scent line up to a gold star |
+| `dmg` Damage Boost | the sword (`ItemIcon_Skill_Attack`) |
+| `reroll` Extra Reroll | the REROLL's die in three-quarter view, a red heart for its top pip |
+| `defense` Defense | a steel shield with a blue face (`ItemIcon_Skill_Defense`) |
+| `spd` Attack Speed | an hourglass, the sand running (items charge faster) |
+| `hp` Max Health | painted: the shut chest armoured in riveted iron plates, a red heart, a green up arrow |
+| `dodge` Dodge Chance | painted: the open chest's tongue bending out of the way of an arrow flying past |
+| `purse` Gold Rush | a leather coin pouch, a gold coin on top |
+| `critrate` Critical Chance | the sword before a red slash (`ItemIcon_Skill_Critical`) |
+| `critdmg` Critical Damage | a red burst, orange inside, a yellow core (`ItemIcon_Skill_Damage`) |
+| `lifesteal` Lifesteal | painted: the open chest from the front, its fangs biting a red heart |
+| `tray` Tray Column | painted: the loot tray alone (no chest, so not Belly Slot), loot in 2 x 2 tan slots, a new column of green slots, a green plus |
+| `gift` Start Items | a yellow gift box, red ribbon and bow (`ItemIcon_Gift_Yellow`) |
+
+The talents were renamed on 2026-11-10 (the user's call, from the sheet's Talents tab; ids, numbers and descriptions
+are unchanged): Born Big > Belly Slot, Treasure Nose > Extra Star, Steel Teeth > Damage Boost, Change of Heart > Extra
+Reroll, Stout Lid > Defense, Furnace Gut > Attack Speed, Ironwood Shell > Max Health, Slippery Tongue > Dodge Chance,
+Greedy Purse > Gold Rush, Keen Teeth > Critical Chance, Savage Bite > Critical Damage, Hungry Maw > Lifesteal, Stretchy
+Tongue > Tray Column, Dowry > Start Items.
+
+A talent added to `Talents.asset` needs a picture there (the job fails for a demo talent that has none; Tools ▸ Mimic ▸
+Designer's Check warns for a missing `talent_` icon).
+
+**A `ui_*` icon that neither the pack nor a fitting emoji covers is drawn in the same style** (`jobs_icons.js`
+`UI_DRAWN`, job `icons-drawn`, fitted and outlined like a talent). Two so far:
+- **spit** (`ui_spit`, the item card's spit chip and the game-over Spits line) is a green curved arrow thrown up and
+  over and down to the right, a thin swoosh under its tail (2026-11-13, the user's call and shape: the vomiting face 🤮
+  went). The file in the repo is a hand-made redraw (1076dc4c): `git checkout` it after the job.
+- **xp** (`ui_xp`, the game-over XP tile) is the word **EXP** in the UI font's black weight (Nunito Black), yellow like
+  the pack's gold coin, its top half lit, the shade band and navy ink round it (2026-11-25, the user's call: the
+  sparkles ✨ did not read as XP). The word is 1.06 boxes wide (`XP_WIDTH`), wider than a talent's picture, so it
+  still reads in the 84-unit tile.
+
+**Mutation icons are painted** (`mutation_art.js`, job `icons-mutation`). They were drawn on the item painter on
+2026-11-09 (one thing plus a corner badge: green chevrons, a plus, a red splat, a loop, a curse skull), and painted on
+2026-11-10 (the user's call: still hard to read). The mutations were renamed on 2026-11-09 so no name echoes a talent
+(Ironwood Hide / Ironwood Shell, Long / Stretchy Tongue, Treasure Magnet / Treasure Nose before) and none brings in an
+outside thing; ids, numbers and the effect half of each description are unchanged.
+
+**A mutation icon is a small scene of the Mimic doing what the card gives**, or the item that gets stronger with a
+green up arrow. Green arrow up = more / stronger, green plus = added. ChatGPT drew them in the painted talents' style, from a sheet
+of those and of the items they name (War Crown, Golden Pocket Watch, Fang, Bomb), in two images (3x3 and 2x2) on
+white. They went through the same steps as the painted talents: cut, stripped of their outer ink, kept in
+`tools/mimic/bake/source/mutations/{id}.png`, and given the talents' navy outline (`PK_EDGE`, `PK_INK`) by the bake.
+So talents and mutations share one outline. No numbers on the art: the values are retuned in `Rules > MutVal`.
+
+| Mutation | Was | Picture |
+|---|---|---|
+| `grow` Big Belly | Bloated Belly | the open chest, its belly of tan cells with a row of new green cells, a green plus |
+| `hide` Iron Skin | Ironwood Hide | the chest grown over with bark and leaves, a red heart, a green up arrow |
+| `nap` Power Nap | Nap Time | the shut chest asleep, a sleep bubble, a red heart over it |
+| `acid` Acid Spit | Acid Drool | the open chest spitting a bomb dripping with lime acid |
+| `gut` Hiccups | Fast Digestion | the chest jumping with a hiccup, cheeks puffed, a lightning bolt |
+| `greed` Super Boost | Greed | the War Crown and the Golden Pocket Watch, a green up arrow |
+| `tongue` Second Stomach | Long Tongue | the open chest, its belly one tray row: a coin, a gem and two new green slots, a green plus |
+| `shark` Long Fangs | Shark Jaw | the Fang, long and sharp, a green up arrow |
+| `burp` Fire Breath | Fire Burp | the open chest belching a fireball |
+| `owl` Third Eye | Owl Eyes | the shut chest with a violet third eye on its lid, a curse skull before it |
+| `thorns` Spiked Lid | (kept) | the chest with steel spikes along its lid, a sword snapping on them |
+| `chew` Leftovers | Chew Again | the open chest spitting a bomb along a green arrow that loops back into its mouth |
+| `magnet` Good Taste | Treasure Magnet | the open chest's tongue out, a gold star resting on it, a green up arrow |
+| `critrate` Lucky Hits | (new, 2026-12-07) | the Dagger on the diagonal, a small gold crit burst at its tip, a green up arrow |
+| `critdmg` Brutal Crits | (new, 2026-12-07) | a big gold crit burst, the Dagger driven into it from the lower left, a green up arrow |
+
+Lucky Hits and Brutal Crits are **stand-in art** (2026-12-07): not drawn by ChatGPT but composed from the game's own
+pieces (the Dagger's icon with its outer ink peeled, a gold crit burst painted in Python, Long Fangs' green arrow)
+into `source/mutations/critrate.png` / `critdmg.png`, and baked with the same navy ink as the rest. Redraw them in
+the painted style when there is time; the bake picks up a new source picture as it is.
+
+A new mutation needs an entry in `MUTATION_ART` and a source picture (the job fails for a demo mutation that has none).
+
+The new names and descriptions are in `Mutations.asset` (the source of truth), in `strings_en.json` and in
+`RunDesignInfo`'s `Suggest` lines (the Designer's Check offers those). `config.json` was left as it was: it had
+drifted from `strings_en.json` before, and nothing reads its tables any more (Import Config was removed on 2026-12-08).
+
+The other emoji icons (quests, chapters, tele, UI) stay bare Noto glyphs (until 2026-11-09 the mutation and talent
+emoji had one ink outline round them).
+
+⚠️ **Emoji are Noto Color Emoji (OFL 1.1)**, loaded from `tools/mimic/bake/vendor/Noto-COLRv1.ttf`.
+Segoe UI Emoji, which the demo uses on Windows, is not licensed for a shipped game. Chrome silently
+falls back to a system font for any glyph a web font lacks, so the icon job renders each emoji with
+Noto and with Segoe, and fails the bake if the two match.
+
+⚠️ **The demo's `shapePath` is a union of overlapping rects.** Filling it is fine. Stroking it also
+strokes the seams between cells (the demo hides them under the fill, except the rarity line). Any
+new outline of an item shape must cut the interior out with the shape inset (see `jobs_items.js`).
+
+⚠️ **Canvas `shadowBlur` and strokes reach past the shape.** Every job draws into a generous box and
+the harness alpha-crops the result. A pivot is a logical point, converted after the crop, so it can
+sit outside 0..1 (for example, the tele fills whose pivot is the cell corner).
+
+## Art: the top star's pictures (generated, 2026-12-03)
+
+The generator (`tools/mimic/max_art/`: `import_max_art.py`, `cut_bg.py`, `sheet.py`, the `src/`, `base/` and `style/`
+pictures) lives on the art machine only, not in the repo (the user's rule, 2026-12-07: generator tools stay local; an
+art push carries only the pictures and their `.meta`). What follows is how it works there.
+An item at its top star (`Star.Max`, 5, the ultimate evolution) has its own picture (the user's call, 2026-12-03).
+Like the intro comic these are not baked: ChatGPT drew them (image generation) from each item's own picture,
+with the finished Moonlight Bow as the style reference; the user's calls: no effects in the sprite (no sparkles,
+glow, rings, light rays), a royal gold Fang, an open Celestial Tome, no infinity sign on the Watch of Eternity,
+a round Mini Nuke, a plain Cave-In bundle (no rocks or detonator); the Bell, the Target and the Potion redrawn on
+their star-1 silhouettes, with no wings, halo or feather (2026-12-04: those did not fit their tiles; the Target's
+white between its legs, closed in, was cleared by hand after `cut_bg.py`); the Watch of Eternity made plainer (no gears or
+scrollwork: a blue dial, an engraved gold band, four small blue gems; its ring's hole cleared the same way). The originals are kept at
+`tools/mimic/max_art/src/<id>.png` (transparent, about 1254 px).
+
+```
+python tools/mimic/max_art/import_max_art.py     # fits, writes, wires
+python tools/mimic/max_art/sheet.py out.png      # each item next to its top star, to check
+```
+
+The import scales each original so its long side matches the item's own picture (a wider guard may stick out
+of its box, never off the canvas), centred on it, on the same canvas, so it lies where the old one did. The belly
+picture is then shrunk, where it must, to stay 9 px (at an 88-px cell) inside its cell box, as the items' own
+pictures do (`CELL_PAD`; the user's call, 2026-12-04: the Trident and the Target stuck out of their tiles, the
+Sword, the Fire Staff, the Pick and the Tome touched the edge; the Target, wide on its upright 1x2, came out the
+smallest). For an item whose shape is not its whole box (Axe, Trident, Bell, Pick), the import warns when a belly
+picture has ink outside its own cells less `CELL_PAD` (`check_shape`, cells from `Items.asset`). It does not shrink
+it: the shrunk Axe and Bell looked worse than the overflow (the user's call, 2026-12-04). Redraw such a picture to fit
+its cells instead. A few px into the pad is fine; the Axe's blade hanging into the empty corner was not. The HUD icon is not shrunk:
+`Art/Items/Max/item_<id>_max_art.png` (the belly picture, `BellyArt.ItemLayers.PictureMax`) and
+`Art/Icons/item_<id>_max.png` (256, the HUD icon, `IconCatalog` key `item_<id>_max`). Each `.meta` is a copy
+of the item's own picture's with a new guid (kept on a re-run), and the script writes both into
+`BellyArt.asset` and `IconCatalog.asset` itself, as Refresh Belly Art and Build Catalogs would (both pick the
+files up too: `ArtTables` looks for `Items/Max/item_<id>_max_art`, the catalog takes every file under `Icons`).
+The `Belly` and `Icons` atlases pack them with their folders. An item with no top-star picture keeps its own.
+⚠️ **The Bow's and the Sword's top-star icons are not fitted to their star-1 icons** (2026-12-07: the top-star
+showcase showed the Bow small). The import fitted them to their baked star-1 icons, which lie on the diagonal: a
+diagonal's box is only about 0.7 of its length, so the upright top stars came out filling 0.6 of the 256 canvas, the
+rest about 0.8 (and the upright star-1 redraws, fitted back to them, were as small). `Icons/item_bow_max.png` and `item_sword_max.png` are their belly pictures (`Items/Max/..._max_art.png`)
+scaled so the long side fills 0.8 of the canvas, centred. Re-running the import puts them back small: refit them.
+
+**⚠️ Reverted (the user's call, 2026-12-07): every item's own (star 1) picture and HUD icon is the baked one again**,
+the demo's art from before the two redraws below; only the top stars keep their own pictures. The redrawn originals
+are kept on the art machine in `tools/mimic/max_art/base_redraw_2026-12-04/`, renamed from `base/` so that
+`import_max_art.py` no longer writes them over the baked pictures. What the two redraws were:
+
+**An item's own picture redrawn the same way** (the user's calls, 2026-12-03: the Cursed Skull's and the Dragon
+Scale's star-1 pictures read badly; kept as simple as the other star-1 items, the Scale in its own greens; the
+Fire Staff's, Lightning Orb's and Coin Pouch's redrawn in their top star's style, keeping their own form; the Pouch
+with no coin on its front, the Staff a plain wood staff with a bronze claw head; both Dragon Scales a straight
+scale-mail sleeve lying across the two cells, its scales in rows along it, only its right end's opening seen): `tools/mimic/max_art/base/<id>.png` replaces `Items/item_<id>_art.png` and `Icons/item_<id>.png`
+(same `.meta` and guid) before the top stars are fitted: the belly picture as big as fits 9 px inside its cell box,
+centred on it (`fill`), the HUD icon on its top star's icon's box.
+
+**Every star-1 picture redrawn as its top star's humblest version** (the user's call, 2026-12-04: the baked
+star-1 pictures were off style, and some lay at another angle than their top star, the Sword and the Bow on the
+diagonal). ChatGPT drew each of the other 18 from its top star's picture: the same silhouette and turn, in plain
+iron, wood, leather, glass and brass, no gold, gems or ornaments, as simple as it reads (the user's calls: the Axe a
+plain wedge, the Dagger a straight blade, the Candle a tall plain candle, the Pickaxe with one long and one short
+point, the Trident a classic barbed one, the Shield bare planks). Both Tridents were then redrawn on its T of cells
+(`trident_layout.png` in `style/`): the head across the three top cells, the shaft down the one below. Both Axes the same way on its three cells
+(`axe_layout.png`): the handle up the left column, the head across the top-right cell. Both Axes were redrawn once more (same day) with a
+compact head that stays inside the top-right cell: the blade had hung into the empty corner, and shrinking the picture
+to fit looked worse (the user's call). They are in `base/` with the five above.
+`cut_bg.py` misses ground shut in by the picture (between the Bow's string and its limbs, the Target's legs, the
+Watch's ring): clear it by hand. The art style itself, for later generations, is in `tools/mimic/max_art/style/`
+(`mimic_items_style_guide.md`, the top-star sheet and the star-1 / top-star sheet), and the same files are the
+Sources of the ChatGPT project these were drawn in. ⚠️ A re-bake of the items
+(`tools/mimic/bake`) writes the demo's picture back over it: run the import again after one. ChatGPT may hand back
+a picture on a white or baked-in checkerboard ground instead of a transparent one (the Scale and the Fire Staff did):
+`python tools/mimic/max_art/cut_bg.py in.png out.png` cuts it out (a flood fill from the edges that stops at the
+thick outline) before it goes in `base/` or `src/`.
+
+## Art: the intro comic (cut from one picture)
+
+`Art/Intro/` is the one folder not baked from the demo: the first-launch intro ([ui.md](ui.md), "First-launch
+intro") plays a 6-panel comic page the user supplied on 2026-11-04, kept at `tools/mimic/intro/intro_comic.png`.
+
+```
+python tools/mimic/intro/cut_intro.py [--out dir] [--sheet bits.png]
+```
+
+writes `intro_p{N}.png` (panel N, the white page around its rounded border made transparent, the border's soft
+edge un-blended so it sits on any ground), `intro_p{N}_blur.png` (96 px wide, blurred: stretched behind the comic)
+and the **bits**: pieces of a panel's own art (zZ, alert strokes, the crown, "!?", the anger mark, "!!!", sweat
+drops) cut out on their ink outline (a white or yellow fill the box's edge cannot reach without crossing ink, or,
+for strokes with a broken outline, the fill colour grown by 2 px). A bit is never painted out of its panel: it is
+laid exactly over itself and only grows (`IntroBit`), so no hole is ever seen. It prints where each panel sits on
+the page and each bit in its panel; the prefab uses those numbers. If the comic is redrawn: fix `PANELS` / `BITS`
+in the script, re-run, and re-place the bits under `Intro/.../Panels` in UIRoot.prefab. The importer gives these
+the folder's defaults (no json entry: PPU 200, centred pivot); they are UI Images sized by hand, so neither
+matters. They are in no atlas (one panel at a time, a cutscene).
+
+## Sprite atlases and batching
+
+Sprites are packed into four Sprite Atlas V2 assets in `Assets/_Mimic/Atlases/` (Editor Settings: Sprite
+Packer = Sprite Atlas V2, enabled). Each atlas holds what is drawn one after another, so the whole run of
+sprites shares one texture and batches. Settings: no rotation, no tight packing, alpha dilation, padding 4,
+no mips, bilinear, max page 2048, Android / WebGL rows from *Texture compression* below. Pages as measured on
+2026-11-04 after *Shipped size* below (before it: Field 4096² + 2048², Belly and Icons 4096×2048 each):
+
+| Atlas | Packs | Pages |
+|---|---|---|
+| `Field` | folders `Art/Enemies`, `Art/Fx` (Tele included); listed: `Corridor/torch_flame_*`, `Mimic/` jaw_lower, jaw_upper, jaw_upper_wood, rim, tongue_big, view_vignette | 2 × 2048² + 1 × 2048×1024 (it needs ~8.6 MP, just over two pages; the foes are 46 % of it). Each page boundary breaks the field's batch |
+| `Belly` | folders `Art/Items`, `Art/Ui`; listed: `Mimic/` cell_locked, socket, corner, tray_slot, tray_slot_hot | 1 × 2048² |
+| `Icons` | folder `Art/Icons` (the field, the reward cards and the menu all draw them) | 1 × 2048² + 1 × 512² |
+| `UI` | listed: the GUI Pro-FantasyHero sprites that `Prefabs/UI` and `Data` use (the pack's art is not edited; 32 more added 2026-11-04 that had been left loose: buttons Main_l/s, PictoIcons, `Title_LineTopBottom_03_*`, Switch_01, ...) | 1 × 1024×2048 |
+
+- **New art in a packed folder is packed automatically.** A new file elsewhere (a corridor flame, a belly
+  tile in `Art/Mimic`, a pack sprite the UI starts using) has to be added to its atlas by hand. If it is
+  not added, it still draws, but as a draw call of its own.
+- **Left out on purpose:** the corridor pictures `Corridor/corridor_*` (they go to `CorridorView` as raw
+  `Texture2D`, so packing them would ship them twice), `Art/Menu`, and the big one-off backgrounds in
+  `Art/Mimic` (stage_bg_*, carpet_*, chest_body*, belly*, tray, chest_shadow). Each of those is one draw either way.
+- A sprite lives in one atlas only. `dot`, `pill`, `star` and `glow_linear` (Fx) are shared by the field
+  and the belly. They sit in `Field`, so where the belly draws them, the batch breaks.
+- In Play mode and builds, `sprite.texture` is the atlas page. No runtime code reads it. Keep it that way.
+- **Pack Preview is greyed out unless the inspector has unapplied changes.** That is how V2 works: the
+  atlas is packed when it is imported. The pages show in the inspector's preview pane. To repack, use
+  **Reimport** on the atlas.
+
+⚠️ **The SRP Batcher is off on purpose** (URP asset: SRP Batcher off, Dynamic Batching on). Under URP 17
+every SpriteRenderer goes through the SRP Batcher when it is on, and that never merges draws: one sprite,
+one draw call, atlas or not. With it off, the sprites of one atlas page batch dynamically. Measured on
+2026-11-02 in a wave-4 fight (5 foes, 5 items): ~200 batches before, ~92 with the SRP Batcher off alone,
+~35 with the atlases too (the whole field is 1 draw). SetPass stayed at ~33. The game draws no lit 3D
+mesh, which is the case the SRP Batcher is built for. The renderer's default SSAO feature was also
+removed: four full-screen passes that darkened nothing in an unlit game.
+
+What still breaks the belly: each charging item's fill is a `SpriteMask` (two stencil draws) and a grey copy of
+the picture in its own material (~3 draws per item while it charges; none when full or out of a fight). The
+Fx sprites the belly borrows from `Field` break it too.
+
+## Texture compression (Android, WebGL)
+
+Both build targets run on phones (the WebGL build is played in a mobile browser; the user's call, 2026-11-04),
+so both ship **ASTC**, as explicit `Android` and `WebGL` platform overrides. Default is left alone, so the editor
+and any other target keep their own settings. The table is in `Scripts/Editor/TextureOverrides.cs`:
+
+| What | Format | Max size |
+|---|---|---|
+| Atlas `UI` | ASTC 4x4 | 2048 |
+| Atlases `Field`, `Belly`, `Icons` | ASTC 6x6 | 2048 |
+| A texture of ours that an atlas packs (an atlas source) | RGBA32, uncompressed | *Shipped size* below |
+| Loose `Art/Intro/*` | ASTC 4x4 | the Default row's (2048) |
+| Loose `Branding/*` | ASTC 4x4 | set by hand (512) |
+| Every other loose texture under `Art/` | ASTC 6x6 | *Shipped size* below |
+
+- **An atlas source is never compressed.** A packed sprite ships as its atlas page, and V2 packs the pixels the
+  source was imported with: from an ASTC source the page carries two compressions' loss (Unity warns `Source
+  Texture ... is using compressed format`). The source itself never ships, so RGBA32 costs only `Library/`.
+  `TextureOverrides` reads which textures are packed from the four `.spriteatlasv2` files (a folder packs
+  everything under it).
+- What ships loose is the ~50 textures left out of the atlases on purpose (above), the intro comic, the splash
+  logo and TMP's `EmojiOne`.
+- ⚠️ **The pack's own sprites in `UI` are still packed from compressed pixels** (Android / WebGL Automatic =
+  ASTC 6x6): their `.meta` belong to the bought pack, which is not edited. The audit lists them apart.
+- **New art is covered on import** (`MimicArtPostprocessor` calls `TextureOverrides.Apply`). After changing the
+  table or adding a sprite to an atlas, run **Tools ▸ Mimic ▸ Build ▸ Apply Texture Overrides**: it rewrites
+  what is already imported, repacks the four atlases, then audits.
+- **Tools ▸ Mimic ▸ Build ▸ Audit Texture Formats** walks the build (the build scenes and every `Resources`
+  folder, with their dependencies) and writes `Logs/texture_audit.txt`: each loose texture with its Android /
+  WebGL format, then the atlases. It flags anything loose that is not ASTC and any atlas source of ours imported
+  compressed. Package textures (URP's 32 px debug UI, TMP's editor gizmos) are read-only and skipped.
+- ⚠️ **DXT is WebGL's desktop default and phones cannot decode it**: the browser unpacks each texture to RGBA32
+  at load (4-8x the memory), with a `... not supported, decompressing texture` warning. Player Settings' WebGL
+  default is ASTC, and `TextureOverrides` sets the WebGL build subtarget (Build Settings ▸ Texture Compression,
+  kept in `Library/`) back to ASTC on every editor load. Set during `InitializeOnLoad` itself, the value is lost
+  by the end of the reload (Unity 6.0), so it is set one `delayCall` later.
+- ⚠️ **Sprite Atlas V2 settings go through `SpriteAtlasImporter`.** `SpriteAtlasExtensions.SetPlatformSettings`
+  on the atlas object does not persist.
+- A desktop-browser build would want DXT instead: that is a second build with the subtarget on DXT, which the
+  editor hook would have to let through. It does not exist today.
+
+### Shipped size: smaller than baked, through the max size
+
+The bake draws at 2 texture px per logical px (a few small Fx at 4), but a 1080-wide phone shows only 1.5 screen
+px per logical px. So the baked art ships smaller than it is baked, through the `Android` / `WebGL` overrides'
+**max size** (the user's call, 2026-11-04: in the `.meta`, not by re-baking; the PNGs stay as the bake draws them).
+`TextureOverrides.MaxSizeFor` gives each baked texture a target density (texture px per logical px):
+
+| Baked art | Target | Rounding |
+|---|---|---|
+| `Enemies/` | 1.5 | up: a foe at the mouth is drawn 2x its logical size (perspective 1.43 × `enemyDraw` 1.4) |
+| `Mimic/` | 1.25 | up |
+| `Fx/Tele/` (flat soft cell fills) | 1.0 | nearest |
+| `Icons/item_*`, `enemy_*`, `mut_*`, `talent_*` (drawn at 126-200 canvas units) | as baked (256 px) | - |
+| Other `Icons/` (`ui_`, `chapter_`, `quest_`, `tele_`: at most 100 units) | 1.0 (128 px) | nearest |
+| Anything else baked at 2 | 1.25 | nearest |
+| Anything baked at 4 | 2.0 | nearest |
+| Baked at 1.5 or less (menu pictures, stage backgrounds, carpets, burp, banner rays, vignettes) | as baked | - |
+
+A max size can only be a power of two, so the target is rounded to the nearest one (in log scale) or up, and the
+density a texture really gets varies: foes 1.5-2.0, items 0.9-1.7, Fx 0.5-2.6, the corridor pictures 1.28.
+Unity scales a downsized sprite's rect, border and pixels-per-unit with it, so it keeps its size in the world
+(checked: `Fx/Tele/tele_slash_3x3_fill` packed at 255 px instead of 520, same 2.63-unit bounds; a 9-sliced
+`Ui/panel_frame` keeps its 0.26-unit border). V2 packs the downsized source, so the atlases shrink with it.
+
+Measured on 2026-11-04 (ASTC sizes): atlases 21.0 → 12.7 MB, loose baked art 10.8 → 8.6 MB.
+
+**Eight GUI Pro-FantasyHero sprites ship smaller too** (`TextureOverrides.PackSizes`, named one by one: their `.meta`
+is the pack's, and only its Android / WebGL rows are ours; a pack update that rewrites them needs Apply again).
+They were the biggest pieces of the `UI` page and are drawn 1:1 or less on a 1080-wide phone:
+
+| Sprite | Source | Drawn (canvas units) | Ships at |
+|---|---|---|---|
+| `Effect_Lihgt_02` (game-over rays) | 831×855 | 554×570 | 256 (at 512 the page stayed 2048²: 1.91 MP of sprites, and V2 needs ~15 % slack) |
+| `Image_Glow_Circle_03` | 597² | 419² | 256 |
+| `Image_Glow_Oval_01` | 851×155 | 230×54 | 256 |
+| `Title_Result_Victory` / `_Defeat` | 753×~400 | 502×~270 | 512 (~1.5x softer than 1:1) |
+| `Title_LineTopBottom_03_Line` / `_Bg`, `ToastMessage_01_Line` (9-sliced, stretched across) | 761-920 wide | 540-600 wide | 512 |
+
+As atlas sources they also become RGBA32 (packed once, not twice). The other pack sprites in `UI` are left as the
+pack ships them. The `UI` page went from 2048² to 1024×2048 with it (4.2 → 2.1 MB).
+
+## Audio: synthesized from the demo's recipes
+
+```
+python tools/mimic/synth_sfx.py             # Assets/_Mimic/Sound/sfx_<name>.wav, 25 clips
+```
+
+A port of `js/audio.js`: band-limited oscillators (WebAudio's normalized Fourier series) with the
+same exponential frequency and gain ramps, and highpass-filtered decaying noise (biquad, Q = 1 dB
+as in WebAudio), through the same 0.35 master gain. Noise is seeded, so a re-run is byte-identical.
+**Every clip is written at full scale**, peaking at -1 dBFS (since 2026-11-13). The demo's own levels are quiet
+(boom peaked at 0.25, throw at 0.03), 15 to 25 dB under the game's music, and an AudioSource can only turn a clip
+down. How loud each one plays is the mix (below). Names are the demo's (`chomp`, `throw` … `burp`). Play them with `AudioManager.Play("sfx_chomp")`,
+which looks the clip up by file name on `Prefabs/Shared/AudioManager.prefab`. That prefab's
+`audioClips` starts with these 25: the 24 of `audio.js` in its order, then the port's `bell` (the Holy Bell's
+toll, `Sfx.Bell`; port recipes go after the demo's, since each clip's noise seed is its position). A new sound needs a
+recipe in `synth_sfx.py`, a slot in that array and a row in the mix, or it plays as a `Clip not found` warning
+(`SoundTests` fails first).
+
+⚠️ **The demo's noise is white noise over a highpass alone, so at full scale it is a hiss** ("xa"). Two recipes are
+the port's own since 2026-11-16 (the user's call: the hiss after a ★4/★5 evolve, which is `evolve` then `boom` on
+the landing, and `boom` again under the showcase's title):
+
+- `boom` is a thud: its noise goes under a 500 Hz lowpass too (`noise(..., lp=)`, not in the demo), and the square
+  drop is a triangle. Even so the user wanted it gone (2026-11-16): it is **off in the mix** (volume 0, see the mix
+  below), everywhere it plays: the evolved item landing, the showcase's title, a bomb or a bomb goblin going off, a
+  boss down. Their buzz stays.
+- `evolve` keeps the demo's arpeggio; its tail (a 2 kHz-highpassed noise and an 80 Hz sawtooth growl) is now a held
+  chord and three high sparkles, all sines.
+
+`chomp`, `fire`, `spit`, `stone`, `burp` and `hit` are still the demo's white noise.
+
+## Audio: the ColorTD clips
+
+`Assets/_Mimic/Sound/ColorTD/` holds the 25 recorded clips the old ColorTD game had in
+`Assets/_TDColor/Sound/` (deleted by the port, `bd7f4d84`; restored 2026-11-10 with their original `.meta`, so the
+GUIDs and import settings are the old ones). They are not synthesized; `synth_sfx.py` never touches the folder.
+
+- **20 SFX** (`sfx_ui_tap`, `sfx_ui_popup`, `sfx_ui_switch_tab`, `sfx_ui_confirm`, `sfx_ui_cancel`, `sfx_ui_upgrade`,
+  `sfx_ui_collect_coin`, `sfx_ui_skill_rotating`, `sfx_ui_skill_rotate_done`, `sfx_card_flip`, `sfx_card_shuffle`,
+  `sfx_card_revealed`, `sfx_talent_card_merge`, `sfx_reward_appear`, `sfx_fail`, `sfx_base_attacked`,
+  `sfx_bomb_blast`, `sfx_building_destroy`, `sfx_eff_cannon_shoot`, `sfx_monster_explode`) sit after the 25
+  synthesized ones in `AudioManager.audioClips`, so `AudioManager.Play("sfx_ui_tap")` finds them. The menu, the
+  popups and the HUD's buttons play them (see "Which sound a UI action plays" below). `sfx_ui_confirm` is the same file as
+  `sfx_ui_tap`. Unused: `ui_confirm`, `ui_skill_rotating`, `ui_skill_rotate_done`, `fail` and the five battle clips.
+- **6 music tracks** in `ColorTD/BGM/` (`bgm_menu_A`, `bgm_menu_B`, `bgm_battle`, `bgm_win`, `bgm_lose`,
+  `bgm_intro`) are not in `audioClips` (that array keeps every clip loaded). The game's music is `bgm_battle` on the
+  AudioManager prefab's looping AudioSource (volume 0.2), menu and fights alike; the intro comic swaps `bgm_intro` onto that same
+  source while it plays (`IntroComic._music`, [ui.md](ui.md) "First-launch intro"). The other four are unused.
+
+## Audio: the mix
+
+`Data/SfxMix.asset` (`SfxMix`, on the AudioManager prefab as `_mix`) has one row per clip:
+
+- **`Volume`** (0 to 1) goes on the one-shot AudioSource.
+- **`PitchJitter`** pitches each play up or down by a random amount up to that (0.05 = 5%). It is set on the sounds
+  heard many times in a row: shots, hits, gulps, taps, coins.
+
+A clip with no row plays at full volume. **A row at volume 0 turns the sound off**: `AudioManager.Play` plays
+nothing, while the sim still sends the `Sfx`, so its buzz (Haptics) stays. `boom` is off this way. This asset is the
+game's only mix, so change a level here, in Play mode
+too: an asset keeps what Play mode changes, a component does not. The music's level is its AudioSource's.
+
+The first levels (2026-11-13) were measured, not listened to. Each clip's loudest 100 ms was measured K-weighted
+(as LUFS) and brought to a target set by the clip's role. `bgm_battle` at 0.2 sits at about -26 LUFS, and about -20
+at its loudest:
+
+| Role | Target (LUFS) | Clips |
+|---|---|---|
+| A tap, a move | -20 to -22 | `ui_tap`, `ui_switch_tab`, `ui_cancel`, `place`, `bad` |
+| Something won, coins | -14 to -17 | `ui_upgrade`, `ui_collect_coin`, `card_revealed`, `talent_card_merge`, `merge`, `evolve`, `reward_appear` |
+| The fight, many a second | -25 to -28, under the music | `throw`, `arrow`, `hit`, `zap` |
+| The fight | -18 to -24 | `chomp`, `fire`, `gulp`, `kill`, `heal`, `shield`, `stone`, `hex`, `steal`, `spit`, `bell`; `hurt` is the loudest (the Mimic is hit) |
+| Big | -15 to -16 | `boom`, `burp` |
+| Stingers | -13 to -17 | `win`, `lose`, `wave` |
+
+The new `evolve` (2026-11-16) was brought to the level the old one had: 0.65 (-15). The new `boom` measured -15.5 at
+0.74, before it was turned off.
+
+⚠️ **Three recorded clips stay under their target even at volume 1**: `ui_popup` (-27), `card_flip` (-30) and `ui_tap`
+(-22). To make one of them louder, you need a louder file.
+
+## Audio: which sound a UI action plays
+
+The menu, the popups and the HUD's buttons use the ColorTD clips. The belly and the fight keep the demo's: the
+sim's `Sfx`, played by `FeedbackRouter`. `UiSfx` names each UI clip by what it means:
+
+| `UiSfx` | Clip | Played by |
+|---|---|---|
+| `Tap` | `ui_tap` | any button that does what it says: the button that opens a popup and the popup's X or a tap outside, a card or tile, the switches, a filter, Normal, PLAY, Pause, Speed, Resume, Home, Skip |
+| `Tab` | `ui_switch_tab` | the tab bar, the Encyclopedia's sub-tabs, a chapter slid in |
+| `Popup` | `ui_popup` | `UiDialogs.Open` (the first popup of a chain) and `UiOverlay.SetVisible(true)` (the pause, the revive offer), together with the tap that opened it |
+| `Denied` | `ui_cancel` | a locked tab, chapter or Nightmare, not enough coins (the toast says why) |
+| `Coins` | `ui_collect_coin` | a chest (chapter or daily), a collection star or Collect All, the doubled run coins; the sold shelf landing on the HUD (`HudCoinFly._landSfx`) |
+| `Upgrade` | `ui_upgrade` | a run's reward card taken, a revive, a daily quest claimed; also a feature reveal landing (`FeatureReveal._landSfx`) and a belly cell unlocking (`CellUnlockFx._clickSfx`) |
+| `Deal` | `card_shuffle` | the reward cards dealt (`RewardOverlay.Refresh`), and dealt again on a reroll |
+
+Nightmare plays `hex`, the dive `chomp`. Where the moment already has a sound, its overlay plays none of its own
+(`OpenSfx` null): the game over (the run's `win` or `lose`) and the reward (the deal). The sequences name their sounds in the
+Inspector: `TalentReveal` (`card_flip` per card back, then `card_shuffle`, `card_revealed`, `talent_card_merge`),
+`FeatureReveal` (`reward_appear`, `ui_upgrade`), `HudShowcase` and the intro's panels. Equipment is its own module and
+keeps `place`, `merge` and `evolve`.
+
+`SoundTests` checks that every `Sfx`, every `UiSfx` and every `...Sfx` string field in the prefabs names a clip on
+the AudioManager, and that every clip has a row in the mix.
+
+## Fonts
+
+The game ships no font of its own: every TMP text uses the GUI Pro-FantasyHero fonts (OFL, licence
+txt next to them in `Assets/Layer Lab/GUI Pro-FantasyHero/ResourcesData/Fonts/`).
+
+| Font asset | Use |
+|---|---|
+| `GermaniaOne-Regular SDF_OutlineDark` | Titles, page / dialog headers, banners, big numbers |
+| `AfacadFlux-ExtraBold SDF_OutlineDark` | Light labels on dark ground (tabs, pills, HUD text, white button labels) |
+| `AfacadFlux-ExtraBold SDF` | Body text, dark labels on light buttons; the `TMP Settings` default |
+
+Each outline colour is its own font asset with its own atlas (the pack's way), not a material preset.
+The pack ships them **Dynamic without their source TTF**, so they hold only the glyphs already in the
+atlas (full ASCII, which is all the UI writes: text is ASCII by rule). Afacad Flux sits ~12 % smaller
+than Nunito at the same point size, so sizes moved from Nunito were scaled by 1.12 (Germania 1.05).
+The field's world-space text (`FloatText`, `FoeView`) keeps its thick-outline material
+`Prefabs/Battle/Data/FieldText.mat` (TMP SDF Mobile), pointed at the Afacad Flux atlas.
+
+The bake still draws a few letters into art (thief "$", bard notes, evo badge digits) with Nunito
+Black: those TTFs live in `tools/mimic/bake/vendor/` for the bake only, not in the game.

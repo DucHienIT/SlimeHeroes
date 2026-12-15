@@ -1,0 +1,301 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4fbe348c0814d6458dcf9179f5dec17, type: 3}
+  m_Name: Chapter_mine
+  m_EditorClassIdentifier: 
+  _chapter:
+    Id: mine
+    Name: Crystal Mine
+    Horde: The Dwarf Mining Crew
+    Blurb: Timbered tunnels, crystals glowing on the walls. Miners dig up from below;
+      bomb goblins run straight for your mouth.
+    Theme: mine
+    HpMul: 0.55
+    DmgMul: 0.75
+    Reward: 1.6
+    UnlockChapter: crypt
+    UnlockWave: 5
+    FirstWaves: 0
+    Waves:
+    - Name: First Shift
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: miner
+        N: 5
+        Gap: 3.2
+        HpMul: 1
+      - T: 3
+        Type: warrior
+        N: 5
+        Gap: 2.5
+        HpMul: 2
+      - T: 10
+        Type: gunner
+        N: 2
+        Gap: 6
+        HpMul: 1
+    - Name: Slow Fuse
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: warrior
+        N: 6
+        Gap: 2.2
+        HpMul: 2
+      - T: 5
+        Type: sapper
+        N: 4
+        Gap: 4
+        HpMul: 1
+      - T: 8
+        Type: miner
+        N: 4
+        Gap: 3
+        HpMul: 1
+      - T: 12
+        Type: gunner
+        N: 2
+        Gap: 5
+        HpMul: 1
+    - Name: Gnome Engineers
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: miner
+        N: 8
+        Gap: 2.4
+        HpMul: 1
+      - T: 6
+        Type: driller
+        N: 2
+        Gap: 10
+        HpMul: 1
+      - T: 10
+        Type: sapper
+        N: 3
+        Gap: 3
+        HpMul: 1
+      - T: 12
+        Type: gunner
+        N: 3
+        Gap: 4
+        HpMul: 1
+      - T: 16
+        Type: thief
+        N: 2
+        Gap: 4
+        HpMul: 1
+    - Name: Tunnel Collapse
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: miner
+        N: 10
+        Gap: 1.8
+        HpMul: 1
+      - T: 4
+        Type: knight
+        N: 2
+        Gap: 6
+        HpMul: 1
+      - T: 8
+        Type: sapper
+        N: 5
+        Gap: 2.5
+        HpMul: 1
+      - T: 12
+        Type: driller
+        N: 1
+        Gap: 0
+        HpMul: 1
+      - T: 14
+        Type: gunner
+        N: 4
+        Gap: 3
+        HpMul: 1
+    - Name: 'BOSS: Crystal Golem'
+      Boss: golem
+      Spawns:
+      - T: 1
+        Type: miner
+        N: 6
+        Gap: 2
+        HpMul: 1
+      - T: 6
+        Type: golem
+        N: 1
+        Gap: 0
+        HpMul: 1
+      - T: 12
+        Type: sapper
+        N: 3
+        Gap: 4
+        HpMul: 1
+      - T: 16
+        Type: driller
+        N: 1
+        Gap: 0
+        HpMul: 1
+      - T: 20
+        Type: gunner
+        N: 3
+        Gap: 3
+        HpMul: 1
+    - Name: Red Ore
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: miner
+        N: 4
+        Gap: 1.6
+        HpMul: 1
+      - T: 4
+        Type: gunner
+        N: 5
+        Gap: 3
+        HpMul: 1
+      - T: 8
+        Type: driller
+        N: 2
+        Gap: 8
+        HpMul: 1
+      - T: 12
+        Type: sapper
+        N: 5
+        Gap: 2.2
+        HpMul: 1
+      - T: 15
+        Type: thief
+        N: 3
+        Gap: 3
+        HpMul: 1
+    - Name: Underground Forge
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: ogre
+        N: 2
+        Gap: 9
+        HpMul: 1
+      - T: 2
+        Type: miner
+        N: 7
+        Gap: 1.6
+        HpMul: 1
+      - T: 6
+        Type: sapper
+        N: 6
+        Gap: 2
+        HpMul: 1
+      - T: 9
+        Type: driller
+        N: 2
+        Gap: 7
+        HpMul: 1
+      - T: 14
+        Type: gunner
+        N: 5
+        Gap: 2.5
+        HpMul: 1
+    - Name: Deep Drill Crew
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: miner
+        N: 8
+        Gap: 1.3
+        HpMul: 1
+      - T: 4
+        Type: knight
+        N: 3
+        Gap: 5
+        HpMul: 1
+      - T: 8
+        Type: driller
+        N: 3
+        Gap: 6
+        HpMul: 1
+      - T: 10
+        Type: sapper
+        N: 6
+        Gap: 2
+        HpMul: 1
+      - T: 16
+        Type: gunner
+        N: 5
+        Gap: 2.5
+        HpMul: 1
+    - Name: Crystal Vein
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: ogre
+        N: 3
+        Gap: 7
+        HpMul: 1
+      - T: 2
+        Type: miner
+        N: 8
+        Gap: 1.4
+        HpMul: 1
+      - T: 3
+        Type: gunner
+        N: 7
+        Gap: 2
+        HpMul: 1
+      - T: 8
+        Type: driller
+        N: 3
+        Gap: 5
+        HpMul: 1
+      - T: 12
+        Type: sapper
+        N: 7
+        Gap: 1.6
+        HpMul: 1
+      - T: 16
+        Type: thief
+        N: 4
+        Gap: 3
+        HpMul: 1
+    - Name: 'BOSS: Drill King'
+      Boss: dwarfking
+      Spawns:
+      - T: 1
+        Type: miner
+        N: 8
+        Gap: 1.6
+        HpMul: 1
+      - T: 4
+        Type: gunner
+        N: 4
+        Gap: 2.5
+        HpMul: 1
+      - T: 8
+        Type: dwarfking
+        N: 1
+        Gap: 0
+        HpMul: 1
+      - T: 14
+        Type: sapper
+        N: 4
+        Gap: 3
+        HpMul: 1
+      - T: 20
+        Type: driller
+        N: 2
+        Gap: 6
+        HpMul: 1
+    Gifts:
+    - pick
+    - tnt

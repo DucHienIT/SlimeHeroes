@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes">
+    <title>{{{ PRODUCT_NAME }}}</title>
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #14161f;
+      }
+      /* The letterbox bars read as intentional framing rather than as a broken
+         page, so the ground is the same ink the game is drawn against. */
+      #unity-container {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      /* Sized in CSS pixels by JS below; the render target is that size times
+         the device pixel ratio, which is where the sharpness comes from. */
+      #unity-canvas {
+        display: block;
+        background: #14161f;
+      }
+      #unity-loading-bar {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 220px;
+        display: none;
+      }
+      #unity-progress-bar-empty {
+        width: 100%;
+        height: 10px;
+        border-radius: 5px;
+        background: #29304a;
+        overflow: hidden;
+      }
+      #unity-progress-bar-full {
+        width: 0%;
+        height: 100%;
+        border-radius: 5px;
+        background: #ffd44c;
+        transition: width 0.15s ease-out;
+      }
+      #unity-loading-text {
+        margin-bottom: 10px;
+        text-align: center;
+        font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: #9eabc7;
+      }
+      #unity-warning {
+        position: absolute;
+        left: 50%;
+        top: 12px;
+        transform: translate(-50%, 0);
+        font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="unity-container">
+      <canvas id="unity-canvas" width={{{ WIDTH }}} height={{{ HEIGHT }}} tabindex="-1"></canvas>
+      <div id="unity-loading-bar">
+        <div id="unity-loading-text">{{{ PRODUCT_NAME }}}</div>
+        <div id="unity-progress-bar-empty"><div id="unity-progress-bar-full"></div></div>
+      </div>
+      <div id="unity-warning"></div>
+    </div>
+
+    <script>
+      var container = document.querySelector("#unity-container");
+      var canvas = document.querySelector("#unity-canvas");
+      var loadingBar = document.querySelector("#unity-loading-bar");
+      var progressBarFull = document.querySelector("#unity-progress-bar-full");
+      var warningBanner = document.querySelector("#unity-warning");
+
+      function unityShowBanner(msg, type) {
+        function updateBannerVisibility() {
+          warningBanner.style.display = warningBanner.children.length ? 'block' : 'none';
+        }
+        var div = document.createElement('div');
+        div.innerHTML = msg;
+        warningBanner.appendChild(div);
+        if (type == 'error') div.style = 'background: #ed5952; color: #fff; padding: 10px;';
+        else {
+          if (type == 'warning') div.style = 'background: #ffd44c; color: #21293d; padding: 10px;';
+          setTimeout(function () {
+            warningBanner.removeChild(div);
+            updateBannerVisibility();
+          }, 5000);
+        }
+        updateBannerVisibility();
+      }
+
+      // The game is authored for a 720 x 1280 canvas. Fit that aspect into
+      // whatever the window is rather than pinning the canvas to a fixed pixel
+      // size: a fixed 540 x 960 canvas is what made a desktop build look soft,
+      // because the whole screen was drawn into 540 px and stretched afterwards.
+      var GAME_ASPECT = 720 / 1280;
+
+      // Ceiling on the render target's long edge. Without it a 3x-DPR phone on a
+      // tall screen asks for a buffer over 4000 px high - far more than the art
+      // carries, and enough to cost frames for detail that is not in the source.
+      var MAX_RENDER_HEIGHT = 2560;
+
+      function resizeCanvas() {
+        var w = window.innerWidth;
+        var h = window.innerHeight;
+
+        // Letterbox: fit by height, unless the window is narrower than the aspect.
+        var cssH = h;
+        var cssW = cssH * GAME_ASPECT;
+        if (cssW > w) {
+          cssW = w;
+          cssH = cssW / GAME_ASPECT;
+        }
+
+        canvas.style.width = cssW + "px";
+        canvas.style.height = cssH + "px";
+      }
+
+      // Unity multiplies the CSS size by this to get the render target, so it is
+      // the one number that decides sharpness. Full device ratio, capped.
+      function chooseDevicePixelRatio() {
+        var dpr = window.devicePixelRatio || 1;
+        var cssH = parseFloat(canvas.style.height) || window.innerHeight;
+        if (cssH * dpr > MAX_RENDER_HEIGHT) dpr = MAX_RENDER_HEIGHT / cssH;
+        return dpr;
+      }
+
+      resizeCanvas();
+
+      var buildUrl = "Build";
+      var loaderUrl = buildUrl + "/{{{ LOADER_FILENAME }}}";
+      var config = {
+        dataUrl: buildUrl + "/{{{ DATA_FILENAME }}}",
+        frameworkUrl: buildUrl + "/{{{ FRAMEWORK_FILENAME }}}",
+        codeUrl: buildUrl + "/{{{ CODE_FILENAME }}}",
+#if MEMORY_FILENAME
+        memoryUrl: buildUrl + "/{{{ MEMORY_FILENAME }}}",
+#endif
+#if SYMBOLS_FILENAME
+        symbolsUrl: buildUrl + "/{{{ SYMBOLS_FILENAME }}}",
+#endif
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
+        productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
+        productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
+        devicePixelRatio: chooseDevicePixelRatio(),
+        showBanner: unityShowBanner,
+      };
+
+      loadingBar.style.display = "block";
+
+      var script = document.createElement("script");
+      script.src = loaderUrl;
+      script.onload = () => {
+        createUnityInstance(canvas, config, (progress) => {
+          progressBarFull.style.width = 100 * progress + "%";
+        }).then((unityInstance) => {
+          loadingBar.style.display = "none";
+
+          // Re-fit on resize and on an orientation change. Unity re-reads the
+          // canvas size on its own, so only the CSS box has to be corrected -
+          // but the pixel ratio has to be pushed back in, or a window dragged
+          // between a retina and a normal monitor keeps the old one.
+          var onResize = function () {
+            resizeCanvas();
+            if (unityInstance.Module) {
+              unityInstance.Module.devicePixelRatio = chooseDevicePixelRatio();
+            }
+          };
+          window.addEventListener("resize", onResize);
+          window.addEventListener("orientationchange", function () {
+            setTimeout(onResize, 200);
+          });
+        }).catch((message) => {
+          unityShowBanner(message, 'error');
+        });
+      };
+      document.body.appendChild(script);
+    </script>
+  </body>
+</html>

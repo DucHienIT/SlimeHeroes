@@ -1,0 +1,31 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+// Every projectile in flight, far ones first (demo: drawProjsFP sorts by y). The shots are prefabs pooled by
+// BattleManager (Projectile + ShotView); this only orders and draws them.
+public class ShotLayer : MonoBehaviour
+{
+    private readonly List<Projectile> _sorted = new List<Projectile>(64);
+    private FieldIcons _icons;
+
+    public void Init(FieldIcons icons) => _icons = icons;
+
+    public void Tick(in FieldFrame f, IReadOnlyList<Projectile> shots)
+    {
+        _sorted.Clear();
+        for (int i = 0; i < shots.Count; i++)
+        {
+            var p = shots[i];
+            int at = _sorted.Count;
+            while (at > 0 && _sorted[at - 1].Y > p.Y) at--;
+            _sorted.Insert(at, p);
+        }
+        int band = SortingBand.FieldFx - SortingBand.Shots;
+        for (int i = 0; i < _sorted.Count; i++)
+        {
+            var p = _sorted[i];
+            p.View.Show(f, p, _icons);
+            p.View.SetOrder(FieldSpace.Order(SortingBand.Shots, i, band));
+        }
+    }
+}

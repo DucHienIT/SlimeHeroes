@@ -1,0 +1,264 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4fbe348c0814d6458dcf9179f5dec17, type: 3}
+  m_Name: Chapter_forest
+  m_EditorClassIdentifier: 
+  _chapter:
+    Id: forest
+    Name: Elderwood
+    Horde: The Elven Wardens
+    Blurb: Giant old trees, roots like walls, glowing mushrooms. The elf wardens
+      want their gold back.
+    Theme: forest
+    HpMul: 1.75
+    DmgMul: 0.9
+    Reward: 6.8
+    UnlockChapter: swamp
+    UnlockWave: 5
+    FirstWaves: 0
+    OwnKit: 0
+    Starter: []
+    StarterTray: []
+    Waves:
+    - Name: Into the Woods
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: warden
+        N: 6
+        Gap: 2.2
+        HpMul: 1
+      - T: 6
+        Type: elfarcher
+        N: 2
+        Gap: 4
+        HpMul: 1
+    - Name: Arrows in the Leaves
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: warden
+        N: 6
+        Gap: 2.2
+        HpMul: 1
+      - T: 4
+        Type: elfarcher
+        N: 4
+        Gap: 3
+        HpMul: 1
+      - T: 9
+        Type: pixie
+        N: 3
+        Gap: 3
+        HpMul: 1
+    - Name: Unseen
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: warden
+        N: 6
+        Gap: 2
+        HpMul: 1
+      - T: 3
+        Type: scout
+        N: 4
+        Gap: 3
+        HpMul: 1
+      - T: 9
+        Type: elfarcher
+        N: 2
+        Gap: 4
+        HpMul: 1
+    - Name: Living Bark
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: warden
+        N: 8
+        Gap: 1.8
+        HpMul: 1
+      - T: 4
+        Type: elfarcher
+        N: 3
+        Gap: 3
+        HpMul: 1
+      - T: 6
+        Type: treant
+        N: 2
+        Gap: 6
+        HpMul: 1
+      - T: 8
+        Type: dryad
+        N: 1
+        Gap: 0
+        HpMul: 1
+    - Name: 'BOSS: The Elder Treant'
+      Boss: eldertree
+      Spawns:
+      - T: 1
+        Type: warden
+        N: 5
+        Gap: 2.5
+        HpMul: 1
+      - T: 6
+        Type: eldertree
+        N: 1
+        Gap: 0
+        HpMul: 1
+      - T: 12
+        Type: pixie
+        N: 4
+        Gap: 3
+        HpMul: 1
+      - T: 16
+        Type: dryad
+        N: 1
+        Gap: 0
+        HpMul: 1
+    - Name: Pixie Swarm
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: pixie
+        N: 8
+        Gap: 2
+        HpMul: 1
+      - T: 3
+        Type: warden
+        N: 6
+        Gap: 2
+        HpMul: 1
+      - T: 6
+        Type: elfarcher
+        N: 3
+        Gap: 3
+        HpMul: 1
+      - T: 10
+        Type: druid
+        N: 1
+        Gap: 0
+        HpMul: 1
+    - Name: Tangled Roots
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: druid
+        N: 2
+        Gap: 8
+        HpMul: 1
+      - T: 2
+        Type: treant
+        N: 3
+        Gap: 5
+        HpMul: 1
+      - T: 3
+        Type: warden
+        N: 8
+        Gap: 1.8
+        HpMul: 1
+      - T: 9
+        Type: scout
+        N: 3
+        Gap: 3
+        HpMul: 1
+    - Name: The Hunt
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: elfarcher
+        N: 6
+        Gap: 2.5
+        HpMul: 1
+      - T: 4
+        Type: scout
+        N: 4
+        Gap: 3
+        HpMul: 1
+      - T: 7
+        Type: pixie
+        N: 4
+        Gap: 3
+        HpMul: 1
+      - T: 12
+        Type: thief
+        N: 3
+        Gap: 3
+        HpMul: 1
+      - T: 14
+        Type: ogre
+        N: 1
+        Gap: 0
+        HpMul: 1
+    - Name: The Whole Court
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: treant
+        N: 3
+        Gap: 5
+        HpMul: 1
+      - T: 2
+        Type: warden
+        N: 12
+        Gap: 1.4
+        HpMul: 1
+      - T: 5
+        Type: pixie
+        N: 6
+        Gap: 2.5
+        HpMul: 1
+      - T: 7
+        Type: elfarcher
+        N: 4
+        Gap: 4
+        HpMul: 1
+      - T: 9
+        Type: dryad
+        N: 2
+        Gap: 8
+        HpMul: 1
+      - T: 11
+        Type: druid
+        N: 2
+        Gap: 8
+        HpMul: 1
+    - Name: 'BOSS: The Elf Queen'
+      Boss: elfqueen
+      Spawns:
+      - T: 1
+        Type: warden
+        N: 8
+        Gap: 1.6
+        HpMul: 1
+      - T: 4
+        Type: treant
+        N: 2
+        Gap: 6
+        HpMul: 1
+      - T: 8
+        Type: elfqueen
+        N: 1
+        Gap: 0
+        HpMul: 1
+      - T: 12
+        Type: pixie
+        N: 4
+        Gap: 3
+        HpMul: 1
+      - T: 16
+        Type: dryad
+        N: 1
+        Gap: 0
+        HpMul: 1
+    Gifts:
+    - thornwhip
+    - elvenbow

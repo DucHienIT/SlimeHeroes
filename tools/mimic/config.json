@@ -1,0 +1,8101 @@
+{
+ "rules": {
+  "layout": {
+   "w": 720,
+   "h": 1280,
+   "hudH": 84,
+   "fieldTop": 84,
+   "gateY": 112,
+   "mouthY": 520,
+   "lidTop": 528,
+   "mouthGapY": 606,
+   "bellyTop": 640,
+   "cols": 6,
+   "rows": 4,
+   "cellSize": 88,
+   "cellMax": 100,
+   "spitLineY": 530,
+   "dragLift": 76,
+   "enemyDraw": 1.4
+  },
+  "fpv": {
+   "h0": 172,
+   "f": 350,
+   "d0": 135,
+   "hgt": 195,
+   "kx": 0.55,
+   "near": 40,
+   "dMin": -60,
+   "k0": 0.3,
+   "k1": 0.4,
+   "kExp": 1.5,
+   "wallH": 300,
+   "torchH": 170,
+   "gateW": 190,
+   "gateH": 260,
+   "viewBot": 616,
+   "jawSnap": 95,
+   "camFollow": 0.25
+  },
+  "mimic": {
+   "hp": 240,
+   "startCells": [
+    {
+     "x": 1,
+     "y": 0
+    },
+    {
+     "x": 2,
+     "y": 0
+    },
+    {
+     "x": 3,
+     "y": 0
+    },
+    {
+     "x": 4,
+     "y": 0
+    },
+    {
+     "x": 1,
+     "y": 1
+    },
+    {
+     "x": 2,
+     "y": 1
+    },
+    {
+     "x": 3,
+     "y": 1
+    },
+    {
+     "x": 4,
+     "y": 1
+    },
+    {
+     "x": 1,
+     "y": 2
+    },
+    {
+     "x": 2,
+     "y": 2
+    },
+    {
+     "x": 3,
+     "y": 2
+    },
+    {
+     "x": 4,
+     "y": 2
+    }
+   ],
+   "growOrder": [
+    {
+     "x": 1,
+     "y": 3
+    },
+    {
+     "x": 4,
+     "y": 3
+    },
+    {
+     "x": 2,
+     "y": 3
+    },
+    {
+     "x": 3,
+     "y": 3
+    },
+    {
+     "x": 0,
+     "y": 1
+    },
+    {
+     "x": 5,
+     "y": 1
+    },
+    {
+     "x": 0,
+     "y": 0
+    },
+    {
+     "x": 5,
+     "y": 0
+    },
+    {
+     "x": 0,
+     "y": 2
+    },
+    {
+     "x": 5,
+     "y": 2
+    },
+    {
+     "x": 0,
+     "y": 3
+    },
+    {
+     "x": 5,
+     "y": 3
+    }
+   ],
+   "growPerWave": 2,
+   "trayCap": 4,
+   "trayMax": 6,
+   "trayRows": 2,
+   "starterTray": [
+    "bow"
+   ],
+   "starter": [
+    {
+     "id": "fang",
+     "x": 2,
+     "y": 0
+    },
+    {
+     "id": "fang",
+     "x": 3,
+     "y": 0
+    },
+    {
+     "id": "dagger",
+     "x": 1,
+     "y": 1
+    },
+    {
+     "id": "coin",
+     "x": 2,
+     "y": 1
+    }
+   ]
+  },
+  "star": {
+   "max": 5,
+   "evolveAt": 4,
+   "power": [
+    0,
+    1,
+    1.85,
+    3.2,
+    5,
+    7.5
+   ],
+   "buff": [
+    0,
+    1,
+    1.6,
+    2.3,
+    3,
+    3.8
+   ]
+  },
+  "scale": {
+   "hpPerWave": 0.19,
+   "dmgPerWave": 0.07
+  },
+  "hex": {
+   "warn": 1.9,
+   "stun": 6,
+   "sickSlow": 0.5
+  },
+  "thief": {
+   "fleeSpd": 0.72,
+   "exitY": 70,
+   "smallCells": 2
+  },
+  "spit": {
+   "speed": 720,
+   "starMul": [
+    0,
+    1,
+    1.9,
+    3.3,
+    5.2,
+    8
+   ]
+  },
+  "loot": {
+   "rarityCommon": 10,
+   "rarityRareBase": 2.2,
+   "rarityRarePerWave": 0.7,
+   "rarityEpicPerWave": 0.35,
+   "star2From": 4,
+   "star2Per": 0.06,
+   "star3From": 7,
+   "star3Per": 0.04,
+   "bossStar": 3,
+   "bossStarLate": 4,
+   "bossStarLateFrom": 9,
+   "ownedChance": 0.55,
+   "ownedStarCapAt": [
+    2,
+    4,
+    9
+   ],
+   "dropMul": 1,
+   "bossDrops": 2,
+   "dropOwned": 0,
+   "dropOwnedMaxStar": 2,
+   "tongueTime": 0.32
+  },
+  "hard": {
+   "hp": 1.6,
+   "atk": 1.35,
+   "boss": 1.45
+  },
+  "mutVal": {
+   "growCells": 3,
+   "hideHp": 50,
+   "acid": 0.5,
+   "gut": 0.1,
+   "greed": 0.5,
+   "sharkDmg": 0.6,
+   "sharkRange": 40,
+   "burpCd": 7,
+   "burpDmg": 25,
+   "burpReach": 150,
+   "owl": 1,
+   "thorns": 6,
+   "chew": 0.35,
+   "magnet": 0.15
+  },
+  "reward": {
+   "cards": 3,
+   "itemCards": 1
+  },
+  "meta": {
+   "xpBase": 120,
+   "xpStep": 70,
+   "levelCoins": 40,
+   "waveCoinsBase": 6,
+   "waveCoinsPer": 3,
+   "waveXpBase": 14,
+   "waveXpPer": 5,
+   "bossCoins": 35,
+   "bossXp": 40,
+   "winCoins": 120,
+   "winXp": 160,
+   "hardMul": 2,
+   "chestAt": [
+    3,
+    6,
+    10
+   ],
+   "chestCoins": [
+    70,
+    150,
+    300
+   ],
+   "unlockFoeLevel": 2,
+   "unlockQuestLevel": 3,
+   "talentCost": [
+    60,
+    140,
+    260,
+    450,
+    720
+   ]
+  },
+  "combat": {
+   "spawnSpread": 110,
+   "targetMargin": 30,
+   "rangedTargetMargin": 140,
+   "stopJitter": 18,
+   "spdJitter": 0.08,
+   "mouthStopRatio": 0.4,
+   "separation": 1.05,
+   "clampX": 60,
+   "liveMargin": 6,
+   "auraMinY": 20,
+   "skillMinY": 150,
+   "reviveLie": 1.4,
+   "reviveLieBoss": 2,
+   "bossStunMul": 0.3,
+   "mouthMargin": 20,
+   "throwSpeed": 540,
+   "throwStep": 8,
+   "arrowSpeed": 680,
+   "arrowStep": 10,
+   "pierceSpeed": 600,
+   "pierceLife": 1.2,
+   "pierceOffscreen": 40,
+   "fanSpread": 0.28,
+   "lobSpeed": 400,
+   "fireballSpeed": 420,
+   "fireballStarGrow": 0.12,
+   "projHitSlack": 4,
+   "enemyShotSpeed": 520,
+   "enemyShotSpread": 40,
+   "enemyShotMargin": 20,
+   "volleySpeed": 480,
+   "volleySpeedStep": 25,
+   "volleyStep": 10,
+   "volleyMargin": 30,
+   "zoneRadiusFireball": 0.85,
+   "zoneRadiusLob": 0.8,
+   "aoeBodyK": 0.5,
+   "zoneBodyK": 0.4,
+   "knockMinY": 20,
+   "phoenixBlastDmg": 60,
+   "phoenixBlastReach": 160,
+   "summonSpread": 50,
+   "summonClamp": 80,
+   "summonBack": 30,
+   "castJitter": 0.5,
+   "dropJitter": 24,
+   "carryDropJitter": 20,
+   "floorMouthGap": 20,
+   "tongueDelay": 0.25,
+   "lootFlyTime": 0.35,
+   "clearDelay": 1.1,
+   "waveHealFrac": 0.1,
+   "chewDelay": 0.6,
+   "chargeCapAtWaveStart": 0.6,
+   "startChargeMax": 0.3,
+   "walkTime": 1.8
+  }
+ },
+ "items": [
+  {
+   "id": "fang",
+   "name": "Fang",
+   "desc": "Bites the closest enemy at the mouth.",
+   "tags": "Melee",
+   "rarity": 0,
+   "chapter": 0,
+   "shape": [
+    {
+     "x": 0,
+     "y": 0
+    }
+   ],
+   "act": {
+    "type": "Bite",
+    "cd": 1.1,
+    "dmg": 15,
+    "range": 120,
+    "splash": 0,
+    "r": 0,
+    "armorBreak": false,
+    "width": 0,
+    "jumps": 0,
+    "magic": false,
+    "amount": 0,
+    "cleanse": false,
+    "onHit": {
+     "slowPct": 0,
+     "slowDur": 0,
+     "stun": 0,
+     "bleedDps": 0,
+     "bleedDur": 0,
+     "shred": 0
+    }
+   },
+   "passive": {
+    "stat": "Dmg",
+    "val": 0,
+    "toAll": false,
+    "toTag": "None"
+   },
+   "armor": 0,
+   "bait": false,
+   "booby": false,
+   "reveal": false,
+   "spit": 22,
+   "spitR": 60,
+   "evos": [
+    {
+     "star": 4,
+     "name": "Vampire Fang",
+     "desc": "Bites steal life: heals 35% of the damage dealt.",
+     "fx": {
+      "lifesteal": 0.35,
+      "biteAll": false,
+      "shots": 0,
+      "fan": 0,
+      "knock": 0,
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "execute": 0,
+      "pierceArmor": false,
+      "zoneDps": 0,
+      "zoneDur": 0,
+      "jumps": 0,
+      "cleanseAll": false,
+      "phoenix": 0,
+      "ward": false,
+      "reflect": 0,
+      "shieldCap": 0,
+      "diag": false,
+      "extraStat": "Dmg",
+      "extraVal": 0,
+      "magnet": 0,
+      "grantOnHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "grantPierce": false
+     },
+     "act": {
+      "type": "None",
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      }
+     }
+    },
+    {
+     "star": 5,
+     "name": "Leviathan Maw",
+     "desc": "Bites EVERY foe at the mouth at once, 50% lifesteal.",
+     "fx": {
+      "lifesteal": 0.5,
+      "biteAll": true,
+      "shots": 0,
+      "fan": 0,
+      "knock": 0,
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "execute": 0,
+      "pierceArmor": false,
+      "zoneDps": 0,
+      "zoneDur": 0,
+      "jumps": 0,
+      "cleanseAll": false,
+      "phoenix": 0,
+      "ward": false,
+      "reflect": 0,
+      "shieldCap": 0,
+      "diag": false,
+      "extraStat": "Dmg",
+      "extraVal": 0,
+      "magnet": 0,
+      "grantOnHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "grantPierce": false
+     },
+     "act": {
+      "type": "None",
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "dagger",
+   "name": "Dagger",
+   "desc": "Throws a dagger at the front foe.",
+   "tags": "Melee",
+   "rarity": 1,
+   "chapter": 0,
+   "shape": [
+    {
+     "x": 0,
+     "y": 0
+    }
+   ],
+   "act": {
+    "type": "Throw",
+    "cd": 0.75,
+    "dmg": 7,
+    "range": 0,
+    "splash": 0,
+    "r": 0,
+    "armorBreak": false,
+    "width": 0,
+    "jumps": 0,
+    "magic": false,
+    "amount": 0,
+    "cleanse": false,
+    "onHit": {
+     "slowPct": 0,
+     "slowDur": 0,
+     "stun": 0,
+     "bleedDps": 0,
+     "bleedDur": 0,
+     "shred": 0
+    }
+   },
+   "passive": {
+    "stat": "Dmg",
+    "val": 0,
+    "toAll": false,
+    "toTag": "None"
+   },
+   "armor": 0,
+   "bait": false,
+   "booby": false,
+   "reveal": false,
+   "spit": 26,
+   "spitR": 55,
+   "evos": [
+    {
+     "star": 4,
+     "name": "Twin Shadow Blades",
+     "desc": "Throws 2 daggers at 2 foes, causes bleeding.",
+     "fx": {
+      "lifesteal": 0,
+      "biteAll": false,
+      "shots": 2,
+      "fan": 0,
+      "knock": 0,
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 5,
+       "bleedDur": 3,
+       "shred": 0
+      },
+      "execute": 0,
+      "pierceArmor": false,
+      "zoneDps": 0,
+      "zoneDur": 0,
+      "jumps": 0,
+      "cleanseAll": false,
+      "phoenix": 0,
+      "ward": false,
+      "reflect": 0,
+      "shieldCap": 0,
+      "diag": false,
+      "extraStat": "Dmg",
+      "extraVal": 0,
+      "magnet": 0,
+      "grantOnHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "grantPierce": false
+     },
+     "act": {
+      "type": "None",
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      }
+     }
+    },
+    {
+     "star": 5,
+     "name": "Thousand Blade Dance",
+     "desc": "Throws 4 daggers, heavy bleeding, ignores armor.",
+     "fx": {
+      "lifesteal": 0,
+      "biteAll": false,
+      "shots": 4,
+      "fan": 0,
+      "knock": 0,
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 9,
+       "bleedDur": 3,
+       "shred": 0
+      },
+      "execute": 0,
+      "pierceArmor": true,
+      "zoneDps": 0,
+      "zoneDur": 0,
+      "jumps": 0,
+      "cleanseAll": false,
+      "phoenix": 0,
+      "ward": false,
+      "reflect": 0,
+      "shieldCap": 0,
+      "diag": false,
+      "extraStat": "Dmg",
+      "extraVal": 0,
+      "magnet": 0,
+      "grantOnHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "grantPierce": false
+     },
+     "act": {
+      "type": "None",
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "sword",
+   "name": "Sword",
+   "desc": "Hits the front enemy. Enemies next to it take 50% damage too.",
+   "tags": "Melee",
+   "rarity": 1,
+   "chapter": 0,
+   "shape": [
+    {
+     "x": 0,
+     "y": 0
+    },
+    {
+     "x": 0,
+     "y": 1
+    },
+    {
+     "x": 0,
+     "y": 2
+    }
+   ],
+   "act": {
+    "type": "Cleave",
+    "cd": 1.6,
+    "dmg": 20,
+    "range": 0,
+    "splash": 0.5,
+    "r": 64,
+    "armorBreak": false,
+    "width": 0,
+    "jumps": 0,
+    "magic": false,
+    "amount": 0,
+    "cleanse": false,
+    "onHit": {
+     "slowPct": 0,
+     "slowDur": 0,
+     "stun": 0,
+     "bleedDps": 0,
+     "bleedDur": 0,
+     "shred": 0
+    }
+   },
+   "passive": {
+    "stat": "Dmg",
+    "val": 0,
+    "toAll": false,
+    "toTag": "None"
+   },
+   "armor": 0,
+   "bait": false,
+   "booby": false,
+   "reveal": false,
+   "spit": 48,
+   "spitR": 75,
+   "evos": [
+    {
+     "star": 4,
+     "name": "Whirlwind Blade",
+     "desc": "100% splash, wider swing.",
+     "fx": {
+      "lifesteal": 0,
+      "biteAll": false,
+      "shots": 0,
+      "fan": 0,
+      "knock": 0,
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "execute": 0,
+      "pierceArmor": false,
+      "zoneDps": 0,
+      "zoneDur": 0,
+      "jumps": 0,
+      "cleanseAll": false,
+      "phoenix": 0,
+      "ward": false,
+      "reflect": 0,
+      "shieldCap": 0,
+      "diag": false,
+      "extraStat": "Dmg",
+      "extraVal": 0,
+      "magnet": 0,
+      "grantOnHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "grantPierce": false
+     },
+     "act": {
+      "type": "Cleave",
+      "cd": 1.6,
+      "dmg": 20,
+      "range": 0,
+      "splash": 1,
+      "r": 95,
+      "armorBreak": false,
+      "width": 0,
+      "jumps": 0,
+      "magic": false,
+      "amount": 0,
+      "cleanse": false,
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      }
+     }
+    },
+    {
+     "star": 5,
+     "name": "Dawnbringer",
+     "desc": "100% splash, STUNS every foe hit for 0.8s.",
+     "fx": {
+      "lifesteal": 0,
+      "biteAll": false,
+      "shots": 0,
+      "fan": 0,
+      "knock": 0,
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0.8,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "execute": 0,
+      "pierceArmor": false,
+      "zoneDps": 0,
+      "zoneDur": 0,
+      "jumps": 0,
+      "cleanseAll": false,
+      "phoenix": 0,
+      "ward": false,
+      "reflect": 0,
+      "shieldCap": 0,
+      "diag": false,
+      "extraStat": "Dmg",
+      "extraVal": 0,
+      "magnet": 0,
+      "grantOnHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "grantPierce": false
+     },
+     "act": {
+      "type": "Cleave",
+      "cd": 1.6,
+      "dmg": 20,
+      "range": 0,
+      "splash": 1,
+      "r": 110,
+      "armorBreak": false,
+      "width": 0,
+      "jumps": 0,
+      "magic": false,
+      "amount": 0,
+      "cleanse": false,
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "axe",
+   "name": "Armor-Breaker Axe",
+   "desc": "Heavy blow that ignores armor.",
+   "tags": "Melee",
+   "rarity": 2,
+   "chapter": 0,
+   "shape": [
+    {
+     "x": 0,
+     "y": 0
+    },
+    {
+     "x": 1,
+     "y": 0
+    },
+    {
+     "x": 0,
+     "y": 1
+    }
+   ],
+   "act": {
+    "type": "Throw",
+    "cd": 2.1,
+    "dmg": 32,
+    "range": 0,
+    "splash": 0,
+    "r": 0,
+    "armorBreak": true,
+    "width": 0,
+    "jumps": 0,
+    "magic": false,
+    "amount": 0,
+    "cleanse": false,
+    "onHit": {
+     "slowPct": 0,
+     "slowDur": 0,
+     "stun": 0,
+     "bleedDps": 0,
+     "bleedDur": 0,
+     "shred": 0
+    }
+   },
+   "passive": {
+    "stat": "Dmg",
+    "val": 0,
+    "toAll": false,
+    "toTag": "None"
+   },
+   "armor": 0,
+   "bait": false,
+   "booby": false,
+   "reveal": false,
+   "spit": 64,
+   "spitR": 75,
+   "evos": [
+    {
+     "star": 4,
+     "name": "Executioner's Axe",
+     "desc": "EXECUTES normal foes under 25% HP, strips 1 armor per hit.",
+     "fx": {
+      "lifesteal": 0,
+      "biteAll": false,
+      "shots": 0,
+      "fan": 0,
+      "knock": 0,
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 1
+      },
+      "execute": 0.25,
+      "pierceArmor": false,
+      "zoneDps": 0,
+      "zoneDur": 0,
+      "jumps": 0,
+      "cleanseAll": false,
+      "phoenix": 0,
+      "ward": false,
+      "reflect": 0,
+      "shieldCap": 0,
+      "diag": false,
+      "extraStat": "Dmg",
+      "extraVal": 0,
+      "magnet": 0,
+      "grantOnHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "grantPierce": false
+     },
+     "act": {
+      "type": "None",
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      }
+     }
+    },
+    {
+     "star": 5,
+     "name": "Doomsday Axe",
+     "desc": "Throws 2 axes, executes under 35% HP, strips 2 armor.",
+     "fx": {
+      "lifesteal": 0,
+      "biteAll": false,
+      "shots": 2,
+      "fan": 0,
+      "knock": 0,
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 2
+      },
+      "execute": 0.35,
+      "pierceArmor": false,
+      "zoneDps": 0,
+      "zoneDur": 0,
+      "jumps": 0,
+      "cleanseAll": false,
+      "phoenix": 0,
+      "ward": false,
+      "reflect": 0,
+      "shieldCap": 0,
+      "diag": false,
+      "extraStat": "Dmg",
+      "extraVal": 0,
+      "magnet": 0,
+      "grantOnHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "grantPierce": false
+     },
+     "act": {
+      "type": "None",
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "bow",
+   "name": "Bow",
+   "desc": "Shoots the FARTHEST foe.",
+   "tags": "Ranged",
+   "rarity": 1,
+   "chapter": 0,
+   "shape": [
+    {
+     "x": 0,
+     "y": 0
+    },
+    {
+     "x": 0,
+     "y": 1
+    }
+   ],
+   "act": {
+    "type": "Snipe",
+    "cd": 1.2,
+    "dmg": 12,
+    "range": 0,
+    "splash": 0,
+    "r": 0,
+    "armorBreak": false,
+    "width": 0,
+    "jumps": 0,
+    "magic": false,
+    "amount": 0,
+    "cleanse": false,
+    "onHit": {
+     "slowPct": 0,
+     "slowDur": 0,
+     "stun": 0,
+     "bleedDps": 0,
+     "bleedDur": 0,
+     "shred": 0
+    }
+   },
+   "passive": {
+    "stat": "Dmg",
+    "val": 0,
+    "toAll": false,
+    "toTag": "None"
+   },
+   "armor": 0,
+   "bait": false,
+   "booby": false,
+   "reveal": false,
+   "spit": 30,
+   "spitR": 55,
+   "evos": [
+    {
+     "star": 4,
+     "name": "Triple-Shot Bow",
+     "desc": "Shoots the 3 farthest foes at once, slows 30%.",
+     "fx": {
+      "lifesteal": 0,
+      "biteAll": false,
+      "shots": 3,
+      "fan": 0,
+      "knock": 0,
+      "onHit": {
+       "slowPct": 0.3,
+       "slowDur": 2,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "execute": 0,
+      "pierceArmor": false,
+      "zoneDps": 0,
+      "zoneDur": 0,
+      "jumps": 0,
+      "cleanseAll": false,
+      "phoenix": 0,
+      "ward": false,
+      "reflect": 0,
+      "shieldCap": 0,
+      "diag": false,
+      "extraStat": "Dmg",
+      "extraVal": 0,
+      "magnet": 0,
+      "grantOnHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "grantPierce": false
+     },
+     "act": {
+      "type": "None",
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      }
+     }
+    },
+    {
+     "star": 5,
+     "name": "Moonlight Bow",
+     "desc": "Shoots 5 arrows, slows 50%, ignores armor.",
+     "fx": {
+      "lifesteal": 0,
+      "biteAll": false,
+      "shots": 5,
+      "fan": 0,
+      "knock": 0,
+      "onHit": {
+       "slowPct": 0.5,
+       "slowDur": 2.5,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "execute": 0,
+      "pierceArmor": true,
+      "zoneDps": 0,
+      "zoneDur": 0,
+      "jumps": 0,
+      "cleanseAll": false,
+      "phoenix": 0,
+      "ward": false,
+      "reflect": 0,
+      "shieldCap": 0,
+      "diag": false,
+      "extraStat": "Dmg",
+      "extraVal": 0,
+      "magnet": 0,
+      "grantOnHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "grantPierce": false
+     },
+     "act": {
+      "type": "None",
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "trident",
+   "name": "Trident",
+   "desc": "Damage every foe in a straight line.",
+   "tags": "Ranged",
+   "rarity": 2,
+   "chapter": 0,
+   "shape": [
+    {
+     "x": 0,
+     "y": 0
+    },
+    {
+     "x": 1,
+     "y": 0
+    },
+    {
+     "x": 2,
+     "y": 0
+    },
+    {
+     "x": 1,
+     "y": 1
+    }
+   ],
+   "act": {
+    "type": "Pierce",
+    "cd": 2.3,
+    "dmg": 24,
+    "range": 0,
+    "splash": 0,
+    "r": 0,
+    "armorBreak": false,
+    "width": 30,
+    "jumps": 0,
+    "magic": false,
+    "amount": 0,
+    "cleanse": false,
+    "onHit": {
+     "slowPct": 0,
+     "slowDur": 0,
+     "stun": 0,
+     "bleedDps": 0,
+     "bleedDur": 0,
+     "shred": 0
+    }
+   },
+   "passive": {
+    "stat": "Dmg",
+    "val": 0,
+    "toAll": false,
+    "toTag": "None"
+   },
+   "armor": 0,
+   "bait": false,
+   "booby": false,
+   "reveal": false,
+   "spit": 60,
+   "spitR": 80,
+   "evos": [
+    {
+     "star": 4,
+     "name": "Tidal Trident",
+     "desc": "Knocks back every foe on the line, slows 40%.",
+     "fx": {
+      "lifesteal": 0,
+      "biteAll": false,
+      "shots": 0,
+      "fan": 0,
+      "knock": 60,
+      "onHit": {
+       "slowPct": 0.4,
+       "slowDur": 2,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "execute": 0,
+      "pierceArmor": false,
+      "zoneDps": 0,
+      "zoneDur": 0,
+      "jumps": 0,
+      "cleanseAll": false,
+      "phoenix": 0,
+      "ward": false,
+      "reflect": 0,
+      "shieldCap": 0,
+      "diag": false,
+      "extraStat": "Dmg",
+      "extraVal": 0,
+      "magnet": 0,
+      "grantOnHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "grantPierce": false
+     },
+     "act": {
+      "type": "None",
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      }
+     }
+    },
+    {
+     "star": 5,
+     "name": "Sea King's Trident",
+     "desc": "Fires 3 fanned bolts, knocks far back, stuns 0.5s.",
+     "fx": {
+      "lifesteal": 0,
+      "biteAll": false,
+      "shots": 0,
+      "fan": 3,
+      "knock": 90,
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0.5,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "execute": 0,
+      "pierceArmor": false,
+      "zoneDps": 0,
+      "zoneDur": 0,
+      "jumps": 0,
+      "cleanseAll": false,
+      "phoenix": 0,
+      "ward": false,
+      "reflect": 0,
+      "shieldCap": 0,
+      "diag": false,
+      "extraStat": "Dmg",
+      "extraVal": 0,
+      "magnet": 0,
+      "grantOnHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "grantPierce": false
+     },
+     "act": {
+      "type": "None",
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "target",
+   "name": "Bullseye",
+   "desc": "Adjacent RANGED items: +35% speed.",
+   "tags": "Ranged",
+   "rarity": 1,
+   "chapter": 0,
+   "shape": [
+    {
+     "x": 0,
+     "y": 0
+    },
+    {
+     "x": 0,
+     "y": 1
+    }
+   ],
+   "act": {
+    "type": "None",
+    "onHit": {
+     "slowPct": 0,
+     "slowDur": 0,
+     "stun": 0,
+     "bleedDps": 0,
+     "bleedDur": 0,
+     "shred": 0
+    }
+   },
+   "passive": {
+    "stat": "Spd",
+    "val": 0.35,
+    "toAll": false,
+    "toTag": "Ranged"
+   },
+   "armor": 0,
+   "bait": false,
+   "booby": false,
+   "reveal": false,
+   "spit": 24,
+   "spitR": 55,
+   "evos": [
+    {
+     "star": 4,
+     "name": "Hawk Eye",
+     "desc": "Buff also reaches the 4 DIAGONAL cells.",
+     "fx": {
+      "lifesteal": 0,
+      "biteAll": false,
+      "shots": 0,
+      "fan": 0,
+      "knock": 0,
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "execute": 0,
+      "pierceArmor": false,
+      "zoneDps": 0,
+      "zoneDur": 0,
+      "jumps": 0,
+      "cleanseAll": false,
+      "phoenix": 0,
+      "ward": false,
+      "reflect": 0,
+      "shieldCap": 0,
+      "diag": true,
+      "extraStat": "Dmg",
+      "extraVal": 0,
+      "magnet": 0,
+      "grantOnHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "grantPierce": false
+     },
+     "act": {
+      "type": "None",
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      }
+     }
+    },
+    {
+     "star": 5,
+     "name": "Eye of Heaven",
+     "desc": "Diagonal buff; adjacent ranged items also +30% damage.",
+     "fx": {
+      "lifesteal": 0,
+      "biteAll": false,
+      "shots": 0,
+      "fan": 0,
+      "knock": 0,
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "execute": 0,
+      "pierceArmor": false,
+      "zoneDps": 0,
+      "zoneDur": 0,
+      "jumps": 0,
+      "cleanseAll": false,
+      "phoenix": 0,
+      "ward": false,
+      "reflect": 0,
+      "shieldCap": 0,
+      "diag": true,
+      "extraStat": "Dmg",
+      "extraVal": 0.3,
+      "magnet": 0,
+      "grantOnHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "grantPierce": false
+     },
+     "act": {
+      "type": "None",
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "flame",
+   "name": "Fire Staff",
+   "desc": "Fireball with area damage. Magic ignores armor.",
+   "tags": "Magic",
+   "rarity": 1,
+   "chapter": 0,
+   "shape": [
+    {
+     "x": 0,
+     "y": 0
+    },
+    {
+     "x": 0,
+     "y": 1
+    },
+    {
+     "x": 0,
+     "y": 2
+    }
+   ],
+   "act": {
+    "type": "Fireball",
+    "cd": 2.6,
+    "dmg": 17,
+    "range": 0,
+    "splash": 0,
+    "r": 70,
+    "armorBreak": false,
+    "width": 0,
+    "jumps": 0,
+    "magic": true,
+    "amount": 0,
+    "cleanse": false,
+    "onHit": {
+     "slowPct": 0,
+     "slowDur": 0,
+     "stun": 0,
+     "bleedDps": 0,
+     "bleedDur": 0,
+     "shred": 0
+    }
+   },
+   "passive": {
+    "stat": "Dmg",
+    "val": 0,
+    "toAll": false,
+    "toTag": "None"
+   },
+   "armor": 0,
+   "bait": false,
+   "booby": false,
+   "reveal": false,
+   "spit": 55,
+   "spitR": 95,
+   "evos": [
+    {
+     "star": 4,
+     "name": "Hellfire Staff",
+     "desc": "Fireballs leave a FIRE POOL burning for 3s.",
+     "fx": {
+      "lifesteal": 0,
+      "biteAll": false,
+      "shots": 0,
+      "fan": 0,
+      "knock": 0,
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "execute": 0,
+      "pierceArmor": false,
+      "zoneDps": 12,
+      "zoneDur": 3,
+      "jumps": 0,
+      "cleanseAll": false,
+      "phoenix": 0,
+      "ward": false,
+      "reflect": 0,
+      "shieldCap": 0,
+      "diag": false,
+      "extraStat": "Dmg",
+      "extraVal": 0,
+      "magnet": 0,
+      "grantOnHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "grantPierce": false
+     },
+     "act": {
+      "type": "None",
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      }
+     }
+    },
+    {
+     "star": 5,
+     "name": "Meteor Staff",
+     "desc": "Calls 2 meteors, fierce fire pool for 5s.",
+     "fx": {
+      "lifesteal": 0,
+      "biteAll": false,
+      "shots": 2,
+      "fan": 0,
+      "knock": 0,
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "execute": 0,
+      "pierceArmor": false,
+      "zoneDps": 22,
+      "zoneDur": 5,
+      "jumps": 0,
+      "cleanseAll": false,
+      "phoenix": 0,
+      "ward": false,
+      "reflect": 0,
+      "shieldCap": 0,
+      "diag": false,
+      "extraStat": "Dmg",
+      "extraVal": 0,
+      "magnet": 0,
+      "grantOnHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "grantPierce": false
+     },
+     "act": {
+      "type": "None",
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "orb",
+   "name": "Lightning Orb",
+   "desc": "Lightning jumps across 3 foes, ignores armor.",
+   "tags": "Magic",
+   "rarity": 2,
+   "chapter": 0,
+   "shape": [
+    {
+     "x": 0,
+     "y": 0
+    }
+   ],
+   "act": {
+    "type": "Chain",
+    "cd": 2,
+    "dmg": 13,
+    "range": 170,
+    "splash": 0,
+    "r": 0,
+    "armorBreak": false,
+    "width": 0,
+    "jumps": 3,
+    "magic": true,
+    "amount": 0,
+    "cleanse": false,
+    "onHit": {
+     "slowPct": 0,
+     "slowDur": 0,
+     "stun": 0,
+     "bleedDps": 0,
+     "bleedDur": 0,
+     "shred": 0
+    }
+   },
+   "passive": {
+    "stat": "Dmg",
+    "val": 0,
+    "toAll": false,
+    "toTag": "None"
+   },
+   "armor": 0,
+   "bait": false,
+   "booby": false,
+   "reveal": false,
+   "spit": 45,
+   "spitR": 70,
+   "evos": [
+    {
+     "star": 4,
+     "name": "Storm Orb",
+     "desc": "Lightning jumps across 7 foes, stuns 0.4s.",
+     "fx": {
+      "lifesteal": 0,
+      "biteAll": false,
+      "shots": 0,
+      "fan": 0,
+      "knock": 0,
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0.4,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "execute": 0,
+      "pierceArmor": false,
+      "zoneDps": 0,
+      "zoneDur": 0,
+      "jumps": 7,
+      "cleanseAll": false,
+      "phoenix": 0,
+      "ward": false,
+      "reflect": 0,
+      "shieldCap": 0,
+      "diag": false,
+      "extraStat": "Dmg",
+      "extraVal": 0,
+      "magnet": 0,
+      "grantOnHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "grantPierce": false
+     },
+     "act": {
+      "type": "None",
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      }
+     }
+    },
+    {
+     "star": 5,
+     "name": "Thunder Core",
+     "desc": "Lightning strikes EVERY foe on the field, stuns 0.6s.",
+     "fx": {
+      "lifesteal": 0,
+      "biteAll": false,
+      "shots": 0,
+      "fan": 0,
+      "knock": 0,
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0.6,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "execute": 0,
+      "pierceArmor": false,
+      "zoneDps": 0,
+      "zoneDur": 0,
+      "jumps": 99,
+      "cleanseAll": false,
+      "phoenix": 0,
+      "ward": false,
+      "reflect": 0,
+      "shieldCap": 0,
+      "diag": false,
+      "extraStat": "Dmg",
+      "extraVal": 0,
+      "magnet": 0,
+      "grantOnHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "grantPierce": false
+     },
+     "act": {
+      "type": "None",
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "tome",
+   "name": "Spellbook",
+   "desc": "Adjacent MAGIC items: +45% damage.",
+   "tags": "Magic",
+   "rarity": 1,
+   "chapter": 0,
+   "shape": [
+    {
+     "x": 0,
+     "y": 0
+    },
+    {
+     "x": 1,
+     "y": 0
+    }
+   ],
+   "act": {
+    "type": "None",
+    "onHit": {
+     "slowPct": 0,
+     "slowDur": 0,
+     "stun": 0,
+     "bleedDps": 0,
+     "bleedDur": 0,
+     "shred": 0
+    }
+   },
+   "passive": {
+    "stat": "Dmg",
+    "val": 0.45,
+    "toAll": false,
+    "toTag": "Magic"
+   },
+   "armor": 0,
+   "bait": false,
+   "booby": false,
+   "reveal": false,
+   "spit": 30,
+   "spitR": 55,
+   "evos": [
+    {
+     "star": 4,
+     "name": "Ancient Grimoire",
+     "desc": "Buff also reaches the 4 DIAGONAL cells.",
+     "fx": {
+      "lifesteal": 0,
+      "biteAll": false,
+      "shots": 0,
+      "fan": 0,
+      "knock": 0,
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "execute": 0,
+      "pierceArmor": false,
+      "zoneDps": 0,
+      "zoneDur": 0,
+      "jumps": 0,
+      "cleanseAll": false,
+      "phoenix": 0,
+      "ward": false,
+      "reflect": 0,
+      "shieldCap": 0,
+      "diag": true,
+      "extraStat": "Dmg",
+      "extraVal": 0,
+      "magnet": 0,
+      "grantOnHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "grantPierce": false
+     },
+     "act": {
+      "type": "None",
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      }
+     }
+    },
+    {
+     "star": 5,
+     "name": "Celestial Tome",
+     "desc": "Diagonal buff; adjacent magic items also +25% speed.",
+     "fx": {
+      "lifesteal": 0,
+      "biteAll": false,
+      "shots": 0,
+      "fan": 0,
+      "knock": 0,
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "execute": 0,
+      "pierceArmor": false,
+      "zoneDps": 0,
+      "zoneDur": 0,
+      "jumps": 0,
+      "cleanseAll": false,
+      "phoenix": 0,
+      "ward": false,
+      "reflect": 0,
+      "shieldCap": 0,
+      "diag": true,
+      "extraStat": "Spd",
+      "extraVal": 0.25,
+      "magnet": 0,
+      "grantOnHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "grantPierce": false
+     },
+     "act": {
+      "type": "None",
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "shield",
+   "name": "Shield",
+   "desc": "Shields the Mimic, +1 armor.",
+   "tags": "Defense",
+   "rarity": 1,
+   "chapter": 0,
+   "shape": [
+    {
+     "x": 0,
+     "y": 0
+    },
+    {
+     "x": 1,
+     "y": 0
+    },
+    {
+     "x": 0,
+     "y": 1
+    },
+    {
+     "x": 1,
+     "y": 1
+    }
+   ],
+   "act": {
+    "type": "Shield",
+    "cd": 6,
+    "dmg": 0,
+    "range": 0,
+    "splash": 0,
+    "r": 0,
+    "armorBreak": false,
+    "width": 0,
+    "jumps": 0,
+    "magic": false,
+    "amount": 16,
+    "cleanse": false,
+    "onHit": {
+     "slowPct": 0,
+     "slowDur": 0,
+     "stun": 0,
+     "bleedDps": 0,
+     "bleedDur": 0,
+     "shred": 0
+    }
+   },
+   "passive": {
+    "stat": "Dmg",
+    "val": 0,
+    "toAll": false,
+    "toTag": "None"
+   },
+   "armor": 1,
+   "bait": false,
+   "booby": false,
+   "reveal": false,
+   "spit": 40,
+   "spitR": 70,
+   "evos": [
+    {
+     "star": 4,
+     "name": "Spiked Shield",
+     "desc": "REFLECTS 60% of melee damage at the attacker.",
+     "fx": {
+      "lifesteal": 0,
+      "biteAll": false,
+      "shots": 0,
+      "fan": 0,
+      "knock": 0,
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "execute": 0,
+      "pierceArmor": false,
+      "zoneDps": 0,
+      "zoneDur": 0,
+      "jumps": 0,
+      "cleanseAll": false,
+      "phoenix": 0,
+      "ward": false,
+      "reflect": 0.6,
+      "shieldCap": 0,
+      "diag": false,
+      "extraStat": "Dmg",
+      "extraVal": 0,
+      "magnet": 0,
+      "grantOnHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "grantPierce": false
+     },
+     "act": {
+      "type": "None",
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      }
+     }
+    },
+    {
+     "star": 5,
+     "name": "Unbreakable Bastion",
+     "desc": "Reflects 100% of melee; shield cap = 100% HP.",
+     "fx": {
+      "lifesteal": 0,
+      "biteAll": false,
+      "shots": 0,
+      "fan": 0,
+      "knock": 0,
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "execute": 0,
+      "pierceArmor": false,
+      "zoneDps": 0,
+      "zoneDur": 0,
+      "jumps": 0,
+      "cleanseAll": false,
+      "phoenix": 0,
+      "ward": false,
+      "reflect": 1,
+      "shieldCap": 1,
+      "diag": false,
+      "extraStat": "Dmg",
+      "extraVal": 0,
+      "magnet": 0,
+      "grantOnHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "grantPierce": false
+     },
+     "act": {
+      "type": "None",
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "potion",
+   "name": "Health Potion",
+   "desc": "Heals the Mimic.",
+   "tags": "Heal",
+   "rarity": 1,
+   "chapter": 0,
+   "shape": [
+    {
+     "x": 0,
+     "y": 0
+    }
+   ],
+   "act": {
+    "type": "Heal",
+    "cd": 7,
+    "dmg": 0,
+    "range": 0,
+    "splash": 0,
+    "r": 0,
+    "armorBreak": false,
+    "width": 0,
+    "jumps": 0,
+    "magic": false,
+    "amount": 13,
+    "cleanse": false,
+    "onHit": {
+     "slowPct": 0,
+     "slowDur": 0,
+     "stun": 0,
+     "bleedDps": 0,
+     "bleedDur": 0,
+     "shred": 0
+    }
+   },
+   "passive": {
+    "stat": "Dmg",
+    "val": 0,
+    "toAll": false,
+    "toTag": "None"
+   },
+   "armor": 0,
+   "bait": false,
+   "booby": false,
+   "reveal": false,
+   "spit": 22,
+   "spitR": 55,
+   "evos": [
+    {
+     "star": 4,
+     "name": "Cleansing Flask",
+     "desc": "Heals and cures stone on the WHOLE belly.",
+     "fx": {
+      "lifesteal": 0,
+      "biteAll": false,
+      "shots": 0,
+      "fan": 0,
+      "knock": 0,
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "execute": 0,
+      "pierceArmor": false,
+      "zoneDps": 0,
+      "zoneDur": 0,
+      "jumps": 0,
+      "cleanseAll": true,
+      "phoenix": 0,
+      "ward": false,
+      "reflect": 0,
+      "shieldCap": 0,
+      "diag": false,
+      "extraStat": "Dmg",
+      "extraVal": 0,
+      "magnet": 0,
+      "grantOnHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "grantPierce": false
+     },
+     "act": {
+      "type": "None",
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      }
+     }
+    },
+    {
+     "star": 5,
+     "name": "Phoenix Tear",
+     "desc": "As above; once per wave, REVIVES at 50% HP instead of dying.",
+     "fx": {
+      "lifesteal": 0,
+      "biteAll": false,
+      "shots": 0,
+      "fan": 0,
+      "knock": 0,
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "execute": 0,
+      "pierceArmor": false,
+      "zoneDps": 0,
+      "zoneDur": 0,
+      "jumps": 0,
+      "cleanseAll": true,
+      "phoenix": 0.5,
+      "ward": false,
+      "reflect": 0,
+      "shieldCap": 0,
+      "diag": false,
+      "extraStat": "Dmg",
+      "extraVal": 0,
+      "magnet": 0,
+      "grantOnHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "grantPierce": false
+     },
+     "act": {
+      "type": "None",
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "bell",
+   "name": "Holy Bell",
+   "desc": "Heals and clears bad effects on adjacent items.",
+   "tags": "Heal, Holy",
+   "rarity": 3,
+   "chapter": 0,
+   "shape": [
+    {
+     "x": 1,
+     "y": 0
+    },
+    {
+     "x": 0,
+     "y": 1
+    },
+    {
+     "x": 1,
+     "y": 1
+    },
+    {
+     "x": 2,
+     "y": 1
+    }
+   ],
+   "act": {
+    "type": "Heal",
+    "cd": 4,
+    "dmg": 0,
+    "range": 0,
+    "splash": 0,
+    "r": 0,
+    "armorBreak": false,
+    "width": 0,
+    "jumps": 0,
+    "magic": false,
+    "amount": 11,
+    "cleanse": true,
+    "onHit": {
+     "slowPct": 0,
+     "slowDur": 0,
+     "stun": 0,
+     "bleedDps": 0,
+     "bleedDur": 0,
+     "shred": 0
+    }
+   },
+   "passive": {
+    "stat": "Dmg",
+    "val": 0,
+    "toAll": false,
+    "toTag": "None"
+   },
+   "armor": 0,
+   "bait": false,
+   "booby": false,
+   "reveal": false,
+   "spit": 70,
+   "spitR": 90,
+   "evos": [
+    {
+     "star": 4,
+     "name": "Grand Holy Bell",
+     "desc": "Heals and clears bad effects on ALL cells.",
+     "fx": {
+      "lifesteal": 0,
+      "biteAll": false,
+      "shots": 0,
+      "fan": 0,
+      "knock": 0,
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "execute": 0,
+      "pierceArmor": false,
+      "zoneDps": 0,
+      "zoneDur": 0,
+      "jumps": 0,
+      "cleanseAll": true,
+      "phoenix": 0,
+      "ward": false,
+      "reflect": 0,
+      "shieldCap": 0,
+      "diag": false,
+      "extraStat": "Dmg",
+      "extraVal": 0,
+      "magnet": 0,
+      "grantOnHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "grantPierce": false
+     },
+     "act": {
+      "type": "None",
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      }
+     }
+    },
+    {
+     "star": 5,
+     "name": "Angel's Bell",
+     "desc": "Heals and clears bad effects on ALL cells. Adjacent items are IMMUNE to bad effects.",
+     "fx": {
+      "lifesteal": 0,
+      "biteAll": false,
+      "shots": 0,
+      "fan": 0,
+      "knock": 0,
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "execute": 0,
+      "pierceArmor": false,
+      "zoneDps": 0,
+      "zoneDur": 0,
+      "jumps": 0,
+      "cleanseAll": true,
+      "phoenix": 0,
+      "ward": true,
+      "reflect": 0,
+      "shieldCap": 0,
+      "diag": false,
+      "extraStat": "Dmg",
+      "extraVal": 0,
+      "magnet": 0,
+      "grantOnHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "grantPierce": false
+     },
+     "act": {
+      "type": "None",
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "coin",
+   "name": "Coin Pouch",
+   "desc": "ALL adjacent items: +15% damage. Thieves want it most.",
+   "tags": "Boost",
+   "rarity": 1,
+   "chapter": 0,
+   "shape": [
+    {
+     "x": 0,
+     "y": 0
+    }
+   ],
+   "act": {
+    "type": "None",
+    "onHit": {
+     "slowPct": 0,
+     "slowDur": 0,
+     "stun": 0,
+     "bleedDps": 0,
+     "bleedDur": 0,
+     "shred": 0
+    }
+   },
+   "passive": {
+    "stat": "Dmg",
+    "val": 0.15,
+    "toAll": true,
+    "toTag": "None"
+   },
+   "armor": 0,
+   "bait": true,
+   "booby": false,
+   "reveal": false,
+   "spit": 25,
+   "spitR": 55,
+   "evos": [
+    {
+     "star": 4,
+     "name": "Little Gold Chest",
+     "desc": "Buff also reaches the 4 DIAGONAL cells.",
+     "fx": {
+      "lifesteal": 0,
+      "biteAll": false,
+      "shots": 0,
+      "fan": 0,
+      "knock": 0,
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "execute": 0,
+      "pierceArmor": false,
+      "zoneDps": 0,
+      "zoneDur": 0,
+      "jumps": 0,
+      "cleanseAll": false,
+      "phoenix": 0,
+      "ward": false,
+      "reflect": 0,
+      "shieldCap": 0,
+      "diag": true,
+      "extraStat": "Dmg",
+      "extraVal": 0,
+      "magnet": 0,
+      "grantOnHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "grantPierce": false
+     },
+     "act": {
+      "type": "None",
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      }
+     }
+    },
+    {
+     "star": 5,
+     "name": "Dragon Hoard",
+     "desc": "Diagonal buff; drop rate +20%.",
+     "fx": {
+      "lifesteal": 0,
+      "biteAll": false,
+      "shots": 0,
+      "fan": 0,
+      "knock": 0,
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "execute": 0,
+      "pierceArmor": false,
+      "zoneDps": 0,
+      "zoneDur": 0,
+      "jumps": 0,
+      "cleanseAll": false,
+      "phoenix": 0,
+      "ward": false,
+      "reflect": 0,
+      "shieldCap": 0,
+      "diag": true,
+      "extraStat": "Dmg",
+      "extraVal": 0,
+      "magnet": 0.2,
+      "grantOnHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "grantPierce": false
+     },
+     "act": {
+      "type": "None",
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "gem",
+   "name": "Gem",
+   "desc": "ALL adjacent items: +18% speed. Thieves want it.",
+   "tags": "Boost",
+   "rarity": 2,
+   "chapter": 0,
+   "shape": [
+    {
+     "x": 0,
+     "y": 0
+    }
+   ],
+   "act": {
+    "type": "None",
+    "onHit": {
+     "slowPct": 0,
+     "slowDur": 0,
+     "stun": 0,
+     "bleedDps": 0,
+     "bleedDur": 0,
+     "shred": 0
+    }
+   },
+   "passive": {
+    "stat": "Spd",
+    "val": 0.18,
+    "toAll": true,
+    "toTag": "None"
+   },
+   "armor": 0,
+   "bait": true,
+   "booby": false,
+   "reveal": false,
+   "spit": 36,
+   "spitR": 60,
+   "evos": [
+    {
+     "star": 4,
+     "name": "Emerald Heart",
+     "desc": "Buff also reaches the 4 DIAGONAL cells.",
+     "fx": {
+      "lifesteal": 0,
+      "biteAll": false,
+      "shots": 0,
+      "fan": 0,
+      "knock": 0,
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "execute": 0,
+      "pierceArmor": false,
+      "zoneDps": 0,
+      "zoneDur": 0,
+      "jumps": 0,
+      "cleanseAll": false,
+      "phoenix": 0,
+      "ward": false,
+      "reflect": 0,
+      "shieldCap": 0,
+      "diag": true,
+      "extraStat": "Dmg",
+      "extraVal": 0,
+      "magnet": 0,
+      "grantOnHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "grantPierce": false
+     },
+     "act": {
+      "type": "None",
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      }
+     }
+    },
+    {
+     "star": 5,
+     "name": "Infinity Gem",
+     "desc": "Diagonal buff; adjacent items also +20% damage.",
+     "fx": {
+      "lifesteal": 0,
+      "biteAll": false,
+      "shots": 0,
+      "fan": 0,
+      "knock": 0,
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "execute": 0,
+      "pierceArmor": false,
+      "zoneDps": 0,
+      "zoneDur": 0,
+      "jumps": 0,
+      "cleanseAll": false,
+      "phoenix": 0,
+      "ward": false,
+      "reflect": 0,
+      "shieldCap": 0,
+      "diag": true,
+      "extraStat": "Dmg",
+      "extraVal": 0.2,
+      "magnet": 0,
+      "grantOnHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "grantPierce": false
+     },
+     "act": {
+      "type": "None",
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "whet",
+   "name": "Whetstone",
+   "desc": "Adjacent BLADE items: +40% damage.",
+   "tags": "Melee",
+   "rarity": 1,
+   "chapter": 0,
+   "shape": [
+    {
+     "x": 0,
+     "y": 0
+    },
+    {
+     "x": 1,
+     "y": 0
+    }
+   ],
+   "act": {
+    "type": "None",
+    "onHit": {
+     "slowPct": 0,
+     "slowDur": 0,
+     "stun": 0,
+     "bleedDps": 0,
+     "bleedDur": 0,
+     "shred": 0
+    }
+   },
+   "passive": {
+    "stat": "Dmg",
+    "val": 0.4,
+    "toAll": false,
+    "toTag": "Melee"
+   },
+   "armor": 0,
+   "bait": false,
+   "booby": false,
+   "reveal": false,
+   "spit": 30,
+   "spitR": 55,
+   "evos": [
+    {
+     "star": 4,
+     "name": "Ghost Forge",
+     "desc": "Diagonal buff; adjacent blades cause BLEEDING.",
+     "fx": {
+      "lifesteal": 0,
+      "biteAll": false,
+      "shots": 0,
+      "fan": 0,
+      "knock": 0,
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "execute": 0,
+      "pierceArmor": false,
+      "zoneDps": 0,
+      "zoneDur": 0,
+      "jumps": 0,
+      "cleanseAll": false,
+      "phoenix": 0,
+      "ward": false,
+      "reflect": 0,
+      "shieldCap": 0,
+      "diag": true,
+      "extraStat": "Dmg",
+      "extraVal": 0,
+      "magnet": 0,
+      "grantOnHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 6,
+       "bleedDur": 3,
+       "shred": 0
+      },
+      "grantPierce": false
+     },
+     "act": {
+      "type": "None",
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      }
+     }
+    },
+    {
+     "star": 5,
+     "name": "Smith God's Anvil",
+     "desc": "As above, heavier bleeding; adjacent blades IGNORE ARMOR.",
+     "fx": {
+      "lifesteal": 0,
+      "biteAll": false,
+      "shots": 0,
+      "fan": 0,
+      "knock": 0,
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "execute": 0,
+      "pierceArmor": false,
+      "zoneDps": 0,
+      "zoneDur": 0,
+      "jumps": 0,
+      "cleanseAll": false,
+      "phoenix": 0,
+      "ward": false,
+      "reflect": 0,
+      "shieldCap": 0,
+      "diag": true,
+      "extraStat": "Dmg",
+      "extraVal": 0,
+      "magnet": 0,
+      "grantOnHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 10,
+       "bleedDur": 3,
+       "shred": 0
+      },
+      "grantPierce": true
+     },
+     "act": {
+      "type": "None",
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "bomb",
+   "name": "Bomb",
+   "desc": "Never fires. SPIT it for a huge blast. Blows up any thief who steals it.",
+   "tags": "Explosion",
+   "rarity": 2,
+   "chapter": 0,
+   "shape": [
+    {
+     "x": 0,
+     "y": 0
+    }
+   ],
+   "act": {
+    "type": "None",
+    "onHit": {
+     "slowPct": 0,
+     "slowDur": 0,
+     "stun": 0,
+     "bleedDps": 0,
+     "bleedDur": 0,
+     "shred": 0
+    }
+   },
+   "passive": {
+    "stat": "Dmg",
+    "val": 0,
+    "toAll": false,
+    "toTag": "None"
+   },
+   "armor": 0,
+   "bait": false,
+   "booby": true,
+   "reveal": false,
+   "spit": 120,
+   "spitR": 120,
+   "evos": [
+    {
+     "star": 4,
+     "name": "Cluster Bomb",
+     "desc": "AUTO-THROWS a bomb every 9s without being used up.",
+     "fx": {
+      "lifesteal": 0,
+      "biteAll": false,
+      "shots": 0,
+      "fan": 0,
+      "knock": 0,
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "execute": 0,
+      "pierceArmor": false,
+      "zoneDps": 0,
+      "zoneDur": 0,
+      "jumps": 0,
+      "cleanseAll": false,
+      "phoenix": 0,
+      "ward": false,
+      "reflect": 0,
+      "shieldCap": 0,
+      "diag": false,
+      "extraStat": "Dmg",
+      "extraVal": 0,
+      "magnet": 0,
+      "grantOnHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "grantPierce": false
+     },
+     "act": {
+      "type": "Bomb",
+      "cd": 9,
+      "dmg": 14,
+      "range": 0,
+      "splash": 0,
+      "r": 95,
+      "armorBreak": false,
+      "width": 0,
+      "jumps": 0,
+      "magic": false,
+      "amount": 0,
+      "cleanse": false,
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      }
+     }
+    },
+    {
+     "star": 5,
+     "name": "Mini Nuke",
+     "desc": "Auto-throws every 6.5s, huge blast.",
+     "fx": {
+      "lifesteal": 0,
+      "biteAll": false,
+      "shots": 0,
+      "fan": 0,
+      "knock": 0,
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "execute": 0,
+      "pierceArmor": false,
+      "zoneDps": 0,
+      "zoneDur": 0,
+      "jumps": 0,
+      "cleanseAll": false,
+      "phoenix": 0,
+      "ward": false,
+      "reflect": 0,
+      "shieldCap": 0,
+      "diag": false,
+      "extraStat": "Dmg",
+      "extraVal": 0,
+      "magnet": 0,
+      "grantOnHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "grantPierce": false
+     },
+     "act": {
+      "type": "Bomb",
+      "cd": 6.5,
+      "dmg": 18,
+      "range": 0,
+      "splash": 0,
+      "r": 135,
+      "armorBreak": false,
+      "width": 0,
+      "jumps": 0,
+      "magic": false,
+      "amount": 0,
+      "cleanse": false,
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "pick",
+   "name": "Pickaxe",
+   "desc": "Throws a pick at the front foe. Every hit STRIPS 1 armor.",
+   "tags": "Melee",
+   "rarity": 1,
+   "chapter": 1,
+   "shape": [
+    {
+     "x": 0,
+     "y": 0
+    },
+    {
+     "x": 1,
+     "y": 0
+    },
+    {
+     "x": 1,
+     "y": 1
+    }
+   ],
+   "act": {
+    "type": "Throw",
+    "cd": 1.4,
+    "dmg": 13,
+    "range": 0,
+    "splash": 0,
+    "r": 0,
+    "armorBreak": false,
+    "width": 0,
+    "jumps": 0,
+    "magic": false,
+    "amount": 0,
+    "cleanse": false,
+    "onHit": {
+     "slowPct": 0,
+     "slowDur": 0,
+     "stun": 0,
+     "bleedDps": 0,
+     "bleedDur": 0,
+     "shred": 1
+    }
+   },
+   "passive": {
+    "stat": "Dmg",
+    "val": 0,
+    "toAll": false,
+    "toTag": "None"
+   },
+   "armor": 0,
+   "bait": false,
+   "booby": false,
+   "reveal": false,
+   "spit": 40,
+   "spitR": 65,
+   "evos": [
+    {
+     "star": 4,
+     "name": "Diamond Pickaxe",
+     "desc": "Throws 2 picks, each hit strips 2 armor.",
+     "fx": {
+      "lifesteal": 0,
+      "biteAll": false,
+      "shots": 2,
+      "fan": 0,
+      "knock": 0,
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 2
+      },
+      "execute": 0,
+      "pierceArmor": false,
+      "zoneDps": 0,
+      "zoneDur": 0,
+      "jumps": 0,
+      "cleanseAll": false,
+      "phoenix": 0,
+      "ward": false,
+      "reflect": 0,
+      "shieldCap": 0,
+      "diag": false,
+      "extraStat": "Dmg",
+      "extraVal": 0,
+      "magnet": 0,
+      "grantOnHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "grantPierce": false
+     },
+     "act": {
+      "type": "None",
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      }
+     }
+    },
+    {
+     "star": 5,
+     "name": "Earth-Core Drill",
+     "desc": "Throws 3 armor-piercing picks, strips 2 armor, stuns 0.3s.",
+     "fx": {
+      "lifesteal": 0,
+      "biteAll": false,
+      "shots": 3,
+      "fan": 0,
+      "knock": 0,
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0.3,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 2
+      },
+      "execute": 0,
+      "pierceArmor": true,
+      "zoneDps": 0,
+      "zoneDur": 0,
+      "jumps": 0,
+      "cleanseAll": false,
+      "phoenix": 0,
+      "ward": false,
+      "reflect": 0,
+      "shieldCap": 0,
+      "diag": false,
+      "extraStat": "Dmg",
+      "extraVal": 0,
+      "magnet": 0,
+      "grantOnHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "grantPierce": false
+     },
+     "act": {
+      "type": "None",
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "tnt",
+   "name": "Dynamite",
+   "desc": "Lights itself and lands on the thickest crowd every 8s.",
+   "tags": "Explosion",
+   "rarity": 2,
+   "chapter": 1,
+   "shape": [
+    {
+     "x": 0,
+     "y": 0
+    },
+    {
+     "x": 1,
+     "y": 0
+    }
+   ],
+   "act": {
+    "type": "Bomb",
+    "cd": 8,
+    "dmg": 11,
+    "range": 0,
+    "splash": 0,
+    "r": 85,
+    "armorBreak": false,
+    "width": 0,
+    "jumps": 0,
+    "magic": false,
+    "amount": 0,
+    "cleanse": false,
+    "onHit": {
+     "slowPct": 0,
+     "slowDur": 0,
+     "stun": 0,
+     "bleedDps": 0,
+     "bleedDur": 0,
+     "shred": 0
+    }
+   },
+   "passive": {
+    "stat": "Dmg",
+    "val": 0,
+    "toAll": false,
+    "toTag": "None"
+   },
+   "armor": 0,
+   "bait": false,
+   "booby": false,
+   "reveal": false,
+   "spit": 90,
+   "spitR": 105,
+   "evos": [
+    {
+     "star": 4,
+     "name": "Chain Detonator",
+     "desc": "Throws 2 bundles at 2 crowds.",
+     "fx": {
+      "lifesteal": 0,
+      "biteAll": false,
+      "shots": 2,
+      "fan": 0,
+      "knock": 0,
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "execute": 0,
+      "pierceArmor": false,
+      "zoneDps": 0,
+      "zoneDur": 0,
+      "jumps": 0,
+      "cleanseAll": false,
+      "phoenix": 0,
+      "ward": false,
+      "reflect": 0,
+      "shieldCap": 0,
+      "diag": false,
+      "extraStat": "Dmg",
+      "extraVal": 0,
+      "magnet": 0,
+      "grantOnHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "grantPierce": false
+     },
+     "act": {
+      "type": "None",
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      }
+     }
+    },
+    {
+     "star": 5,
+     "name": "Cave-In",
+     "desc": "Throws 3 bundles that leave a FIRE POOL for 3s.",
+     "fx": {
+      "lifesteal": 0,
+      "biteAll": false,
+      "shots": 3,
+      "fan": 0,
+      "knock": 0,
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "execute": 0,
+      "pierceArmor": false,
+      "zoneDps": 14,
+      "zoneDur": 3,
+      "jumps": 0,
+      "cleanseAll": false,
+      "phoenix": 0,
+      "ward": false,
+      "reflect": 0,
+      "shieldCap": 0,
+      "diag": false,
+      "extraStat": "Dmg",
+      "extraVal": 0,
+      "magnet": 0,
+      "grantOnHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "grantPierce": false
+     },
+     "act": {
+      "type": "None",
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "skull",
+   "name": "Cursed Skull",
+   "desc": "Target the farthest foe, ignores armor and slow 25%.",
+   "tags": "Magic",
+   "rarity": 2,
+   "chapter": 2,
+   "shape": [
+    {
+     "x": 0,
+     "y": 0
+    }
+   ],
+   "act": {
+    "type": "Snipe",
+    "cd": 1.8,
+    "dmg": 14,
+    "range": 0,
+    "splash": 0,
+    "r": 0,
+    "armorBreak": true,
+    "width": 0,
+    "jumps": 0,
+    "magic": false,
+    "amount": 0,
+    "cleanse": false,
+    "onHit": {
+     "slowPct": 0.25,
+     "slowDur": 1.5,
+     "stun": 0,
+     "bleedDps": 0,
+     "bleedDur": 0,
+     "shred": 0
+    }
+   },
+   "passive": {
+    "stat": "Dmg",
+    "val": 0,
+    "toAll": false,
+    "toTag": "None"
+   },
+   "armor": 0,
+   "bait": false,
+   "booby": false,
+   "reveal": false,
+   "spit": 45,
+   "spitR": 65,
+   "evos": [
+    {
+     "star": 4,
+     "name": "Lich Skull",
+     "desc": "Shoots the 2 farthest foes, slows 40%.",
+     "fx": {
+      "lifesteal": 0,
+      "biteAll": false,
+      "shots": 2,
+      "fan": 0,
+      "knock": 0,
+      "onHit": {
+       "slowPct": 0.4,
+       "slowDur": 2,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "execute": 0,
+      "pierceArmor": false,
+      "zoneDps": 0,
+      "zoneDur": 0,
+      "jumps": 0,
+      "cleanseAll": false,
+      "phoenix": 0,
+      "ward": false,
+      "reflect": 0,
+      "shieldCap": 0,
+      "diag": false,
+      "extraStat": "Dmg",
+      "extraVal": 0,
+      "magnet": 0,
+      "grantOnHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "grantPierce": false
+     },
+     "act": {
+      "type": "None",
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      }
+     }
+    },
+    {
+     "star": 5,
+     "name": "Crown of the Dead",
+     "desc": "Shoots 3 foes, slows 50%, EXECUTES under 20% HP.",
+     "fx": {
+      "lifesteal": 0,
+      "biteAll": false,
+      "shots": 3,
+      "fan": 0,
+      "knock": 0,
+      "onHit": {
+       "slowPct": 0.5,
+       "slowDur": 2,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "execute": 0.2,
+      "pierceArmor": false,
+      "zoneDps": 0,
+      "zoneDur": 0,
+      "jumps": 0,
+      "cleanseAll": false,
+      "phoenix": 0,
+      "ward": false,
+      "reflect": 0,
+      "shieldCap": 0,
+      "diag": false,
+      "extraStat": "Dmg",
+      "extraVal": 0,
+      "magnet": 0,
+      "grantOnHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "grantPierce": false
+     },
+     "act": {
+      "type": "None",
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "candle",
+   "name": "Holy Candle",
+   "desc": "Heals and reveals invisible enemies.",
+   "tags": "Heal, Holy",
+   "rarity": 1,
+   "chapter": 2,
+   "shape": [
+    {
+     "x": 0,
+     "y": 0
+    },
+    {
+     "x": 0,
+     "y": 1
+    }
+   ],
+   "act": {
+    "type": "Heal",
+    "cd": 6,
+    "dmg": 0,
+    "range": 0,
+    "splash": 0,
+    "r": 0,
+    "armorBreak": false,
+    "width": 0,
+    "jumps": 0,
+    "magic": false,
+    "amount": 7,
+    "cleanse": false,
+    "onHit": {
+     "slowPct": 0,
+     "slowDur": 0,
+     "stun": 0,
+     "bleedDps": 0,
+     "bleedDur": 0,
+     "shred": 0
+    }
+   },
+   "passive": {
+    "stat": "Dmg",
+    "val": 0,
+    "toAll": false,
+    "toTag": "None"
+   },
+   "armor": 0,
+   "bait": false,
+   "booby": false,
+   "reveal": true,
+   "spit": 30,
+   "spitR": 60,
+   "evos": [
+    {
+     "star": 4,
+     "name": "Cathedral Lamp",
+     "desc": "Heals and cures stone / plague on the WHOLE belly.",
+     "fx": {
+      "lifesteal": 0,
+      "biteAll": false,
+      "shots": 0,
+      "fan": 0,
+      "knock": 0,
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "execute": 0,
+      "pierceArmor": false,
+      "zoneDps": 0,
+      "zoneDur": 0,
+      "jumps": 0,
+      "cleanseAll": true,
+      "phoenix": 0,
+      "ward": false,
+      "reflect": 0,
+      "shieldCap": 0,
+      "diag": false,
+      "extraStat": "Dmg",
+      "extraVal": 0,
+      "magnet": 0,
+      "grantOnHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "grantPierce": false
+     },
+     "act": {
+      "type": "None",
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      }
+     }
+    },
+    {
+     "star": 5,
+     "name": "Eternal Flame",
+     "desc": "As above; adjacent items are IMMUNE to hexes.",
+     "fx": {
+      "lifesteal": 0,
+      "biteAll": false,
+      "shots": 0,
+      "fan": 0,
+      "knock": 0,
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "execute": 0,
+      "pierceArmor": false,
+      "zoneDps": 0,
+      "zoneDur": 0,
+      "jumps": 0,
+      "cleanseAll": true,
+      "phoenix": 0,
+      "ward": true,
+      "reflect": 0,
+      "shieldCap": 0,
+      "diag": false,
+      "extraStat": "Dmg",
+      "extraVal": 0,
+      "magnet": 0,
+      "grantOnHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "grantPierce": false
+     },
+     "act": {
+      "type": "None",
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "scale",
+   "name": "Dragon Scale",
+   "desc": "Never attacks. +1.5 armor per star: every hit on the Mimic is reduced.",
+   "tags": "Defense",
+   "rarity": 2,
+   "chapter": 3,
+   "shape": [
+    {
+     "x": 0,
+     "y": 0
+    },
+    {
+     "x": 1,
+     "y": 0
+    }
+   ],
+   "act": {
+    "type": "None",
+    "onHit": {
+     "slowPct": 0,
+     "slowDur": 0,
+     "stun": 0,
+     "bleedDps": 0,
+     "bleedDur": 0,
+     "shred": 0
+    }
+   },
+   "passive": {
+    "stat": "Dmg",
+    "val": 0,
+    "toAll": false,
+    "toTag": "None"
+   },
+   "armor": 1.5,
+   "bait": false,
+   "booby": false,
+   "reveal": false,
+   "spit": 50,
+   "spitR": 70,
+   "evos": [
+    {
+     "star": 4,
+     "name": "Dragonscale Armor",
+     "desc": "Also REFLECTS 40% of melee damage.",
+     "fx": {
+      "lifesteal": 0,
+      "biteAll": false,
+      "shots": 0,
+      "fan": 0,
+      "knock": 0,
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "execute": 0,
+      "pierceArmor": false,
+      "zoneDps": 0,
+      "zoneDur": 0,
+      "jumps": 0,
+      "cleanseAll": false,
+      "phoenix": 0,
+      "ward": false,
+      "reflect": 0.4,
+      "shieldCap": 0,
+      "diag": false,
+      "extraStat": "Dmg",
+      "extraVal": 0,
+      "magnet": 0,
+      "grantOnHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "grantPierce": false
+     },
+     "act": {
+      "type": "None",
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      }
+     }
+    },
+    {
+     "star": 5,
+     "name": "Dragon God's Aegis",
+     "desc": "Reflects 80% of melee; adjacent items are immune to hexes.",
+     "fx": {
+      "lifesteal": 0,
+      "biteAll": false,
+      "shots": 0,
+      "fan": 0,
+      "knock": 0,
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "execute": 0,
+      "pierceArmor": false,
+      "zoneDps": 0,
+      "zoneDur": 0,
+      "jumps": 0,
+      "cleanseAll": false,
+      "phoenix": 0,
+      "ward": true,
+      "reflect": 0.8,
+      "shieldCap": 0,
+      "diag": false,
+      "extraStat": "Dmg",
+      "extraVal": 0,
+      "magnet": 0,
+      "grantOnHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      },
+      "grantPierce": false
+     },
+     "act": {
+      "type": "None",
+      "onHit": {
+       "slowPct": 0,
+       "slowDur": 0,
+       "stun": 0,
+       "bleedDps": 0,
+       "bleedDur": 0,
+       "shred": 0
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "enemies": [
+  {
+   "id": "warrior",
+   "name": "Warrior",
+   "intro": "",
+   "hp": 56,
+   "spd": 46,
+   "armor": 0,
+   "r": 19,
+   "stopAtMouth": true,
+   "stopY": 0,
+   "atk": {
+    "kind": "Melee",
+    "dmg": 7,
+    "cd": 1.2,
+    "heal": 0,
+    "range": 0
+   },
+   "drop": 0.35,
+   "loot": [
+    "sword",
+    "shield",
+    "potion",
+    "whet",
+    "dagger",
+    "axe"
+   ],
+   "boss": false,
+   "ranged": false,
+   "thief": false,
+   "burrow": 0,
+   "sapper": false,
+   "sapperBlast": 0,
+   "sapperR": 0,
+   "revive": 0,
+   "phaseShow": 0,
+   "phaseHide": 0,
+   "fly": false,
+   "auraR": 0,
+   "auraArmor": 0,
+   "auraHaste": 0,
+   "enrageAt": 0,
+   "enrageSpd": 1,
+   "enrageAtk": 1,
+   "enrageArmor": -1,
+   "skills": []
+  },
+  {
+   "id": "archer",
+   "name": "Archer",
+   "intro": "",
+   "hp": 38,
+   "spd": 50,
+   "armor": 0,
+   "r": 17,
+   "stopAtMouth": false,
+   "stopY": 300,
+   "atk": {
+    "kind": "Arrow",
+    "dmg": 5,
+    "cd": 1.7,
+    "heal": 0,
+    "range": 0
+   },
+   "drop": 0.35,
+   "loot": [
+    "bow",
+    "target",
+    "dagger",
+    "trident"
+   ],
+   "boss": false,
+   "ranged": false,
+   "thief": false,
+   "burrow": 0,
+   "sapper": false,
+   "sapperBlast": 0,
+   "sapperR": 0,
+   "revive": 0,
+   "phaseShow": 0,
+   "phaseHide": 0,
+   "fly": false,
+   "auraR": 0,
+   "auraArmor": 0,
+   "auraHaste": 0,
+   "enrageAt": 0,
+   "enrageSpd": 1,
+   "enrageAtk": 1,
+   "enrageArmor": -1,
+   "skills": []
+  },
+  {
+   "id": "thief",
+   "name": "Thief",
+   "intro": "",
+   "hp": 34,
+   "spd": 96,
+   "armor": 0,
+   "r": 16,
+   "stopAtMouth": true,
+   "stopY": 0,
+   "atk": {
+    "kind": "Melee",
+    "dmg": 4,
+    "cd": 1,
+    "heal": 0,
+    "range": 0
+   },
+   "drop": 0.55,
+   "loot": [
+    "dagger",
+    "coin",
+    "gem",
+    "bomb"
+   ],
+   "boss": false,
+   "ranged": false,
+   "thief": true,
+   "burrow": 0,
+   "sapper": false,
+   "sapperBlast": 0,
+   "sapperR": 0,
+   "revive": 0,
+   "phaseShow": 0,
+   "phaseHide": 0,
+   "fly": false,
+   "auraR": 0,
+   "auraArmor": 0,
+   "auraHaste": 0,
+   "enrageAt": 0,
+   "enrageSpd": 1,
+   "enrageAtk": 1,
+   "enrageArmor": -1,
+   "skills": []
+  },
+  {
+   "id": "knight",
+   "name": "Knight",
+   "intro": "",
+   "hp": 150,
+   "spd": 31,
+   "armor": 4,
+   "r": 22,
+   "stopAtMouth": true,
+   "stopY": 0,
+   "atk": {
+    "kind": "Melee",
+    "dmg": 12,
+    "cd": 1.4,
+    "heal": 0,
+    "range": 0
+   },
+   "drop": 0.5,
+   "loot": [
+    "shield",
+    "axe",
+    "trident",
+    "whet",
+    "sword"
+   ],
+   "boss": false,
+   "ranged": false,
+   "thief": false,
+   "burrow": 0,
+   "sapper": false,
+   "sapperBlast": 0,
+   "sapperR": 0,
+   "revive": 0,
+   "phaseShow": 0,
+   "phaseHide": 0,
+   "fly": false,
+   "auraR": 0,
+   "auraArmor": 0,
+   "auraHaste": 0,
+   "enrageAt": 0,
+   "enrageSpd": 1,
+   "enrageAtk": 1,
+   "enrageArmor": -1,
+   "skills": []
+  },
+  {
+   "id": "mage",
+   "name": "Mage",
+   "intro": "",
+   "hp": 44,
+   "spd": 40,
+   "armor": 0,
+   "r": 17,
+   "stopAtMouth": false,
+   "stopY": 235,
+   "atk": {
+    "kind": "Bolt",
+    "dmg": 4,
+    "cd": 2.2,
+    "heal": 0,
+    "range": 0
+   },
+   "drop": 0.5,
+   "loot": [
+    "flame",
+    "orb",
+    "tome",
+    "gem"
+   ],
+   "boss": false,
+   "ranged": true,
+   "thief": false,
+   "burrow": 0,
+   "sapper": false,
+   "sapperBlast": 0,
+   "sapperR": 0,
+   "revive": 0,
+   "phaseShow": 0,
+   "phaseHide": 0,
+   "fly": false,
+   "auraR": 0,
+   "auraArmor": 0,
+   "auraHaste": 0,
+   "enrageAt": 0,
+   "enrageSpd": 1,
+   "enrageAtk": 1,
+   "enrageArmor": -1,
+   "skills": [
+    {
+     "kind": "Cast",
+     "cdMin": 6.5,
+     "cdMax": 9,
+     "first": 0.5,
+     "msg": "",
+     "tele": "hex",
+     "shape": "Rect",
+     "w": 2,
+     "h": 2,
+     "warn": 0,
+     "stun": 0,
+     "burn": 0,
+     "n": 0,
+     "summonType": "",
+     "at": [],
+     "types": [],
+     "dmg": 0
+    }
+   ]
+  },
+  {
+   "id": "cleric",
+   "name": "Cleric",
+   "intro": "",
+   "hp": 52,
+   "spd": 38,
+   "armor": 0,
+   "r": 17,
+   "stopAtMouth": false,
+   "stopY": 205,
+   "atk": {
+    "kind": "Heal",
+    "dmg": 0,
+    "cd": 2.4,
+    "heal": 15,
+    "range": 230
+   },
+   "drop": 0.5,
+   "loot": [
+    "potion",
+    "bell",
+    "coin",
+    "shield"
+   ],
+   "boss": false,
+   "ranged": true,
+   "thief": false,
+   "burrow": 0,
+   "sapper": false,
+   "sapperBlast": 0,
+   "sapperR": 0,
+   "revive": 0,
+   "phaseShow": 0,
+   "phaseHide": 0,
+   "fly": false,
+   "auraR": 0,
+   "auraArmor": 0,
+   "auraHaste": 0,
+   "enrageAt": 0,
+   "enrageSpd": 1,
+   "enrageAtk": 1,
+   "enrageArmor": -1,
+   "skills": []
+  },
+  {
+   "id": "ogre",
+   "name": "Ogre Mercenary",
+   "intro": "",
+   "hp": 330,
+   "spd": 24,
+   "armor": 2,
+   "r": 30,
+   "stopAtMouth": true,
+   "stopY": 0,
+   "atk": {
+    "kind": "Melee",
+    "dmg": 22,
+    "cd": 1.8,
+    "heal": 0,
+    "range": 0
+   },
+   "drop": 0.8,
+   "loot": [
+    "axe",
+    "bomb",
+    "shield",
+    "bell"
+   ],
+   "boss": false,
+   "ranged": false,
+   "thief": false,
+   "burrow": 0,
+   "sapper": false,
+   "sapperBlast": 0,
+   "sapperR": 0,
+   "revive": 0,
+   "phaseShow": 0,
+   "phaseHide": 0,
+   "fly": false,
+   "auraR": 0,
+   "auraArmor": 0,
+   "auraHaste": 0,
+   "enrageAt": 0,
+   "enrageSpd": 1,
+   "enrageAtk": 1,
+   "enrageArmor": -1,
+   "skills": []
+  },
+  {
+   "id": "paladin",
+   "name": "Paladin of Light",
+   "intro": "Judges a whole belly column, calls his guards.",
+   "hp": 1500,
+   "spd": 22,
+   "armor": 5,
+   "r": 34,
+   "stopAtMouth": true,
+   "stopY": 0,
+   "atk": {
+    "kind": "Melee",
+    "dmg": 20,
+    "cd": 1.6,
+    "heal": 0,
+    "range": 0
+   },
+   "drop": 1,
+   "loot": [
+    "bell",
+    "shield",
+    "trident"
+   ],
+   "boss": true,
+   "ranged": false,
+   "thief": false,
+   "burrow": 0,
+   "sapper": false,
+   "sapperBlast": 0,
+   "sapperR": 0,
+   "revive": 0,
+   "phaseShow": 0,
+   "phaseHide": 0,
+   "fly": false,
+   "auraR": 0,
+   "auraArmor": 0,
+   "auraHaste": 0,
+   "enrageAt": 0,
+   "enrageSpd": 1,
+   "enrageAtk": 1,
+   "enrageArmor": -1,
+   "skills": [
+    {
+     "kind": "Cast",
+     "cdMin": 8.5,
+     "cdMax": 8.5,
+     "first": 0.6,
+     "msg": "",
+     "tele": "judge",
+     "shape": "Col",
+     "w": 2,
+     "h": 2,
+     "warn": 2.2,
+     "stun": 5,
+     "burn": 0,
+     "n": 0,
+     "summonType": "",
+     "at": [],
+     "types": [],
+     "dmg": 0
+    },
+    {
+     "kind": "Summon",
+     "cdMin": 13,
+     "cdMax": 13,
+     "first": 1,
+     "msg": "The Paladin calls his guards!",
+     "tele": "",
+     "shape": "Rect",
+     "w": 2,
+     "h": 2,
+     "warn": 0,
+     "stun": 0,
+     "burn": 0,
+     "n": 2,
+     "summonType": "warrior",
+     "at": [],
+     "types": [],
+     "dmg": 0
+    }
+   ]
+  },
+  {
+   "id": "hero",
+   "name": "Legendary Hero",
+   "intro": "Slashes 3x3 to stone, steals your highest-star item, calls the party.",
+   "hp": 3600,
+   "spd": 26,
+   "armor": 6,
+   "r": 36,
+   "stopAtMouth": true,
+   "stopY": 0,
+   "atk": {
+    "kind": "Melee",
+    "dmg": 26,
+    "cd": 1.5,
+    "heal": 0,
+    "range": 0
+   },
+   "drop": 1,
+   "loot": [
+    "bell"
+   ],
+   "boss": true,
+   "ranged": false,
+   "thief": false,
+   "burrow": 0,
+   "sapper": false,
+   "sapperBlast": 0,
+   "sapperR": 0,
+   "revive": 0,
+   "phaseShow": 0,
+   "phaseHide": 0,
+   "fly": false,
+   "auraR": 0,
+   "auraArmor": 0,
+   "auraHaste": 0,
+   "enrageAt": 0,
+   "enrageSpd": 1,
+   "enrageAtk": 1,
+   "enrageArmor": -1,
+   "skills": [
+    {
+     "kind": "Cast",
+     "cdMin": 9.5,
+     "cdMax": 9.5,
+     "first": 0.6,
+     "msg": "",
+     "tele": "slash",
+     "shape": "Rect",
+     "w": 3,
+     "h": 3,
+     "warn": 2,
+     "stun": 5,
+     "burn": 0,
+     "n": 0,
+     "summonType": "",
+     "at": [],
+     "types": [],
+     "dmg": 0
+    },
+    {
+     "kind": "Rob",
+     "cdMin": 11,
+     "cdMax": 11,
+     "first": 1,
+     "msg": "",
+     "tele": "",
+     "shape": "Rect",
+     "w": 2,
+     "h": 2,
+     "warn": 0,
+     "stun": 0,
+     "burn": 0,
+     "n": 0,
+     "summonType": "",
+     "at": [],
+     "types": [],
+     "dmg": 0
+    },
+    {
+     "kind": "Party",
+     "cdMin": 10,
+     "cdMax": 10,
+     "first": 0.6,
+     "msg": "The Hero calls the party!",
+     "tele": "",
+     "shape": "Rect",
+     "w": 2,
+     "h": 2,
+     "warn": 0,
+     "stun": 0,
+     "burn": 0,
+     "n": 0,
+     "summonType": "",
+     "at": [
+      0.66,
+      0.33
+     ],
+     "types": [
+      "knight",
+      "mage",
+      "cleric",
+      "thief"
+     ],
+     "dmg": 0
+    }
+   ]
+  },
+  {
+   "id": "miner",
+   "name": "Dwarf Miner",
+   "intro": "",
+   "hp": 66,
+   "spd": 36,
+   "armor": 1,
+   "r": 18,
+   "stopAtMouth": true,
+   "stopY": 0,
+   "atk": {
+    "kind": "Melee",
+    "dmg": 9,
+    "cd": 1.3,
+    "heal": 0,
+    "range": 0
+   },
+   "drop": 0.4,
+   "loot": [
+    "pick",
+    "shield",
+    "whet",
+    "axe",
+    "coin"
+   ],
+   "boss": false,
+   "ranged": false,
+   "thief": false,
+   "burrow": 0.5,
+   "sapper": false,
+   "sapperBlast": 0,
+   "sapperR": 0,
+   "revive": 0,
+   "phaseShow": 0,
+   "phaseHide": 0,
+   "fly": false,
+   "auraR": 0,
+   "auraArmor": 0,
+   "auraHaste": 0,
+   "enrageAt": 0,
+   "enrageSpd": 1,
+   "enrageAtk": 1,
+   "enrageArmor": -1,
+   "skills": []
+  },
+  {
+   "id": "sapper",
+   "name": "Bomb Goblin",
+   "intro": "",
+   "hp": 30,
+   "spd": 82,
+   "armor": 0,
+   "r": 15,
+   "stopAtMouth": true,
+   "stopY": 0,
+   "atk": {
+    "kind": "Melee",
+    "dmg": 14,
+    "cd": 1,
+    "heal": 0,
+    "range": 0
+   },
+   "drop": 0.45,
+   "loot": [
+    "tnt",
+    "bomb",
+    "coin",
+    "gem"
+   ],
+   "boss": false,
+   "ranged": false,
+   "thief": false,
+   "burrow": 0,
+   "sapper": true,
+   "sapperBlast": 40,
+   "sapperR": 80,
+   "revive": 0,
+   "phaseShow": 0,
+   "phaseHide": 0,
+   "fly": false,
+   "auraR": 0,
+   "auraArmor": 0,
+   "auraHaste": 0,
+   "enrageAt": 0,
+   "enrageSpd": 1,
+   "enrageAtk": 1,
+   "enrageArmor": -1,
+   "skills": []
+  },
+  {
+   "id": "gunner",
+   "name": "Musketeer",
+   "intro": "",
+   "hp": 44,
+   "spd": 40,
+   "armor": 0,
+   "r": 17,
+   "stopAtMouth": false,
+   "stopY": 270,
+   "atk": {
+    "kind": "Arrow",
+    "dmg": 11,
+    "cd": 2.8,
+    "heal": 0,
+    "range": 0
+   },
+   "drop": 0.4,
+   "loot": [
+    "bow",
+    "target",
+    "tnt",
+    "trident"
+   ],
+   "boss": false,
+   "ranged": true,
+   "thief": false,
+   "burrow": 0,
+   "sapper": false,
+   "sapperBlast": 0,
+   "sapperR": 0,
+   "revive": 0,
+   "phaseShow": 0,
+   "phaseHide": 0,
+   "fly": false,
+   "auraR": 0,
+   "auraArmor": 0,
+   "auraHaste": 0,
+   "enrageAt": 0,
+   "enrageSpd": 1,
+   "enrageAtk": 1,
+   "enrageArmor": -1,
+   "skills": []
+  },
+  {
+   "id": "driller",
+   "name": "Gnome Engineer",
+   "intro": "",
+   "hp": 50,
+   "spd": 40,
+   "armor": 0,
+   "r": 16,
+   "stopAtMouth": false,
+   "stopY": 240,
+   "atk": {
+    "kind": "Bolt",
+    "dmg": 3,
+    "cd": 2.6,
+    "heal": 0,
+    "range": 0
+   },
+   "drop": 0.5,
+   "loot": [
+    "orb",
+    "gem",
+    "pick",
+    "tome"
+   ],
+   "boss": false,
+   "ranged": true,
+   "thief": false,
+   "burrow": 0,
+   "sapper": false,
+   "sapperBlast": 0,
+   "sapperR": 0,
+   "revive": 0,
+   "phaseShow": 0,
+   "phaseHide": 0,
+   "fly": false,
+   "auraR": 0,
+   "auraArmor": 0,
+   "auraHaste": 0,
+   "enrageAt": 0,
+   "enrageSpd": 1,
+   "enrageAtk": 1,
+   "enrageArmor": -1,
+   "skills": [
+    {
+     "kind": "Cast",
+     "cdMin": 7,
+     "cdMax": 10,
+     "first": 0.5,
+     "msg": "",
+     "tele": "drill",
+     "shape": "Rect",
+     "w": 3,
+     "h": 1,
+     "warn": 0,
+     "stun": 0,
+     "burn": 0,
+     "n": 0,
+     "summonType": "",
+     "at": [],
+     "types": [],
+     "dmg": 0
+    }
+   ]
+  },
+  {
+   "id": "golem",
+   "name": "Crystal Golem",
+   "intro": "Fires shards that turn 4 scattered cells to stone. Below 50% HP the shell breaks: no armor, but fast.",
+   "hp": 1700,
+   "spd": 17,
+   "armor": 5,
+   "r": 38,
+   "stopAtMouth": true,
+   "stopY": 0,
+   "atk": {
+    "kind": "Melee",
+    "dmg": 24,
+    "cd": 1.9,
+    "heal": 0,
+    "range": 0
+   },
+   "drop": 1,
+   "loot": [
+    "pick",
+    "gem",
+    "shield"
+   ],
+   "boss": true,
+   "ranged": false,
+   "thief": false,
+   "burrow": 0,
+   "sapper": false,
+   "sapperBlast": 0,
+   "sapperR": 0,
+   "revive": 0,
+   "phaseShow": 0,
+   "phaseHide": 0,
+   "fly": false,
+   "auraR": 0,
+   "auraArmor": 0,
+   "auraHaste": 0,
+   "enrageAt": 0.5,
+   "enrageSpd": 1.7,
+   "enrageAtk": 1.3,
+   "enrageArmor": 1,
+   "skills": [
+    {
+     "kind": "Cast",
+     "cdMin": 8,
+     "cdMax": 8,
+     "first": 0.6,
+     "msg": "",
+     "tele": "shard",
+     "shape": "Scatter",
+     "w": 2,
+     "h": 2,
+     "warn": 2,
+     "stun": 4,
+     "burn": 0,
+     "n": 4,
+     "summonType": "",
+     "at": [],
+     "types": [],
+     "dmg": 0
+    }
+   ]
+  },
+  {
+   "id": "dwarfking",
+   "name": "Drill King",
+   "intro": "Drills a whole belly ROW, drops pairs of bomb goblins, calls the whole crew.",
+   "hp": 3500,
+   "spd": 24,
+   "armor": 6,
+   "r": 38,
+   "stopAtMouth": true,
+   "stopY": 0,
+   "atk": {
+    "kind": "Melee",
+    "dmg": 28,
+    "cd": 1.5,
+    "heal": 0,
+    "range": 0
+   },
+   "drop": 1,
+   "loot": [
+    "pick",
+    "tnt"
+   ],
+   "boss": true,
+   "ranged": false,
+   "thief": false,
+   "burrow": 0,
+   "sapper": false,
+   "sapperBlast": 0,
+   "sapperR": 0,
+   "revive": 0,
+   "phaseShow": 0,
+   "phaseHide": 0,
+   "fly": false,
+   "auraR": 0,
+   "auraArmor": 0,
+   "auraHaste": 0,
+   "enrageAt": 0,
+   "enrageSpd": 1,
+   "enrageAtk": 1,
+   "enrageArmor": -1,
+   "skills": [
+    {
+     "kind": "Cast",
+     "cdMin": 9,
+     "cdMax": 9,
+     "first": 0.6,
+     "msg": "",
+     "tele": "drill",
+     "shape": "Row",
+     "w": 2,
+     "h": 2,
+     "warn": 2.2,
+     "stun": 5,
+     "burn": 0,
+     "n": 0,
+     "summonType": "",
+     "at": [],
+     "types": [],
+     "dmg": 0
+    },
+    {
+     "kind": "Summon",
+     "cdMin": 13,
+     "cdMax": 13,
+     "first": 0.6,
+     "msg": "The Drill King drops bomb goblins!",
+     "tele": "",
+     "shape": "Rect",
+     "w": 2,
+     "h": 2,
+     "warn": 0,
+     "stun": 0,
+     "burn": 0,
+     "n": 2,
+     "summonType": "sapper",
+     "at": [],
+     "types": [],
+     "dmg": 0
+    },
+    {
+     "kind": "Party",
+     "cdMin": 10,
+     "cdMax": 10,
+     "first": 0.6,
+     "msg": "The whole mining crew charges in!",
+     "tele": "",
+     "shape": "Rect",
+     "w": 2,
+     "h": 2,
+     "warn": 0,
+     "stun": 0,
+     "burn": 0,
+     "n": 0,
+     "summonType": "",
+     "at": [
+      0.66,
+      0.33
+     ],
+     "types": [
+      "miner",
+      "gunner",
+      "driller",
+      "miner"
+     ],
+     "dmg": 0
+    }
+   ]
+  },
+  {
+   "id": "skeleton",
+   "name": "Skeleton",
+   "intro": "",
+   "hp": 38,
+   "spd": 52,
+   "armor": 0,
+   "r": 17,
+   "stopAtMouth": true,
+   "stopY": 0,
+   "atk": {
+    "kind": "Melee",
+    "dmg": 7,
+    "cd": 1.1,
+    "heal": 0,
+    "range": 0
+   },
+   "drop": 0.3,
+   "loot": [
+    "dagger",
+    "skull",
+    "sword",
+    "potion"
+   ],
+   "boss": false,
+   "ranged": false,
+   "thief": false,
+   "burrow": 0,
+   "sapper": false,
+   "sapperBlast": 0,
+   "sapperR": 0,
+   "revive": 0.5,
+   "phaseShow": 0,
+   "phaseHide": 0,
+   "fly": false,
+   "auraR": 0,
+   "auraArmor": 0,
+   "auraHaste": 0,
+   "enrageAt": 0,
+   "enrageSpd": 1,
+   "enrageAtk": 1,
+   "enrageArmor": -1,
+   "skills": []
+  },
+  {
+   "id": "ghost",
+   "name": "Ghost",
+   "intro": "",
+   "hp": 36,
+   "spd": 44,
+   "armor": 0,
+   "r": 17,
+   "stopAtMouth": true,
+   "stopY": 0,
+   "atk": {
+    "kind": "Melee",
+    "dmg": 8,
+    "cd": 1.3,
+    "heal": 0,
+    "range": 0
+   },
+   "drop": 0.4,
+   "loot": [
+    "orb",
+    "gem",
+    "candle"
+   ],
+   "boss": false,
+   "ranged": false,
+   "thief": false,
+   "burrow": 0,
+   "sapper": false,
+   "sapperBlast": 0,
+   "sapperR": 0,
+   "revive": 0,
+   "phaseShow": 2.4,
+   "phaseHide": 1.4,
+   "fly": false,
+   "auraR": 0,
+   "auraArmor": 0,
+   "auraHaste": 0,
+   "enrageAt": 0,
+   "enrageSpd": 1,
+   "enrageAtk": 1,
+   "enrageArmor": -1,
+   "skills": []
+  },
+  {
+   "id": "necro",
+   "name": "Necromancer",
+   "intro": "",
+   "hp": 58,
+   "spd": 38,
+   "armor": 0,
+   "r": 17,
+   "stopAtMouth": false,
+   "stopY": 220,
+   "atk": {
+    "kind": "Bolt",
+    "dmg": 4,
+    "cd": 2.4,
+    "heal": 0,
+    "range": 0
+   },
+   "drop": 0.5,
+   "loot": [
+    "skull",
+    "tome",
+    "orb",
+    "candle"
+   ],
+   "boss": false,
+   "ranged": true,
+   "thief": false,
+   "burrow": 0,
+   "sapper": false,
+   "sapperBlast": 0,
+   "sapperR": 0,
+   "revive": 0,
+   "phaseShow": 0,
+   "phaseHide": 0,
+   "fly": false,
+   "auraR": 0,
+   "auraArmor": 0,
+   "auraHaste": 0,
+   "enrageAt": 0,
+   "enrageSpd": 1,
+   "enrageAtk": 1,
+   "enrageArmor": -1,
+   "skills": [
+    {
+     "kind": "Summon",
+     "cdMin": 9,
+     "cdMax": 9,
+     "first": 0.5,
+     "msg": "",
+     "tele": "",
+     "shape": "Rect",
+     "w": 2,
+     "h": 2,
+     "warn": 0,
+     "stun": 0,
+     "burn": 0,
+     "n": 2,
+     "summonType": "skeleton",
+     "at": [],
+     "types": [],
+     "dmg": 0
+    }
+   ]
+  },
+  {
+   "id": "plague",
+   "name": "Plague Doctor",
+   "intro": "",
+   "hp": 66,
+   "spd": 36,
+   "armor": 0,
+   "r": 17,
+   "stopAtMouth": false,
+   "stopY": 255,
+   "atk": {
+    "kind": "Bolt",
+    "dmg": 4,
+    "cd": 2.6,
+    "heal": 0,
+    "range": 0
+   },
+   "drop": 0.5,
+   "loot": [
+    "potion",
+    "candle",
+    "bomb",
+    "tome"
+   ],
+   "boss": false,
+   "ranged": true,
+   "thief": false,
+   "burrow": 0,
+   "sapper": false,
+   "sapperBlast": 0,
+   "sapperR": 0,
+   "revive": 0,
+   "phaseShow": 0,
+   "phaseHide": 0,
+   "fly": false,
+   "auraR": 0,
+   "auraArmor": 0,
+   "auraHaste": 0,
+   "enrageAt": 0,
+   "enrageSpd": 1,
+   "enrageAtk": 1,
+   "enrageArmor": -1,
+   "skills": [
+    {
+     "kind": "Cast",
+     "cdMin": 8,
+     "cdMax": 11,
+     "first": 0.5,
+     "msg": "",
+     "tele": "rot",
+     "shape": "Rect",
+     "w": 2,
+     "h": 2,
+     "warn": 0,
+     "stun": 7,
+     "burn": 0,
+     "n": 0,
+     "summonType": "",
+     "at": [],
+     "types": [],
+     "dmg": 0
+    }
+   ]
+  },
+  {
+   "id": "lich",
+   "name": "Ancient Lich",
+   "intro": "Stays FAR back casting, raises skeletons, curses the belly in a cross. Fangs can't reach it.",
+   "hp": 2400,
+   "spd": 18,
+   "armor": 3,
+   "r": 34,
+   "stopAtMouth": false,
+   "stopY": 290,
+   "atk": {
+    "kind": "Bolt",
+    "dmg": 16,
+    "cd": 1.8,
+    "heal": 0,
+    "range": 0
+   },
+   "drop": 1,
+   "loot": [
+    "skull",
+    "candle",
+    "orb"
+   ],
+   "boss": true,
+   "ranged": true,
+   "thief": false,
+   "burrow": 0,
+   "sapper": false,
+   "sapperBlast": 0,
+   "sapperR": 0,
+   "revive": 0,
+   "phaseShow": 0,
+   "phaseHide": 0,
+   "fly": false,
+   "auraR": 0,
+   "auraArmor": 0,
+   "auraHaste": 0,
+   "enrageAt": 0,
+   "enrageSpd": 1,
+   "enrageAtk": 1,
+   "enrageArmor": -1,
+   "skills": [
+    {
+     "kind": "Summon",
+     "cdMin": 10,
+     "cdMax": 10,
+     "first": 0.6,
+     "msg": "The Lich raises the dead!",
+     "tele": "",
+     "shape": "Rect",
+     "w": 2,
+     "h": 2,
+     "warn": 0,
+     "stun": 0,
+     "burn": 0,
+     "n": 3,
+     "summonType": "skeleton",
+     "at": [],
+     "types": [],
+     "dmg": 0
+    },
+    {
+     "kind": "Cast",
+     "cdMin": 8,
+     "cdMax": 8,
+     "first": 0.6,
+     "msg": "",
+     "tele": "curse",
+     "shape": "Cross",
+     "w": 2,
+     "h": 2,
+     "warn": 2.2,
+     "stun": 5,
+     "burn": 0,
+     "n": 0,
+     "summonType": "",
+     "at": [],
+     "types": [],
+     "dmg": 0
+    }
+   ]
+  },
+  {
+   "id": "deathknight",
+   "name": "Death Knight",
+   "intro": "Reaps a whole belly COLUMN, falls then rises once with 40% HP, calls ghosts.",
+   "hp": 4400,
+   "spd": 24,
+   "armor": 7,
+   "r": 37,
+   "stopAtMouth": true,
+   "stopY": 0,
+   "atk": {
+    "kind": "Melee",
+    "dmg": 30,
+    "cd": 1.6,
+    "heal": 0,
+    "range": 0
+   },
+   "drop": 1,
+   "loot": [
+    "skull",
+    "sword",
+    "shield"
+   ],
+   "boss": true,
+   "ranged": false,
+   "thief": false,
+   "burrow": 0,
+   "sapper": false,
+   "sapperBlast": 0,
+   "sapperR": 0,
+   "revive": 0.4,
+   "phaseShow": 0,
+   "phaseHide": 0,
+   "fly": false,
+   "auraR": 0,
+   "auraArmor": 0,
+   "auraHaste": 0,
+   "enrageAt": 0,
+   "enrageSpd": 1,
+   "enrageAtk": 1,
+   "enrageArmor": -1,
+   "skills": [
+    {
+     "kind": "Cast",
+     "cdMin": 8.5,
+     "cdMax": 8.5,
+     "first": 0.6,
+     "msg": "",
+     "tele": "reap",
+     "shape": "Col",
+     "w": 2,
+     "h": 2,
+     "warn": 2.2,
+     "stun": 5,
+     "burn": 0,
+     "n": 0,
+     "summonType": "",
+     "at": [],
+     "types": [],
+     "dmg": 0
+    },
+    {
+     "kind": "Party",
+     "cdMin": 10,
+     "cdMax": 10,
+     "first": 0.6,
+     "msg": "The Death Knight calls the spirits!",
+     "tele": "",
+     "shape": "Rect",
+     "w": 2,
+     "h": 2,
+     "warn": 0,
+     "stun": 0,
+     "burn": 0,
+     "n": 0,
+     "summonType": "",
+     "at": [
+      0.66,
+      0.33
+     ],
+     "types": [
+      "ghost",
+      "ghost",
+      "necro",
+      "skeleton"
+     ],
+     "dmg": 0
+    }
+   ]
+  },
+  {
+   "id": "berserker",
+   "name": "Berserker",
+   "intro": "",
+   "hp": 88,
+   "spd": 46,
+   "armor": 1,
+   "r": 21,
+   "stopAtMouth": true,
+   "stopY": 0,
+   "atk": {
+    "kind": "Melee",
+    "dmg": 13,
+    "cd": 1.2,
+    "heal": 0,
+    "range": 0
+   },
+   "drop": 0.4,
+   "loot": [
+    "axe",
+    "sword",
+    "whet",
+    "scale"
+   ],
+   "boss": false,
+   "ranged": false,
+   "thief": false,
+   "burrow": 0,
+   "sapper": false,
+   "sapperBlast": 0,
+   "sapperR": 0,
+   "revive": 0,
+   "phaseShow": 0,
+   "phaseHide": 0,
+   "fly": false,
+   "auraR": 0,
+   "auraArmor": 0,
+   "auraHaste": 0,
+   "enrageAt": 0.5,
+   "enrageSpd": 1.5,
+   "enrageAtk": 1.5,
+   "enrageArmor": -1,
+   "skills": []
+  },
+  {
+   "id": "shieldbearer",
+   "name": "Shieldbearer",
+   "intro": "",
+   "hp": 150,
+   "spd": 30,
+   "armor": 5,
+   "r": 22,
+   "stopAtMouth": true,
+   "stopY": 0,
+   "atk": {
+    "kind": "Melee",
+    "dmg": 10,
+    "cd": 1.5,
+    "heal": 0,
+    "range": 0
+   },
+   "drop": 0.45,
+   "loot": [
+    "shield",
+    "scale",
+    "trident",
+    "bell"
+   ],
+   "boss": false,
+   "ranged": false,
+   "thief": false,
+   "burrow": 0,
+   "sapper": false,
+   "sapperBlast": 0,
+   "sapperR": 0,
+   "revive": 0,
+   "phaseShow": 0,
+   "phaseHide": 0,
+   "fly": false,
+   "auraR": 150,
+   "auraArmor": 2,
+   "auraHaste": 0,
+   "enrageAt": 0,
+   "enrageSpd": 1,
+   "enrageAtk": 1,
+   "enrageArmor": -1,
+   "skills": []
+  },
+  {
+   "id": "bard",
+   "name": "Wandering Bard",
+   "intro": "",
+   "hp": 52,
+   "spd": 40,
+   "armor": 0,
+   "r": 17,
+   "stopAtMouth": false,
+   "stopY": 250,
+   "atk": {
+    "kind": "Bolt",
+    "dmg": 3,
+    "cd": 2.4,
+    "heal": 0,
+    "range": 0
+   },
+   "drop": 0.5,
+   "loot": [
+    "gem",
+    "coin",
+    "tome",
+    "bell"
+   ],
+   "boss": false,
+   "ranged": true,
+   "thief": false,
+   "burrow": 0,
+   "sapper": false,
+   "sapperBlast": 0,
+   "sapperR": 0,
+   "revive": 0,
+   "phaseShow": 0,
+   "phaseHide": 0,
+   "fly": false,
+   "auraR": 200,
+   "auraArmor": 0,
+   "auraHaste": 0.3,
+   "enrageAt": 0,
+   "enrageSpd": 1,
+   "enrageAtk": 1,
+   "enrageArmor": -1,
+   "skills": []
+  },
+  {
+   "id": "rider",
+   "name": "Dragon Rider",
+   "intro": "",
+   "hp": 78,
+   "spd": 72,
+   "armor": 0,
+   "r": 22,
+   "stopAtMouth": true,
+   "stopY": 0,
+   "atk": {
+    "kind": "Melee",
+    "dmg": 12,
+    "cd": 1.4,
+    "heal": 0,
+    "range": 0
+   },
+   "drop": 0.45,
+   "loot": [
+    "bow",
+    "target",
+    "trident",
+    "scale"
+   ],
+   "boss": false,
+   "ranged": false,
+   "thief": false,
+   "burrow": 0,
+   "sapper": false,
+   "sapperBlast": 0,
+   "sapperR": 0,
+   "revive": 0,
+   "phaseShow": 0,
+   "phaseHide": 0,
+   "fly": true,
+   "auraR": 0,
+   "auraArmor": 0,
+   "auraHaste": 0,
+   "enrageAt": 0,
+   "enrageSpd": 1,
+   "enrageAtk": 1,
+   "enrageArmor": -1,
+   "skills": []
+  },
+  {
+   "id": "pyro",
+   "name": "Pyromancer",
+   "intro": "",
+   "hp": 56,
+   "spd": 38,
+   "armor": 0,
+   "r": 17,
+   "stopAtMouth": false,
+   "stopY": 245,
+   "atk": {
+    "kind": "Bolt",
+    "dmg": 5,
+    "cd": 2.4,
+    "heal": 0,
+    "range": 0
+   },
+   "drop": 0.5,
+   "loot": [
+    "flame",
+    "tnt",
+    "orb",
+    "tome"
+   ],
+   "boss": false,
+   "ranged": true,
+   "thief": false,
+   "burrow": 0,
+   "sapper": false,
+   "sapperBlast": 0,
+   "sapperR": 0,
+   "revive": 0,
+   "phaseShow": 0,
+   "phaseHide": 0,
+   "fly": false,
+   "auraR": 0,
+   "auraArmor": 0,
+   "auraHaste": 0,
+   "enrageAt": 0,
+   "enrageSpd": 1,
+   "enrageAtk": 1,
+   "enrageArmor": -1,
+   "skills": [
+    {
+     "kind": "Cast",
+     "cdMin": 7,
+     "cdMax": 10,
+     "first": 0.5,
+     "msg": "",
+     "tele": "burn",
+     "shape": "Rect",
+     "w": 2,
+     "h": 2,
+     "warn": 1.8,
+     "stun": 3,
+     "burn": 5,
+     "n": 0,
+     "summonType": "",
+     "at": [],
+     "types": [],
+     "dmg": 0
+    }
+   ]
+  },
+  {
+   "id": "huntress",
+   "name": "Dragon Huntress",
+   "intro": "Stays FAR back, fires 6-arrow volleys, throws a 3x2 stone net.",
+   "hp": 2000,
+   "spd": 30,
+   "armor": 3,
+   "r": 34,
+   "stopAtMouth": false,
+   "stopY": 285,
+   "atk": {
+    "kind": "Arrow",
+    "dmg": 10,
+    "cd": 1.4,
+    "heal": 0,
+    "range": 0
+   },
+   "drop": 1,
+   "loot": [
+    "bow",
+    "target",
+    "scale"
+   ],
+   "boss": true,
+   "ranged": true,
+   "thief": false,
+   "burrow": 0,
+   "sapper": false,
+   "sapperBlast": 0,
+   "sapperR": 0,
+   "revive": 0,
+   "phaseShow": 0,
+   "phaseHide": 0,
+   "fly": false,
+   "auraR": 0,
+   "auraArmor": 0,
+   "auraHaste": 0,
+   "enrageAt": 0,
+   "enrageSpd": 1,
+   "enrageAtk": 1,
+   "enrageArmor": -1,
+   "skills": [
+    {
+     "kind": "Volley",
+     "cdMin": 8,
+     "cdMax": 8,
+     "first": 0.6,
+     "msg": "",
+     "tele": "",
+     "shape": "Rect",
+     "w": 2,
+     "h": 2,
+     "warn": 0,
+     "stun": 0,
+     "burn": 0,
+     "n": 6,
+     "summonType": "",
+     "at": [],
+     "types": [],
+     "dmg": 5
+    },
+    {
+     "kind": "Cast",
+     "cdMin": 9,
+     "cdMax": 9,
+     "first": 0.6,
+     "msg": "",
+     "tele": "net",
+     "shape": "Rect",
+     "w": 3,
+     "h": 2,
+     "warn": 2,
+     "stun": 4.5,
+     "burn": 0,
+     "n": 0,
+     "summonType": "",
+     "at": [],
+     "types": [],
+     "dmg": 0
+    }
+   ]
+  },
+  {
+   "id": "slayer",
+   "name": "Dragonslayer",
+   "intro": "Slashes 3x3, steals your highest-star item, calls the whole hunt. Enrages below 25% HP.",
+   "hp": 4800,
+   "spd": 26,
+   "armor": 7,
+   "r": 38,
+   "stopAtMouth": true,
+   "stopY": 0,
+   "atk": {
+    "kind": "Melee",
+    "dmg": 30,
+    "cd": 1.5,
+    "heal": 0,
+    "range": 0
+   },
+   "drop": 1,
+   "loot": [
+    "scale",
+    "sword",
+    "bell"
+   ],
+   "boss": true,
+   "ranged": false,
+   "thief": false,
+   "burrow": 0,
+   "sapper": false,
+   "sapperBlast": 0,
+   "sapperR": 0,
+   "revive": 0,
+   "phaseShow": 0,
+   "phaseHide": 0,
+   "fly": false,
+   "auraR": 0,
+   "auraArmor": 0,
+   "auraHaste": 0,
+   "enrageAt": 0.25,
+   "enrageSpd": 1.4,
+   "enrageAtk": 1.5,
+   "enrageArmor": -1,
+   "skills": [
+    {
+     "kind": "Cast",
+     "cdMin": 9.5,
+     "cdMax": 9.5,
+     "first": 0.6,
+     "msg": "",
+     "tele": "slash",
+     "shape": "Rect",
+     "w": 3,
+     "h": 3,
+     "warn": 2,
+     "stun": 5,
+     "burn": 0,
+     "n": 0,
+     "summonType": "",
+     "at": [],
+     "types": [],
+     "dmg": 0
+    },
+    {
+     "kind": "Rob",
+     "cdMin": 11,
+     "cdMax": 11,
+     "first": 1,
+     "msg": "",
+     "tele": "",
+     "shape": "Rect",
+     "w": 2,
+     "h": 2,
+     "warn": 0,
+     "stun": 0,
+     "burn": 0,
+     "n": 0,
+     "summonType": "",
+     "at": [],
+     "types": [],
+     "dmg": 0
+    },
+    {
+     "kind": "Party",
+     "cdMin": 10,
+     "cdMax": 10,
+     "first": 0.6,
+     "msg": "The Dragonslayer calls the whole hunt!",
+     "tele": "",
+     "shape": "Rect",
+     "w": 2,
+     "h": 2,
+     "warn": 0,
+     "stun": 0,
+     "burn": 0,
+     "n": 0,
+     "summonType": "",
+     "at": [
+      0.66,
+      0.33
+     ],
+     "types": [
+      "berserker",
+      "shieldbearer",
+      "bard",
+      "rider"
+     ],
+     "dmg": 0
+    }
+   ]
+  }
+ ],
+ "chapters": [
+  {
+   "id": "crypt",
+   "name": "Ancient Dungeon",
+   "horde": "The Adventuring Party",
+   "blurb": "Damp stone halls, flickering torches. Rookie adventurers come down to dig for treasure.",
+   "theme": "dungeon",
+   "hpMul": 1,
+   "dmgMul": 1,
+   "reward": 1,
+   "unlockChapter": "",
+   "unlockWave": 0,
+   "waves": [
+    {
+     "name": "Rookie Squad",
+     "boss": "",
+     "spawns": [
+      {
+       "t": 1,
+       "type": "warrior",
+       "n": 8,
+       "gap": 2.6
+      },
+      {
+       "t": 10,
+       "type": "archer",
+       "n": 3,
+       "gap": 4
+      }
+     ]
+    },
+    {
+     "name": "The First Thief",
+     "boss": "",
+     "spawns": [
+      {
+       "t": 1,
+       "type": "warrior",
+       "n": 10,
+       "gap": 2.2
+      },
+      {
+       "t": 5,
+       "type": "archer",
+       "n": 4,
+       "gap": 4
+      },
+      {
+       "t": 10,
+       "type": "thief",
+       "n": 3,
+       "gap": 5
+      }
+     ]
+    },
+    {
+     "name": "Curious Mage",
+     "boss": "",
+     "spawns": [
+      {
+       "t": 1,
+       "type": "warrior",
+       "n": 10,
+       "gap": 2
+      },
+      {
+       "t": 4,
+       "type": "archer",
+       "n": 4,
+       "gap": 4
+      },
+      {
+       "t": 8,
+       "type": "mage",
+       "n": 2,
+       "gap": 12
+      },
+      {
+       "t": 14,
+       "type": "thief",
+       "n": 2,
+       "gap": 4
+      }
+     ]
+    },
+    {
+     "name": "Iron Helmets",
+     "boss": "",
+     "spawns": [
+      {
+       "t": 1,
+       "type": "knight",
+       "n": 3,
+       "gap": 6
+      },
+      {
+       "t": 2,
+       "type": "warrior",
+       "n": 10,
+       "gap": 1.8
+      },
+      {
+       "t": 6,
+       "type": "archer",
+       "n": 5,
+       "gap": 3
+      },
+      {
+       "t": 10,
+       "type": "cleric",
+       "n": 1,
+       "gap": 0
+      },
+      {
+       "t": 14,
+       "type": "thief",
+       "n": 3,
+       "gap": 3
+      },
+      {
+       "t": 18,
+       "type": "mage",
+       "n": 1,
+       "gap": 0
+      }
+     ]
+    },
+    {
+     "name": "BOSS: Paladin of Light",
+     "boss": "paladin",
+     "spawns": [
+      {
+       "t": 1,
+       "type": "warrior",
+       "n": 6,
+       "gap": 2
+      },
+      {
+       "t": 6,
+       "type": "paladin",
+       "n": 1,
+       "gap": 0
+      },
+      {
+       "t": 10,
+       "type": "archer",
+       "n": 4,
+       "gap": 4
+      },
+      {
+       "t": 16,
+       "type": "mage",
+       "n": 1,
+       "gap": 0
+      },
+      {
+       "t": 20,
+       "type": "cleric",
+       "n": 1,
+       "gap": 0
+      }
+     ]
+    },
+    {
+     "name": "Reinforcements",
+     "boss": "",
+     "spawns": [
+      {
+       "t": 1,
+       "type": "knight",
+       "n": 4,
+       "gap": 5
+      },
+      {
+       "t": 2,
+       "type": "warrior",
+       "n": 12,
+       "gap": 1.6
+      },
+      {
+       "t": 6,
+       "type": "mage",
+       "n": 2,
+       "gap": 8
+      },
+      {
+       "t": 10,
+       "type": "cleric",
+       "n": 2,
+       "gap": 10
+      },
+      {
+       "t": 12,
+       "type": "thief",
+       "n": 3,
+       "gap": 3
+      },
+      {
+       "t": 15,
+       "type": "archer",
+       "n": 4,
+       "gap": 3
+      }
+     ]
+    },
+    {
+     "name": "Sellswords",
+     "boss": "",
+     "spawns": [
+      {
+       "t": 1,
+       "type": "ogre",
+       "n": 3,
+       "gap": 9
+      },
+      {
+       "t": 2,
+       "type": "archer",
+       "n": 8,
+       "gap": 2.5
+      },
+      {
+       "t": 6,
+       "type": "knight",
+       "n": 3,
+       "gap": 5
+      },
+      {
+       "t": 9,
+       "type": "mage",
+       "n": 2,
+       "gap": 7
+      },
+      {
+       "t": 14,
+       "type": "thief",
+       "n": 4,
+       "gap": 2.5
+      },
+      {
+       "t": 20,
+       "type": "warrior",
+       "n": 6,
+       "gap": 1.5
+      }
+     ]
+    },
+    {
+     "name": "Grand Expedition",
+     "boss": "",
+     "spawns": [
+      {
+       "t": 1,
+       "type": "warrior",
+       "n": 18,
+       "gap": 1.2
+      },
+      {
+       "t": 4,
+       "type": "knight",
+       "n": 5,
+       "gap": 4
+      },
+      {
+       "t": 8,
+       "type": "cleric",
+       "n": 2,
+       "gap": 6
+      },
+      {
+       "t": 9,
+       "type": "mage",
+       "n": 3,
+       "gap": 5
+      },
+      {
+       "t": 12,
+       "type": "thief",
+       "n": 4,
+       "gap": 2.5
+      },
+      {
+       "t": 22,
+       "type": "ogre",
+       "n": 1,
+       "gap": 0
+      }
+     ]
+    },
+    {
+     "name": "The Siege",
+     "boss": "",
+     "spawns": [
+      {
+       "t": 1,
+       "type": "ogre",
+       "n": 4,
+       "gap": 7
+      },
+      {
+       "t": 2,
+       "type": "knight",
+       "n": 6,
+       "gap": 4
+      },
+      {
+       "t": 3,
+       "type": "archer",
+       "n": 10,
+       "gap": 2
+      },
+      {
+       "t": 8,
+       "type": "mage",
+       "n": 3,
+       "gap": 5
+      },
+      {
+       "t": 10,
+       "type": "cleric",
+       "n": 2,
+       "gap": 8
+      },
+      {
+       "t": 14,
+       "type": "thief",
+       "n": 5,
+       "gap": 3
+      },
+      {
+       "t": 20,
+       "type": "warrior",
+       "n": 8,
+       "gap": 1.2
+      }
+     ]
+    },
+    {
+     "name": "BOSS: Legendary Hero",
+     "boss": "hero",
+     "spawns": [
+      {
+       "t": 1,
+       "type": "warrior",
+       "n": 8,
+       "gap": 1.6
+      },
+      {
+       "t": 4,
+       "type": "archer",
+       "n": 5,
+       "gap": 2.5
+      },
+      {
+       "t": 8,
+       "type": "hero",
+       "n": 1,
+       "gap": 0
+      },
+      {
+       "t": 14,
+       "type": "knight",
+       "n": 2,
+       "gap": 5
+      },
+      {
+       "t": 22,
+       "type": "mage",
+       "n": 1,
+       "gap": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mine",
+   "name": "Crystal Mine",
+   "horde": "The Dwarf Mining Crew",
+   "blurb": "Timbered tunnels, crystals glowing on the walls. Miners dig up from below; bomb goblins run straight for your mouth.",
+   "theme": "mine",
+   "hpMul": 1,
+   "dmgMul": 1,
+   "reward": 1.6,
+   "unlockChapter": "crypt",
+   "unlockWave": 5,
+   "waves": [
+    {
+     "name": "First Shift",
+     "boss": "",
+     "spawns": [
+      {
+       "t": 1,
+       "type": "miner",
+       "n": 5,
+       "gap": 3.2
+      },
+      {
+       "t": 3,
+       "type": "warrior",
+       "n": 5,
+       "gap": 2.5
+      },
+      {
+       "t": 10,
+       "type": "gunner",
+       "n": 2,
+       "gap": 6
+      }
+     ]
+    },
+    {
+     "name": "Slow Fuse",
+     "boss": "",
+     "spawns": [
+      {
+       "t": 1,
+       "type": "warrior",
+       "n": 6,
+       "gap": 2.2
+      },
+      {
+       "t": 5,
+       "type": "sapper",
+       "n": 4,
+       "gap": 4
+      },
+      {
+       "t": 8,
+       "type": "miner",
+       "n": 4,
+       "gap": 3
+      },
+      {
+       "t": 12,
+       "type": "gunner",
+       "n": 2,
+       "gap": 5
+      }
+     ]
+    },
+    {
+     "name": "Gnome Engineers",
+     "boss": "",
+     "spawns": [
+      {
+       "t": 1,
+       "type": "miner",
+       "n": 8,
+       "gap": 2.4
+      },
+      {
+       "t": 6,
+       "type": "driller",
+       "n": 2,
+       "gap": 10
+      },
+      {
+       "t": 10,
+       "type": "sapper",
+       "n": 3,
+       "gap": 3
+      },
+      {
+       "t": 12,
+       "type": "gunner",
+       "n": 3,
+       "gap": 4
+      },
+      {
+       "t": 16,
+       "type": "thief",
+       "n": 2,
+       "gap": 4
+      }
+     ]
+    },
+    {
+     "name": "Tunnel Collapse",
+     "boss": "",
+     "spawns": [
+      {
+       "t": 1,
+       "type": "miner",
+       "n": 10,
+       "gap": 1.8
+      },
+      {
+       "t": 4,
+       "type": "knight",
+       "n": 2,
+       "gap": 6
+      },
+      {
+       "t": 8,
+       "type": "sapper",
+       "n": 5,
+       "gap": 2.5
+      },
+      {
+       "t": 12,
+       "type": "driller",
+       "n": 1,
+       "gap": 0
+      },
+      {
+       "t": 14,
+       "type": "gunner",
+       "n": 4,
+       "gap": 3
+      }
+     ]
+    },
+    {
+     "name": "BOSS: Crystal Golem",
+     "boss": "golem",
+     "spawns": [
+      {
+       "t": 1,
+       "type": "miner",
+       "n": 6,
+       "gap": 2
+      },
+      {
+       "t": 6,
+       "type": "golem",
+       "n": 1,
+       "gap": 0
+      },
+      {
+       "t": 12,
+       "type": "sapper",
+       "n": 3,
+       "gap": 4
+      },
+      {
+       "t": 16,
+       "type": "driller",
+       "n": 1,
+       "gap": 0
+      },
+      {
+       "t": 20,
+       "type": "gunner",
+       "n": 3,
+       "gap": 3
+      }
+     ]
+    },
+    {
+     "name": "Red Ore",
+     "boss": "",
+     "spawns": [
+      {
+       "t": 1,
+       "type": "miner",
+       "n": 10,
+       "gap": 1.6
+      },
+      {
+       "t": 4,
+       "type": "gunner",
+       "n": 5,
+       "gap": 3
+      },
+      {
+       "t": 8,
+       "type": "driller",
+       "n": 2,
+       "gap": 8
+      },
+      {
+       "t": 12,
+       "type": "sapper",
+       "n": 5,
+       "gap": 2.2
+      },
+      {
+       "t": 15,
+       "type": "thief",
+       "n": 3,
+       "gap": 3
+      }
+     ]
+    },
+    {
+     "name": "Underground Forge",
+     "boss": "",
+     "spawns": [
+      {
+       "t": 1,
+       "type": "ogre",
+       "n": 2,
+       "gap": 9
+      },
+      {
+       "t": 2,
+       "type": "miner",
+       "n": 10,
+       "gap": 1.6
+      },
+      {
+       "t": 6,
+       "type": "sapper",
+       "n": 6,
+       "gap": 2
+      },
+      {
+       "t": 9,
+       "type": "driller",
+       "n": 2,
+       "gap": 7
+      },
+      {
+       "t": 14,
+       "type": "gunner",
+       "n": 5,
+       "gap": 2.5
+      }
+     ]
+    },
+    {
+     "name": "Deep Drill Crew",
+     "boss": "",
+     "spawns": [
+      {
+       "t": 1,
+       "type": "miner",
+       "n": 14,
+       "gap": 1.3
+      },
+      {
+       "t": 4,
+       "type": "knight",
+       "n": 3,
+       "gap": 5
+      },
+      {
+       "t": 8,
+       "type": "driller",
+       "n": 3,
+       "gap": 6
+      },
+      {
+       "t": 10,
+       "type": "sapper",
+       "n": 6,
+       "gap": 2
+      },
+      {
+       "t": 16,
+       "type": "gunner",
+       "n": 5,
+       "gap": 2.5
+      }
+     ]
+    },
+    {
+     "name": "Crystal Vein",
+     "boss": "",
+     "spawns": [
+      {
+       "t": 1,
+       "type": "ogre",
+       "n": 3,
+       "gap": 7
+      },
+      {
+       "t": 2,
+       "type": "miner",
+       "n": 12,
+       "gap": 1.4
+      },
+      {
+       "t": 3,
+       "type": "gunner",
+       "n": 8,
+       "gap": 2
+      },
+      {
+       "t": 8,
+       "type": "driller",
+       "n": 3,
+       "gap": 5
+      },
+      {
+       "t": 12,
+       "type": "sapper",
+       "n": 8,
+       "gap": 1.6
+      },
+      {
+       "t": 16,
+       "type": "thief",
+       "n": 4,
+       "gap": 3
+      }
+     ]
+    },
+    {
+     "name": "BOSS: Drill King",
+     "boss": "dwarfking",
+     "spawns": [
+      {
+       "t": 1,
+       "type": "miner",
+       "n": 8,
+       "gap": 1.6
+      },
+      {
+       "t": 4,
+       "type": "gunner",
+       "n": 4,
+       "gap": 2.5
+      },
+      {
+       "t": 8,
+       "type": "dwarfking",
+       "n": 1,
+       "gap": 0
+      },
+      {
+       "t": 14,
+       "type": "sapper",
+       "n": 4,
+       "gap": 3
+      },
+      {
+       "t": 20,
+       "type": "driller",
+       "n": 2,
+       "gap": 6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tomb",
+   "name": "Necropolis",
+   "horde": "The Death Cult",
+   "blurb": "Skull niches line the walls, green candles never go out. Bones fall and rise again; ghosts flicker in and out.",
+   "theme": "tomb",
+   "hpMul": 2.05,
+   "dmgMul": 1.35,
+   "reward": 2.3,
+   "unlockChapter": "mine",
+   "unlockWave": 5,
+   "waves": [
+    {
+     "name": "Knocking Coffins",
+     "boss": "",
+     "spawns": [
+      {
+       "t": 1,
+       "type": "skeleton",
+       "n": 8,
+       "gap": 2.4
+      },
+      {
+       "t": 8,
+       "type": "archer",
+       "n": 3,
+       "gap": 4
+      }
+     ]
+    },
+    {
+     "name": "Lost Souls",
+     "boss": "",
+     "spawns": [
+      {
+       "t": 1,
+       "type": "skeleton",
+       "n": 8,
+       "gap": 2
+      },
+      {
+       "t": 5,
+       "type": "ghost",
+       "n": 4,
+       "gap": 3.5
+      },
+      {
+       "t": 10,
+       "type": "archer",
+       "n": 3,
+       "gap": 4
+      }
+     ]
+    },
+    {
+     "name": "The Summoner",
+     "boss": "",
+     "spawns": [
+      {
+       "t": 1,
+       "type": "skeleton",
+       "n": 8,
+       "gap": 2
+      },
+      {
+       "t": 6,
+       "type": "necro",
+       "n": 2,
+       "gap": 10
+      },
+      {
+       "t": 9,
+       "type": "ghost",
+       "n": 4,
+       "gap": 3
+      },
+      {
+       "t": 14,
+       "type": "thief",
+       "n": 2,
+       "gap": 4
+      }
+     ]
+    },
+    {
+     "name": "The Plague",
+     "boss": "",
+     "spawns": [
+      {
+       "t": 1,
+       "type": "skeleton",
+       "n": 10,
+       "gap": 1.8
+      },
+      {
+       "t": 5,
+       "type": "plague",
+       "n": 2,
+       "gap": 9
+      },
+      {
+       "t": 8,
+       "type": "ghost",
+       "n": 5,
+       "gap": 2.5
+      },
+      {
+       "t": 10,
+       "type": "knight",
+       "n": 2,
+       "gap": 6
+      },
+      {
+       "t": 14,
+       "type": "necro",
+       "n": 1,
+       "gap": 0
+      }
+     ]
+    },
+    {
+     "name": "BOSS: Ancient Lich",
+     "boss": "lich",
+     "spawns": [
+      {
+       "t": 1,
+       "type": "skeleton",
+       "n": 6,
+       "gap": 2
+      },
+      {
+       "t": 6,
+       "type": "lich",
+       "n": 1,
+       "gap": 0
+      },
+      {
+       "t": 10,
+       "type": "ghost",
+       "n": 4,
+       "gap": 3
+      },
+      {
+       "t": 16,
+       "type": "plague",
+       "n": 1,
+       "gap": 0
+      }
+     ]
+    },
+    {
+     "name": "Moonless Night",
+     "boss": "",
+     "spawns": [
+      {
+       "t": 1,
+       "type": "skeleton",
+       "n": 12,
+       "gap": 1.5
+      },
+      {
+       "t": 4,
+       "type": "ghost",
+       "n": 6,
+       "gap": 2.5
+      },
+      {
+       "t": 8,
+       "type": "necro",
+       "n": 2,
+       "gap": 8
+      },
+      {
+       "t": 12,
+       "type": "plague",
+       "n": 2,
+       "gap": 8
+      },
+      {
+       "t": 15,
+       "type": "thief",
+       "n": 3,
+       "gap": 3
+      }
+     ]
+    },
+    {
+     "name": "Bone Parade",
+     "boss": "",
+     "spawns": [
+      {
+       "t": 1,
+       "type": "skeleton",
+       "n": 16,
+       "gap": 1.2
+      },
+      {
+       "t": 4,
+       "type": "knight",
+       "n": 3,
+       "gap": 5
+      },
+      {
+       "t": 7,
+       "type": "necro",
+       "n": 2,
+       "gap": 7
+      },
+      {
+       "t": 10,
+       "type": "ghost",
+       "n": 6,
+       "gap": 2
+      },
+      {
+       "t": 14,
+       "type": "archer",
+       "n": 4,
+       "gap": 3
+      }
+     ]
+    },
+    {
+     "name": "Ossuary",
+     "boss": "",
+     "spawns": [
+      {
+       "t": 1,
+       "type": "ogre",
+       "n": 2,
+       "gap": 8
+      },
+      {
+       "t": 2,
+       "type": "skeleton",
+       "n": 14,
+       "gap": 1.3
+      },
+      {
+       "t": 6,
+       "type": "plague",
+       "n": 3,
+       "gap": 6
+      },
+      {
+       "t": 10,
+       "type": "ghost",
+       "n": 6,
+       "gap": 2
+      },
+      {
+       "t": 12,
+       "type": "necro",
+       "n": 2,
+       "gap": 8
+      }
+     ]
+    },
+    {
+     "name": "Blood Ritual",
+     "boss": "",
+     "spawns": [
+      {
+       "t": 1,
+       "type": "skeleton",
+       "n": 18,
+       "gap": 1.1
+      },
+      {
+       "t": 4,
+       "type": "necro",
+       "n": 3,
+       "gap": 6
+      },
+      {
+       "t": 6,
+       "type": "ghost",
+       "n": 8,
+       "gap": 2
+      },
+      {
+       "t": 10,
+       "type": "plague",
+       "n": 3,
+       "gap": 5
+      },
+      {
+       "t": 12,
+       "type": "knight",
+       "n": 3,
+       "gap": 5
+      },
+      {
+       "t": 16,
+       "type": "thief",
+       "n": 3,
+       "gap": 3
+      }
+     ]
+    },
+    {
+     "name": "BOSS: Death Knight",
+     "boss": "deathknight",
+     "spawns": [
+      {
+       "t": 1,
+       "type": "skeleton",
+       "n": 8,
+       "gap": 1.6
+      },
+      {
+       "t": 4,
+       "type": "ghost",
+       "n": 4,
+       "gap": 3
+      },
+      {
+       "t": 8,
+       "type": "deathknight",
+       "n": 1,
+       "gap": 0
+      },
+      {
+       "t": 14,
+       "type": "necro",
+       "n": 2,
+       "gap": 8
+      },
+      {
+       "t": 20,
+       "type": "plague",
+       "n": 1,
+       "gap": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lair",
+   "name": "Sleeping Dragon's Lair",
+   "horde": "The Dragon Hunters",
+   "blurb": "An old dragon's mountain of gold, glowing lava cracks. The hunters are here, and they don't know that chest bites.",
+   "theme": "lair",
+   "hpMul": 1.25,
+   "dmgMul": 1.05,
+   "reward": 3.2,
+   "unlockChapter": "tomb",
+   "unlockWave": 5,
+   "waves": [
+    {
+     "name": "Apprentice Hunters",
+     "boss": "",
+     "spawns": [
+      {
+       "t": 1,
+       "type": "warrior",
+       "n": 6,
+       "gap": 2.2
+      },
+      {
+       "t": 5,
+       "type": "berserker",
+       "n": 3,
+       "gap": 5
+      },
+      {
+       "t": 9,
+       "type": "archer",
+       "n": 3,
+       "gap": 4
+      }
+     ]
+    },
+    {
+     "name": "Battle Song",
+     "boss": "",
+     "spawns": [
+      {
+       "t": 1,
+       "type": "berserker",
+       "n": 5,
+       "gap": 3
+      },
+      {
+       "t": 5,
+       "type": "bard",
+       "n": 1,
+       "gap": 0
+      },
+      {
+       "t": 6,
+       "type": "warrior",
+       "n": 6,
+       "gap": 2
+      },
+      {
+       "t": 10,
+       "type": "archer",
+       "n": 3,
+       "gap": 4
+      }
+     ]
+    },
+    {
+     "name": "Shield Wall",
+     "boss": "",
+     "spawns": [
+      {
+       "t": 1,
+       "type": "shieldbearer",
+       "n": 2,
+       "gap": 8
+      },
+      {
+       "t": 3,
+       "type": "berserker",
+       "n": 5,
+       "gap": 3
+      },
+      {
+       "t": 6,
+       "type": "archer",
+       "n": 4,
+       "gap": 3
+      },
+      {
+       "t": 10,
+       "type": "pyro",
+       "n": 1,
+       "gap": 0
+      },
+      {
+       "t": 14,
+       "type": "thief",
+       "n": 2,
+       "gap": 4
+      }
+     ]
+    },
+    {
+     "name": "Wings Overhead",
+     "boss": "",
+     "spawns": [
+      {
+       "t": 1,
+       "type": "rider",
+       "n": 4,
+       "gap": 4
+      },
+      {
+       "t": 3,
+       "type": "berserker",
+       "n": 6,
+       "gap": 2.5
+      },
+      {
+       "t": 8,
+       "type": "bard",
+       "n": 1,
+       "gap": 0
+      },
+      {
+       "t": 10,
+       "type": "pyro",
+       "n": 2,
+       "gap": 8
+      },
+      {
+       "t": 12,
+       "type": "shieldbearer",
+       "n": 1,
+       "gap": 0
+      }
+     ]
+    },
+    {
+     "name": "BOSS: Dragon Huntress",
+     "boss": "huntress",
+     "spawns": [
+      {
+       "t": 1,
+       "type": "berserker",
+       "n": 5,
+       "gap": 2.5
+      },
+      {
+       "t": 6,
+       "type": "huntress",
+       "n": 1,
+       "gap": 0
+      },
+      {
+       "t": 12,
+       "type": "rider",
+       "n": 3,
+       "gap": 4
+      },
+      {
+       "t": 16,
+       "type": "bard",
+       "n": 1,
+       "gap": 0
+      }
+     ]
+    },
+    {
+     "name": "Fire Breath",
+     "boss": "",
+     "spawns": [
+      {
+       "t": 1,
+       "type": "pyro",
+       "n": 2,
+       "gap": 8
+      },
+      {
+       "t": 2,
+       "type": "berserker",
+       "n": 8,
+       "gap": 2
+      },
+      {
+       "t": 6,
+       "type": "rider",
+       "n": 4,
+       "gap": 3
+      },
+      {
+       "t": 9,
+       "type": "shieldbearer",
+       "n": 2,
+       "gap": 6
+      },
+      {
+       "t": 14,
+       "type": "thief",
+       "n": 3,
+       "gap": 3
+      }
+     ]
+    },
+    {
+     "name": "War Drums",
+     "boss": "",
+     "spawns": [
+      {
+       "t": 1,
+       "type": "bard",
+       "n": 2,
+       "gap": 10
+      },
+      {
+       "t": 2,
+       "type": "shieldbearer",
+       "n": 3,
+       "gap": 5
+      },
+      {
+       "t": 3,
+       "type": "berserker",
+       "n": 10,
+       "gap": 1.6
+      },
+      {
+       "t": 8,
+       "type": "rider",
+       "n": 4,
+       "gap": 3
+      },
+      {
+       "t": 12,
+       "type": "pyro",
+       "n": 2,
+       "gap": 6
+      }
+     ]
+    },
+    {
+     "name": "Dragon Cavalry",
+     "boss": "",
+     "spawns": [
+      {
+       "t": 1,
+       "type": "rider",
+       "n": 8,
+       "gap": 2.2
+      },
+      {
+       "t": 3,
+       "type": "berserker",
+       "n": 8,
+       "gap": 1.8
+      },
+      {
+       "t": 6,
+       "type": "pyro",
+       "n": 3,
+       "gap": 5
+      },
+      {
+       "t": 10,
+       "type": "bard",
+       "n": 1,
+       "gap": 0
+      },
+      {
+       "t": 12,
+       "type": "ogre",
+       "n": 2,
+       "gap": 6
+      }
+     ]
+    },
+    {
+     "name": "Lair Siege",
+     "boss": "",
+     "spawns": [
+      {
+       "t": 1,
+       "type": "shieldbearer",
+       "n": 4,
+       "gap": 4
+      },
+      {
+       "t": 2,
+       "type": "berserker",
+       "n": 12,
+       "gap": 1.4
+      },
+      {
+       "t": 5,
+       "type": "rider",
+       "n": 6,
+       "gap": 2.5
+      },
+      {
+       "t": 8,
+       "type": "pyro",
+       "n": 3,
+       "gap": 5
+      },
+      {
+       "t": 10,
+       "type": "bard",
+       "n": 2,
+       "gap": 8
+      },
+      {
+       "t": 16,
+       "type": "thief",
+       "n": 4,
+       "gap": 3
+      }
+     ]
+    },
+    {
+     "name": "BOSS: Dragonslayer",
+     "boss": "slayer",
+     "spawns": [
+      {
+       "t": 1,
+       "type": "berserker",
+       "n": 8,
+       "gap": 1.6
+      },
+      {
+       "t": 4,
+       "type": "rider",
+       "n": 4,
+       "gap": 3
+      },
+      {
+       "t": 8,
+       "type": "slayer",
+       "n": 1,
+       "gap": 0
+      },
+      {
+       "t": 14,
+       "type": "pyro",
+       "n": 2,
+       "gap": 6
+      },
+      {
+       "t": 20,
+       "type": "shieldbearer",
+       "n": 2,
+       "gap": 5
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "tele": [
+  {
+   "id": "hex",
+   "name": "Petrify",
+   "eff": "Stun"
+  },
+  {
+   "id": "judge",
+   "name": "Judgment",
+   "eff": "Stun"
+  },
+  {
+   "id": "slash",
+   "name": "Slash",
+   "eff": "Stun"
+  },
+  {
+   "id": "drill",
+   "name": "Drill",
+   "eff": "Stun"
+  },
+  {
+   "id": "shard",
+   "name": "Crystal Shard",
+   "eff": "Stun"
+  },
+  {
+   "id": "rot",
+   "name": "Plague",
+   "eff": "Sick"
+  },
+  {
+   "id": "curse",
+   "name": "Curse",
+   "eff": "Stun"
+  },
+  {
+   "id": "reap",
+   "name": "Scythe",
+   "eff": "Stun"
+  },
+  {
+   "id": "burn",
+   "name": "Burn",
+   "eff": "Burn"
+  },
+  {
+   "id": "net",
+   "name": "Net",
+   "eff": "Stun"
+  }
+ ],
+ "mutations": [
+  {
+   "id": "grow",
+   "name": "Bloated Belly",
+   "desc": "Opens 3 more belly cells.",
+   "max": 3,
+   "needHurt": 0
+  },
+  {
+   "id": "hide",
+   "name": "Ironwood Hide",
+   "desc": "+50 max HP, heals 50 HP.",
+   "max": 4,
+   "needHurt": 0
+  },
+  {
+   "id": "nap",
+   "name": "Nap Time",
+   "desc": "Fully heals.",
+   "max": 99,
+   "needHurt": 0.75
+  },
+  {
+   "id": "acid",
+   "name": "Acid Drool",
+   "desc": "SPIT damage +50%.",
+   "max": 3,
+   "needHurt": 0
+  },
+  {
+   "id": "gut",
+   "name": "Fast Digestion",
+   "desc": "All items +10% speed.",
+   "max": 4,
+   "needHurt": 0
+  },
+  {
+   "id": "greed",
+   "name": "Greed",
+   "desc": "Coin Pouch and Gem buffs 50% stronger.",
+   "max": 3,
+   "needHurt": 0
+  },
+  {
+   "id": "tongue",
+   "name": "Long Tongue",
+   "desc": "+1 loot tray column (2 cells).",
+   "max": 2,
+   "needHurt": 0
+  },
+  {
+   "id": "shark",
+   "name": "Shark Jaw",
+   "desc": "Fang +60% damage, +40 bite range.",
+   "max": 3,
+   "needHurt": 0
+  },
+  {
+   "id": "burp",
+   "name": "Fire Burp",
+   "desc": "Every 7s, burns every foe near the mouth (25 per level).",
+   "max": 3,
+   "needHurt": 0
+  },
+  {
+   "id": "owl",
+   "name": "Owl Eyes",
+   "desc": "Belly hexes warn you 1s earlier.",
+   "max": 2,
+   "needHurt": 0
+  },
+  {
+   "id": "thorns",
+   "name": "Spiked Lid",
+   "desc": "Melee foes biting the mouth take 6 damage per hit.",
+   "max": 3,
+   "needHurt": 0
+  },
+  {
+   "id": "chew",
+   "name": "Chew Again",
+   "desc": "35% chance a spat item returns to the tray.",
+   "max": 2,
+   "needHurt": 0
+  },
+  {
+   "id": "magnet",
+   "name": "Treasure Magnet",
+   "desc": "Drop rate +15%.",
+   "max": 3,
+   "needHurt": 0
+  }
+ ],
+ "talents": [
+  {
+   "id": "hp",
+   "name": "Ironwood Shell",
+   "desc": "+{v} max HP",
+   "per": 15,
+   "max": 5,
+   "pct": false,
+   "grade": "Common"
+  },
+  {
+   "id": "dmg",
+   "name": "Steel Teeth",
+   "desc": "All items +{v} damage",
+   "per": 0.05,
+   "max": 5,
+   "pct": true,
+   "grade": "Common"
+  },
+  {
+   "id": "spd",
+   "name": "Furnace Gut",
+   "desc": "All items +{v} charge speed",
+   "per": 0.04,
+   "max": 5,
+   "pct": true,
+   "grade": "Common"
+  },
+  {
+   "id": "cells",
+   "name": "Born Big",
+   "desc": "Start runs with +{v} belly cells",
+   "per": 1,
+   "max": 3,
+   "pct": false,
+   "grade": "Rare"
+  },
+  {
+   "id": "tray",
+   "name": "Stretchy Tongue",
+   "desc": "+{v} loot tray columns",
+   "per": 1,
+   "max": 2,
+   "pct": false,
+   "grade": "Epic"
+  },
+  {
+   "id": "gift",
+   "name": "Dowry",
+   "desc": "Start runs with {v} random items",
+   "per": 1,
+   "max": 2,
+   "pct": false,
+   "grade": "Epic"
+  },
+  {
+   "id": "reroll",
+   "name": "Change of Heart",
+   "desc": "{v} reward rerolls per run",
+   "per": 1,
+   "max": 3,
+   "pct": false,
+   "grade": "Rare"
+  },
+  {
+   "id": "magnet",
+   "name": "Treasure Nose",
+   "desc": "Foe drop rate +{v}",
+   "per": 0.04,
+   "max": 3,
+   "pct": true,
+   "grade": "Rare"
+  },
+  {
+   "id": "purse",
+   "name": "Greedy Purse",
+   "desc": "Coins earned +{v}",
+   "per": 0.1,
+   "max": 5,
+   "pct": true,
+   "grade": "Common"
+  }
+ ],
+ "talentPath": [
+  "hp",
+  "dmg",
+  "spd",
+  "cells",
+  "tray",
+  "gift",
+  "reroll",
+  "magnet",
+  "purse",
+  "hp",
+  "dmg",
+  "spd",
+  "cells",
+  "tray",
+  "gift",
+  "reroll",
+  "magnet",
+  "purse",
+  "hp",
+  "dmg",
+  "spd",
+  "cells",
+  "reroll",
+  "magnet",
+  "purse",
+  "hp",
+  "dmg",
+  "spd",
+  "purse",
+  "hp",
+  "dmg",
+  "spd",
+  "purse"
+ ],
+ "quests": [
+  {
+   "id": "k100",
+   "name": "Appetizer",
+   "desc": "Defeat 100 foes",
+   "stat": "kills",
+   "goal": 100,
+   "coins": 60
+  },
+  {
+   "id": "k1000",
+   "name": "The Feast",
+   "desc": "Defeat 1,000 foes",
+   "stat": "kills",
+   "goal": 1000,
+   "coins": 300
+  },
+  {
+   "id": "m25",
+   "name": "Merger",
+   "desc": "Merge 25 times",
+   "stat": "merges",
+   "goal": 25,
+   "coins": 80
+  },
+  {
+   "id": "e3",
+   "name": "First Evolution",
+   "desc": "Evolve an item to 4 stars 3 times",
+   "stat": "evolves",
+   "goal": 3,
+   "coins": 120
+  },
+  {
+   "id": "e15",
+   "name": "The Lab",
+   "desc": "Evolve 15 times",
+   "stat": "evolves",
+   "goal": 15,
+   "coins": 350
+  },
+  {
+   "id": "s30",
+   "name": "Master Spitter",
+   "desc": "Spit 30 times",
+   "stat": "spits",
+   "goal": 30,
+   "coins": 80
+  },
+  {
+   "id": "eat150",
+   "name": "Greedy Tongue",
+   "desc": "Pick up 150 dropped items",
+   "stat": "eaten",
+   "goal": 150,
+   "coins": 120
+  },
+  {
+   "id": "b3",
+   "name": "Boss Hunter",
+   "desc": "Defeat 3 bosses",
+   "stat": "bosses",
+   "goal": 3,
+   "coins": 150
+  },
+  {
+   "id": "b12",
+   "name": "Boss Graveyard",
+   "desc": "Defeat 12 bosses",
+   "stat": "bosses",
+   "goal": 12,
+   "coins": 450
+  },
+  {
+   "id": "wcrypt",
+   "name": "Dungeon Lord",
+   "desc": "Win Chapter 1",
+   "stat": "win:crypt",
+   "goal": 1,
+   "coins": 200
+  },
+  {
+   "id": "wmine",
+   "name": "New Mine King",
+   "desc": "Win Chapter 2",
+   "stat": "win:mine",
+   "goal": 1,
+   "coins": 300
+  },
+  {
+   "id": "wtomb",
+   "name": "Soul Eater",
+   "desc": "Win Chapter 3",
+   "stat": "win:tomb",
+   "goal": 1,
+   "coins": 400
+  },
+  {
+   "id": "wlair",
+   "name": "I Am the Dragon",
+   "desc": "Win Chapter 4",
+   "stat": "win:lair",
+   "goal": 1,
+   "coins": 600
+  },
+  {
+   "id": "hard1",
+   "name": "Their Nightmare",
+   "desc": "Win a Nightmare chapter",
+   "stat": "hardWins",
+   "goal": 1,
+   "coins": 500
+  },
+  {
+   "id": "items",
+   "name": "Collector",
+   "desc": "Own 15 different items",
+   "stat": "items",
+   "goal": 15,
+   "coins": 200
+  },
+  {
+   "id": "lv5",
+   "name": "Seasoned Chest",
+   "desc": "Reach level 5",
+   "stat": "lv",
+   "goal": 5,
+   "coins": 150
+  },
+  {
+   "id": "lv12",
+   "name": "Ancient Chest",
+   "desc": "Reach level 12",
+   "stat": "lv",
+   "goal": 12,
+   "coins": 500
+  }
+ ],
+ "visual": {
+  "items": [
+   {
+    "id": "fang",
+    "color": "#efe3c6",
+    "emoji": "🦷"
+   },
+   {
+    "id": "dagger",
+    "color": "#8fa6bd",
+    "emoji": "🗡️"
+   },
+   {
+    "id": "sword",
+    "color": "#7d93b3",
+    "emoji": "⚔️"
+   },
+   {
+    "id": "axe",
+    "color": "#a0745a",
+    "emoji": "🪓"
+   },
+   {
+    "id": "bow",
+    "color": "#6f9c5a",
+    "emoji": "🏹"
+   },
+   {
+    "id": "trident",
+    "color": "#4f9fa8",
+    "emoji": "🔱"
+   },
+   {
+    "id": "target",
+    "color": "#c95b5b",
+    "emoji": "🎯"
+   },
+   {
+    "id": "flame",
+    "color": "#d0683a",
+    "emoji": "🔥"
+   },
+   {
+    "id": "orb",
+    "color": "#c7a93c",
+    "emoji": "⚡"
+   },
+   {
+    "id": "tome",
+    "color": "#7c5bb5",
+    "emoji": "📖"
+   },
+   {
+    "id": "shield",
+    "color": "#8a8f99",
+    "emoji": "🛡️"
+   },
+   {
+    "id": "potion",
+    "color": "#c2456c",
+    "emoji": "🧪"
+   },
+   {
+    "id": "bell",
+    "color": "#e0b84a",
+    "emoji": "🔔"
+   },
+   {
+    "id": "coin",
+    "color": "#d9a62e",
+    "emoji": "💰"
+   },
+   {
+    "id": "gem",
+    "color": "#4fb3d9",
+    "emoji": "💎"
+   },
+   {
+    "id": "whet",
+    "color": "#7a7f86",
+    "emoji": "⚙️"
+   },
+   {
+    "id": "bomb",
+    "color": "#45474d",
+    "emoji": "💣"
+   },
+   {
+    "id": "pick",
+    "color": "#9a8a70",
+    "emoji": "⛏️"
+   },
+   {
+    "id": "tnt",
+    "color": "#c8402a",
+    "emoji": "🧨"
+   },
+   {
+    "id": "skull",
+    "color": "#8a7aa8",
+    "emoji": "💀"
+   },
+   {
+    "id": "candle",
+    "color": "#e8d8a0",
+    "emoji": "🕯️"
+   },
+   {
+    "id": "scale",
+    "color": "#4a9a6a",
+    "emoji": "🐲"
+   }
+  ],
+  "enemies": [
+   {
+    "id": "warrior",
+    "body": "#b8563e",
+    "trim": "#9aa3ad",
+    "glow": "",
+    "cape": "",
+    "look": null
+   },
+   {
+    "id": "archer",
+    "body": "#4f7d3c",
+    "trim": "#2f4a25",
+    "glow": "",
+    "cape": "",
+    "look": null
+   },
+   {
+    "id": "thief",
+    "body": "#5b3f78",
+    "trim": "#2a1d38",
+    "glow": "",
+    "cape": "",
+    "look": null
+   },
+   {
+    "id": "knight",
+    "body": "#7c8794",
+    "trim": "#c9d2dc",
+    "glow": "",
+    "cape": "",
+    "look": null
+   },
+   {
+    "id": "mage",
+    "body": "#3657a8",
+    "trim": "#e2c55a",
+    "glow": "",
+    "cape": "",
+    "look": null
+   },
+   {
+    "id": "cleric",
+    "body": "#e9e4d8",
+    "trim": "#d6a83c",
+    "glow": "",
+    "cape": "",
+    "look": null
+   },
+   {
+    "id": "ogre",
+    "body": "#6f8a4a",
+    "trim": "#4a3526",
+    "glow": "",
+    "cape": "",
+    "look": null
+   },
+   {
+    "id": "paladin",
+    "body": "#d9d2bf",
+    "trim": "#e8c14a",
+    "glow": "255,230,120",
+    "cape": "#f4efe2",
+    "look": null
+   },
+   {
+    "id": "hero",
+    "body": "#2d5fa8",
+    "trim": "#f1d36b",
+    "glow": "120,180,255",
+    "cape": "#b8324a",
+    "look": null
+   },
+   {
+    "id": "miner",
+    "body": "#8a6a3a",
+    "trim": "#e0b030",
+    "glow": "",
+    "cape": "",
+    "look": {
+     "skin": "#eab48c",
+     "head": "minerHat",
+     "gear": "pick",
+     "beard": "#c8743a",
+     "short": true
+    }
+   },
+   {
+    "id": "sapper",
+    "body": "#4a6a3a",
+    "trim": "#2a3a20",
+    "glow": "",
+    "cape": "",
+    "look": {
+     "skin": "#8fbf5a",
+     "head": "goblin",
+     "gear": "bombLit",
+     "short": true
+    }
+   },
+   {
+    "id": "gunner",
+    "body": "#6a3a2a",
+    "trim": "#c8a050",
+    "glow": "",
+    "cape": "",
+    "look": {
+     "skin": "#f0c8a0",
+     "head": "tricorn",
+     "gear": "musket",
+     "beard": "#5a3a20"
+    }
+   },
+   {
+    "id": "driller",
+    "body": "#3a6aa0",
+    "trim": "#e0b030",
+    "glow": "",
+    "cape": "",
+    "look": {
+     "skin": "#f3cba2",
+     "head": "gnome",
+     "gear": "drill",
+     "beard": "#eeeeee",
+     "short": true
+    }
+   },
+   {
+    "id": "golem",
+    "body": "#6a86b0",
+    "trim": "#9ff0ff",
+    "glow": "120,230,255",
+    "cape": "",
+    "look": {
+     "form": "golem"
+    }
+   },
+   {
+    "id": "dwarfking",
+    "body": "#7a4a2a",
+    "trim": "#f0c04e",
+    "glow": "255,190,90",
+    "cape": "#5a2a5a",
+    "look": {
+     "skin": "#eab48c",
+     "head": "kingHelm",
+     "gear": "drill",
+     "beard": "#d8d8e0",
+     "short": true
+    }
+   },
+   {
+    "id": "skeleton",
+    "body": "#d8d0bc",
+    "trim": "#8a8070",
+    "glow": "",
+    "cape": "",
+    "look": {
+     "skin": "#ece4d0",
+     "head": "skull",
+     "gear": "rustSword",
+     "bones": true
+    }
+   },
+   {
+    "id": "ghost",
+    "body": "#a8e0f0",
+    "trim": "#5aa0c0",
+    "glow": "",
+    "cape": "",
+    "look": {
+     "form": "ghost"
+    }
+   },
+   {
+    "id": "necro",
+    "body": "#2a2238",
+    "trim": "#7aff9a",
+    "glow": "",
+    "cape": "",
+    "look": {
+     "skin": "#c8d0c0",
+     "head": "hoodGlow",
+     "gear": "skullStaff"
+    }
+   },
+   {
+    "id": "plague",
+    "body": "#3a3a2a",
+    "trim": "#9acd50",
+    "glow": "",
+    "cape": "",
+    "look": {
+     "skin": "#c8b890",
+     "head": "beak",
+     "gear": "censer"
+    }
+   },
+   {
+    "id": "lich",
+    "body": "#3a2a5a",
+    "trim": "#9f6",
+    "glow": "150,255,120",
+    "cape": "",
+    "look": {
+     "skin": "#b8c8b0",
+     "head": "lichCrown",
+     "gear": "skullStaff",
+     "robe": true
+    }
+   },
+   {
+    "id": "deathknight",
+    "body": "#2a2a34",
+    "trim": "#6ff",
+    "glow": "100,255,240",
+    "cape": "#14141a",
+    "look": {
+     "skin": "#a8b0b0",
+     "head": "dkHelm",
+     "gear": "scythe"
+    }
+   },
+   {
+    "id": "berserker",
+    "body": "#9a4a2a",
+    "trim": "#e0c080",
+    "glow": "",
+    "cape": "",
+    "look": {
+     "skin": "#f0c090",
+     "head": "horns",
+     "gear": "twinAxe",
+     "beard": "#d86a2a"
+    }
+   },
+   {
+    "id": "shieldbearer",
+    "body": "#5a6a8a",
+    "trim": "#d0d8e0",
+    "glow": "",
+    "cape": "",
+    "look": {
+     "skin": "#f3cba2",
+     "head": "greatHelm",
+     "gear": "towerShield"
+    }
+   },
+   {
+    "id": "bard",
+    "body": "#a03a7a",
+    "trim": "#f0c04e",
+    "glow": "",
+    "cape": "",
+    "look": {
+     "skin": "#f3cba2",
+     "head": "feather",
+     "gear": "lute"
+    }
+   },
+   {
+    "id": "rider",
+    "body": "#4a7a5a",
+    "trim": "#c8e0a0",
+    "glow": "",
+    "cape": "",
+    "look": {
+     "skin": "#f3cba2",
+     "head": "dragonHelm",
+     "gear": "lance",
+     "wings": "#3f7a52"
+    }
+   },
+   {
+    "id": "pyro",
+    "body": "#b03a1a",
+    "trim": "#ffb040",
+    "glow": "",
+    "cape": "",
+    "look": {
+     "skin": "#f3cba2",
+     "head": "witch",
+     "gear": "fireStaff"
+    }
+   },
+   {
+    "id": "huntress",
+    "body": "#3a5a3a",
+    "trim": "#e0c080",
+    "glow": "160,255,140",
+    "cape": "",
+    "look": {
+     "skin": "#f0c8a0",
+     "head": "huntHood",
+     "gear": "greatbow",
+     "hair": "#c84a2a"
+    }
+   },
+   {
+    "id": "slayer",
+    "body": "#8a2a2a",
+    "trim": "#f0c04e",
+    "glow": "255,120,60",
+    "cape": "#5a0a0a",
+    "look": {
+     "skin": "#f0c8a0",
+     "head": "dragonCrown",
+     "gear": "greatsword"
+    }
+   }
+  ],
+  "tele": [
+   {
+    "id": "hex",
+    "col": "170,110,255",
+    "icon": "🌀"
+   },
+   {
+    "id": "judge",
+    "col": "255,215,80",
+    "icon": "⚖️"
+   },
+   {
+    "id": "slash",
+    "col": "255,70,70",
+    "icon": "💢"
+   },
+   {
+    "id": "drill",
+    "col": "255,160,60",
+    "icon": "⛏️"
+   },
+   {
+    "id": "shard",
+    "col": "120,230,255",
+    "icon": "💎"
+   },
+   {
+    "id": "rot",
+    "col": "150,220,80",
+    "icon": "☠️"
+   },
+   {
+    "id": "curse",
+    "col": "200,90,255",
+    "icon": "💀"
+   },
+   {
+    "id": "reap",
+    "col": "100,255,230",
+    "icon": "⚰️"
+   },
+   {
+    "id": "burn",
+    "col": "255,100,40",
+    "icon": "🔥"
+   },
+   {
+    "id": "net",
+    "col": "220,190,120",
+    "icon": "🕸️"
+   }
+  ],
+  "chapters": [
+   {
+    "id": "crypt",
+    "icon": "🏰",
+    "theme": "dungeon"
+   },
+   {
+    "id": "mine",
+    "icon": "⛏️",
+    "theme": "mine"
+   },
+   {
+    "id": "tomb",
+    "icon": "⚰️",
+    "theme": "tomb"
+   },
+   {
+    "id": "lair",
+    "icon": "🐉",
+    "theme": "lair"
+   }
+  ],
+  "mutations": [
+   {
+    "id": "grow",
+    "emoji": "🍖"
+   },
+   {
+    "id": "hide",
+    "emoji": "🪵"
+   },
+   {
+    "id": "nap",
+    "emoji": "💤"
+   },
+   {
+    "id": "acid",
+    "emoji": "🤢"
+   },
+   {
+    "id": "gut",
+    "emoji": "🌀"
+   },
+   {
+    "id": "greed",
+    "emoji": "🤑"
+   },
+   {
+    "id": "tongue",
+    "emoji": "👅"
+   },
+   {
+    "id": "shark",
+    "emoji": "🦈"
+   },
+   {
+    "id": "burp",
+    "emoji": "🔥"
+   },
+   {
+    "id": "owl",
+    "emoji": "🦉"
+   },
+   {
+    "id": "thorns",
+    "emoji": "🌵"
+   },
+   {
+    "id": "chew",
+    "emoji": "🔁"
+   },
+   {
+    "id": "magnet",
+    "emoji": "🧲"
+   }
+  ],
+  "talents": [
+   {
+    "id": "hp",
+    "icon": "🪵"
+   },
+   {
+    "id": "dmg",
+    "icon": "🦷"
+   },
+   {
+    "id": "spd",
+    "icon": "🌀"
+   },
+   {
+    "id": "cells",
+    "icon": "🍖"
+   },
+   {
+    "id": "tray",
+    "icon": "👅"
+   },
+   {
+    "id": "gift",
+    "icon": "🎁"
+   },
+   {
+    "id": "reroll",
+    "icon": "🎲"
+   },
+   {
+    "id": "magnet",
+    "icon": "🧲"
+   },
+   {
+    "id": "purse",
+    "icon": "💰"
+   }
+  ],
+  "quests": [
+   {
+    "id": "k100",
+    "icon": "⚔️"
+   },
+   {
+    "id": "k1000",
+    "icon": "🍖"
+   },
+   {
+    "id": "m25",
+    "icon": "⭐"
+   },
+   {
+    "id": "e3",
+    "icon": "🧬"
+   },
+   {
+    "id": "e15",
+    "icon": "🌈"
+   },
+   {
+    "id": "s30",
+    "icon": "🤮"
+   },
+   {
+    "id": "eat150",
+    "icon": "👅"
+   },
+   {
+    "id": "b3",
+    "icon": "👑"
+   },
+   {
+    "id": "b12",
+    "icon": "💀"
+   },
+   {
+    "id": "wcrypt",
+    "icon": "🏰"
+   },
+   {
+    "id": "wmine",
+    "icon": "⛏️"
+   },
+   {
+    "id": "wtomb",
+    "icon": "⚰️"
+   },
+   {
+    "id": "wlair",
+    "icon": "🐉"
+   },
+   {
+    "id": "hard1",
+    "icon": "😈"
+   },
+   {
+    "id": "items",
+    "icon": "🎒"
+   },
+   {
+    "id": "lv5",
+    "icon": "♛"
+   },
+   {
+    "id": "lv12",
+    "icon": "👑"
+   }
+  ]
+ }
+}

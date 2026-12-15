@@ -1,0 +1,118 @@
+{
+ "theme": "lair",
+ "palette": {
+  "fh": 12,
+  "fs": 28,
+  "fl": 12,
+  "wh": 8,
+  "ws": 24,
+  "wl": 10,
+  "ceil": [
+   "#140606",
+   "#1c0a08"
+  ],
+  "back": "#3a1810",
+  "arch": "#6a2c18",
+  "fog": "16,4,2",
+  "mist": "255,120,60",
+  "flame": [
+   "#ff6a20",
+   "#ffe08a"
+  ],
+  "light": "255,110,40",
+  "mote": "255,160,80",
+  "tint": "rgba(150,40,10,.18)",
+  "bars": "#4a1a10"
+ },
+ "camera": {
+  "camX": 0,
+  "bob": 0,
+  "kx": 0.55,
+  "camFollow": 0.25,
+  "camClamp": 60
+ },
+ "sprite": "Corridor/corridor_lair.png",
+ "overscan": {
+  "x": 40,
+  "y": 8
+ },
+ "sprites": {
+  "mist": "Fx/dot.png (radius 16)",
+  "mote": "Fx/dot.png",
+  "flame": "Corridor/torch_flame_lair_{0..6}.png"
+ },
+ "mist": [
+  {
+   "x": 360,
+   "y": 279.33768352365416,
+   "rx": 95.46492659053835,
+   "ry": 10,
+   "rgb": "255,120,60",
+   "alpha": 0.08,
+   "drift": {
+    "amp": 20,
+    "freq": 0.4,
+    "phase": 0
+   },
+   "s": 0.5709624796084829
+  },
+  {
+   "x": 360,
+   "y": 283.33768352365416,
+   "rx": 105.46492659053835,
+   "ry": 10,
+   "rgb": "255,120,60",
+   "alpha": 0.08,
+   "drift": {
+    "amp": 20,
+    "freq": 0.4,
+    "phase": 2
+   },
+   "s": 0.5709624796084829
+  },
+  {
+   "x": 360,
+   "y": 287.33768352365416,
+   "rx": 115.46492659053835,
+   "ry": 10,
+   "rgb": "255,120,60",
+   "alpha": 0.08,
+   "drift": {
+    "amp": 20,
+    "freq": 0.4,
+    "phase": 4
+   },
+   "s": 0.5709624796084829
+  }
+ ],
+ "torches": [
+  {
+   "x": 86,
+   "y": 194,
+   "flameY": 198,
+   "scale": 1
+  },
+  {
+   "x": 625,
+   "y": 194,
+   "flameY": 198,
+   "scale": 1
+  }
+ ],
+ "glows": [],
+ "twinkles": [],
+ "dots": [],
+ "motes": {
+  "count": 46,
+  "rgb": "255,160,80",
+  "alpha": "0.2 + 0.25*sin(p*2)",
+  "radius": "U.rand(1,2.6)*1.4",
+  "rise": "U.rand(6,18) px/s",
+  "spawnY": [
+   90,
+   590
+  ],
+  "sway": 8,
+  "panFactor": 0.5
+ }
+}

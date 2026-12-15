@@ -1,0 +1,281 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4fbe348c0814d6458dcf9179f5dec17, type: 3}
+  m_Name: Chapter_tomb
+  m_EditorClassIdentifier: 
+  _chapter:
+    Id: tomb
+    Name: Necropolis
+    Horde: The Death Cult
+    Blurb: Skull niches line the walls, green candles never go out. Bones fall and
+      rise again; ghosts flicker in and out.
+    Theme: tomb
+    HpMul: 0.78
+    DmgMul: 0.8
+    Reward: 2.3
+    UnlockChapter: mine
+    UnlockWave: 5
+    FirstWaves: 0
+    Waves:
+    - Name: Knocking Coffins
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: skeleton
+        N: 8
+        Gap: 2.4
+        HpMul: 1
+      - T: 8
+        Type: archer
+        N: 3
+        Gap: 4
+        HpMul: 1
+    - Name: Lost Souls
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: skeleton
+        N: 8
+        Gap: 2
+        HpMul: 1
+      - T: 5
+        Type: ghost
+        N: 4
+        Gap: 3.5
+        HpMul: 1
+      - T: 10
+        Type: archer
+        N: 3
+        Gap: 4
+        HpMul: 1
+    - Name: The Summoner
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: skeleton
+        N: 8
+        Gap: 2
+        HpMul: 1
+      - T: 6
+        Type: necro
+        N: 2
+        Gap: 10
+        HpMul: 1
+      - T: 9
+        Type: ghost
+        N: 4
+        Gap: 3
+        HpMul: 1
+      - T: 14
+        Type: thief
+        N: 2
+        Gap: 4
+        HpMul: 1
+    - Name: The Plague
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: skeleton
+        N: 10
+        Gap: 1.8
+        HpMul: 1
+      - T: 5
+        Type: plague
+        N: 2
+        Gap: 9
+        HpMul: 1
+      - T: 8
+        Type: ghost
+        N: 5
+        Gap: 2.5
+        HpMul: 1
+      - T: 10
+        Type: knight
+        N: 2
+        Gap: 6
+        HpMul: 1
+      - T: 14
+        Type: necro
+        N: 1
+        Gap: 0
+        HpMul: 1
+    - Name: 'BOSS: Ancient Lich'
+      Boss: lich
+      Spawns:
+      - T: 1
+        Type: skeleton
+        N: 3
+        Gap: 2
+        HpMul: 1
+      - T: 6
+        Type: lich
+        N: 1
+        Gap: 0
+        HpMul: 1
+      - T: 10
+        Type: ghost
+        N: 2
+        Gap: 3
+        HpMul: 1
+      - T: 16
+        Type: plague
+        N: 1
+        Gap: 0
+        HpMul: 1
+    - Name: Moonless Night
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: skeleton
+        N: 12
+        Gap: 1.5
+        HpMul: 1
+      - T: 4
+        Type: ghost
+        N: 6
+        Gap: 2.5
+        HpMul: 1
+      - T: 8
+        Type: necro
+        N: 2
+        Gap: 8
+        HpMul: 1
+      - T: 12
+        Type: plague
+        N: 2
+        Gap: 8
+        HpMul: 1
+      - T: 15
+        Type: thief
+        N: 3
+        Gap: 3
+        HpMul: 1
+    - Name: Bone Parade
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: skeleton
+        N: 16
+        Gap: 1.2
+        HpMul: 1
+      - T: 4
+        Type: knight
+        N: 3
+        Gap: 5
+        HpMul: 1
+      - T: 7
+        Type: necro
+        N: 2
+        Gap: 7
+        HpMul: 1
+      - T: 10
+        Type: ghost
+        N: 6
+        Gap: 2
+        HpMul: 1
+      - T: 14
+        Type: archer
+        N: 4
+        Gap: 3
+        HpMul: 1
+    - Name: Ossuary
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: ogre
+        N: 2
+        Gap: 8
+        HpMul: 1
+      - T: 2
+        Type: skeleton
+        N: 14
+        Gap: 1.3
+        HpMul: 1
+      - T: 6
+        Type: plague
+        N: 3
+        Gap: 6
+        HpMul: 1
+      - T: 10
+        Type: ghost
+        N: 6
+        Gap: 2
+        HpMul: 1
+      - T: 12
+        Type: necro
+        N: 2
+        Gap: 8
+        HpMul: 1
+    - Name: Blood Ritual
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: skeleton
+        N: 18
+        Gap: 1.1
+        HpMul: 1
+      - T: 4
+        Type: necro
+        N: 3
+        Gap: 6
+        HpMul: 1
+      - T: 6
+        Type: ghost
+        N: 8
+        Gap: 2
+        HpMul: 1
+      - T: 10
+        Type: plague
+        N: 3
+        Gap: 5
+        HpMul: 1
+      - T: 12
+        Type: knight
+        N: 3
+        Gap: 5
+        HpMul: 1
+      - T: 16
+        Type: thief
+        N: 3
+        Gap: 3
+        HpMul: 1
+    - Name: 'BOSS: Death Knight'
+      Boss: deathknight
+      Spawns:
+      - T: 1
+        Type: skeleton
+        N: 8
+        Gap: 1.6
+        HpMul: 1
+      - T: 4
+        Type: ghost
+        N: 4
+        Gap: 3
+        HpMul: 1
+      - T: 8
+        Type: deathknight
+        N: 1
+        Gap: 0
+        HpMul: 1
+      - T: 14
+        Type: necro
+        N: 2
+        Gap: 8
+        HpMul: 1
+      - T: 20
+        Type: plague
+        N: 1
+        Gap: 0
+        HpMul: 1
+    Gifts:
+    - skull
+    - candle

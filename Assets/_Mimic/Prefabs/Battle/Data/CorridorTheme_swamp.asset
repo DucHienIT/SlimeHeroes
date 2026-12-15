@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba37fd63f079be84f81642762c012119, type: 3}
+  m_Name: CorridorTheme_swamp
+  m_EditorClassIdentifier: 
+  _id: swamp
+  _corridor: {fileID: 2800000, guid: dc32b3786b56c044c88abd7ee5d5da23, type: 3}
+  _lava: {fileID: 0}
+  _flames: []
+  _gate: {x: 355, y: 198}
+  _ember: {r: 1, g: 0.78431374, b: 0.47058824, a: 1}
+  _mote: {r: 0.78431374, g: 0.9019608, b: 0.5882353, a: 1}
+  _torches: []
+  _twinkles: []
+  _embers: []

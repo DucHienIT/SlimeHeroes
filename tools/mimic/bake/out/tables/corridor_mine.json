@@ -1,0 +1,118 @@
+{
+ "theme": "mine",
+ "palette": {
+  "fh": 28,
+  "fs": 20,
+  "fl": 13,
+  "wh": 26,
+  "ws": 18,
+  "wl": 10,
+  "ceil": [
+   "#120c08",
+   "#1a110a"
+  ],
+  "back": "#3a2818",
+  "arch": "#6a4a28",
+  "fog": "10,6,3",
+  "mist": "220,180,120",
+  "flame": [
+   "#ffb040",
+   "#fff0b0"
+  ],
+  "light": "255,190,100",
+  "mote": "230,200,150",
+  "tint": "rgba(120,70,20,.16)",
+  "bars": "#5a3a1a"
+ },
+ "camera": {
+  "camX": 0,
+  "bob": 0,
+  "kx": 0.55,
+  "camFollow": 0.25,
+  "camClamp": 60
+ },
+ "sprite": "Corridor/corridor_mine.png",
+ "overscan": {
+  "x": 40,
+  "y": 8
+ },
+ "sprites": {
+  "mist": "Fx/dot.png (radius 16)",
+  "mote": "Fx/dot.png",
+  "flame": "Corridor/torch_flame_mine_{0..6}.png"
+ },
+ "mist": [
+  {
+   "x": 360,
+   "y": 279.33768352365416,
+   "rx": 95.46492659053835,
+   "ry": 10,
+   "rgb": "220,180,120",
+   "alpha": 0.08,
+   "drift": {
+    "amp": 20,
+    "freq": 0.4,
+    "phase": 0
+   },
+   "s": 0.5709624796084829
+  },
+  {
+   "x": 360,
+   "y": 283.33768352365416,
+   "rx": 105.46492659053835,
+   "ry": 10,
+   "rgb": "220,180,120",
+   "alpha": 0.08,
+   "drift": {
+    "amp": 20,
+    "freq": 0.4,
+    "phase": 2
+   },
+   "s": 0.5709624796084829
+  },
+  {
+   "x": 360,
+   "y": 287.33768352365416,
+   "rx": 115.46492659053835,
+   "ry": 10,
+   "rgb": "220,180,120",
+   "alpha": 0.08,
+   "drift": {
+    "amp": 20,
+    "freq": 0.4,
+    "phase": 4
+   },
+   "s": 0.5709624796084829
+  }
+ ],
+ "torches": [
+  {
+   "x": 90,
+   "y": 196,
+   "flameY": 200,
+   "scale": 1
+  },
+  {
+   "x": 621.5,
+   "y": 196,
+   "flameY": 200,
+   "scale": 1
+  }
+ ],
+ "glows": [],
+ "twinkles": [],
+ "dots": [],
+ "motes": {
+  "count": 46,
+  "rgb": "230,200,150",
+  "alpha": "0.2 + 0.25*sin(p*2)",
+  "radius": "U.rand(1,2.6)*1.4",
+  "rise": "U.rand(6,18) px/s",
+  "spawnY": [
+   90,
+   590
+  ],
+  "sway": 8,
+  "panFactor": 0.5
+ }
+}

@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba37fd63f079be84f81642762c012119, type: 3}
+  m_Name: CorridorTheme_castle
+  m_EditorClassIdentifier: 
+  _id: castle
+  _corridor: {fileID: 2800000, guid: 9330da5fe563ca945a22f97861a58ffb, type: 3}
+  _lava: {fileID: 0}
+  _flames:
+  - {fileID: 21300000, guid: a19fbd9b5ea14084ab99227345c6d1cf, type: 3}
+  - {fileID: 21300000, guid: 6440deb299ff20d469f0ba05499e857f, type: 3}
+  - {fileID: 21300000, guid: de0b25c3e8525dc40bab6672aa59e66e, type: 3}
+  - {fileID: 21300000, guid: 1f0cde1578641c0409f6186ce7c0478f, type: 3}
+  - {fileID: 21300000, guid: ed4a996172b2aea49b3b877b2d03164f, type: 3}
+  - {fileID: 21300000, guid: 74bef07eac19aa04e9dc4d10fcaf3016, type: 3}
+  - {fileID: 21300000, guid: 1adfc1fefea11304ebdf8014943fd3d5, type: 3}
+  _gate: {x: 355, y: 198}
+  _ember: {r: 1, g: 0.43137255, b: 0.3529412, a: 1}
+  _mote: {r: 1, g: 0.74509805, b: 0.78431374, a: 1}
+  _torches:
+  - At: {x: 87.5, y: 192}
+    S: 1.35
+    Scale: 1
+    FlameY: 196
+    FlamePhaseX: 30
+    FlamePhaseY: 230
+  - At: {x: 622.5, y: 192}
+    S: 1.35
+    Scale: 1
+    FlameY: 196
+    FlamePhaseX: 690
+    FlamePhaseY: 230
+  _twinkles: []
+  _embers: []

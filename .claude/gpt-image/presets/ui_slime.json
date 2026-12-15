@@ -1,0 +1,14 @@
+{
+  "description": "Mimic UI skin 'Slime jelly' (2026-12-15): redraw ONE illustrated UI sprite (result banner, emblem, tutorial hand, UI icon) in the approved flat jelly style. Use edit --image <sprite on a 2:3 / 3:2 canvas> (scratch reskin wrapper) to keep its layout. Chrome (frames, buttons, bars) is drawn in code by tools/mimic/skin/build_skin.py, not here.",
+  "size": "1024x1024",
+  "background": "transparent",
+  "fit": "trim",
+  "margin": 0.0,
+  "out_dir": "ui_slime",
+  "prefix": "sl",
+  "refs": [
+    ".claude/gpt-image/refs/ui_slime/concept_stage.png",
+    ".claude/gpt-image/refs/ui_slime/concept_bottom.png"
+  ],
+  "system_prompt": "A piece of the 'Slime jelly' UI of a casual mobile game, matching the reference screenshots: clean, simple, FLAT shapes with little detail; each shape one flat colour with one soft lighter highlight along its top and a slightly darker lip along its bottom; a thin very dark teal outline (#12303A); rounded, chunky, friendly forms. Palette: teal (#1F8284) and mint (#3BD4BB) for chrome, lime green (#A7E641) for the main / positive accent, warm yellow-gold (#FFC93A) for rewards and crowns, red (#FF5B5B) for danger. No gradients beyond the highlight, no texture, no sparkles, no tiny ornaments, no text. Transparent background."
+}

@@ -1,0 +1,279 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4fbe348c0814d6458dcf9179f5dec17, type: 3}
+  m_Name: Chapter_castle
+  m_EditorClassIdentifier: 
+  _chapter:
+    Id: castle
+    Name: Castle Nocturne
+    Horde: The Night Court
+    Blurb: Red carpets, cold candles, portraits whose eyes follow you. The vampire
+      court wakes at dusk, hungry.
+    Theme: castle
+    HpMul: 2.5
+    DmgMul: 1
+    Reward: 10.8
+    UnlockChapter: graveyard
+    UnlockWave: 5
+    FirstWaves: 0
+    OwnKit: 0
+    Starter: []
+    StarterTray: []
+    Waves:
+    - Name: Dusk
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: thrall
+        N: 6
+        Gap: 2.2
+        HpMul: 1
+      - T: 5
+        Type: bat
+        N: 3
+        Gap: 2
+        HpMul: 1
+    - Name: Wings in the Hall
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: thrall
+        N: 6
+        Gap: 2.2
+        HpMul: 1
+      - T: 4
+        Type: bat
+        N: 8
+        Gap: 1.4
+        HpMul: 1
+    - Name: First Bite
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: thrall
+        N: 6
+        Gap: 2
+        HpMul: 1
+      - T: 3
+        Type: fledgling
+        N: 4
+        Gap: 3
+        HpMul: 1
+      - T: 10
+        Type: bat
+        N: 2
+        Gap: 2
+        HpMul: 1
+    - Name: Full Moon
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: thrall
+        N: 6
+        Gap: 2
+        HpMul: 1
+      - T: 4
+        Type: werewolf
+        N: 3
+        Gap: 3
+        HpMul: 1
+      - T: 6
+        Type: bloodmage
+        N: 1
+        Gap: 0
+        HpMul: 1
+      - T: 9
+        Type: bat
+        N: 3
+        Gap: 2
+        HpMul: 1
+    - Name: 'BOSS: The Werewolf Alpha'
+      Boss: alpha
+      Spawns:
+      - T: 1
+        Type: thrall
+        N: 5
+        Gap: 2.5
+        HpMul: 1
+      - T: 6
+        Type: alpha
+        N: 1
+        Gap: 0
+        HpMul: 1
+      - T: 12
+        Type: bat
+        N: 4
+        Gap: 2.5
+        HpMul: 1
+      - T: 16
+        Type: bloodmage
+        N: 1
+        Gap: 0
+        HpMul: 1
+    - Name: Stone Wings
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: thrall
+        N: 3
+        Gap: 2
+        HpMul: 1
+      - T: 3
+        Type: gargoyle
+        N: 3
+        Gap: 4
+        HpMul: 1
+      - T: 6
+        Type: fledgling
+        N: 3
+        Gap: 3
+        HpMul: 1
+      - T: 10
+        Type: bat
+        N: 4
+        Gap: 2
+        HpMul: 1
+      - T: 6
+        Type: brute
+        N: 1
+        Gap: 3
+        HpMul: 1
+    - Name: The Brides
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: thrall
+        N: 6
+        Gap: 2
+        HpMul: 1
+      - T: 2
+        Type: bride
+        N: 2
+        Gap: 8
+        HpMul: 1
+      - T: 4
+        Type: fledgling
+        N: 5
+        Gap: 2.5
+        HpMul: 1
+      - T: 10
+        Type: werewolf
+        N: 2
+        Gap: 4
+        HpMul: 1
+    - Name: Blood Hunt
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: werewolf
+        N: 4
+        Gap: 3
+        HpMul: 1
+      - T: 3
+        Type: bat
+        N: 8
+        Gap: 1.6
+        HpMul: 1
+      - T: 6
+        Type: gargoyle
+        N: 2
+        Gap: 4
+        HpMul: 1
+      - T: 8
+        Type: bloodmage
+        N: 2
+        Gap: 8
+        HpMul: 1
+      - T: 12
+        Type: thief
+        N: 2
+        Gap: 3
+        HpMul: 1
+      - T: 8
+        Type: brute
+        N: 1
+        Gap: 3
+        HpMul: 1
+    - Name: The Night Court
+      Boss: 
+      Spawns:
+      - T: 1
+        Type: thrall
+        N: 6
+        Gap: 1.5
+        HpMul: 1
+      - T: 3
+        Type: fledgling
+        N: 4
+        Gap: 3
+        HpMul: 1
+      - T: 5
+        Type: bat
+        N: 6
+        Gap: 2
+        HpMul: 1
+      - T: 7
+        Type: werewolf
+        N: 3
+        Gap: 4
+        HpMul: 1
+      - T: 9
+        Type: gargoyle
+        N: 2
+        Gap: 5
+        HpMul: 1
+      - T: 11
+        Type: bride
+        N: 2
+        Gap: 8
+        HpMul: 1
+      - T: 13
+        Type: bloodmage
+        N: 2
+        Gap: 8
+        HpMul: 1
+      - T: 7
+        Type: brute
+        N: 1
+        Gap: 3
+        HpMul: 1
+    - Name: 'BOSS: The Vampire Lord'
+      Boss: vampirelord
+      Spawns:
+      - T: 1
+        Type: thrall
+        N: 8
+        Gap: 1.6
+        HpMul: 1
+      - T: 4
+        Type: fledgling
+        N: 3
+        Gap: 4
+        HpMul: 1
+      - T: 8
+        Type: vampirelord
+        N: 1
+        Gap: 0
+        HpMul: 1
+      - T: 12
+        Type: bat
+        N: 4
+        Gap: 2.5
+        HpMul: 1
+      - T: 16
+        Type: bride
+        N: 1
+        Gap: 0
+        HpMul: 1
+    Gifts:
+    - stake
+    - crossbow

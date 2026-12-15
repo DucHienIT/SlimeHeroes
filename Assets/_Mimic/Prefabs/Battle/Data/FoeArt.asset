@@ -1,0 +1,2034 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f496a122e2221446b69a64f6204d3ec, type: 3}
+  m_Name: FoeArt
+  m_EditorClassIdentifier: 
+  _foes:
+  - Id: warrior
+    Normal:
+      Idle: {fileID: 21300000, guid: 1778bcc6bcb394040bdde20ac1f4cf2e, type: 3}
+      StepA: {fileID: 21300000, guid: 7ba77ce5a32190842bd145d8715f4c7d, type: 3}
+      StepB: {fileID: 21300000, guid: 6cd0049e5f6b247409f61d33f2176a67, type: 3}
+      Flash: {fileID: 21300000, guid: 1aa6a7da61efbff4e8bb767ad01b0838, type: 3}
+      Cadence: 1
+      Bob: 1
+    Enraged:
+      Idle: {fileID: 0}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 0}
+      Cadence: 1
+      Bob: 1
+    Burrow: []
+    Bones: {fileID: 0}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 1, g: 0.9019608, b: 0.47058824, a: 1}
+    HeadY: 0.58
+    HeadR: 0.56
+    Top: 1.14
+    HpLift: 0
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 0
+  - Id: archer
+    Normal:
+      Idle: {fileID: 21300000, guid: 9b24553ed1a973f4fa7400cc62a6333a, type: 3}
+      StepA: {fileID: 21300000, guid: 7548ea3955aff6f4abba4fd95e924387, type: 3}
+      StepB: {fileID: 21300000, guid: 715116d74925ebc44b5f5b3adec8fee9, type: 3}
+      Flash: {fileID: 21300000, guid: 5608ed1bdc4b0834c8352a32c65f2afd, type: 3}
+      Cadence: 1
+      Bob: 1
+    Enraged:
+      Idle: {fileID: 0}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 0}
+      Cadence: 1
+      Bob: 1
+    Burrow: []
+    Bones: {fileID: 0}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 1, g: 0.9019608, b: 0.47058824, a: 1}
+    HeadY: 0.58
+    HeadR: 0.56
+    Top: 1.14
+    HpLift: 0
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 0
+  - Id: thief
+    Normal:
+      Idle: {fileID: 21300000, guid: 6435b6bb8f6959342b421d1823be3309, type: 3}
+      StepA: {fileID: 21300000, guid: 35f6dddd354ef944e9a963cdbfe60c84, type: 3}
+      StepB: {fileID: 21300000, guid: 2824e4cab4d0aac4fb5006cbf55f9ee7, type: 3}
+      Flash: {fileID: 21300000, guid: 98232177ad3076f4da3546561b053381, type: 3}
+      Cadence: 1
+      Bob: 1
+    Enraged:
+      Idle: {fileID: 0}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 0}
+      Cadence: 1
+      Bob: 1
+    Burrow: []
+    Bones: {fileID: 0}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 1, g: 0.9019608, b: 0.47058824, a: 1}
+    HeadY: 0.58
+    HeadR: 0.56
+    Top: 1.14
+    HpLift: 0
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 0
+  - Id: knight
+    Normal:
+      Idle: {fileID: 21300000, guid: 8fb2cf13299f2b445aebceabd0a03c5a, type: 3}
+      StepA: {fileID: 21300000, guid: 2f6f6d7f962162d4ab146604d6c8ceb4, type: 3}
+      StepB: {fileID: 21300000, guid: e1801bde9df9b694e8c0fd8ba7d8cf2a, type: 3}
+      Flash: {fileID: 21300000, guid: 28e5783948914dc458a60a0b6384ef3b, type: 3}
+      Cadence: 1
+      Bob: 1
+    Enraged:
+      Idle: {fileID: 0}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 0}
+      Cadence: 1
+      Bob: 1
+    Burrow: []
+    Bones: {fileID: 0}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 1, g: 0.9019608, b: 0.47058824, a: 1}
+    HeadY: 0.58
+    HeadR: 0.56
+    Top: 1.14
+    HpLift: 0
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 0
+  - Id: mage
+    Normal:
+      Idle: {fileID: 21300000, guid: d801b6c0988b7224d8b74b28f42893f0, type: 3}
+      StepA: {fileID: 21300000, guid: 1220590c78bf3554cac955f6d995e4c4, type: 3}
+      StepB: {fileID: 21300000, guid: d8a002c5ac5326d4f852971a335c1e60, type: 3}
+      Flash: {fileID: 21300000, guid: cd5c4fb56f5b40d4b88437e0f946c51c, type: 3}
+      Cadence: 1
+      Bob: 1
+    Enraged:
+      Idle: {fileID: 0}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 0}
+      Cadence: 1
+      Bob: 1
+    Burrow: []
+    Bones: {fileID: 0}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 1, g: 0.9019608, b: 0.47058824, a: 1}
+    HeadY: 0.58
+    HeadR: 0.56
+    Top: 1.14
+    HpLift: 0
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 0
+  - Id: cleric
+    Normal:
+      Idle: {fileID: 21300000, guid: c404b3febe4516048a7d60881b2cc1c1, type: 3}
+      StepA: {fileID: 21300000, guid: 30cf06bc7a7849a4a96c5304660fe3e4, type: 3}
+      StepB: {fileID: 21300000, guid: 4bec3eba29927cb4bbb24ff8d1a47057, type: 3}
+      Flash: {fileID: 21300000, guid: 4a1e8e759fce97e44bc5dd7c52df59a6, type: 3}
+      Cadence: 1
+      Bob: 1
+    Enraged:
+      Idle: {fileID: 0}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 0}
+      Cadence: 1
+      Bob: 1
+    Burrow: []
+    Bones: {fileID: 0}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 1, g: 0.9019608, b: 0.47058824, a: 1}
+    HeadY: 0.58
+    HeadR: 0.56
+    Top: 1.14
+    HpLift: 0
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 0
+  - Id: ogre
+    Normal:
+      Idle: {fileID: 21300000, guid: 9ee0a8af66e4ad94c8779fd5e1fe6352, type: 3}
+      StepA: {fileID: 21300000, guid: 5333bcbbc1c4e9d48a6a7a6bf90ff239, type: 3}
+      StepB: {fileID: 21300000, guid: 207b5c2e65c6fe14ca967d4ea1f6299f, type: 3}
+      Flash: {fileID: 21300000, guid: 8c75a151e670eca4e944ff6269d786c9, type: 3}
+      Cadence: 1
+      Bob: 1
+    Enraged:
+      Idle: {fileID: 0}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 0}
+      Cadence: 1
+      Bob: 1
+    Burrow: []
+    Bones: {fileID: 0}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 1, g: 0.9019608, b: 0.47058824, a: 1}
+    HeadY: 0.58
+    HeadR: 0.62
+    Top: 1.2
+    HpLift: 0
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 0
+  - Id: paladin
+    Normal:
+      Idle: {fileID: 21300000, guid: a0d6d6b91048433428d88f77bf256e95, type: 3}
+      StepA: {fileID: 21300000, guid: fffec9c0cf4e74848b206c46db532795, type: 3}
+      StepB: {fileID: 21300000, guid: c7ccc1f5cef552f49b095338dc8f62c3, type: 3}
+      Flash: {fileID: 21300000, guid: d742b376ba6ebdb41bc22c5931890638, type: 3}
+      Cadence: 1
+      Bob: 1
+    Enraged:
+      Idle: {fileID: 0}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 0}
+      Cadence: 1
+      Bob: 1
+    Burrow: []
+    Bones: {fileID: 0}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 1, g: 0.9019608, b: 0.47058824, a: 1}
+    HeadY: 0.58
+    HeadR: 0.56
+    Top: 1.14
+    HpLift: 0
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 0
+  - Id: hero
+    Normal:
+      Idle: {fileID: 21300000, guid: 876c817f3a9729f4b9f7fc452ce70c68, type: 3}
+      StepA: {fileID: 21300000, guid: 63e0a06536934dc43a0d22bc3880591f, type: 3}
+      StepB: {fileID: 21300000, guid: 88679ead2b67ef84d8800ef1f03e0c35, type: 3}
+      Flash: {fileID: 21300000, guid: e79ab41f058940a4abf84fabeaf1a781, type: 3}
+      Cadence: 1
+      Bob: 1
+    Enraged:
+      Idle: {fileID: 0}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 0}
+      Cadence: 1
+      Bob: 1
+    Burrow: []
+    Bones: {fileID: 0}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 0.47058824, g: 0.7058824, b: 1, a: 1}
+    HeadY: 0.58
+    HeadR: 0.56
+    Top: 1.14
+    HpLift: 0
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 0
+  - Id: miner
+    Normal:
+      Idle: {fileID: 21300000, guid: f8a88e034f4a4104097b01a9e09501c5, type: 3}
+      StepA: {fileID: 21300000, guid: c7168d4a7f4d35b489126415deac9c38, type: 3}
+      StepB: {fileID: 21300000, guid: 5a1c774a004132b42a646b4d7e2e5f8d, type: 3}
+      Flash: {fileID: 21300000, guid: 7e86c919a2f1c174ba0cea6b3afeda72, type: 3}
+      Cadence: 1
+      Bob: 1
+    Enraged:
+      Idle: {fileID: 0}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 0}
+      Cadence: 1
+      Bob: 1
+    Burrow:
+    - {fileID: 21300000, guid: f8d8d61c30f0479409eda6364e9b6fc3, type: 3}
+    - {fileID: 21300000, guid: 20952f947a2166d4cbc75de6fa2b35f4, type: 3}
+    - {fileID: 21300000, guid: 1d3b981c03c56544d8d7538567102473, type: 3}
+    - {fileID: 21300000, guid: d740f6b176863b6469c119c6481d5fd1, type: 3}
+    Bones: {fileID: 0}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 1, g: 0.9019608, b: 0.47058824, a: 1}
+    HeadY: 0.58
+    HeadR: 0.56
+    Top: 1.14
+    HpLift: 0
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 0
+  - Id: sapper
+    Normal:
+      Idle: {fileID: 21300000, guid: 6604ac387975c964eb6c20d8bac49f1c, type: 3}
+      StepA: {fileID: 21300000, guid: fea51072c5e897547930982660c5c10b, type: 3}
+      StepB: {fileID: 21300000, guid: b8e2aa11e6bdc8e4c8101b0f64672641, type: 3}
+      Flash: {fileID: 21300000, guid: b23df05443ed81249bd33b653a87ea9c, type: 3}
+      Cadence: 1
+      Bob: 1
+    Enraged:
+      Idle: {fileID: 0}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 0}
+      Cadence: 1
+      Bob: 1
+    Burrow: []
+    Bones: {fileID: 0}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 1, g: 0.9019608, b: 0.47058824, a: 1}
+    HeadY: 0.58
+    HeadR: 0.56
+    Top: 1.14
+    HpLift: 0
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 0
+  - Id: gunner
+    Normal:
+      Idle: {fileID: 21300000, guid: bbc1e83d87cb0cd419dc10d172a139cc, type: 3}
+      StepA: {fileID: 21300000, guid: 728d8a22f6c464847b55e113644265b4, type: 3}
+      StepB: {fileID: 21300000, guid: 69db715ea707c63449c84d240cb1e0dc, type: 3}
+      Flash: {fileID: 21300000, guid: 5d1813881bd0f6d43ad91f23d0b2440a, type: 3}
+      Cadence: 1
+      Bob: 1
+    Enraged:
+      Idle: {fileID: 0}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 0}
+      Cadence: 1
+      Bob: 1
+    Burrow: []
+    Bones: {fileID: 0}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 1, g: 0.9019608, b: 0.47058824, a: 1}
+    HeadY: 0.58
+    HeadR: 0.56
+    Top: 1.14
+    HpLift: 0
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 0
+  - Id: driller
+    Normal:
+      Idle: {fileID: 21300000, guid: 2020fb8aa9e87e44dad2ecc6080a0db0, type: 3}
+      StepA: {fileID: 21300000, guid: 1992ae995a534f542a7d211d886b3542, type: 3}
+      StepB: {fileID: 21300000, guid: 5a5eb2624e607ce4fa86564809e99606, type: 3}
+      Flash: {fileID: 21300000, guid: 88f32cd726f67b846a1298b746f3e088, type: 3}
+      Cadence: 1
+      Bob: 1
+    Enraged:
+      Idle: {fileID: 0}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 0}
+      Cadence: 1
+      Bob: 1
+    Burrow: []
+    Bones: {fileID: 0}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 1, g: 0.9019608, b: 0.47058824, a: 1}
+    HeadY: 0.58
+    HeadR: 0.56
+    Top: 1.14
+    HpLift: 0
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 0
+  - Id: golem
+    Normal:
+      Idle: {fileID: 21300000, guid: 470115d3441f7ed46a720d73a9016109, type: 3}
+      StepA: {fileID: 21300000, guid: 3c6a57e6818b63448a56454d5300b875, type: 3}
+      StepB: {fileID: 21300000, guid: 951ad60eb3fe3474394bc24b5b523bc7, type: 3}
+      Flash: {fileID: 21300000, guid: f34ae04d91d2a1c49a1156541ecf7b9c, type: 3}
+      Cadence: 0.55
+      Bob: 2
+    Enraged:
+      Idle: {fileID: 21300000, guid: 4187ff7f196d1af4a9053286590e8ffc, type: 3}
+      StepA: {fileID: 21300000, guid: 6d6f708fdcfab8e42b132e67b97ab02d, type: 3}
+      StepB: {fileID: 21300000, guid: a326a896bdf6d354f91ea869b91084ca, type: 3}
+      Flash: {fileID: 21300000, guid: 7452ec6eb40d69a46bd43ff8f5c2e0f2, type: 3}
+      Cadence: 0.85
+      Bob: 1.6
+    Burrow: []
+    Bones: {fileID: 0}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 0.47058824, g: 0.9019608, b: 1, a: 1}
+    HeadY: 0.57
+    HeadR: 0.5
+    Top: 0.95
+    HpLift: 0
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 0
+  - Id: dwarfking
+    Normal:
+      Idle: {fileID: 21300000, guid: 9e755326723922948912966119bcb4b2, type: 3}
+      StepA: {fileID: 21300000, guid: fd19bfdaa0fa1b844b11a5cb551f2730, type: 3}
+      StepB: {fileID: 21300000, guid: dc30050dd459b5949916ab3d17e82a47, type: 3}
+      Flash: {fileID: 21300000, guid: 139b394fde9e9984097df33bf461a5d0, type: 3}
+      Cadence: 1
+      Bob: 1
+    Enraged:
+      Idle: {fileID: 0}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 0}
+      Cadence: 1
+      Bob: 1
+    Burrow: []
+    Bones: {fileID: 0}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 1, g: 0.74509805, b: 0.3529412, a: 1}
+    HeadY: 0.58
+    HeadR: 0.56
+    Top: 1.14
+    HpLift: 0
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 0
+  - Id: skeleton
+    Normal:
+      Idle: {fileID: 21300000, guid: 198a178f86df31a4896b27f928f97de2, type: 3}
+      StepA: {fileID: 21300000, guid: d4407930c736e26468649006d7545547, type: 3}
+      StepB: {fileID: 21300000, guid: 70ddf428dc575b94bac66c14f40b7ce8, type: 3}
+      Flash: {fileID: 21300000, guid: e4969c9476c121e45bbfeb190bf66063, type: 3}
+      Cadence: 1
+      Bob: 1
+    Enraged:
+      Idle: {fileID: 0}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 0}
+      Cadence: 1
+      Bob: 1
+    Burrow: []
+    Bones: {fileID: 21300000, guid: 6430abe31ab44af41af71ec289af3eec, type: 3}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 1, g: 0.9019608, b: 0.47058824, a: 1}
+    HeadY: 0.58
+    HeadR: 0.56
+    Top: 1.14
+    HpLift: 0
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 0
+  - Id: ghost
+    Normal:
+      Idle: {fileID: 21300000, guid: dc3f5d16cfd56b34baf9546afceee329, type: 3}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 21300000, guid: 0329454c167c48242b6544f4c221f2ff, type: 3}
+      Cadence: 1
+      Bob: 1
+    Enraged:
+      Idle: {fileID: 0}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 0}
+      Cadence: 1
+      Bob: 1
+    Burrow: []
+    Bones: {fileID: 0}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 1, g: 0.9019608, b: 0.47058824, a: 1}
+    HeadY: 0.66
+    HeadR: 0.5
+    Top: 1.1
+    HpLift: 0
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 5
+  - Id: necro
+    Normal:
+      Idle: {fileID: 21300000, guid: edfe8c4393800ab4a8738eac1cefe4c4, type: 3}
+      StepA: {fileID: 21300000, guid: ec7b1c18f1c2da242ac24b03ba78c645, type: 3}
+      StepB: {fileID: 21300000, guid: d47b05a7e945f2b49a7bb39e94bf1cc0, type: 3}
+      Flash: {fileID: 21300000, guid: 2c69439e7f6fbde43bb7b576258b7823, type: 3}
+      Cadence: 1
+      Bob: 1
+    Enraged:
+      Idle: {fileID: 0}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 0}
+      Cadence: 1
+      Bob: 1
+    Burrow: []
+    Bones: {fileID: 0}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 1, g: 0.9019608, b: 0.47058824, a: 1}
+    HeadY: 0.58
+    HeadR: 0.56
+    Top: 1.14
+    HpLift: 0
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 0
+  - Id: plague
+    Normal:
+      Idle: {fileID: 21300000, guid: 0d589e4a0eea9984da015ed43bf65f44, type: 3}
+      StepA: {fileID: 21300000, guid: d517c0e825836714881e24f3f6b82368, type: 3}
+      StepB: {fileID: 21300000, guid: 78cb216861cf0b24e9f81888399bd44c, type: 3}
+      Flash: {fileID: 21300000, guid: f7dae2c23356ced4f84d9a500dd37719, type: 3}
+      Cadence: 1
+      Bob: 1
+    Enraged:
+      Idle: {fileID: 0}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 0}
+      Cadence: 1
+      Bob: 1
+    Burrow: []
+    Bones: {fileID: 0}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 1, g: 0.9019608, b: 0.47058824, a: 1}
+    HeadY: 0.58
+    HeadR: 0.56
+    Top: 1.14
+    HpLift: 0
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 0
+  - Id: lich
+    Normal:
+      Idle: {fileID: 21300000, guid: 3dc546f6010533b40827ea3db532b483, type: 3}
+      StepA: {fileID: 21300000, guid: 6365b2ff15a720849abe66bccbddf46e, type: 3}
+      StepB: {fileID: 21300000, guid: fe5bc25b9cd699846bb15fcc50f1b104, type: 3}
+      Flash: {fileID: 21300000, guid: 5035588cee8e55e40b16eabeba2352d3, type: 3}
+      Cadence: 1
+      Bob: 1
+    Enraged:
+      Idle: {fileID: 0}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 0}
+      Cadence: 1
+      Bob: 1
+    Burrow: []
+    Bones: {fileID: 0}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 0.5882353, g: 1, b: 0.47058824, a: 1}
+    HeadY: 0.58
+    HeadR: 0.56
+    Top: 1.14
+    HpLift: 0
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 0
+  - Id: deathknight
+    Normal:
+      Idle: {fileID: 21300000, guid: 59f60fd929fb7a148ba6032da1c664e7, type: 3}
+      StepA: {fileID: 21300000, guid: de799095de045a843868033c2cd3d4a4, type: 3}
+      StepB: {fileID: 21300000, guid: 7203a45097e3a764a8bfad58c9606fc7, type: 3}
+      Flash: {fileID: 21300000, guid: fa9eac3a55c7394448fb0de90bca03b8, type: 3}
+      Cadence: 1
+      Bob: 1
+    Enraged:
+      Idle: {fileID: 0}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 0}
+      Cadence: 1
+      Bob: 1
+    Burrow: []
+    Bones: {fileID: 21300000, guid: 1b376e0a7c1a4d0449b24d8e67d529db, type: 3}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 0.39215687, g: 1, b: 0.9411765, a: 1}
+    HeadY: 0.58
+    HeadR: 0.56
+    Top: 1.14
+    HpLift: 0
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 0
+  - Id: berserker
+    Normal:
+      Idle: {fileID: 21300000, guid: 2def178122cd9e143a147d2f4ef9acf3, type: 3}
+      StepA: {fileID: 21300000, guid: dc9f2ec726db98c4093a36828409b730, type: 3}
+      StepB: {fileID: 21300000, guid: 8fd6ecaf83612734188b22aa3eed2c1b, type: 3}
+      Flash: {fileID: 21300000, guid: b9cd24b4129be4d42a0fa6d39c305626, type: 3}
+      Cadence: 1
+      Bob: 1
+    Enraged:
+      Idle: {fileID: 21300000, guid: 6a2d101decdba9e4880d229ce6bdb3fa, type: 3}
+      StepA: {fileID: 21300000, guid: 75f1abb489379e746b8a51cbf324e24b, type: 3}
+      StepB: {fileID: 21300000, guid: 333e63ae57aa16948ab15451f721f2e8, type: 3}
+      Flash: {fileID: 21300000, guid: d2e0cbb95c10b9d44ac023885da7b58e, type: 3}
+      Cadence: 1
+      Bob: 1
+    Burrow: []
+    Bones: {fileID: 0}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 1, g: 0.9019608, b: 0.47058824, a: 1}
+    HeadY: 0.58
+    HeadR: 0.56
+    Top: 1.14
+    HpLift: 0
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 0
+  - Id: shieldbearer
+    Normal:
+      Idle: {fileID: 21300000, guid: 497c909f80c0db14a90bfd2bcf011944, type: 3}
+      StepA: {fileID: 21300000, guid: 41eb3485ba5e06049985c78a3d86247b, type: 3}
+      StepB: {fileID: 21300000, guid: 212453287cf525c41b68129dec9a269d, type: 3}
+      Flash: {fileID: 21300000, guid: 8e1a4792fedde084e97fdd92b2a7628e, type: 3}
+      Cadence: 1
+      Bob: 1
+    Enraged:
+      Idle: {fileID: 0}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 0}
+      Cadence: 1
+      Bob: 1
+    Burrow: []
+    Bones: {fileID: 0}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 1, g: 0.9019608, b: 0.47058824, a: 1}
+    HeadY: 0.58
+    HeadR: 0.56
+    Top: 1.14
+    HpLift: 0
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 0
+  - Id: bard
+    Normal:
+      Idle: {fileID: 21300000, guid: f499305169b118d448289391db7e5d10, type: 3}
+      StepA: {fileID: 21300000, guid: bf421f4fb8078334d9a4de6d4e2a425d, type: 3}
+      StepB: {fileID: 21300000, guid: cba8b194d2d30154abb9336854b8e523, type: 3}
+      Flash: {fileID: 21300000, guid: 622c8812a5b478c46a8c8331db7b50bd, type: 3}
+      Cadence: 1
+      Bob: 1
+    Enraged:
+      Idle: {fileID: 0}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 0}
+      Cadence: 1
+      Bob: 1
+    Burrow: []
+    Bones: {fileID: 0}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 1, g: 0.9019608, b: 0.47058824, a: 1}
+    HeadY: 0.58
+    HeadR: 0.56
+    Top: 1.14
+    HpLift: 0
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 0
+  - Id: rider
+    Normal:
+      Idle: {fileID: 21300000, guid: ee668738b40640449a10ec0bce92dcd3, type: 3}
+      StepA: {fileID: 21300000, guid: 81628bf1a365e8e4099b91e483a24de4, type: 3}
+      StepB: {fileID: 21300000, guid: 946744cb676fb084796eadfb11c9cb52, type: 3}
+      Flash: {fileID: 21300000, guid: 3f01ff6091ce480438c535323304a31a, type: 3}
+      Cadence: 1
+      Bob: 1
+    Enraged:
+      Idle: {fileID: 0}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 0}
+      Cadence: 1
+      Bob: 1
+    Burrow: []
+    Bones: {fileID: 0}
+    Wing: {fileID: 21300000, guid: 0270b583856f59e46acaf2ae1cca5409, type: 3}
+    WingFlash: {fileID: 21300000, guid: bf101c05f01aaa0428878a3f89e1a6ad, type: 3}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 1, g: 0.9019608, b: 0.47058824, a: 1}
+    HeadY: 0.58
+    HeadR: 0.56
+    Top: 1.14
+    HpLift: 0
+    Hover: 34
+    HoverWobble: 6
+    BodyWobble: 0
+  - Id: pyro
+    Normal:
+      Idle: {fileID: 21300000, guid: 4eacbe7320ac6ef48af55d85fa6a15c7, type: 3}
+      StepA: {fileID: 21300000, guid: 9fb7ddb3aef9d3e49852429e6be99b7d, type: 3}
+      StepB: {fileID: 21300000, guid: d29e53b32d1bc9440bec604b6654523a, type: 3}
+      Flash: {fileID: 21300000, guid: 150d44ea15405e64ba29f0f510cb97e4, type: 3}
+      Cadence: 1
+      Bob: 1
+    Enraged:
+      Idle: {fileID: 0}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 0}
+      Cadence: 1
+      Bob: 1
+    Burrow: []
+    Bones: {fileID: 0}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 1, g: 0.9019608, b: 0.47058824, a: 1}
+    HeadY: 0.58
+    HeadR: 0.56
+    Top: 1.14
+    HpLift: 0
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 0
+  - Id: huntress
+    Normal:
+      Idle: {fileID: 21300000, guid: 5772ebc185e8a73499c7c2385fde650e, type: 3}
+      StepA: {fileID: 21300000, guid: a3d6bc6bb9436c845b83938b66cb1f88, type: 3}
+      StepB: {fileID: 21300000, guid: 08e7215842ecac544baaba056714faf2, type: 3}
+      Flash: {fileID: 21300000, guid: 32274b591941a4943b32c292dffbf881, type: 3}
+      Cadence: 1
+      Bob: 1
+    Enraged:
+      Idle: {fileID: 0}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 0}
+      Cadence: 1
+      Bob: 1
+    Burrow: []
+    Bones: {fileID: 0}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 0.627451, g: 1, b: 0.54901963, a: 1}
+    HeadY: 0.58
+    HeadR: 0.56
+    Top: 1.14
+    HpLift: 0
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 0
+  - Id: slayer
+    Normal:
+      Idle: {fileID: 21300000, guid: ae2b753cfd2288544bdd5a7384f9b572, type: 3}
+      StepA: {fileID: 21300000, guid: 618c559a3851f584090eb3b413843cbd, type: 3}
+      StepB: {fileID: 21300000, guid: e537858ef01e3c44e8fdc639513d214a, type: 3}
+      Flash: {fileID: 21300000, guid: fb5c36d0096253446a2aeec20a94be78, type: 3}
+      Cadence: 1
+      Bob: 1
+    Enraged:
+      Idle: {fileID: 21300000, guid: 1018316bf7a984a4bbfbbcd71e33d717, type: 3}
+      StepA: {fileID: 21300000, guid: 2091a50f82f2cdc458cc332acf94942f, type: 3}
+      StepB: {fileID: 21300000, guid: 0f6ab207827c7684caa19f27ab78d3fb, type: 3}
+      Flash: {fileID: 21300000, guid: 5c631f178f2bec64ba173db9beeec0d9, type: 3}
+      Cadence: 1
+      Bob: 1
+    Burrow: []
+    Bones: {fileID: 0}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 1, g: 0.47058824, b: 0.23529412, a: 1}
+    HeadY: 0.58
+    HeadR: 0.56
+    Top: 1.14
+    HpLift: 0
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 0
+  - Id: raider
+    Normal:
+      Idle: {fileID: 21300000, guid: cb9a9763c4cbcca4dbbb814dbc91692b, type: 3}
+      StepA: {fileID: 21300000, guid: 919eb70c99c0fee47a0be260e734c8b6, type: 3}
+      StepB: {fileID: 21300000, guid: 82c5e5b54b2f7ab4bb52c40ae3ba8210, type: 3}
+      Flash: {fileID: 21300000, guid: 41189a87e547f69418e6ab6d5378ae7c, type: 3}
+      Cadence: 1
+      Bob: 1
+    Enraged:
+      Idle: {fileID: 0}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 0}
+      Cadence: 0
+      Bob: 0
+    Burrow: []
+    Bones: {fileID: 0}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 1, g: 0.9019608, b: 0.47058824, a: 1}
+    HeadY: 0.58
+    HeadR: 0.56
+    Top: 1.14
+    HpLift: 0
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 0
+  - Id: icearcher
+    Normal:
+      Idle: {fileID: 21300000, guid: 4dd6ece7124af9a49aec3e821f4feaba, type: 3}
+      StepA: {fileID: 21300000, guid: ae9ef1a488906fe419fa4bcf33320d3f, type: 3}
+      StepB: {fileID: 21300000, guid: 227c89f6ea5d5764794e2a7cdbe1d35d, type: 3}
+      Flash: {fileID: 21300000, guid: 39f74cfd2ae4ba84ba7e945a78cce9b6, type: 3}
+      Cadence: 1
+      Bob: 1
+    Enraged:
+      Idle: {fileID: 0}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 0}
+      Cadence: 0
+      Bob: 0
+    Burrow: []
+    Bones: {fileID: 0}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 1, g: 0.9019608, b: 0.47058824, a: 1}
+    HeadY: 0.58
+    HeadR: 0.56
+    Top: 1.14
+    HpLift: 0
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 0
+  - Id: wolfrider
+    Normal:
+      Idle: {fileID: 21300000, guid: eeaa795a26e771f4cb084846456c3c77, type: 3}
+      StepA: {fileID: 21300000, guid: cf25aa2e531f5ac4fbb226f4c9ae9f46, type: 3}
+      StepB: {fileID: 21300000, guid: 16bfafa2268fe784da2a16a40fcfd64f, type: 3}
+      Flash: {fileID: 21300000, guid: 4afa7c6ee46021d4ea150f28db86eeee, type: 3}
+      Cadence: 1
+      Bob: 1
+    Enraged:
+      Idle: {fileID: 0}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 0}
+      Cadence: 0
+      Bob: 0
+    Burrow: []
+    Bones: {fileID: 0}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 1, g: 0.9019608, b: 0.47058824, a: 1}
+    HeadY: 0.58
+    HeadR: 0.56
+    Top: 1.14
+    HpLift: 0
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 0
+  - Id: shaman
+    Normal:
+      Idle: {fileID: 21300000, guid: f4851c97f63be1e4ca7332b254676f13, type: 3}
+      StepA: {fileID: 21300000, guid: 38c0c960a1ae4a6448d28be109779c0e, type: 3}
+      StepB: {fileID: 21300000, guid: 28c077bb150a46b4fbd049bd33a8c888, type: 3}
+      Flash: {fileID: 21300000, guid: d55dc8a5f14b0ea43a2c67689de942ea, type: 3}
+      Cadence: 1
+      Bob: 1
+    Enraged:
+      Idle: {fileID: 0}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 0}
+      Cadence: 0
+      Bob: 0
+    Burrow: []
+    Bones: {fileID: 0}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 1, g: 0.9019608, b: 0.47058824, a: 1}
+    HeadY: 0.58
+    HeadR: 0.56
+    Top: 1.14
+    HpLift: 0
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 0
+  - Id: snowman
+    Normal:
+      Idle: {fileID: 21300000, guid: 46861ea53058c2844baf5473a34cce9b, type: 3}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 21300000, guid: 51ef46b236c76d344b4e4671fcb34d9f, type: 3}
+      Cadence: 1
+      Bob: 1
+    Enraged:
+      Idle: {fileID: 0}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 0}
+      Cadence: 0
+      Bob: 0
+    Burrow: []
+    Bones: {fileID: 0}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 1, g: 0.9019608, b: 0.47058824, a: 1}
+    HeadY: 0.58
+    HeadR: 0.56
+    Top: 1.14
+    HpLift: 0
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 0
+  - Id: yeti
+    Normal:
+      Idle: {fileID: 21300000, guid: cf88ebd400a64cc4babab225009693e0, type: 3}
+      StepA: {fileID: 21300000, guid: 6609fbe39ff24b14c96b4d7354b8fbd0, type: 3}
+      StepB: {fileID: 21300000, guid: 11c95d9e5d6801d46b01bf301e93bcd6, type: 3}
+      Flash: {fileID: 21300000, guid: 4cc5418fafbc6dd43bea7456d1fcbf6b, type: 3}
+      Cadence: 0.55
+      Bob: 2
+    Enraged:
+      Idle: {fileID: 21300000, guid: c932750f2d5c6cc49a019e92093d24e7, type: 3}
+      StepA: {fileID: 21300000, guid: 38e3629795514ec41b30dfd4d339c876, type: 3}
+      StepB: {fileID: 21300000, guid: efe8bd1f44acdc04683877e3efc51f70, type: 3}
+      Flash: {fileID: 21300000, guid: b726a7bd440f6c54cbc60a4bf5fc5820, type: 3}
+      Cadence: 0.85
+      Bob: 1.6
+    Burrow: []
+    Bones: {fileID: 0}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 0.47058824, g: 0.9019608, b: 1, a: 1}
+    HeadY: 0.57
+    HeadR: 0.5
+    Top: 0.95
+    HpLift: 0
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 0
+  - Id: queen
+    Normal:
+      Idle: {fileID: 21300000, guid: 147c46d587e615a45ba6645fb00d9860, type: 3}
+      StepA: {fileID: 21300000, guid: 452204ea2e352c748bcfd0b2447c95fa, type: 3}
+      StepB: {fileID: 21300000, guid: 728652c52bad532408d23ef46b0ca7c8, type: 3}
+      Flash: {fileID: 21300000, guid: efc2c6c3c2d77aa4b9f2059e611b05c3, type: 3}
+      Cadence: 1
+      Bob: 1
+    Enraged:
+      Idle: {fileID: 0}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 0}
+      Cadence: 0
+      Bob: 0
+    Burrow: []
+    Bones: {fileID: 0}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 0.5882353, g: 1, b: 0.47058824, a: 1}
+    HeadY: 0.58
+    HeadR: 0.56
+    Top: 1.14
+    HpLift: 0
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 0
+  - Id: lizard
+    Normal:
+      Idle: {fileID: 21300000, guid: 736322b1bce9c164491dfce98997516d, type: 3}
+      StepA: {fileID: 21300000, guid: d105680c5c95bc84db2eef518fc094e9, type: 3}
+      StepB: {fileID: 21300000, guid: 2409bb87c5eda7048aef8d48eb8f5773, type: 3}
+      Flash: {fileID: 21300000, guid: 83bfc974ee16a71449a7821c05e6ba01, type: 3}
+      Cadence: 1
+      Bob: 1
+    Enraged:
+      Idle: {fileID: 0}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 0}
+      Cadence: 0
+      Bob: 0
+    Burrow: []
+    Bones: {fileID: 0}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 1, g: 0.9019608, b: 0.47058824, a: 1}
+    HeadY: 0.58
+    HeadR: 0.56
+    Top: 1.14
+    HpLift: 0
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 0
+  - Id: blowgun
+    Normal:
+      Idle: {fileID: 21300000, guid: a343dea8480a0144f88eaaf673c1b412, type: 3}
+      StepA: {fileID: 21300000, guid: 7ab20520b9026b244b926ca23f55bc48, type: 3}
+      StepB: {fileID: 21300000, guid: db5d099210fd6b44da93e3c1e1f1db76, type: 3}
+      Flash: {fileID: 21300000, guid: c01344995d86cd04b8d9854fd3095e4d, type: 3}
+      Cadence: 1
+      Bob: 1
+    Enraged:
+      Idle: {fileID: 0}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 0}
+      Cadence: 0
+      Bob: 0
+    Burrow: []
+    Bones: {fileID: 0}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 1, g: 0.9019608, b: 0.47058824, a: 1}
+    HeadY: 0.58
+    HeadR: 0.56
+    Top: 1.14
+    HpLift: 0
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 0
+  - Id: croc
+    Normal:
+      Idle: {fileID: 21300000, guid: e844e4b3563a73a47be139651f581b45, type: 3}
+      StepA: {fileID: 21300000, guid: 99ba718548fe0bd46afb975ca3b8975f, type: 3}
+      StepB: {fileID: 21300000, guid: 3ef805b8acbc5b7498e367fd4221e3e0, type: 3}
+      Flash: {fileID: 21300000, guid: 2810b4c5cd93f6f4a9f49a37876471d4, type: 3}
+      Cadence: 1
+      Bob: 1
+    Enraged:
+      Idle: {fileID: 0}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 0}
+      Cadence: 0
+      Bob: 0
+    Burrow:
+    - {fileID: 21300000, guid: 4700ed994c8dc094eb54b22278d03f35, type: 3}
+    - {fileID: 21300000, guid: 6b3dfcdced9f1ba419a42328b0670e5d, type: 3}
+    - {fileID: 21300000, guid: e8e36379a8540f94081592f31d1e7cbe, type: 3}
+    - {fileID: 21300000, guid: 6d314fc088cf3454496f86746f09082b, type: 3}
+    Bones: {fileID: 0}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 1, g: 0.9019608, b: 0.47058824, a: 1}
+    HeadY: 0.58
+    HeadR: 0.56
+    Top: 1.14
+    HpLift: 0.5
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 0
+  - Id: frogshaman
+    Normal:
+      Idle: {fileID: 21300000, guid: 1e30c4e62c0ebf3439f544256e41a450, type: 3}
+      StepA: {fileID: 21300000, guid: 46fcc99c457077943ba3c8744bad3854, type: 3}
+      StepB: {fileID: 21300000, guid: 6c9380c0ccfbd40418f85b319f3082d2, type: 3}
+      Flash: {fileID: 21300000, guid: 44cb75588ab98c243a8ec8bac720dd50, type: 3}
+      Cadence: 1
+      Bob: 1
+    Enraged:
+      Idle: {fileID: 0}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 0}
+      Cadence: 0
+      Bob: 0
+    Burrow: []
+    Bones: {fileID: 0}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 1, g: 0.9019608, b: 0.47058824, a: 1}
+    HeadY: 0.58
+    HeadR: 0.56
+    Top: 1.14
+    HpLift: 0
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 0
+  - Id: toad
+    Normal:
+      Idle: {fileID: 21300000, guid: 543f1dda0b97711468dd8cb8ce223f8e, type: 3}
+      StepA: {fileID: 21300000, guid: 18a55b94a4244668add3d7398ad4ef5f, type: 3}
+      StepB: {fileID: 21300000, guid: f22cb2b9c1fb4721bccc6dda751e03ac, type: 3}
+      Flash: {fileID: 21300000, guid: 9a4fdc00114d56b44b336c6e3ca5dbc1, type: 3}
+      Cadence: 0.55
+      Bob: 1
+    Enraged:
+      Idle: {fileID: 0}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 0}
+      Cadence: 0
+      Bob: 0
+    Burrow: []
+    Bones: {fileID: 0}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 1, g: 0.9019608, b: 0.47058824, a: 1}
+    HeadY: 0.58
+    HeadR: 0.56
+    Top: 1.14
+    HpLift: 0
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 0
+  - Id: froglet
+    Normal:
+      Idle: {fileID: 21300000, guid: a469bd5e2bee90341a9a5cc49f8c62e5, type: 3}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 21300000, guid: 92bed81dc4a2c614c8e14f59a9f8258e, type: 3}
+      Cadence: 1
+      Bob: 1
+    Enraged:
+      Idle: {fileID: 0}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 0}
+      Cadence: 0
+      Bob: 0
+    Burrow: []
+    Bones: {fileID: 0}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 1, g: 0.9019608, b: 0.47058824, a: 1}
+    HeadY: 0.58
+    HeadR: 0.56
+    Top: 1.14
+    HpLift: 0
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 0
+  - Id: kingcroc
+    Normal:
+      Idle: {fileID: 21300000, guid: 7b6c037bf49e9604baa7ce5ececba0e7, type: 3}
+      StepA: {fileID: 21300000, guid: 37e0e93b2795ef247bcc80e128ecd708, type: 3}
+      StepB: {fileID: 21300000, guid: 9cab674fd998e2a44a5451afdd0aeb7e, type: 3}
+      Flash: {fileID: 21300000, guid: e1757bec9baea2e46b8b740db29fdb95, type: 3}
+      Cadence: 0.55
+      Bob: 2
+    Enraged:
+      Idle: {fileID: 21300000, guid: 2ebe761a674c2954fa0291268f9ad9ec, type: 3}
+      StepA: {fileID: 21300000, guid: 7be46a874fb48e144a68ebb703aaf724, type: 3}
+      StepB: {fileID: 21300000, guid: 9e78ba92f251e7341a8ed8ca7f76d49c, type: 3}
+      Flash: {fileID: 21300000, guid: b181d970856a832448ff05a5bbba1f8d, type: 3}
+      Cadence: 0.85
+      Bob: 1.6
+    Burrow:
+    - {fileID: 21300000, guid: 6c4d79ac50587c744b9d230e8c9f11c5, type: 3}
+    - {fileID: 21300000, guid: c119cc0608dd8e74cbbd87713a3afbfb, type: 3}
+    - {fileID: 21300000, guid: acdf446b6ea042c40ae27c24a52bcfc3, type: 3}
+    - {fileID: 21300000, guid: eb0abde2bfa7d424e913a76d536583e9, type: 3}
+    Bones: {fileID: 0}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 0.78, g: 0.92, b: 0.35, a: 1}
+    HeadY: 0.57
+    HeadR: 0.5
+    Top: 0.95
+    HpLift: 0
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 0
+  - Id: bogwitch
+    Normal:
+      Idle: {fileID: 21300000, guid: d66391f1e6019b441b2e2132e485945e, type: 3}
+      StepA: {fileID: 21300000, guid: 11f797a14e272694789ff26ebb3a346d, type: 3}
+      StepB: {fileID: 21300000, guid: 877b618dbf8cd6046b4769e4c8c5554c, type: 3}
+      Flash: {fileID: 21300000, guid: 468278536cc06c449a5b9ad6c0c0f173, type: 3}
+      Cadence: 1
+      Bob: 1
+    Enraged:
+      Idle: {fileID: 0}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 0}
+      Cadence: 0
+      Bob: 0
+    Burrow: []
+    Bones: {fileID: 0}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 0.56, g: 1, b: 0.42, a: 1}
+    HeadY: 0.58
+    HeadR: 0.56
+    Top: 1.14
+    HpLift: 0
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 0
+  - Id: warden
+    Normal:
+      Idle: {fileID: 21300000, guid: bf1e754ad18cdcb4e92a1f17ad85d67a, type: 3}
+      StepA: {fileID: 21300000, guid: fe6193294df718d449a53135d6e0eebd, type: 3}
+      StepB: {fileID: 21300000, guid: 0e9ef3e8919a72843b3c304754b652d4, type: 3}
+      Flash: {fileID: 21300000, guid: 1437c985b70209d45a0c505780767511, type: 3}
+      Cadence: 1
+      Bob: 1
+    Enraged:
+      Idle: {fileID: 0}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 0}
+      Cadence: 0
+      Bob: 0
+    Burrow: []
+    Bones: {fileID: 0}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 1, g: 0.9019608, b: 0.47058824, a: 1}
+    HeadY: 0.58
+    HeadR: 0.56
+    Top: 1.14
+    HpLift: 0
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 0
+  - Id: elfarcher
+    Normal:
+      Idle: {fileID: 21300000, guid: 29d59579373745f43a89c91555758d22, type: 3}
+      StepA: {fileID: 21300000, guid: 77c02680ef197dd4281ee48c9f791ed8, type: 3}
+      StepB: {fileID: 21300000, guid: b41a3fa09a53d4246a897cae83744233, type: 3}
+      Flash: {fileID: 21300000, guid: 73b38e2abc1ebef49a8dbc5bd9a03bc5, type: 3}
+      Cadence: 1
+      Bob: 1
+    Enraged:
+      Idle: {fileID: 0}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 0}
+      Cadence: 0
+      Bob: 0
+    Burrow: []
+    Bones: {fileID: 0}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 1, g: 0.9019608, b: 0.47058824, a: 1}
+    HeadY: 0.58
+    HeadR: 0.56
+    Top: 1.14
+    HpLift: 0
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 0
+  - Id: scout
+    Normal:
+      Idle: {fileID: 21300000, guid: 3df98b710abaa004ab3bb5832d0cd6db, type: 3}
+      StepA: {fileID: 21300000, guid: 79eab0e0c5de78e47b68b9f8ef0d5f2f, type: 3}
+      StepB: {fileID: 21300000, guid: a9a7ceea78c803a4695f56c92c0261cf, type: 3}
+      Flash: {fileID: 21300000, guid: 072d84b47a9771244a1afdaf77382be5, type: 3}
+      Cadence: 1
+      Bob: 1
+    Enraged:
+      Idle: {fileID: 0}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 0}
+      Cadence: 0
+      Bob: 0
+    Burrow: []
+    Bones: {fileID: 0}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 1, g: 0.9019608, b: 0.47058824, a: 1}
+    HeadY: 0.58
+    HeadR: 0.56
+    Top: 1.14
+    HpLift: 0
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 0
+  - Id: pixie
+    Normal:
+      Idle: {fileID: 21300000, guid: 2945ccc68ba928d46b5eac8cbd1533d8, type: 3}
+      StepA: {fileID: 21300000, guid: 49731f4cd411b2f42bb84c6b318a5a08, type: 3}
+      StepB: {fileID: 21300000, guid: 0351620aba9b62049802363f40f2a23c, type: 3}
+      Flash: {fileID: 21300000, guid: 233467527416e4d4c8dd5a2208693443, type: 3}
+      Cadence: 1
+      Bob: 1
+    Enraged:
+      Idle: {fileID: 0}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 0}
+      Cadence: 0
+      Bob: 0
+    Burrow: []
+    Bones: {fileID: 0}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 1, g: 0.9019608, b: 0.47058824, a: 1}
+    HeadY: 0.58
+    HeadR: 0.56
+    Top: 1.14
+    HpLift: 0
+    Hover: 34
+    HoverWobble: 6
+    BodyWobble: 0
+  - Id: treant
+    Normal:
+      Idle: {fileID: 21300000, guid: bbcc919045bade94a95bc40b5c6f6489, type: 3}
+      StepA: {fileID: 21300000, guid: f6a4d730e87730346a2b3af43f4084b1, type: 3}
+      StepB: {fileID: 21300000, guid: 0786bd25bb90acf42a8a6c5475a9265c, type: 3}
+      Flash: {fileID: 21300000, guid: aa9f8f7d8868d5d498f679ae4b45715e, type: 3}
+      Cadence: 1
+      Bob: 1
+    Enraged:
+      Idle: {fileID: 0}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 0}
+      Cadence: 0
+      Bob: 0
+    Burrow: []
+    Bones: {fileID: 0}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 1, g: 0.9019608, b: 0.47058824, a: 1}
+    HeadY: 0.58
+    HeadR: 0.56
+    Top: 1.14
+    HpLift: 0
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 0
+  - Id: dryad
+    Normal:
+      Idle: {fileID: 21300000, guid: ac1d5a4ccd24ce04285e42f3edf3c016, type: 3}
+      StepA: {fileID: 21300000, guid: a99cab0b8263c1b4e9b9391fa44a3c66, type: 3}
+      StepB: {fileID: 21300000, guid: 39e9539ffe4db7543b90cf717aed1e42, type: 3}
+      Flash: {fileID: 21300000, guid: 7a490c0fec3b8374ab6cfdbab01d6112, type: 3}
+      Cadence: 1
+      Bob: 1
+    Enraged:
+      Idle: {fileID: 0}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 0}
+      Cadence: 0
+      Bob: 0
+    Burrow: []
+    Bones: {fileID: 0}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 1, g: 0.9019608, b: 0.47058824, a: 1}
+    HeadY: 0.58
+    HeadR: 0.56
+    Top: 1.14
+    HpLift: 0
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 0
+  - Id: druid
+    Normal:
+      Idle: {fileID: 21300000, guid: 734b6e73b16460f4c95ee8dd355f640c, type: 3}
+      StepA: {fileID: 21300000, guid: 1e8e4bf7de178f54b9011c6516e95e08, type: 3}
+      StepB: {fileID: 21300000, guid: 3dda94a8c3154734ab76c7cd6b97df63, type: 3}
+      Flash: {fileID: 21300000, guid: d2c3333cd4be08444a15ddeded167c2c, type: 3}
+      Cadence: 1
+      Bob: 1
+    Enraged:
+      Idle: {fileID: 0}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 0}
+      Cadence: 0
+      Bob: 0
+    Burrow: []
+    Bones: {fileID: 0}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 1, g: 0.9019608, b: 0.47058824, a: 1}
+    HeadY: 0.58
+    HeadR: 0.56
+    Top: 1.14
+    HpLift: 0
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 0
+  - Id: eldertree
+    Normal:
+      Idle: {fileID: 21300000, guid: a6e7f3faa448ee946a28638ba1511dbd, type: 3}
+      StepA: {fileID: 21300000, guid: a75c6bad40588dd409b9c41c79beea3c, type: 3}
+      StepB: {fileID: 21300000, guid: 06861ed9b77402b46a36b4f498e01974, type: 3}
+      Flash: {fileID: 21300000, guid: 0ee394cef55fb4343830e97aff5040f5, type: 3}
+      Cadence: 0.55
+      Bob: 2
+    Enraged:
+      Idle: {fileID: 0}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 0}
+      Cadence: 0
+      Bob: 0
+    Burrow: []
+    Bones: {fileID: 0}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 0.62, g: 0.9, b: 0.36, a: 1}
+    HeadY: 0.57
+    HeadR: 0.5
+    Top: 0.95
+    HpLift: 0
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 0
+  - Id: elfqueen
+    Normal:
+      Idle: {fileID: 21300000, guid: 2f7f723f1f7920d46b3a8082a5a1b27e, type: 3}
+      StepA: {fileID: 21300000, guid: 3e0393d9e74858c48a93fa0dfafaed60, type: 3}
+      StepB: {fileID: 21300000, guid: da15f8331342c7240ad08688ff5d9264, type: 3}
+      Flash: {fileID: 21300000, guid: 7f039bb919415874bb7a7f5c9ae6ad50, type: 3}
+      Cadence: 1
+      Bob: 1
+    Enraged:
+      Idle: {fileID: 0}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 0}
+      Cadence: 0
+      Bob: 0
+    Burrow: []
+    Bones: {fileID: 0}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 1, g: 0.9, b: 0.5, a: 1}
+    HeadY: 0.58
+    HeadR: 0.56
+    Top: 1.14
+    HpLift: 0
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 0
+  - Id: zombie
+    Normal:
+      Idle: {fileID: 21300000, guid: ad58cab6ab6be894a924ecc16061bd97, type: 3}
+      StepA: {fileID: 21300000, guid: 3d2b40574aab19d4fb5aeac244968b7e, type: 3}
+      StepB: {fileID: 21300000, guid: 27aa07a4e0352984ea8ef81615faa08c, type: 3}
+      Flash: {fileID: 21300000, guid: 424c33b89c40b1f48b13fb0247a1b775, type: 3}
+      Cadence: 1
+      Bob: 1
+    Enraged:
+      Idle: {fileID: 0}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 0}
+      Cadence: 0
+      Bob: 0
+    Burrow:
+    - {fileID: 21300000, guid: 3412ce9bc7b65b545960da2ef1e49dfc, type: 3}
+    - {fileID: 21300000, guid: 8f318f2769a63a8448a95c70ea35518b, type: 3}
+    - {fileID: 21300000, guid: c36d0cb0dd55cdf48b61bc94c59e6888, type: 3}
+    - {fileID: 21300000, guid: 6fb3ed34a2780314baeada86e79d4ad6, type: 3}
+    Bones: {fileID: 21300000, guid: c2526c0f0fcb99042a6b12a5f26f9c06, type: 3}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 1, g: 0.9019608, b: 0.47058824, a: 1}
+    HeadY: 0.58
+    HeadR: 0.56
+    Top: 1.14
+    HpLift: 0
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 0
+  - Id: crow
+    Normal:
+      Idle: {fileID: 21300000, guid: 0ea0af1816a374645ba3b7decc0ffcc6, type: 3}
+      StepA: {fileID: 21300000, guid: b23ca7c1174f2184e85500f629f452a2, type: 3}
+      StepB: {fileID: 21300000, guid: d0adf2e7d5d8b624e958a1f8dde60d08, type: 3}
+      Flash: {fileID: 21300000, guid: 02c5739e86962af44ba6daff655e3ad7, type: 3}
+      Cadence: 1
+      Bob: 1
+    Enraged:
+      Idle: {fileID: 0}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 0}
+      Cadence: 0
+      Bob: 0
+    Burrow: []
+    Bones: {fileID: 0}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 1, g: 0.9019608, b: 0.47058824, a: 1}
+    HeadY: 0.58
+    HeadR: 0.56
+    Top: 1.14
+    HpLift: 0
+    Hover: 34
+    HoverWobble: 6
+    BodyWobble: 0
+  - Id: pumpkin
+    Normal:
+      Idle: {fileID: 21300000, guid: bb0f032fbe7e12a4c8a1996e533a1e74, type: 3}
+      StepA: {fileID: 21300000, guid: e2487f2203c23124db79fe06f47ee92f, type: 3}
+      StepB: {fileID: 21300000, guid: 3d5e737c7557799458e04083897d1ce5, type: 3}
+      Flash: {fileID: 21300000, guid: 9f5039d7a97f6aa44b7934259d48b2df, type: 3}
+      Cadence: 1
+      Bob: 1
+    Enraged:
+      Idle: {fileID: 0}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 0}
+      Cadence: 0
+      Bob: 0
+    Burrow: []
+    Bones: {fileID: 0}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 1, g: 0.9019608, b: 0.47058824, a: 1}
+    HeadY: 0.58
+    HeadR: 0.56
+    Top: 1.14
+    HpLift: 0
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 0
+  - Id: banshee
+    Normal:
+      Idle: {fileID: 21300000, guid: 0e8b66989a5242d79232b94f6421a31d, type: 3}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 21300000, guid: d0a90e3c8d574b1881ef6b5c65043523, type: 3}
+      Cadence: 1
+      Bob: 1
+    Enraged:
+      Idle: {fileID: 0}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 0}
+      Cadence: 1
+      Bob: 1
+    Burrow: []
+    Bones: {fileID: 0}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 1, g: 0.9019608, b: 0.47058824, a: 1}
+    HeadY: 0.66
+    HeadR: 0.5
+    Top: 1.1
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 5
+  - Id: bloat
+    Normal:
+      Idle: {fileID: 21300000, guid: 5c77adee748e41c7a5f626aa2cd93095, type: 3}
+      StepA: {fileID: 21300000, guid: 36dabaaf209d43c5963ce5b6c188cb39, type: 3}
+      StepB: {fileID: 21300000, guid: 8c08e684df784f06a4dce4120717f038, type: 3}
+      Flash: {fileID: 21300000, guid: d22c7faa656f444f9dd5709b3e9e8437, type: 3}
+      Cadence: 0.55
+      Bob: 1
+    Enraged:
+      Idle: {fileID: 0}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 0}
+      Cadence: 0
+      Bob: 0
+    Burrow: []
+    Bones: {fileID: 0}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 1, g: 0.9019608, b: 0.47058824, a: 1}
+    HeadY: 0.58
+    HeadR: 0.56
+    Top: 1.14
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 0
+  - Id: ghoulking
+    Normal:
+      Idle: {fileID: 21300000, guid: 2db4dcf9efaa9614087711add9683d5d, type: 3}
+      StepA: {fileID: 21300000, guid: b8fc00dfd40522045adb1b1fa95d5456, type: 3}
+      StepB: {fileID: 21300000, guid: 9fa0a97dbd2227243923837e81aeecd4, type: 3}
+      Flash: {fileID: 21300000, guid: 3fc4f7a184e1aba4d806fd8752dd4299, type: 3}
+      Cadence: 0.55
+      Bob: 2
+    Enraged:
+      Idle: {fileID: 21300000, guid: 199cda17c688a724991dc7211dfd574f, type: 3}
+      StepA: {fileID: 21300000, guid: fd8d6aefed85bbf4590d06bfbe9dfc92, type: 3}
+      StepB: {fileID: 21300000, guid: 95423e89b24994644b31374fa7e2bfb4, type: 3}
+      Flash: {fileID: 21300000, guid: 97b021ccc1813594a84e6adf68159d7b, type: 3}
+      Cadence: 0.85
+      Bob: 1.6
+    Burrow:
+    - {fileID: 21300000, guid: 59665e1c36a6a544f9067afd66181d6b, type: 3}
+    - {fileID: 21300000, guid: 5957c6a0ee6c78d47a750889dbf7f053, type: 3}
+    - {fileID: 21300000, guid: b8f91601adcef374ab623f8cd9e05ed9, type: 3}
+    - {fileID: 21300000, guid: 1dad36f52352487438b4f7da05a27e59, type: 3}
+    Bones: {fileID: 0}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 0.6, g: 0.9, b: 0.55, a: 1}
+    HeadY: 0.57
+    HeadR: 0.5
+    Top: 0.95
+    HpLift: 0
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 0
+  - Id: horseman
+    Normal:
+      Idle: {fileID: 21300000, guid: 90b8451b33320cf4e86e99fd387b9135, type: 3}
+      StepA: {fileID: 21300000, guid: 648ec820721543a4bace3ef68c152a27, type: 3}
+      StepB: {fileID: 21300000, guid: e246ccabd343cf54780be3217ebbcb0a, type: 3}
+      Flash: {fileID: 21300000, guid: 9ff9488605c19814f8c9dd4182339324, type: 3}
+      Cadence: 1
+      Bob: 1
+    Enraged:
+      Idle: {fileID: 21300000, guid: 919ee4c27d05a28459bd6ba8d67cba4b, type: 3}
+      StepA: {fileID: 21300000, guid: 7193b67405b691141a898d7a2c310826, type: 3}
+      StepB: {fileID: 21300000, guid: afe224faee0575f4e979902bfa19e011, type: 3}
+      Flash: {fileID: 21300000, guid: 6668caa53996d9540b2734dfe2db9eba, type: 3}
+      Cadence: 1
+      Bob: 1
+    Burrow: []
+    Bones: {fileID: 0}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 1, g: 0.6, b: 0.2, a: 1}
+    HeadY: 0.58
+    HeadR: 0.56
+    Top: 1.14
+    HpLift: 0
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 0
+  - Id: thrall
+    Normal:
+      Idle: {fileID: 21300000, guid: 77774f297dbea1c428c5c14879a6a033, type: 3}
+      StepA: {fileID: 21300000, guid: 0065d2c694e3a37459519d2fae9d9465, type: 3}
+      StepB: {fileID: 21300000, guid: 3d273a99329499045a86c5ad80ec0165, type: 3}
+      Flash: {fileID: 21300000, guid: 4b3956ba114430748aa799ef594eecc3, type: 3}
+      Cadence: 1
+      Bob: 1
+    Enraged:
+      Idle: {fileID: 0}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 0}
+      Cadence: 0
+      Bob: 0
+    Burrow: []
+    Bones: {fileID: 0}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 1, g: 0.9019608, b: 0.47058824, a: 1}
+    HeadY: 0.58
+    HeadR: 0.56
+    Top: 1.14
+    HpLift: 0
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 0
+  - Id: bat
+    Normal:
+      Idle: {fileID: 21300000, guid: e0d4b5a595b167d47af9ecdc4fead120, type: 3}
+      StepA: {fileID: 21300000, guid: 847f11012c813334a9f2c3d4f2abba2b, type: 3}
+      StepB: {fileID: 21300000, guid: b5f2dd2986c380043b64a83aee1f3327, type: 3}
+      Flash: {fileID: 21300000, guid: 5cce960b52fd7484db9e9a2a79e6b203, type: 3}
+      Cadence: 1
+      Bob: 1
+    Enraged:
+      Idle: {fileID: 0}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 0}
+      Cadence: 0
+      Bob: 0
+    Burrow: []
+    Bones: {fileID: 0}
+    Wing: {fileID: 21300000, guid: e35476be82018f042a00736bcfa8ed10, type: 3}
+    WingFlash: {fileID: 21300000, guid: 1c972844f86a19c41be9e7392eefbb0d, type: 3}
+    WingFreq: 24
+    WingFlap: 0.55
+    Glow: {r: 1, g: 0.9019608, b: 0.47058824, a: 1}
+    HeadY: 0.58
+    HeadR: 0.56
+    Top: 1.14
+    HpLift: 0
+    Hover: 34
+    HoverWobble: 6
+    BodyWobble: 0
+  - Id: fledgling
+    Normal:
+      Idle: {fileID: 21300000, guid: c88af2c53b0925043b69b5b4cd7c8062, type: 3}
+      StepA: {fileID: 21300000, guid: 5aae8fb667ac2f345bed7e3e65276949, type: 3}
+      StepB: {fileID: 21300000, guid: 19aec24bdd77baa4d981e356512b1145, type: 3}
+      Flash: {fileID: 21300000, guid: d810f77cba7743a4c976dc64343e9a57, type: 3}
+      Cadence: 1
+      Bob: 1
+    Enraged:
+      Idle: {fileID: 0}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 0}
+      Cadence: 0
+      Bob: 0
+    Burrow: []
+    Bones: {fileID: 0}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 1, g: 0.9019608, b: 0.47058824, a: 1}
+    HeadY: 0.58
+    HeadR: 0.56
+    Top: 1.14
+    HpLift: 0
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 0
+  - Id: werewolf
+    Normal:
+      Idle: {fileID: 21300000, guid: 865a0d852315f2b49b6af2217a6c0baf, type: 3}
+      StepA: {fileID: 21300000, guid: 6f3ec5800923ae84eb87157448c5c7c3, type: 3}
+      StepB: {fileID: 21300000, guid: 067ee2aef91eedf4b942236a99e95d46, type: 3}
+      Flash: {fileID: 21300000, guid: 87dbcff325264b54cb7a4ece700e7d10, type: 3}
+      Cadence: 1
+      Bob: 1
+    Enraged:
+      Idle: {fileID: 21300000, guid: 8c846b71a95886441bd9ee2512ef01ad, type: 3}
+      StepA: {fileID: 21300000, guid: 95d1d9659b2bb7546aba4586a9f480d0, type: 3}
+      StepB: {fileID: 21300000, guid: 29112f7e84656ee4ebe5fef8e3cacb5b, type: 3}
+      Flash: {fileID: 21300000, guid: 6f0b273e72b57e143a5126d0a88e1990, type: 3}
+      Cadence: 1
+      Bob: 1
+    Burrow: []
+    Bones: {fileID: 0}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 1, g: 0.9019608, b: 0.47058824, a: 1}
+    HeadY: 0.58
+    HeadR: 0.56
+    Top: 1.14
+    HpLift: 0
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 0
+  - Id: gargoyle
+    Normal:
+      Idle: {fileID: 21300000, guid: 7a08bd7e13b45e143868d7796e12c632, type: 3}
+      StepA: {fileID: 21300000, guid: 7db55084c2b70444491f5d72eae88a21, type: 3}
+      StepB: {fileID: 21300000, guid: b74b36bd097c5e340afe9a9b044c643f, type: 3}
+      Flash: {fileID: 21300000, guid: 66be0eb569528624dad7f7b1a76315e5, type: 3}
+      Cadence: 1
+      Bob: 1
+    Enraged:
+      Idle: {fileID: 0}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 0}
+      Cadence: 0
+      Bob: 0
+    Burrow: []
+    Bones: {fileID: 0}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 1, g: 0.9019608, b: 0.47058824, a: 1}
+    HeadY: 0.58
+    HeadR: 0.56
+    Top: 1.14
+    HpLift: 0
+    Hover: 34
+    HoverWobble: 6
+    BodyWobble: 0
+  - Id: bloodmage
+    Normal:
+      Idle: {fileID: 21300000, guid: 910a2230dd559e541b06b2ec066115e5, type: 3}
+      StepA: {fileID: 21300000, guid: 280a821a9d0b8a549b67d6292f970b52, type: 3}
+      StepB: {fileID: 21300000, guid: de90b2e854822b04aa95e101c3c26c84, type: 3}
+      Flash: {fileID: 21300000, guid: 4e25f8df65a39f54f9192a092ffd6a67, type: 3}
+      Cadence: 1
+      Bob: 1
+    Enraged:
+      Idle: {fileID: 0}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 0}
+      Cadence: 0
+      Bob: 0
+    Burrow: []
+    Bones: {fileID: 0}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 1, g: 0.9019608, b: 0.47058824, a: 1}
+    HeadY: 0.58
+    HeadR: 0.56
+    Top: 1.14
+    HpLift: 0
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 0
+  - Id: bride
+    Normal:
+      Idle: {fileID: 21300000, guid: b5e8ae6914d1c8d498dfd0f30637c54d, type: 3}
+      StepA: {fileID: 21300000, guid: 9846d1213188a56468f7ae3faa3e8745, type: 3}
+      StepB: {fileID: 21300000, guid: 9f5a9a4cc8b11ef4d8feaed451ad91b3, type: 3}
+      Flash: {fileID: 21300000, guid: 5f44aff3610a4af4c848c3665cb080e8, type: 3}
+      Cadence: 1
+      Bob: 1
+    Enraged:
+      Idle: {fileID: 0}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 0}
+      Cadence: 0
+      Bob: 0
+    Burrow: []
+    Bones: {fileID: 0}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 1, g: 0.9019608, b: 0.47058824, a: 1}
+    HeadY: 0.58
+    HeadR: 0.56
+    Top: 1.14
+    HpLift: 0
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 0
+  - Id: brute
+    Normal:
+      Idle: {fileID: 21300000, guid: 0fabe5e5ab604be5a005f3adbbb70648, type: 3}
+      StepA: {fileID: 21300000, guid: f99bc1c221e34135a438077b914167ab, type: 3}
+      StepB: {fileID: 21300000, guid: 3399ea5d2de1483e8c2d739d97f3ce9f, type: 3}
+      Flash: {fileID: 21300000, guid: ced94a44a0484dd18754f82911323716, type: 3}
+      Cadence: 1
+      Bob: 1
+    Enraged:
+      Idle: {fileID: 0}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 0}
+      Cadence: 1
+      Bob: 1
+    Burrow: []
+    Bones: {fileID: 0}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 1, g: 0.9019608, b: 0.47058824, a: 1}
+    HeadY: 0.58
+    HeadR: 0.62
+    Top: 1.2
+    HpLift: 0
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 0
+  - Id: alpha
+    Normal:
+      Idle: {fileID: 21300000, guid: ed3441b9fd8da6543b3ab6fa6e6156eb, type: 3}
+      StepA: {fileID: 21300000, guid: 004d7cead011a1145a42bac940d2d6a7, type: 3}
+      StepB: {fileID: 21300000, guid: 65130b630e0923c43831c9f8561a7a3f, type: 3}
+      Flash: {fileID: 21300000, guid: f6c017a045d0bb8429e0f361bc220064, type: 3}
+      Cadence: 0.55
+      Bob: 2
+    Enraged:
+      Idle: {fileID: 21300000, guid: 4b57bd21f0e7f754682f3396dfb2ab54, type: 3}
+      StepA: {fileID: 21300000, guid: 53e4cf7956470d44e85f60cc671a7c8a, type: 3}
+      StepB: {fileID: 21300000, guid: 7c1f8f30be36a3141bf07f647dc190b1, type: 3}
+      Flash: {fileID: 21300000, guid: dcddc19d95dcc8b408067ecb05010c95, type: 3}
+      Cadence: 0.85
+      Bob: 1.6
+    Burrow: []
+    Bones: {fileID: 0}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 0.8, g: 0.8, b: 0.9, a: 1}
+    HeadY: 0.57
+    HeadR: 0.5
+    Top: 0.95
+    HpLift: 0
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 0
+  - Id: vampirelord
+    Normal:
+      Idle: {fileID: 21300000, guid: 34539e84ae6e9e842ba87f4724ece852, type: 3}
+      StepA: {fileID: 21300000, guid: e4022a49b878a414081f7addbca5ea9f, type: 3}
+      StepB: {fileID: 21300000, guid: d59e5dd9b51bc7d4baa29e688c9fd3aa, type: 3}
+      Flash: {fileID: 21300000, guid: f5e065c21318a15498984fe101a068f2, type: 3}
+      Cadence: 1
+      Bob: 1
+    Enraged:
+      Idle: {fileID: 0}
+      StepA: {fileID: 0}
+      StepB: {fileID: 0}
+      Flash: {fileID: 0}
+      Cadence: 0
+      Bob: 0
+    Burrow: []
+    Bones: {fileID: 21300000, guid: d1bb140adb58aa144b1aae5e317222b8, type: 3}
+    Wing: {fileID: 0}
+    WingFlash: {fileID: 0}
+    WingFreq: 0
+    WingFlap: 0
+    Glow: {r: 1, g: 0.2, b: 0.25, a: 1}
+    HeadY: 0.58
+    HeadR: 0.56
+    Top: 1.14
+    HpLift: 0
+    Hover: 0
+    HoverWobble: 0
+    BodyWobble: 0

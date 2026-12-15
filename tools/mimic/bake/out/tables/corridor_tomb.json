@@ -1,0 +1,118 @@
+{
+ "theme": "tomb",
+ "palette": {
+  "fh": 150,
+  "fs": 7,
+  "fl": 12,
+  "wh": 160,
+  "ws": 6,
+  "wl": 10,
+  "ceil": [
+   "#070b09",
+   "#0b110e"
+  ],
+  "back": "#1c2822",
+  "arch": "#3a4a42",
+  "fog": "3,9,7",
+  "mist": "120,230,170",
+  "flame": [
+   "#3aff8a",
+   "#d8ffe8"
+  ],
+  "light": "90,255,150",
+  "mote": "160,255,200",
+  "tint": "rgba(20,80,50,.18)",
+  "bars": "#24302a"
+ },
+ "camera": {
+  "camX": 0,
+  "bob": 0,
+  "kx": 0.55,
+  "camFollow": 0.25,
+  "camClamp": 60
+ },
+ "sprite": "Corridor/corridor_tomb.png",
+ "overscan": {
+  "x": 40,
+  "y": 8
+ },
+ "sprites": {
+  "mist": "Fx/dot.png (radius 16)",
+  "mote": "Fx/dot.png",
+  "flame": "Corridor/torch_flame_tomb_{0..6}.png"
+ },
+ "mist": [
+  {
+   "x": 360,
+   "y": 279.33768352365416,
+   "rx": 95.46492659053835,
+   "ry": 10,
+   "rgb": "120,230,170",
+   "alpha": 0.08,
+   "drift": {
+    "amp": 20,
+    "freq": 0.4,
+    "phase": 0
+   },
+   "s": 0.5709624796084829
+  },
+  {
+   "x": 360,
+   "y": 283.33768352365416,
+   "rx": 105.46492659053835,
+   "ry": 10,
+   "rgb": "120,230,170",
+   "alpha": 0.08,
+   "drift": {
+    "amp": 20,
+    "freq": 0.4,
+    "phase": 2
+   },
+   "s": 0.5709624796084829
+  },
+  {
+   "x": 360,
+   "y": 287.33768352365416,
+   "rx": 115.46492659053835,
+   "ry": 10,
+   "rgb": "120,230,170",
+   "alpha": 0.08,
+   "drift": {
+    "amp": 20,
+    "freq": 0.4,
+    "phase": 4
+   },
+   "s": 0.5709624796084829
+  }
+ ],
+ "torches": [
+  {
+   "x": 87.5,
+   "y": 191,
+   "flameY": 195,
+   "scale": 1
+  },
+  {
+   "x": 625,
+   "y": 192,
+   "flameY": 196,
+   "scale": 1
+  }
+ ],
+ "glows": [],
+ "twinkles": [],
+ "dots": [],
+ "motes": {
+  "count": 46,
+  "rgb": "160,255,200",
+  "alpha": "0.2 + 0.25*sin(p*2)",
+  "radius": "U.rand(1,2.6)*1.4",
+  "rise": "U.rand(6,18) px/s",
+  "spawnY": [
+   90,
+   590
+  ],
+  "sway": 8,
+  "panFactor": 0.5
+ }
+}

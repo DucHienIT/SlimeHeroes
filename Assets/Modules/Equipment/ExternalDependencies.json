@@ -1,0 +1,612 @@
+{
+    "exportedFrom": "Winter Defense",
+    "exportedAt": "2026-11-03T14:36:47",
+    "includedExternalPaths": [
+        "Assets/_Gameplay/2D/icon_noti_red.png",
+        "Assets/_Gameplay/Materials/UI/UI_addtive.mat",
+        "Assets/_Template/Font/HelveticaRoundedLTStd-Black SDF.asset",
+        "Assets/_Template/Font/HelveticaRoundedLTStd-Black SDF_Outline.asset",
+        "Assets/_Template/Font/HelveticaRoundedLTStd-Black.ttf",
+        "Assets/_Template/Prefabs/CoinText.prefab",
+        "Assets/_Template/Sprites/Block_Round v2.png",
+        "Assets/_Template/Sprites/Block_Round.png",
+        "Assets/_Template/Sprites/GoldStar.png",
+        "Assets/_Template/Sprites/GreyStar.png"
+    ],
+    "excludedRefs": [
+        {
+            "guid": "300569e644bb2be4c8616f6b3233e88c",
+            "fileID": 21300000,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Sprites/Demo/Demo_Icon/GradeIcon_Gem_W.png",
+            "objectName": "GradeIcon_Gem_W",
+            "type": "Sprite",
+            "width": 512,
+            "height": 512
+        },
+        {
+            "guid": "899da40fa9ae1462c8e7e40a89da5ca1",
+            "fileID": 21300000,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Sprites/Demo/Demo_Icon/Icon_Lock03.png",
+            "objectName": "Icon_Lock03",
+            "type": "Sprite",
+            "width": 71,
+            "height": 93
+        },
+        {
+            "guid": "50cd2b7880d1c4d1db66bd1a8f2e0d63",
+            "fileID": 21300000,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Sprites/Demo/Demo_Image/Image_Oval.png",
+            "objectName": "Image_Oval",
+            "type": "Sprite",
+            "width": 401,
+            "height": 56
+        },
+        {
+            "guid": "578b76dca0c9c42f4ad7ee4a79575197",
+            "fileID": 21300000,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Sprites/Demo/Demo_Icon/Icon_Sword02.png",
+            "objectName": "Icon_Sword02",
+            "type": "Sprite",
+            "width": 78,
+            "height": 77
+        },
+        {
+            "guid": "7137805b022d44869b12d93cb388c588",
+            "fileID": 11400000,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Fonts/Cairo_Line_Black SDF.asset",
+            "objectName": "Cairo_Line_Black SDF",
+            "type": "TMP_FontAsset",
+            "width": 0,
+            "height": 0
+        },
+        {
+            "guid": "7137805b022d44869b12d93cb388c588",
+            "fileID": 8527393934874279224,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Fonts/Cairo_Line_Black SDF.asset",
+            "objectName": "Cairo-Black Atlas Material",
+            "type": "Material",
+            "width": 0,
+            "height": 0
+        },
+        {
+            "guid": "81bbc6745a6204debbfdd20d0c6b7dca",
+            "fileID": 11400000,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Fonts/Sen_Line_s_Blue SDF.asset",
+            "objectName": "Sen_Line_s_Blue SDF",
+            "type": "TMP_FontAsset",
+            "width": 0,
+            "height": 0
+        },
+        {
+            "guid": "81bbc6745a6204debbfdd20d0c6b7dca",
+            "fileID": 7512481295523713106,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Fonts/Sen_Line_s_Blue SDF.asset",
+            "objectName": "Sen-ExtraBold Atlas Material",
+            "type": "Material",
+            "width": 0,
+            "height": 0
+        },
+        {
+            "guid": "26459d86a13194dc1ab0997e73d7c594",
+            "fileID": 21300000,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Sprites/Demo/Demo_Icon/Icon_Arrow_Back.png",
+            "objectName": "Icon_Arrow_Back",
+            "type": "Sprite",
+            "width": 40,
+            "height": 74
+        },
+        {
+            "guid": "eec9fec3539ce40a6b8e96591a80d9aa",
+            "fileID": 21300000,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Sprites/Components/Frame/BubbleFrame01_Bg.png",
+            "objectName": "BubbleFrame01_Bg",
+            "type": "Sprite",
+            "width": 72,
+            "height": 78
+        },
+        {
+            "guid": "1b5c9a7370e424d53a1b8a999cf54a02",
+            "fileID": 11400000,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Fonts/Sen_Line_s_Black SDF.asset",
+            "objectName": "Sen_Line_s_Black SDF",
+            "type": "TMP_FontAsset",
+            "width": 0,
+            "height": 0
+        },
+        {
+            "guid": "1b5c9a7370e424d53a1b8a999cf54a02",
+            "fileID": 7512481295523713106,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Fonts/Sen_Line_s_Black SDF.asset",
+            "objectName": "Sen-ExtraBold Atlas Material",
+            "type": "Material",
+            "width": 0,
+            "height": 0
+        },
+        {
+            "guid": "9f1de124832454aaa89e2816cf5bd1e9",
+            "fileID": 21300000,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Sprites/Components/Button/Button01_s_Sky.png",
+            "objectName": "Button01_s_Sky",
+            "type": "Sprite",
+            "width": 70,
+            "height": 114
+        },
+        {
+            "guid": "41e92cd524be34a2783b6c7044182cc9",
+            "fileID": 21300000,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Sprites/Demo/Demo_Icon/MenuIcon_Boots.png",
+            "objectName": "MenuIcon_Boots",
+            "type": "Sprite",
+            "width": 63,
+            "height": 67
+        },
+        {
+            "guid": "84c3adc90c0da4f009a1cfa76fa9363c",
+            "fileID": 21300000,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Sprites/Demo/Demo_Icon/Icon_Arrow_Next1.png",
+            "objectName": "Icon_Arrow_Next1",
+            "type": "Sprite",
+            "width": 55,
+            "height": 107
+        },
+        {
+            "guid": "32ccd57e2f8154282844a611c096e84a",
+            "fileID": 21300000,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Sprites/Components/Frame/ListFrame00_03~04_Bg.png",
+            "objectName": "ListFrame00_03~04_Bg",
+            "type": "Sprite",
+            "width": 80,
+            "height": 80
+        },
+        {
+            "guid": "686d826a2e5a44c8394898703ffb350e",
+            "fileID": 21300000,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Sprites/Components/UI_Etc/ResourceBar_Demo_Icon_Energy.png",
+            "objectName": "ResourceBar_Demo_Icon_Energy",
+            "type": "Sprite",
+            "width": 57,
+            "height": 79
+        },
+        {
+            "guid": "28b2dee5c89ff42a6838b7dd92b1ec74",
+            "fileID": 21300000,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Sprites/Demo/Demo_Icon/MenuIcon_Ring.png",
+            "objectName": "MenuIcon_Ring",
+            "type": "Sprite",
+            "width": 66,
+            "height": 70
+        },
+        {
+            "guid": "5dc9d06d37e614ecdbcaa9ec360e5100",
+            "fileID": 21300000,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Sprites/Components/Button/Button01_s_Gray.png",
+            "objectName": "Button01_s_Gray",
+            "type": "Sprite",
+            "width": 70,
+            "height": 114
+        },
+        {
+            "guid": "052800fd22ed848609623f7537a400aa",
+            "fileID": 21300000,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Sprites/Components/Icon_ItemIcons/Original/ItemIcon_Heart_Red.png",
+            "objectName": "ItemIcon_Heart_Red",
+            "type": "Sprite",
+            "width": 112,
+            "height": 96
+        },
+        {
+            "guid": "1740839837d3b4cc8aec21c4857838f0",
+            "fileID": 21300000,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Sprites/Demo/Demo_Icon/MenuIcon_Sword.png",
+            "objectName": "MenuIcon_Sword",
+            "type": "Sprite",
+            "width": 65,
+            "height": 69
+        },
+        {
+            "guid": "83aedc4dd182a4b859ab60b44189cda6",
+            "fileID": 21300000,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Sprites/Components/UI_Etc/ResourceBar_Demo_Bg.png",
+            "objectName": "ResourceBar_Demo_Bg",
+            "type": "Sprite",
+            "width": 26,
+            "height": 26
+        },
+        {
+            "guid": "16129dca57af842019e4005a4b102930",
+            "fileID": 21300000,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Sprites/Components/UI_Etc/ResourceBar_Demo_Btn_Blue1.png",
+            "objectName": "ResourceBar_Demo_Btn_Blue1",
+            "type": "Sprite",
+            "width": 60,
+            "height": 62
+        },
+        {
+            "guid": "8ecc45c8183e448e286bf52d44e8e99e",
+            "fileID": 21300000,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Sprites/Components/Frame/BannerFrame00_01~02_Pattern.psd",
+            "objectName": "BannerFrame00_01~02_Pattern",
+            "type": "Sprite",
+            "width": 512,
+            "height": 512
+        },
+        {
+            "guid": "77db17572c3694c38812470f80f4009b",
+            "fileID": 21300000,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Sprites/Components/UI_Etc/ResourceBar_Demo_Btn_Yellow1.png",
+            "objectName": "ResourceBar_Demo_Btn_Yellow1",
+            "type": "Sprite",
+            "width": 60,
+            "height": 62
+        },
+        {
+            "guid": "a707b1e1252f042c58519d2882ee2651",
+            "fileID": 21300000,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Sprites/Components/UI_Etc/ResourceBar_Demo_Btn_Yellow2.png",
+            "objectName": "ResourceBar_Demo_Btn_Yellow2",
+            "type": "Sprite",
+            "width": 33,
+            "height": 34
+        },
+        {
+            "guid": "e451938e636764f5884b742b961d9ba8",
+            "fileID": 21300000,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Sprites/Components/UI_Etc/ResourceBar_Demo_Btn_Purple1.png",
+            "objectName": "ResourceBar_Demo_Btn_Purple1",
+            "type": "Sprite",
+            "width": 60,
+            "height": 62
+        },
+        {
+            "guid": "b1bbbd22ed97e492f8605c6df8fdeeac",
+            "fileID": 21300000,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Sprites/Components/Button/Menu_MiddleBtn_Bg.png",
+            "objectName": "Menu_MiddleBtn_Bg",
+            "type": "Sprite",
+            "width": 4,
+            "height": 21
+        },
+        {
+            "guid": "1ec17660bd6ba48a5be036a3af8a6ea9",
+            "fileID": 21300000,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Sprites/Components/Button/Menu_MiddleBtn_TabFocus.png",
+            "objectName": "Menu_MiddleBtn_TabFocus",
+            "type": "Sprite",
+            "width": 22,
+            "height": 15
+        },
+        {
+            "guid": "4abb56e0278f141f3b2eeb5cc7eb91d7",
+            "fileID": 21300000,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Sprites/Demo/Demo_Icon/Icon_Property.png",
+            "objectName": "Icon_Property",
+            "type": "Sprite",
+            "width": 60,
+            "height": 60
+        },
+        {
+            "guid": "b0e0176379d5c4498bc407907ec4a75e",
+            "fileID": 21300000,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Sprites/Demo/Demo_Icon/MenuIcon_Shield.png",
+            "objectName": "MenuIcon_Shield",
+            "type": "Sprite",
+            "width": 65,
+            "height": 70
+        },
+        {
+            "guid": "55518d36418274014bfad80756376cc9",
+            "fileID": 21300000,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Sprites/Components/Button/Button_Round08.png",
+            "objectName": "Button_Round08",
+            "type": "Sprite",
+            "width": 56,
+            "height": 60
+        },
+        {
+            "guid": "0bcfe6fc62a614b258ed80fc124b663b",
+            "fileID": 21300000,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Sprites/Components/Frame/CardFrame01_Gradient_Hologram.png",
+            "objectName": "CardFrame01_Gradient_Hologram",
+            "type": "Sprite",
+            "width": 4,
+            "height": 420
+        },
+        {
+            "guid": "02dc52ac5e8b84189b58ae5a14baa3b5",
+            "fileID": 21300000,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Sprites/Components/UI_Etc/ResourceBar_Demo_Btn_Purple2.png",
+            "objectName": "ResourceBar_Demo_Btn_Purple2",
+            "type": "Sprite",
+            "width": 33,
+            "height": 34
+        },
+        {
+            "guid": "047acbbc02e094090ab6852579e7e7b7",
+            "fileID": 21300000,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Sprites/Components/UI_Etc/ResourceBar_Demo_Icon_Gem.png",
+            "objectName": "ResourceBar_Demo_Icon_Gem",
+            "type": "Sprite",
+            "width": 77,
+            "height": 69
+        },
+        {
+            "guid": "82095098c7c4746f4ac8973e44dc14de",
+            "fileID": 21300000,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Sprites/Demo/Demo_Icon/MenuIcon_Armor.png",
+            "objectName": "MenuIcon_Armor",
+            "type": "Sprite",
+            "width": 71,
+            "height": 70
+        },
+        {
+            "guid": "a3b88d8ffc0ed43a9877519fd3d30d6d",
+            "fileID": 21300000,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Sprites/Demo/Demo_Icon/Icon_Back.png",
+            "objectName": "Icon_Back",
+            "type": "Sprite",
+            "width": 91,
+            "height": 78
+        },
+        {
+            "guid": "befcfbc20b10c42868c152bfb04c0b42",
+            "fileID": 21300000,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Sprites/Demo/Demo_Icon/MenuIcon_Hat.png",
+            "objectName": "MenuIcon_Hat",
+            "type": "Sprite",
+            "width": 73,
+            "height": 58
+        },
+        {
+            "guid": "69d40cc7b32d8489da69a3eccb69f7db",
+            "fileID": 21300000,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Sprites/Demo/Demo_Character/CharacterList_Sample03.png",
+            "objectName": "CharacterList_Sample03",
+            "type": "Sprite",
+            "width": 284,
+            "height": 303
+        },
+        {
+            "guid": "ceb74eb7e05304fea85ed30d56e78b43",
+            "fileID": 21300000,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Sprites/Components/UI_Etc/ResourceBar_Demo_Btn_Blue2.png",
+            "objectName": "ResourceBar_Demo_Btn_Blue2",
+            "type": "Sprite",
+            "width": 33,
+            "height": 34
+        },
+        {
+            "guid": "e3a3f6e5da08f46c895f632eccceb676",
+            "fileID": 21300000,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Sprites/Components/UI_Etc/ResourceBar_Demo_Icon_Coin.png",
+            "objectName": "ResourceBar_Demo_Icon_Coin",
+            "type": "Sprite",
+            "width": 67,
+            "height": 75
+        },
+        {
+            "guid": "55f8dedbcdd184d0fa87ece74639f2b8",
+            "fileID": 21300000,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Sprites/Components/UI_Etc/Switch_White_Bg.png",
+            "objectName": "Switch_White_Bg",
+            "type": "Sprite",
+            "width": 62,
+            "height": 66
+        },
+        {
+            "guid": "6c61e840f3f8d4a54bdbcb254e31bdbd",
+            "fileID": 21300000,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Sprites/Demo/Demo_Icon/Icon_Coin.png",
+            "objectName": "Icon_Coin",
+            "type": "Sprite",
+            "width": 38,
+            "height": 42
+        },
+        {
+            "guid": "c7c98a2b50d944d2d933ad3c1f60ad39",
+            "fileID": 21300000,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Sprites/Demo/Demo_Icon/Icon_Close01.png",
+            "objectName": "Icon_Close01",
+            "type": "Sprite",
+            "width": 44,
+            "height": 44
+        },
+        {
+            "guid": "81b7d5aee59e5420b9baa91a05eb781f",
+            "fileID": 21300000,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Sprites/Components/Frame/ItemFrame00~03_Bg.png",
+            "objectName": "ItemFrame00~03_Bg",
+            "type": "Sprite",
+            "width": 60,
+            "height": 62
+        },
+        {
+            "guid": "fd2ae1e74bf37449995a725f69f9c6bb",
+            "fileID": 21300000,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Sprites/Components/Popup/Popup_OutTitle_Inner_Bottom.png",
+            "objectName": "Popup_OutTitle_Inner_Bottom",
+            "type": "Sprite",
+            "width": 76,
+            "height": 44
+        },
+        {
+            "guid": "eed4e49fc1a0344219abdd134bcbfe69",
+            "fileID": 21300000,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Sprites/Components/Frame/ItemFrame00~03_Border.png",
+            "objectName": "ItemFrame00~03_Border",
+            "type": "Sprite",
+            "width": 60,
+            "height": 62
+        },
+        {
+            "guid": "d7ee2d029b1dc4b78bfcf9b62318c3f3",
+            "fileID": 21300000,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Sprites/Components/Frame/ItemFrame00~03_CornerDeco.png",
+            "objectName": "ItemFrame00~03_CornerDeco",
+            "type": "Sprite",
+            "width": 110,
+            "height": 110
+        },
+        {
+            "guid": "d64c8ca24c87d427a91c4267854cb81c",
+            "fileID": 21300000,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Sprites/Components/Frame/ItemFrame00~03_BgGlow.png",
+            "objectName": "ItemFrame00~03_BgGlow",
+            "type": "Sprite",
+            "width": 133,
+            "height": 133
+        },
+        {
+            "guid": "ac729c6a63c5c46578bef27ddfc3c0fe",
+            "fileID": 21300000,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Sprites/Components/Button/Button_Round06_Red.png",
+            "objectName": "Button_Round06_Red",
+            "type": "Sprite",
+            "width": 94,
+            "height": 96
+        },
+        {
+            "guid": "fc9805043d5fa46ff81c6fbbbd587171",
+            "fileID": 21300000,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Sprites/Components/Icon_ItemIcons/256/ItemIcon_Gem_Circle.Png",
+            "objectName": "ItemIcon_Gem_Circle",
+            "type": "Sprite",
+            "width": 256,
+            "height": 256
+        },
+        {
+            "guid": "7d6c9feeaf8654469bb396af2537650a",
+            "fileID": 21300000,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Sprites/Components/Frame/ItemFrame00~03_BgLight.png",
+            "objectName": "ItemFrame00~03_BgLight",
+            "type": "Sprite",
+            "width": 50,
+            "height": 39
+        },
+        {
+            "guid": "33800ea627b19439fa59fbd2667c8eda",
+            "fileID": 21300000,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Sprites/Components/Button/Button01_l_Green.png",
+            "objectName": "Button01_l_Green",
+            "type": "Sprite",
+            "width": 80,
+            "height": 142
+        },
+        {
+            "guid": "fb9b001f46fb043f4a4f6450d7d3e6c1",
+            "fileID": 21300000,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Sprites/Components/Button/Button01_l_Sky.png",
+            "objectName": "Button01_l_Sky",
+            "type": "Sprite",
+            "width": 80,
+            "height": 142
+        },
+        {
+            "guid": "b971632f7203a4a53be56b90bcb60549",
+            "fileID": 21300000,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Sprites/Components/Frame/CardFrame02_n_Bottom.png",
+            "objectName": "CardFrame02_n_Bottom",
+            "type": "Sprite",
+            "width": 56,
+            "height": 30
+        },
+        {
+            "guid": "1278b9c3423f9478e872117807249e44",
+            "fileID": 21300000,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Sprites/Components/Popup/Popup_OutTitle_Bg.png",
+            "objectName": "Popup_OutTitle_Bg",
+            "type": "Sprite",
+            "width": 114,
+            "height": 117
+        },
+        {
+            "guid": "ebb6d9f0900644e14bc67f0a7784bffc",
+            "fileID": 21300000,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Sprites/Components/Icon_PictoIcons/64/PictoIcon_Lock_1.Png",
+            "objectName": "PictoIcon_Lock_1",
+            "type": "Sprite",
+            "width": 64,
+            "height": 64
+        },
+        {
+            "guid": "f1a76f95358d94ca080a3e48691f8e5f",
+            "fileID": 21300000,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Sprites/Demo/Demo_Icon/Icon_Close02.png",
+            "objectName": "Icon_Close02",
+            "type": "Sprite",
+            "width": 75,
+            "height": 75
+        },
+        {
+            "guid": "2d734a17e89824d30b1f014a9c1f5f60",
+            "fileID": 21300000,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Sprites/Components/Button/Button01_s_Green.png",
+            "objectName": "Button01_s_Green",
+            "type": "Sprite",
+            "width": 70,
+            "height": 114
+        },
+        {
+            "guid": "a603be8640e92aa4fa9a8c40ccd0bcac",
+            "fileID": 21300000,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Sprites/Components/Icon_PictoIcons/512/PictoIcon_Arrow_Up_outline.png",
+            "objectName": "PictoIcon_Arrow_Up_outline",
+            "type": "Sprite",
+            "width": 512,
+            "height": 512
+        },
+        {
+            "guid": "f9cd8b88428084a34a4b93f9cd67b0b5",
+            "fileID": 21300000,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Sprites/Components/Button/Button_Round09.png",
+            "objectName": "Button_Round09",
+            "type": "Sprite",
+            "width": 62,
+            "height": 66
+        },
+        {
+            "guid": "cb5f2999723b840f1899e5e01cbba819",
+            "fileID": 21300000,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Sprites/Components/Label/Title_Ribbon01_Orange.png",
+            "objectName": "Title_Ribbon01_Orange",
+            "type": "Sprite",
+            "width": 304,
+            "height": 143
+        },
+        {
+            "guid": "f7650a24c9e9448698c5f4a82f465fc2",
+            "fileID": 11400000,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Fonts/Sen_Line_s_Brown SDF.asset",
+            "objectName": "Sen_Line_s_Brown SDF",
+            "type": "TMP_FontAsset",
+            "width": 0,
+            "height": 0
+        },
+        {
+            "guid": "f7650a24c9e9448698c5f4a82f465fc2",
+            "fileID": 7512481295523713106,
+            "path": "Assets/Layer Lab/GUI Pro-SuperCasual/ResourcesData/Fonts/Sen_Line_s_Brown SDF.asset",
+            "objectName": "Sen-ExtraBold Atlas Material",
+            "type": "Material",
+            "width": 0,
+            "height": 0
+        },
+        {
+            "guid": "68e6db2ebdc24f95958faec2be5558d6",
+            "fileID": 4800000,
+            "path": "Assets/TextMesh Pro/Shaders/TMP_SDF.shader",
+            "objectName": "TextMeshPro/Distance Field",
+            "type": "Shader",
+            "width": 0,
+            "height": 0
+        },
+        {
+            "guid": "ecfa8f5732b504ef98fba10aa18d0326",
+            "fileID": 4800000,
+            "path": "Assets/ParticleEffectForUGUI-main/Shaders/UIAdditive.shader",
+            "objectName": "UI/Additive",
+            "type": "Shader",
+            "width": 0,
+            "height": 0
+        }
+    ]
+}

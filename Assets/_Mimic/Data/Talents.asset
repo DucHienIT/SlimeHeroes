@@ -1,0 +1,218 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1fba22861cae346409f576e1c6521160, type: 3}
+  m_Name: Talents
+  m_EditorClassIdentifier: 
+  _talents:
+  - Id: cells
+    Name: Belly Slot
+    Desc: Start with {v} extra belly cell{s}
+    Per: 1
+    Max: 6
+    Pct: 0
+    Grade: 1
+  - Id: magnet
+    Name: Extra Star
+    Desc: '{v} chance for +1 star loot'
+    Per: 0.015
+    Max: 10
+    Pct: 1
+    Grade: 0
+  - Id: dmg
+    Name: Damage Boost
+    Desc: Items deal +{v} damage
+    Per: 0.03
+    Max: 10
+    Pct: 1
+    Grade: 0
+  - Id: defense
+    Name: Defense
+    Desc: Take {v} less damage
+    Per: 0.02
+    Max: 10
+    Pct: 1
+    Grade: 0
+  - Id: spd
+    Name: Attack Speed
+    Desc: Items charge {v} faster
+    Per: 0.025
+    Max: 10
+    Pct: 1
+    Grade: 0
+  - Id: hp
+    Name: Max Health
+    Desc: +{v} max HP
+    Per: 8
+    Max: 10
+    Pct: 0
+    Grade: 0
+  - Id: dodge
+    Name: Dodge Chance
+    Desc: '{v} chance to dodge attacks'
+    Per: 0.015
+    Max: 10
+    Pct: 1
+    Grade: 1
+  - Id: purse
+    Name: Gold Rush
+    Desc: Earn {v} more coins
+    Per: 0.06
+    Max: 10
+    Pct: 1
+    Grade: 0
+  - Id: critrate
+    Name: Critical Chance
+    Desc: Items get +{v} crit chance
+    Per: 0.015
+    Max: 10
+    Pct: 1
+    Grade: 1
+  - Id: critdmg
+    Name: Critical Damage
+    Desc: Crits deal +{v} damage
+    Per: 0.1
+    Max: 10
+    Pct: 1
+    Grade: 1
+  - Id: lifesteal
+    Name: Lifesteal
+    Desc: Heal {v} of the damage you deal
+    Per: 0.005
+    Max: 10
+    Pct: 1
+    Grade: 1
+  - Id: tray
+    Name: Tray Column
+    Desc: +{v} loot tray column{s}
+    Per: 1
+    Max: 2
+    Pct: 0
+    Grade: 2
+  - Id: gift
+    Name: Start Items
+    Desc: Start with {v} free item{s}
+    Per: 1
+    Max: 3
+    Pct: 0
+    Grade: 2
+  _drawPath:
+  - cells
+  - magnet
+  - dmg
+  - defense
+  - spd
+  - hp
+  - dodge
+  - purse
+  - hp
+  - defense
+  - spd
+  - critrate
+  - dmg
+  - critdmg
+  - hp
+  - magnet
+  - hp
+  - gift
+  - spd
+  - tray
+  - lifesteal
+  - purse
+  - dmg
+  - hp
+  - defense
+  - spd
+  - critrate
+  - dmg
+  - cells
+  - dmg
+  - spd
+  - lifesteal
+  - spd
+  - hp
+  - cells
+  - hp
+  - critrate
+  - cells
+  - hp
+  - dmg
+  - hp
+  - magnet
+  - critdmg
+  - defense
+  - spd
+  - critrate
+  - lifesteal
+  - dmg
+  - spd
+  - critdmg
+  - dmg
+  - hp
+  - spd
+  - dodge
+  - critrate
+  - defense
+  - gift
+  - spd
+  - dmg
+  - critrate
+  - critdmg
+  - defense
+  - critrate
+  - defense
+  - critrate
+  - purse
+  - dmg
+  - lifesteal
+  - critdmg
+  - cells
+  - dodge
+  - magnet
+  - defense
+  - lifesteal
+  - critrate
+  - critdmg
+  - defense
+  - lifesteal
+  - cells
+  - critrate
+  - magnet
+  - lifesteal
+  - defense
+  - dodge
+  - tray
+  - critdmg
+  - purse
+  - lifesteal
+  - critdmg
+  - magnet
+  - dodge
+  - lifesteal
+  - dodge
+  - gift
+  - lifesteal
+  - critdmg
+  - purse
+  - magnet
+  - dodge
+  - critdmg
+  - purse
+  - dodge
+  - magnet
+  - purse
+  - dodge
+  - magnet
+  - purse
+  - dodge
+  - purse
+  - magnet
+  - purse

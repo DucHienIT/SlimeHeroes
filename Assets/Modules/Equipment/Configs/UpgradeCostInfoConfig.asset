@@ -1,0 +1,645 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1cb579202fde784bbf1dfdb10a58bfc, type: 3}
+  m_Name: UpgradeCostInfoConfig
+  m_EditorClassIdentifier: 
+  Data:
+  - Level: 1
+    Coin: 0
+    Blueprint: 0
+  - Level: 2
+    Coin: 100
+    Blueprint: 1
+  - Level: 3
+    Coin: 150
+    Blueprint: 1
+  - Level: 4
+    Coin: 200
+    Blueprint: 2
+  - Level: 5
+    Coin: 250
+    Blueprint: 2
+  - Level: 6
+    Coin: 300
+    Blueprint: 2
+  - Level: 7
+    Coin: 350
+    Blueprint: 4
+  - Level: 8
+    Coin: 400
+    Blueprint: 4
+  - Level: 9
+    Coin: 450
+    Blueprint: 4
+  - Level: 10
+    Coin: 500
+    Blueprint: 6
+  - Level: 11
+    Coin: 550
+    Blueprint: 6
+  - Level: 12
+    Coin: 600
+    Blueprint: 6
+  - Level: 13
+    Coin: 650
+    Blueprint: 8
+  - Level: 14
+    Coin: 700
+    Blueprint: 8
+  - Level: 15
+    Coin: 750
+    Blueprint: 8
+  - Level: 16
+    Coin: 800
+    Blueprint: 10
+  - Level: 17
+    Coin: 850
+    Blueprint: 10
+  - Level: 18
+    Coin: 900
+    Blueprint: 10
+  - Level: 19
+    Coin: 950
+    Blueprint: 10
+  - Level: 20
+    Coin: 1000
+    Blueprint: 15
+  - Level: 21
+    Coin: 1100
+    Blueprint: 15
+  - Level: 22
+    Coin: 1200
+    Blueprint: 15
+  - Level: 23
+    Coin: 1300
+    Blueprint: 15
+  - Level: 24
+    Coin: 1400
+    Blueprint: 15
+  - Level: 25
+    Coin: 1500
+    Blueprint: 20
+  - Level: 26
+    Coin: 1600
+    Blueprint: 20
+  - Level: 27
+    Coin: 1700
+    Blueprint: 20
+  - Level: 28
+    Coin: 1800
+    Blueprint: 20
+  - Level: 29
+    Coin: 1900
+    Blueprint: 20
+  - Level: 30
+    Coin: 2000
+    Blueprint: 25
+  - Level: 31
+    Coin: 2100
+    Blueprint: 25
+  - Level: 32
+    Coin: 2200
+    Blueprint: 25
+  - Level: 33
+    Coin: 2300
+    Blueprint: 25
+  - Level: 34
+    Coin: 2400
+    Blueprint: 25
+  - Level: 35
+    Coin: 2600
+    Blueprint: 30
+  - Level: 36
+    Coin: 2800
+    Blueprint: 30
+  - Level: 37
+    Coin: 3000
+    Blueprint: 30
+  - Level: 38
+    Coin: 3300
+    Blueprint: 30
+  - Level: 39
+    Coin: 3600
+    Blueprint: 30
+  - Level: 40
+    Coin: 3900
+    Blueprint: 40
+  - Level: 41
+    Coin: 4200
+    Blueprint: 40
+  - Level: 42
+    Coin: 4500
+    Blueprint: 40
+  - Level: 43
+    Coin: 4800
+    Blueprint: 40
+  - Level: 44
+    Coin: 5100
+    Blueprint: 40
+  - Level: 45
+    Coin: 5400
+    Blueprint: 50
+  - Level: 46
+    Coin: 5700
+    Blueprint: 50
+  - Level: 47
+    Coin: 6000
+    Blueprint: 50
+  - Level: 48
+    Coin: 6300
+    Blueprint: 50
+  - Level: 49
+    Coin: 6600
+    Blueprint: 50
+  - Level: 50
+    Coin: 6900
+    Blueprint: 60
+  - Level: 51
+    Coin: 7200
+    Blueprint: 60
+  - Level: 52
+    Coin: 7500
+    Blueprint: 60
+  - Level: 53
+    Coin: 7800
+    Blueprint: 60
+  - Level: 54
+    Coin: 8100
+    Blueprint: 60
+  - Level: 55
+    Coin: 8400
+    Blueprint: 70
+  - Level: 56
+    Coin: 8700
+    Blueprint: 70
+  - Level: 57
+    Coin: 9000
+    Blueprint: 70
+  - Level: 58
+    Coin: 9500
+    Blueprint: 70
+  - Level: 59
+    Coin: 10000
+    Blueprint: 70
+  - Level: 60
+    Coin: 10500
+    Blueprint: 80
+  - Level: 61
+    Coin: 11000
+    Blueprint: 80
+  - Level: 62
+    Coin: 11500
+    Blueprint: 80
+  - Level: 63
+    Coin: 12000
+    Blueprint: 80
+  - Level: 64
+    Coin: 12500
+    Blueprint: 80
+  - Level: 65
+    Coin: 13000
+    Blueprint: 100
+  - Level: 66
+    Coin: 13500
+    Blueprint: 100
+  - Level: 67
+    Coin: 14000
+    Blueprint: 100
+  - Level: 68
+    Coin: 14500
+    Blueprint: 100
+  - Level: 69
+    Coin: 15000
+    Blueprint: 100
+  - Level: 70
+    Coin: 15500
+    Blueprint: 120
+  - Level: 71
+    Coin: 16000
+    Blueprint: 120
+  - Level: 72
+    Coin: 16500
+    Blueprint: 120
+  - Level: 73
+    Coin: 17000
+    Blueprint: 120
+  - Level: 74
+    Coin: 18000
+    Blueprint: 120
+  - Level: 75
+    Coin: 19000
+    Blueprint: 140
+  - Level: 76
+    Coin: 20000
+    Blueprint: 140
+  - Level: 77
+    Coin: 21000
+    Blueprint: 140
+  - Level: 78
+    Coin: 22000
+    Blueprint: 140
+  - Level: 79
+    Coin: 23000
+    Blueprint: 140
+  - Level: 80
+    Coin: 24000
+    Blueprint: 160
+  - Level: 81
+    Coin: 25000
+    Blueprint: 160
+  - Level: 82
+    Coin: 26000
+    Blueprint: 160
+  - Level: 83
+    Coin: 27000
+    Blueprint: 160
+  - Level: 84
+    Coin: 28000
+    Blueprint: 160
+  - Level: 85
+    Coin: 29000
+    Blueprint: 180
+  - Level: 86
+    Coin: 30000
+    Blueprint: 180
+  - Level: 87
+    Coin: 32000
+    Blueprint: 180
+  - Level: 88
+    Coin: 34000
+    Blueprint: 180
+  - Level: 89
+    Coin: 36000
+    Blueprint: 180
+  - Level: 90
+    Coin: 38000
+    Blueprint: 200
+  - Level: 91
+    Coin: 40000
+    Blueprint: 200
+  - Level: 92
+    Coin: 42000
+    Blueprint: 200
+  - Level: 93
+    Coin: 44000
+    Blueprint: 200
+  - Level: 94
+    Coin: 46000
+    Blueprint: 200
+  - Level: 95
+    Coin: 48000
+    Blueprint: 220
+  - Level: 96
+    Coin: 50000
+    Blueprint: 220
+  - Level: 97
+    Coin: 52000
+    Blueprint: 220
+  - Level: 98
+    Coin: 54000
+    Blueprint: 220
+  - Level: 99
+    Coin: 56000
+    Blueprint: 220
+  - Level: 100
+    Coin: 58000
+    Blueprint: 240
+  - Level: 101
+    Coin: 60000
+    Blueprint: 240
+  - Level: 102
+    Coin: 63000
+    Blueprint: 240
+  - Level: 103
+    Coin: 66000
+    Blueprint: 240
+  - Level: 104
+    Coin: 69000
+    Blueprint: 240
+  - Level: 105
+    Coin: 72000
+    Blueprint: 260
+  - Level: 106
+    Coin: 75000
+    Blueprint: 260
+  - Level: 107
+    Coin: 78000
+    Blueprint: 260
+  - Level: 108
+    Coin: 81000
+    Blueprint: 260
+  - Level: 109
+    Coin: 84000
+    Blueprint: 260
+  - Level: 110
+    Coin: 87000
+    Blueprint: 280
+  - Level: 111
+    Coin: 90000
+    Blueprint: 280
+  - Level: 112
+    Coin: 93000
+    Blueprint: 280
+  - Level: 113
+    Coin: 96000
+    Blueprint: 280
+  - Level: 114
+    Coin: 99000
+    Blueprint: 280
+  - Level: 115
+    Coin: 120000
+    Blueprint: 280
+  - Level: 116
+    Coin: 150000
+    Blueprint: 280
+  - Level: 117
+    Coin: 160000
+    Blueprint: 280
+  - Level: 118
+    Coin: 170000
+    Blueprint: 280
+  - Level: 119
+    Coin: 180000
+    Blueprint: 280
+  - Level: 120
+    Coin: 190000
+    Blueprint: 300
+  - Level: 121
+    Coin: 200000
+    Blueprint: 300
+  - Level: 122
+    Coin: 210000
+    Blueprint: 300
+  - Level: 123
+    Coin: 220000
+    Blueprint: 300
+  - Level: 124
+    Coin: 230000
+    Blueprint: 300
+  - Level: 125
+    Coin: 240000
+    Blueprint: 350
+  - Level: 126
+    Coin: 250000
+    Blueprint: 350
+  - Level: 127
+    Coin: 260000
+    Blueprint: 350
+  - Level: 128
+    Coin: 270000
+    Blueprint: 350
+  - Level: 129
+    Coin: 280000
+    Blueprint: 350
+  - Level: 130
+    Coin: 290000
+    Blueprint: 400
+  - Level: 131
+    Coin: 300000
+    Blueprint: 400
+  - Level: 132
+    Coin: 320000
+    Blueprint: 400
+  - Level: 133
+    Coin: 340000
+    Blueprint: 400
+  - Level: 134
+    Coin: 360000
+    Blueprint: 400
+  - Level: 135
+    Coin: 380000
+    Blueprint: 450
+  - Level: 136
+    Coin: 400000
+    Blueprint: 450
+  - Level: 137
+    Coin: 420000
+    Blueprint: 450
+  - Level: 138
+    Coin: 440000
+    Blueprint: 450
+  - Level: 139
+    Coin: 460000
+    Blueprint: 450
+  - Level: 140
+    Coin: 480000
+    Blueprint: 500
+  - Level: 141
+    Coin: 500000
+    Blueprint: 500
+  - Level: 142
+    Coin: 520000
+    Blueprint: 500
+  - Level: 143
+    Coin: 540000
+    Blueprint: 500
+  - Level: 144
+    Coin: 560000
+    Blueprint: 500
+  - Level: 145
+    Coin: 580000
+    Blueprint: 550
+  - Level: 146
+    Coin: 600000
+    Blueprint: 550
+  - Level: 147
+    Coin: 630000
+    Blueprint: 550
+  - Level: 148
+    Coin: 660000
+    Blueprint: 550
+  - Level: 149
+    Coin: 690000
+    Blueprint: 550
+  - Level: 150
+    Coin: 720000
+    Blueprint: 600
+  - Level: 151
+    Coin: 750000
+    Blueprint: 600
+  - Level: 152
+    Coin: 780000
+    Blueprint: 600
+  - Level: 153
+    Coin: 810000
+    Blueprint: 600
+  - Level: 154
+    Coin: 840000
+    Blueprint: 600
+  - Level: 155
+    Coin: 870000
+    Blueprint: 650
+  - Level: 156
+    Coin: 900000
+    Blueprint: 650
+  - Level: 157
+    Coin: 950000
+    Blueprint: 650
+  - Level: 158
+    Coin: 1000000
+    Blueprint: 650
+  - Level: 159
+    Coin: 1050000
+    Blueprint: 650
+  - Level: 160
+    Coin: 1100000
+    Blueprint: 700
+  - Level: 161
+    Coin: 1150000
+    Blueprint: 700
+  - Level: 162
+    Coin: 1200000
+    Blueprint: 700
+  - Level: 163
+    Coin: 1250000
+    Blueprint: 700
+  - Level: 164
+    Coin: 1300000
+    Blueprint: 700
+  - Level: 165
+    Coin: 1350000
+    Blueprint: 750
+  - Level: 166
+    Coin: 1400000
+    Blueprint: 750
+  - Level: 167
+    Coin: 1450000
+    Blueprint: 750
+  - Level: 168
+    Coin: 1500000
+    Blueprint: 750
+  - Level: 169
+    Coin: 1550000
+    Blueprint: 750
+  - Level: 170
+    Coin: 1600000
+    Blueprint: 800
+  - Level: 171
+    Coin: 1700000
+    Blueprint: 800
+  - Level: 172
+    Coin: 1800000
+    Blueprint: 800
+  - Level: 173
+    Coin: 1900000
+    Blueprint: 800
+  - Level: 174
+    Coin: 2000000
+    Blueprint: 800
+  - Level: 175
+    Coin: 2100000
+    Blueprint: 900
+  - Level: 176
+    Coin: 2200000
+    Blueprint: 900
+  - Level: 177
+    Coin: 2300000
+    Blueprint: 900
+  - Level: 178
+    Coin: 2400000
+    Blueprint: 900
+  - Level: 179
+    Coin: 2500000
+    Blueprint: 900
+  - Level: 180
+    Coin: 2600000
+    Blueprint: 1000
+  - Level: 181
+    Coin: 2700000
+    Blueprint: 1000
+  - Level: 182
+    Coin: 2800000
+    Blueprint: 1000
+  - Level: 183
+    Coin: 2900000
+    Blueprint: 1000
+  - Level: 184
+    Coin: 3000000
+    Blueprint: 1000
+  - Level: 185
+    Coin: 3200000
+    Blueprint: 1100
+  - Level: 186
+    Coin: 3400000
+    Blueprint: 1100
+  - Level: 187
+    Coin: 3600000
+    Blueprint: 1100
+  - Level: 188
+    Coin: 3800000
+    Blueprint: 1100
+  - Level: 189
+    Coin: 4000000
+    Blueprint: 1100
+  - Level: 190
+    Coin: 4200000
+    Blueprint: 1200
+  - Level: 191
+    Coin: 4400000
+    Blueprint: 1200
+  - Level: 192
+    Coin: 4600000
+    Blueprint: 1200
+  - Level: 193
+    Coin: 4800000
+    Blueprint: 1200
+  - Level: 194
+    Coin: 5000000
+    Blueprint: 1200
+  - Level: 195
+    Coin: 5200000
+    Blueprint: 1300
+  - Level: 196
+    Coin: 5400000
+    Blueprint: 1300
+  - Level: 197
+    Coin: 5600000
+    Blueprint: 1300
+  - Level: 198
+    Coin: 5800000
+    Blueprint: 1300
+  - Level: 199
+    Coin: 6000000
+    Blueprint: 1300
+  - Level: 200
+    Coin: 6300000
+    Blueprint: 1400
+  - Level: 201
+    Coin: 6600000
+    Blueprint: 1400
+  - Level: 202
+    Coin: 6900000
+    Blueprint: 1400
+  - Level: 203
+    Coin: 7200000
+    Blueprint: 1400
+  - Level: 204
+    Coin: 7500000
+    Blueprint: 1400
+  - Level: 205
+    Coin: 7800000
+    Blueprint: 1500
+  - Level: 206
+    Coin: 8100000
+    Blueprint: 1500
+  - Level: 207
+    Coin: 8400000
+    Blueprint: 1500
+  - Level: 208
+    Coin: 8700000
+    Blueprint: 1500
+  - Level: 209
+    Coin: 9000000
+    Blueprint: 1500
+  - Level: 210
+    Coin: 9500000
+    Blueprint: 1600

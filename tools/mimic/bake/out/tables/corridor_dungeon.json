@@ -1,0 +1,118 @@
+{
+ "theme": "dungeon",
+ "palette": {
+  "fh": 258,
+  "fs": 9,
+  "fl": 13,
+  "wh": 265,
+  "ws": 9,
+  "wl": 10,
+  "ceil": [
+   "#0c0911",
+   "#120e18"
+  ],
+  "back": "#2b2534",
+  "arch": "#4e4658",
+  "fog": "8,5,12",
+  "mist": "120,90,160",
+  "flame": [
+   "#ff8a26",
+   "#ffe17a"
+  ],
+  "light": "255,150,60",
+  "mote": "255,220,170",
+  "tint": null,
+  "bars": "#2e2836"
+ },
+ "camera": {
+  "camX": 0,
+  "bob": 0,
+  "kx": 0.55,
+  "camFollow": 0.25,
+  "camClamp": 60
+ },
+ "sprite": "Corridor/corridor_dungeon.png",
+ "overscan": {
+  "x": 40,
+  "y": 8
+ },
+ "sprites": {
+  "mist": "Fx/dot.png (radius 16)",
+  "mote": "Fx/dot.png",
+  "flame": "Corridor/torch_flame_dungeon_{0..6}.png"
+ },
+ "mist": [
+  {
+   "x": 360,
+   "y": 279.33768352365416,
+   "rx": 95.46492659053835,
+   "ry": 10,
+   "rgb": "120,90,160",
+   "alpha": 0.08,
+   "drift": {
+    "amp": 20,
+    "freq": 0.4,
+    "phase": 0
+   },
+   "s": 0.5709624796084829
+  },
+  {
+   "x": 360,
+   "y": 283.33768352365416,
+   "rx": 105.46492659053835,
+   "ry": 10,
+   "rgb": "120,90,160",
+   "alpha": 0.08,
+   "drift": {
+    "amp": 20,
+    "freq": 0.4,
+    "phase": 2
+   },
+   "s": 0.5709624796084829
+  },
+  {
+   "x": 360,
+   "y": 287.33768352365416,
+   "rx": 115.46492659053835,
+   "ry": 10,
+   "rgb": "120,90,160",
+   "alpha": 0.08,
+   "drift": {
+    "amp": 20,
+    "freq": 0.4,
+    "phase": 4
+   },
+   "s": 0.5709624796084829
+  }
+ ],
+ "torches": [
+  {
+   "x": 87.5,
+   "y": 192,
+   "flameY": 196,
+   "scale": 1
+  },
+  {
+   "x": 622.5,
+   "y": 192,
+   "flameY": 196,
+   "scale": 1
+  }
+ ],
+ "glows": [],
+ "twinkles": [],
+ "dots": [],
+ "motes": {
+  "count": 46,
+  "rgb": "255,220,170",
+  "alpha": "0.2 + 0.25*sin(p*2)",
+  "radius": "U.rand(1,2.6)*1.4",
+  "rise": "U.rand(6,18) px/s",
+  "spawnY": [
+   90,
+   590
+  ],
+  "sway": 8,
+  "panFactor": 0.5
+ }
+}
