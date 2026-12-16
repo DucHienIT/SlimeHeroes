@@ -802,7 +802,121 @@ def d_tag(colour):
     return draw
 
 
+# ---- the Encyclopedia's collectible cards (2026-12-16): items and enemies are trading cards. The frame and the art
+# window are drawn in greys so the prefab's tint gives each card its colour (an item's role, an enemy's kind); the name
+# banner and the card back carry their own colours. Canvas px, multiplier 1. ----
+C = {"banner": hx("173B45"), "banner_rim": hx("2E5E68"), "back": hx("1F8284"), "back_dark": hx("166A6E"),
+     "back_line": hx("2A9A99"), "back_seal": hx("0F5F64"), "back_seal_rim": hx("3FB6B0")}
+
+
+def c_frame(cv):
+    """The card's rim, a ring tinted by the prefab: outline, a light grey band (white top, darker lip), a dark line round
+    the hole; the middle is empty (the art window or the info plate shows through)."""
+    a = arr(full_rrect(cv, 22, 0.5))
+    inside = a > 127
+    d = dist_in(a)
+    k = cv.k
+    band_w = 10.0
+    out = np.zeros((cv.H, cv.W, 4), np.uint8)
+    out[inside, :3] = OUTLINE
+    out[..., 3] = a
+    band = inside & (d > OW * k) & (d <= (OW + band_w) * k)
+    out[band, :3] = (222, 222, 222)
+    top = band & ~shifted(band, int(RIM * k))
+    out[top, :3] = (255, 255, 255)
+    lip = band & ~shifted(inside, -int(4.5 * k))
+    out[lip, :3] = (168, 168, 168)
+    edge = inside & (d > (OW + band_w) * k) & (d <= (OW + band_w + 1.8) * k)
+    out[edge, :3] = OUTLINE
+    hole = inside & (d > (OW + band_w + 1.8) * k)
+    out[hole, 3] = 0
+    return finish(cv, out, OUTLINE)
+
+
+def c_window(cv):
+    """The art window: a soft spotlight in greys (tinted by the card's colour), light in the middle, darker toward the
+    rounded edges, a shade under its top edge."""
+    a = arr(full_rrect(cv, 14, 0.0))
+    inside = a > 127
+    H, W = cv.H, cv.W
+    yy, xx = np.mgrid[0:H, 0:W]
+    r = np.sqrt(((xx - W / 2) / (W / 2)) ** 2 + ((yy - H * 0.46) / (H / 2)) ** 2)
+    v = np.clip(1.0 - 0.55 * r ** 1.6, 0.42, 1.0)
+    d = dist_in(a)
+    shade = np.clip(1.0 - (d / (8 * cv.k)), 0, 1) * 0.18
+    v = np.clip(v - shade, 0, 1)
+    top = inside & ~shifted(inside, int(6 * cv.k))
+    out = np.zeros((H, W, 4), np.uint8)
+    g = (v * 255).astype(np.uint8)
+    out[..., 0] = g
+    out[..., 1] = g
+    out[..., 2] = g
+    out[top, :3] = (out[top, :3] * 0.78).astype(np.uint8)
+    out[..., 3] = a
+    return finish(cv, out, (128, 128, 128))
+
+
+def c_banner(cv):
+    """The name's dark pill on a card's foot (white words with the dark rim read on it whatever the card's colour)."""
+    return jelly(cv, full_pill(cv, 0.5), C["banner"], ow=2.8, hl=3.0, hl_gap=0, hlc=C["banner_rim"])
+
+
+def c_back(cv):
+    """A card face down (not found / not met yet): the jelly card in the skin's teal, a lattice of diagonal lines
+    inside a thin inner border, a round seal in the middle (the prefab puts a lock or a "?" on it)."""
+    a = arr(full_rrect(cv, 22, 0.5))
+    inside = a > 127
+    d = dist_in(a)
+    k = cv.k
+    out = np.zeros((cv.H, cv.W, 4), np.uint8)
+    out[inside, :3] = OUTLINE
+    out[..., 3] = a
+    face = inside & (d > OW * k)
+    out[face, :3] = C["back"]
+    top = face & ~shifted(face, int(RIM * k))
+    out[top, :3] = lighter(C["back"], 0.3)
+    lip = face & ~shifted(inside, -int(5 * k))
+    out[lip, :3] = C["back_dark"]
+    field = inside & (d > (OW + 12) * k)
+    out[field, :3] = C["back_dark"]
+    yy, xx = np.mgrid[0:cv.H, 0:cv.W]
+    step = 26 * k
+    lat = (((xx + yy) % step) < 2.2 * k) | (((xx - yy) % step) < 2.2 * k)
+    out[field & lat, :3] = C["back"]
+    border = inside & (d > (OW + 12) * k) & (d <= (OW + 14.5) * k)
+    out[border, :3] = C["back_line"]
+    cx, cy, R = cv.W / 2, cv.H / 2, min(cv.W, cv.H) * 0.27
+    rr = np.sqrt((xx - cx) ** 2 + (yy - cy) ** 2)
+    out[rr <= R + OW * k, :3] = OUTLINE
+    out[rr <= R, :3] = C["back_seal_rim"]
+    out[rr <= R - 5 * k, :3] = C["back_seal"]
+    return finish(cv, out, OUTLINE)
+
+
+def c_flip(cv):
+    """The flip mark on a card's corner: two white arrows chasing round a circle, with the dark outline."""
+    m = cv.mask()
+    k, w = cv.k, cv.w
+    dr = ImageDraw.Draw(m)
+    c, R, t = w / 2, w * 0.28, w * 0.16
+    for a0 in (200, 20):
+        dr.arc([(c - R) * k, (c - R) * k, (c + R) * k, (c + R) * k], a0, a0 + 125, fill=255, width=int(t * k))
+        ang = np.radians(a0 + 125)
+        ex, ey = c + R * np.cos(ang), c + R * np.sin(ang)
+        tx, ty = -np.sin(ang), np.cos(ang)        # along the arc, forward
+        nx, ny = np.cos(ang), np.sin(ang)         # out from the centre
+        s = w * 0.16
+        pts = [(ex + nx * s, ey + ny * s), (ex - nx * s, ey - ny * s), (ex + tx * s * 1.2, ey + ty * s * 1.2)]
+        dr.polygon([(x * k, y * k) for x, y in pts], fill=255)
+    return jelly(cv, m, (255, 255, 255), ow=1.8, hl=0, lip=0)
+
+
 CUSTOM = {
+    "card_frame": (64, 64, (28, 28, 28, 28), c_frame),          # a card's tinted rim (sliced)
+    "card_window": (120, 120, (0, 0, 0, 0), c_window),          # its art window (simple, tinted)
+    "card_banner": (48, 44, (22, 0, 22, 0), c_banner),          # the name's pill
+    "card_back": (204, 280, (0, 0, 0, 0), c_back),              # a card face down (simple, 204 x 280)
+    "card_flip": (48, 48, (0, 0, 0, 0), c_flip),                # the flip mark
     "draft_card_green": (64, 64, (28, 28, 28, 28), d_card("green")),     # a reward row: an item
     "draft_card_blue": (64, 64, (28, 28, 28, 28), d_card("blue")),       # a mutation
     "draft_card_orange": (64, 64, (28, 28, 28, 28), d_card("orange")),   # an item that merges

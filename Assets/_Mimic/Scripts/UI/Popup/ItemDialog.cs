@@ -1,25 +1,32 @@
+using System.Collections.Generic;
 using System.Globalization;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
 
-// Collection entry (demo Menu.showItem), laid out from the user's reference (2026-12-03, an item card from another
-// game; on the pack's chest info popup): the item big over the panel's top edge on a glow, its name, its tags as pills
-// in their colours and its best stars, what it does, its key numbers as boxes, its evolutions, the chapter it drops in.
-// The numbers are the item's own at one star, before mutations (no "x1.85 damage" a star: the user's call).
-// Not owned yet: the shadow, the name and the rest hidden. Its own Dim over the dialogs' backdrop hides the menu (the
-// user's call, 2026-12-03: the shared one let the menu show through).
-public class ItemDialog : UiDialog
+// Collection entry (demo Menu.showItem) as a collectible card (CardDialog, 2026-12-16; a popup with the item over its top
+// edge from 2026-12-03 until then). The card is drawn in the item's type colour (MimicPalette.ItemType, as its blocks in
+// the belly). Its front: the item big in the card's window on a glow, its tags top left, its best stars top right, its
+// name on the banner. Its back: the name, what it does, its key numbers as boxes, its evolutions, where it drops. The
+// numbers are the item's own at one star, before mutations (no "x1.85 damage" a star: the user's call). Not owned yet:
+// the card face down, where it drops on its banner. Its own Dim over the dialogs' backdrop hides the menu (the user's
+// call, 2026-12-03: the shared one let the menu show through).
+public class ItemDialog : CardDialog
 {
     private static readonly string[] RarityNames = { "Starter", "Common", "Rare", "Epic" };
 
+    // Both faces' rims, and the front's window: tinted in the item's type colour.
+    [SerializeField] private Image[] _frames;
+    [SerializeField] private Image _window;
+    // The front of a card found (_face) and of one not found yet (_hidden: the card face down, where it drops on it).
+    [SerializeField] private GameObject _face;
+    [SerializeField] private GameObject _hidden;
+    [SerializeField] private TMP_Text _hiddenText;
+    // The name on the back.
+    [SerializeField] private TMP_Text _backTitle;
     [SerializeField] private ItemArt _art;
-    // The light behind the item: only once it is owned (a shadow does not shine).
-    [SerializeField] private GameObject _glow;
     [SerializeField] private TMP_Text _title;
-    // The row under the name (the tags, the rarity, the best stars): hidden while the item is not owned.
-    [SerializeField] private GameObject _subRow;
     // One pill a tag, in ItemTags order (the first is the type); an item with more tags shows the first ones.
     [SerializeField] private Image[] _tagPills;
     [SerializeField] private TMP_Text[] _tagTexts;
@@ -46,32 +53,54 @@ public class ItemDialog : UiDialog
     [SerializeField] private Sprite _blastIcon;
 
     [Header("Look")]
+    // The art window: the card's colour washed toward _windowWash by _windowMix, so the picture stands out on it.
+    [SerializeField] private Color _windowWash;
+    [SerializeField] private float _windowMix;
     // A tag's name on a dark pill, and on a light one (MimicPalette.DarkTextAbove).
     [SerializeField] private Color _tagTextLight;
     [SerializeField] private Color _tagTextDark;
 
-    public void Show(MenuData menuData, string id, bool showRarity)
+    private bool _showRarity;
+
+    // ids: the Items page's cards in order; index: the one tapped; from: its card in the grid.
+    public void Show(IReadOnlyList<string> ids, int index, bool showRarity, RectTransform from)
+    {
+        _showRarity = showRarity;
+        Browse(ids, index, from);
+    }
+
+    protected override bool Fill(string id)
     {
         var def = Ctx.Data.Item(id);
         var r = Ctx.Data.Rules;
         int top = Ctx.Collection.ItemBest(id);
         bool known = top > 0;
-        _art.Set(Ctx, def, known);
-        _glow.SetActive(known);
-        _title.text = known ? def.Name : "???";
-        _subRow.SetActive(known);
-        if (known) FillTags(def.Tags);
-        _sub.gameObject.SetActive(showRarity);
-        if (showRarity) _sub.text = def.Rarity >= 0 && def.Rarity < RarityNames.Length ? RarityNames[def.Rarity] : RarityNames[0];
+        string where = def.Rarity == 0 ? "Starting kit" : "Drops in " + UiFormat.Hi(UiFormat.ChapterLabel(def.Chapter));
+        _face.SetActive(known);
+        _hidden.SetActive(!known);
+        if (!known)
+        {
+            _hiddenText.text = where;
+            return false;
+        }
+
+        var tint = Ctx.Palette.ItemType(def.Type);
+        for (int i = 0; i < _frames.Length; i++) _frames[i].color = tint;
+        _window.color = Color.Lerp(tint, _windowWash, _windowMix);
+        _art.Set(Ctx, def, true);
+        string name = CollectionPage.NameAt(def, top, r.Star.EvolveAt);
+        _title.text = name;
+        _backTitle.text = name;
+        FillTags(def.Tags);
+        _sub.gameObject.SetActive(_showRarity);
+        if (_showRarity) _sub.text = def.Rarity >= 0 && def.Rarity < RarityNames.Length ? RarityNames[def.Rarity] : RarityNames[0];
         _best.Set(top);
-        _desc.text = known ? def.Desc : "Gobble it once to see more.";
-
-        _stats.SetActive(known && FillStats(def, r) > 0);
-        _evos.SetActive(known && def.Evos.Count > 0);
-        if (known) FillEvos(def, top);
-
-        _foot.text = def.Rarity == 0 ? "Starting kit" : "Drops in " + UiFormat.Hi(UiFormat.ChapterLabel(def.Chapter));
-        Ctx.Dialogs.Open(this);
+        _desc.text = def.Desc;
+        _stats.SetActive(FillStats(def, r) > 0);
+        _evos.SetActive(def.Evos.Count > 0);
+        FillEvos(def, top);
+        _foot.text = where;
+        return true;
     }
 
     // As the in-run info card counts them (ItemInfoCard.FillChips), at one star with nothing round it: what one action

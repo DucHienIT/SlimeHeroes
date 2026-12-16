@@ -269,6 +269,7 @@ public class BellyView : MonoBehaviour
         var g = _gestures;
         var fr = g.Frame;
         float board = Fight(run, fr);
+        fr.SetBoard(board);
         // The items first: the cells go where they are (BellyFrame.Spot*), and the rest is drawn on them.
         fr.ClearSpots(board);
         DrawBag(run, fr, stars, time, board);

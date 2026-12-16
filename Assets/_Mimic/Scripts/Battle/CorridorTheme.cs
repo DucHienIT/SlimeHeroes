@@ -43,6 +43,21 @@ public class CorridorTheme : ScriptableObject
         public float Fog;
     }
 
+    // A roadside prop of a road map (2026-12-16): CorridorView stands copies of it along both sides of the road, in
+    // perspective, and the walk between waves moves them past while the road and the landmark stay put.
+    [Serializable]
+    public struct Prop
+    {
+        // Pivoted on the middle of its base (Art/Corridor/Props/{theme}/).
+        public Sprite Sprite;
+        // Its height on screen where the perspective factor is 1 (logical px); it scales with the depth.
+        public float Height;
+        // How far outside the road's edge its base stands (sim units), picked between x and y.
+        public Vector2 Out;
+        // 0: the things right by the road (bushes, rocks); 1: the tall ones further out (the tree line).
+        public int Lane;
+    }
+
     [SerializeField] private string _id;
     [SerializeField] private Texture2D _corridor;
     // Lair only: the lava cracks at full glow; null elsewhere.
@@ -65,7 +80,33 @@ public class CorridorTheme : ScriptableObject
     [SerializeField] private Twinkle[] _twinkles;
     [SerializeField] private Ember[] _embers;
 
+    [Header("Road map")]
+    // Empty: the walk between waves zooms into the gate and cross-fades to the next tunnel. Some: the picture is a road
+    // with nothing by its sides, and the walk moves these past instead (CorridorView).
+    [SerializeField] private Prop[] _props;
+    // Half the road's width (sim units, about the floor's middle x 360): a path narrower than the floor, the ground by
+    // it on both sides.
+    [SerializeField] private float _roadHalf;
+    // The floor from the road's far end down (RoadGround shader): seamless top-down tiles of the road and of the ground
+    // by its sides (Art/Corridor/Ground/), and how many sim units one tile covers.
+    [SerializeField] private Texture2D _groundRoad;
+    [SerializeField] private Texture2D _groundSide;
+    [SerializeField] private float _roadTile;
+    [SerializeField] private float _sideTile;
+    // Multiplies the tiles (to sit with the painted picture), and the haze they fade into toward the far end (alpha:
+    // how much at the crest).
+    [SerializeField] private Color _groundTint;
+    [SerializeField] private Color _groundHaze;
+
     public string Id => _id;
+    public Prop[] Props => _props ?? Array.Empty<Prop>();
+    public float RoadHalf => _roadHalf;
+    public Texture2D GroundRoad => _groundRoad;
+    public Texture2D GroundSide => _groundSide;
+    public float RoadTile => _roadTile;
+    public float SideTile => _sideTile;
+    public Color GroundTint => _groundTint;
+    public Color GroundHaze => _groundHaze;
     public Texture2D Corridor => _corridor;
     public Texture2D Lava => _lava;
     public Sprite Near => _near;

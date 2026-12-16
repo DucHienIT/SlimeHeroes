@@ -1,26 +1,49 @@
 using DG.Tweening;
 using UnityEngine;
+using UnityEngine.UI;
 
-// A piece of an intro panel's own art (a speech bubble, alert strokes, the zZ) cut out and laid exactly over itself
-// in the panel (tools/mimic/intro/cut_intro.py). When its panel lands it hits (grows, springs back) and may then keep
-// breathing. It only ever grows over its copy in the panel (scale >= 1), so that copy never shows from under it.
+// Something laid over an intro panel that comes alive when its panel lands (tools/mimic/intro/make_intro.py places
+// them). A Pop is a sticker (the "!?", a star, the crown, light rays): hidden until it pops in, or falls in from above
+// and lands with one bump; then it may breathe and turn until the intro ends. A Burst is a flash of light (a ring, a
+// glint): it grows from small while it fades out, once. Nothing shakes.
 public class IntroBit : MonoBehaviour
 {
+    public enum Kind { Pop, Burst }
+
+    [SerializeField] private Kind _kind;
+    [SerializeField] private Graphic _graphic;
     // Seconds after its panel lands.
     [SerializeField] private float _delay;
-    // Played with the hit as Audio/sfx_<name>; empty = silent.
+    // Played as it pops in, lands from its fall, or flashes, as Audio/sfx_<name>; empty = silent.
     [SerializeField] private string _sfx;
-    // The hit: grows by this share (0.35 = x1.35) and springs back over _hitTime. 0 = no hit.
-    [SerializeField] private float _hit;
-    [SerializeField] private float _hitTime;
-    // Then swells by this share and back, once every _breatheTime, until the intro ends. 0 = still.
+    // Pop: grows in over _inTime (an OutBack pop), or falls from _drop logical px above its place in _inTime and lands
+    // with a bump of _bump (0.15 = x1.15 and back). Burst: grows from _from to x1 over _inTime as it fades out.
+    [SerializeField] private float _inTime;
+    [SerializeField] private float _drop;
+    [SerializeField] private float _bump;
+    [SerializeField] private float _from;
+    // Pop, once in: swells by this share and back once every _breatheTime (0 = still), and turns _spin degrees a
+    // second (0 = still).
     [SerializeField] private float _breathe;
     [SerializeField] private float _breatheTime;
+    [SerializeField] private float _spin;
+
+    // The prefab's place, angle and alpha, read before anything moves them.
+    private bool _read;
+    private Vector2 _place;
+    private float _angle;
+    private float _alpha;
+
+    private RectTransform Rect => (RectTransform)transform;
 
     public void Rest()
     {
+        Read();
         DOTween.Kill(this);
-        transform.localScale = Vector3.one;
+        Rect.anchoredPosition = _place;
+        Rect.localEulerAngles = new Vector3(0f, 0f, _angle);
+        Rect.localScale = Vector3.zero;
+        SetAlpha(_alpha);
     }
 
     public void Play()
@@ -28,15 +51,69 @@ public class IntroBit : MonoBehaviour
         Rest();
         var s = DOTween.Sequence().SetId(this).SetLink(gameObject);
         s.AppendInterval(_delay);
-        if (!string.IsNullOrEmpty(_sfx)) s.AppendCallback(() => UiSfx.Play(_sfx));
-        // elasticity 0: the punch swings between x1 and its peak, never under x1
-        if (_hit > 0f) s.Append(transform.DOPunchScale(Vector3.one * _hit, _hitTime, 6, 0f));
+        if (_kind == Kind.Burst)
+        {
+            s.AppendCallback(() =>
+            {
+                Sound();
+                Rect.localScale = Vector3.one * _from;
+            });
+            s.Append(Rect.DOScale(1f, _inTime).SetEase(Ease.OutCubic));
+            s.Join(_graphic.DOFade(0f, _inTime).SetEase(Ease.InQuad));
+            return;
+        }
+
+        if (_spin != 0f) s.AppendCallback(Spin);
+        if (_drop > 0f)
+        {
+            s.AppendCallback(() => Rect.anchoredPosition = _place + new Vector2(0f, _drop));
+            s.Append(Rect.DOAnchorPos(_place, _inTime).SetEase(Ease.InQuad));
+            s.Join(Rect.DOScale(1f, _inTime * 0.4f).SetEase(Ease.OutQuad));
+            s.AppendCallback(Sound);
+            if (_bump > 0f)
+            {
+                s.Append(Rect.DOScale(1f + _bump, 0.08f).SetEase(Ease.OutQuad));
+                s.Append(Rect.DOScale(1f, 0.25f).SetEase(Ease.OutBack));
+            }
+        }
+        else
+        {
+            s.AppendCallback(Sound);
+            s.Append(Rect.DOScale(1f, _inTime).SetEase(Ease.OutBack));
+        }
         if (_breathe > 0f) s.AppendCallback(Breathe);
+    }
+
+    private void Read()
+    {
+        if (_read) return;
+        _read = true;
+        _place = Rect.anchoredPosition;
+        _angle = Rect.localEulerAngles.z;
+        _alpha = _graphic.color.a;
+    }
+
+    private void Sound()
+    {
+        if (!string.IsNullOrEmpty(_sfx)) UiSfx.Play(_sfx);
     }
 
     private void Breathe()
     {
-        transform.DOScale(1f + _breathe, _breatheTime * 0.5f).SetEase(Ease.InOutSine)
+        Rect.DOScale(1f + _breathe, _breatheTime * 0.5f).SetEase(Ease.InOutSine)
             .SetLoops(-1, LoopType.Yoyo).SetId(this).SetLink(gameObject);
+    }
+
+    private void Spin()
+    {
+        Rect.DOLocalRotate(new Vector3(0f, 0f, _angle + Mathf.Sign(_spin) * 360f), 360f / Mathf.Abs(_spin), RotateMode.FastBeyond360)
+            .SetEase(Ease.Linear).SetLoops(-1, LoopType.Incremental).SetId(this).SetLink(gameObject);
+    }
+
+    private void SetAlpha(float a)
+    {
+        var c = _graphic.color;
+        c.a = a;
+        _graphic.color = c;
     }
 }

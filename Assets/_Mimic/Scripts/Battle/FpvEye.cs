@@ -1,7 +1,8 @@
 using UnityEngine;
 
-// Where the eyes behind the slime look this frame: the sideways glance (camX, demo FPV.camFollow), the head bob, and
-// how far the slime has come down the screen for the fight (the floor's drop, FpvProjection.Project).
+// Where the view behind the slime is this frame: the sideways pan (camX; always 0 since 2026-12-16, the camera no longer
+// follows the foes as the Mimic's eyes did), the head bob, and how far the slime has come down the screen for the
+// fight (the floor's drop, FpvProjection.Project).
 // The field view writes it; anything else that projects into the corridor (a dash, a hex line, a floor pick) reads it.
 public class FpvEye : MonoBehaviour
 {

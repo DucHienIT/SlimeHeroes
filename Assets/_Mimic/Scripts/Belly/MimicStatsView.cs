@@ -5,8 +5,9 @@ using UnityEngine;
 // What the slime has on top of its own, on a teal strip right under the corridor (not in the demo): damage per shot
 // (ItemFiring.BellyDamage), DEF (Bag.Armor; the slime has none of its own) and the HP the belly's healers give back each
 // time they go off (ItemFiring.BellyHeal: items only, 0 with none; the user's call, 2026-11-10: max HP from mutations is
-// not counted here). The slime's total HP is on the HUD's top bar (HudHp). The bar
-// is laid out in the prefab; it sits on BellyFrame.StatsY, and a number pops when it goes up.
+// not counted here). The slime's own HP sits on the strip's left half, drawn by the HUD (HudView's HudHp, 2026-12-16), so
+// the three numbers are on its right half, laid out as the fight panel's top row (HudFightPanel) that takes over from
+// the strip at FIGHT. The bar is laid out in the prefab; it sits on BellyFrame.StatsY, and a number pops when it goes up.
 // While an item is dragged the bar reads what the belly will have if it is let go now (the user's call, 2026-11-04):
 // only a drop that lands in the belly counts (BellyGestures.BellyLanding, RunManager.BellyStatsIf), so a shelf
 // item adds once it is over the belly, and a belly item stops counting once it leaves it. A number above the one shown
@@ -214,6 +215,8 @@ public class MimicStatsView : MonoBehaviour
     {
         if (!Inside(_mainBar.bounds, p)) return -1;
         float gap = LogicalFrame.Units(HitGap);
+        // The strip's left half is the HP's.
+        if (p.x < _attackIcon.bounds.min.x - gap) return -1;
         if (p.x < _armorIcon.bounds.min.x - gap) return 0;
         return p.x < _hpIcon.bounds.min.x - gap ? 1 : 2;
     }

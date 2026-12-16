@@ -14,7 +14,7 @@ the belly view.
 | Prefab | `Assets/_Mimic/Prefabs/UI/UIRoot.prefab`: one Screen Space Overlay canvas (sorting order 100, above the HUD at 10), with the meta managers on its root |
 | Scripts | `Scripts/UI/`: `UIManager`, `MainMenu/` (screen, tabs, pages), `Intro/` (the first-launch comic), `Popup/` (overlays + dialogs), `HUD/`, `Common/` (helpers) |
 | Editing | `UIRoot.prefab` is edited by hand in prefab mode (the UI builder was retired on 2026-10-29) |
-| Art | **Our "Slime jelly" skin** (`Art/Ui/Skin/`, 2026-12-15, see "Look"): every frame, button, tab, ribbon, bar, built on the **Layer Lab GUI Pro-FantasyHero** pieces (`Assets/Layer Lab/GUI Pro-FantasyHero/`, third-party, never edited), which still give the chests and most `ui_*` icons. Ours: `Art/Icons/` (content icons + the `ui_*` emoji the pack has no match for), `Art/Menu/` (chapter pictures, jaws), `Art/Intro/` (the intro comic, cut by `tools/mimic/intro/cut_intro.py`) |
+| Art | **Our "Slime jelly" skin** (`Art/Ui/Skin/`, 2026-12-15, see "Look"): every frame, button, tab, ribbon, bar, built on the **Layer Lab GUI Pro-FantasyHero** pieces (`Assets/Layer Lab/GUI Pro-FantasyHero/`, third-party, never edited), which still give the chests and most `ui_*` icons. Ours: `Art/Icons/` (content icons + the `ui_*` emoji the pack has no match for), `Art/Menu/` (chapter pictures, jaws), `Art/Intro/` (the intro comic, framed by `tools/mimic/intro/make_intro.py`) |
 | Tables | `Prefabs/UI/UiArt.asset` (chapter pictures; the item blocks and pictures through the belly's `BellyArt`), `Data/IconCatalog.asset` and `Data/MimicPalette.asset` (shared) |
 | Text styles | `Prefabs/UI/MimicTextStyles.asset`: `<style=hi>` yellow `#FBDB3F`, `<style=good>` green, `<style=evo>` lilac |
 | Fonts | Nunito (OFL, `Art/Fonts/`, since 2026-12-15: the approved slime concept's rounded type): `Nunito-Black SDF` + `_OutlineDark.mat` (titles, headers, button labels, the Play page), `Nunito-ExtraBold SDF` + `_OutlineDark.mat` (light labels on dark), `Nunito-ExtraBold SDF` plain (body, dark text). Static ASCII atlases, 2048x1024, sampled at 72 with padding 20 (room for the dark rim). The `.ttf`s in `Art/Fonts/` are **Nunito with its ink traps filled** (`tools/mimic/skin/close_font.py`: each glyph morphologically closed, radius 22 font units, 60 for the arch-on-stem letters n m h u r b d p q; the bake's `tools/mimic/bake/vendor/` copies stay the originals): under a dark rim the traps showed as dark wedges at every arch, and the concept's lettering has none. The `_OutlineDark` material draws the rim as the **underlay** (`#12303A`, dilate 0.5, offset y −0.2 so it is a touch heavier below, the concept's small drop shadow), `_FaceDilate` 0.05, no TMP outline: a TMP outline straddles the glyph edge and thins the face. The pack's Germania One / Afacad Flux stay in the pack, unused by the UI; the field's float texts (`FloatText`, `FoeView`, `FieldText.mat`) still use Afacad Flux. `TMP Settings` default = Afacad Flux |
@@ -26,7 +26,7 @@ the belly view.
 
 | Manager | Owns |
 |---|---|
-| `SaveManager` | the one `SaveFile` (JSON in PlayerPrefs via `SaveStore`), loaded on first use; `Write` |
+| `SaveManager` | the one `SaveFile` (JSON in PlayerPrefs via `SaveStore`; in the Editor under a key of the checkout's own, hud-and-scene.md "Each checkout has its own save"), loaded on first use; `Write` |
 | `WalletManager` | coins (named apart from the legacy `MyAssets` CoinsManager) |
 | `AccountManager` | level, XP, the Enemies' unlock level (`EnemiesLevel` / `EnemiesOpen`), the unlock news queue |
 | `ChapterManager` | bests per chapter and mode, unlocks, Nightmare, wave / win rewards, the selected chapter, run count |
@@ -168,15 +168,46 @@ went, 2026-12-15.)
   tab where the Bestiary was). The tab: `ItemIcon_Book_2_Brown`, label Encyclopedia, a "!" badge; locked until the
   first-run guide reveals it after the second run (the unlock table, 2026-12-04). `EncyclopediaPage` (a `MenuPage` holding two) has, in order: `ItemsPage` (`CollectionPage`),
   `EnemiesPage` (`BestiaryPage`: the demo's Bestiary, no tab of its own any more), `Switch`, `CoinBurst`. The two
-  pages keep their own ground and list but no ribbon: `Switch` takes the ribbon's place (y −136, 480x64), the Play
-  page's mode frame with two halves, each a `MenuTab` (`_raise` 0): the lit half a purple button plate with white
+  pages keep their own ground and list but no ribbon: `Switch` takes the ribbon's place (y −136, 480x68), the Play
+  page's mode toggle with two halves (`menu_toggle_track`, the lit half `menu_toggle_on`, the slime skin since
+  2026-12-16; a purple button plate on a dark frame before), each a `MenuTab` (`_raise` 0): the lit half with white
   text, the other a muted label; bag / skull icon, a red count (Items = items with coins waiting, Enemies = foes
   with coins waiting); Enemies shows `PictoIcon_Lock` and "Lv N" until `UnlockFoeLevel` (a tap toasts it). A switch slides the new
   page in from its side (48 px, 0.28 s, the menu's tab numbers) and cascades its cards. The tab opens on the half
   it was left on, or on Enemies when only Enemies has news. (Cuts the same day: a book on the Play page opening a full-screen overlay with its
   own Items | Enemies bar and BACK, then the book in the tab bar opening that overlay; the user wanted it a plain
   page.) The Enemies page's chapter filter chips (`ChipBar`) read "All", then the chapter's number alone, no icon (2026-12-14,
-  the user's call: nine "Chapter N" chips ran off the row); the sections below keep "Chapter N".
+  the user's call: nine "Chapter N" chips ran off the row); the sections below keep "Chapter N". A chip is the toggle's
+  lit pill (`menu_toggle_on`), white when picked and tinted `#4F8E92` when not (`Chip._bgOn / _bgOff`; its `Ring` is
+  off). Collect All (both pages) is the basic popups' lime pill (`popup_btn_lime`, 360 x 88, "Collect All" + coin +
+  total at 36) since 2026-12-16.
+- **Collectible cards** (2026-12-16, the user's calls: "change the UI / UX of the item and enemy info", then "change it
+  completely, it must not look like the old Mimic"; picked among a showcase page, a full-screen detail page and flip
+  cards). Items and enemies are trading cards, on the pages (`ItemCard`, `BookTile`) and in the big card that shows
+  one (`ItemDialog`, `FoeDialog`, both `CardDialog`s). A card's rim (`card_frame`, sliced) and art window
+  (`card_window`, a grey spotlight, simple) are drawn in greys and tinted: an item in its type colour
+  (`MimicPalette.ItemType(def.Type)`, the belly's block colours), an enemy slate `#7FA3BC`, a boss gold `#F2B53A`; the
+  window is that colour washed toward white (`_windowWash`, `_windowMix`: items 0.5, enemies 0.3) so the picture
+  stands out. The name sits on a dark pill on the card's foot (`card_banner`). A card not found / met yet lies **face
+  down** (`card_back`: the skin's teal, a lattice, a round seal with a lock or a "?"). The sprites are drawn by
+  `tools/mimic/skin/build_skin.py` (`card_*` in `CUSTOM`), with the flip mark (`card_flip`).
+  **The big card** (`Dialogs/Item/Card`, `Dialogs/Foe/Card`, 580 x 800, 20 px over the middle; the dialog's
+  `Panel`): a tap on a page's card (with no coins waiting) opens it, **flying out of the tapped card** (from its place
+  and size to the middle, `_flyTime` 0.34 s, OutBack). Its **front** is the picture: the item (its picture alone, the
+  block off, 440 x 340) on a glow, or the enemy (470 x 450), in the window; top left the item's tags / the BOSS tag,
+  top right the best stars; the name (46, auto to 28) on the banner. **A tap on the card flips it** (`SwipeArea.Clicked`):
+  it squeezes to its edge, lifted 6 %, turns to the other face and opens again (`_flipHalf` 0.13 s each way,
+  `UiSfx.Tab`). Its **back** is the numbers on a dark plate (`popup_well`), centred: the name (40), then the item's
+  or the enemy's rows ("The item card" / "The enemy card" below). The round flip mark (`menu_round` + `card_flip`) sits
+  on the card's bottom-right corner, hidden on a face-down card, which does not flip. **A swipe across the card, or the
+  round arrows beside it** (`Prev` / `Next`, the Play page's chapter arrows, x ±322), deal the previous / next card of
+  the page's own order (the Items page's order; the Enemies page's tiles under the chapter filter), wrapping round:
+  the card slides 420 px out the other way tilting 9 deg as it fades (`_dealOut` 0.14 s), the new one slides in from the
+  far side straightening (`_dealIn` 0.22 s), **on the same face** (reading the backs, the next card shows its back).
+  With one entry the arrows hide. The X (`Close`, the basic popups' round red one) sits on the card's top-right
+  corner. A card with coins waiting on the page still collects them first; the big card only shows. (Earlier the same
+  day these were basic popups paging with the same arrows, `BrowseDialog`; before, the item popup and enemy popup of
+  2026-12-03.)
 - **Item rewards** (2026-11-04, the user's call): every star an item reaches pays `MetaRules.ItemStarCoins` (10)
   once: found = star 1, and each new best star merged later (a jump from 1 to 3 owes 2 stars). Nothing is paid
   until collected: `MetaSave.ItemsPaid` keeps the stars paid per item, `CollectionManager.ItemStarsUnpaid` is the
@@ -189,7 +220,7 @@ went, 2026-12-15.)
   pays `MetaRules.FoeCoins` (10, a boss the same) once, kills add nothing. The Enemies page works as the Items page:
   `MetaSave.FoesPaid` keeps the foes paid, `CollectionManager.FoeUnpaid` is met and not paid (a save from before
   owes every foe it has met); a tile with coins waiting wears the item cards' red "!" (`Tile/Reward`, top-right,
-  8 px out: the grid's gap is 10), and a tap collects it (the coin burst from the tile), else opens the foe popup;
+  8 px out: the grid's gap is 10), and a tap collects it (the coin burst from the tile), else opens the big card;
   the page has its own **Collect All** (`EnemiesPage/CollectAll`, a copy of the Items page's; the list's bottom
   padding 130 as there). The tile's NEW tag went, and BOSS moved to its top-left corner to leave the "!" its place.
   The Enemies half still opens at `UnlockFoeLevel`: coins wait behind the lock, its count shows once open.
@@ -263,12 +294,13 @@ went, 2026-12-15.)
   - **The picture fills the page and runs on under the tab bar**: `Stage` (a holder stretched over the page, 150
     below its foot) holds `Scene` / `SceneOld`, each with an `AspectRatioFitter` (EnvelopeParent, 1080/1620), so on
     any height the corridor shows round the inset tab panel too; the page's `RectMask2D` reaches 150 below
-    (`padding.y` −150) for it. It draws `UiArt.Stage(chapter)`: `Art/Menu/stage_{chapter}.png` (1080x1620). Chapter 1's
-    is the concept itself with its UI and slime painted out (a mask keeps every other pixel); the other eight are that
-    corridor redrawn in each chapter's setting (same camera, vanishing point, open floor; the chapter's old picture as
-    the colour reference). **The corridor is empty** (2026-12-15, the user's call): the four small adventurers the
-    concept had down the middle were painted out of all nine (gpt-image edit through one shared mask, since they sat on
-    the same pixels in every picture; everything outside the mask is the old picture, pixel for pixel). `ArtTables ▸ Refresh UiArt` lists them as `stage_{chapter}`; a
+    (`padding.y` −150) for it. It draws `UiArt.Stage(chapter)`: `Art/Menu/stage_{chapter}.png` (1080x1620). **Since
+    2026-12-16 it is the chapter's road** ([field-view.md](field-view.md) "Road maps walk on along the road"): the
+    field's far picture (the landmark small on the horizon) painted on upward (sky) and downward (the path) by
+    gpt-image, with the chapter's tree line and small things along the path as in the field, its landmark's door at
+    (0.5, 0.42), where `DiveCurtain._gate` dives ([art-and-audio.md](art-and-audio.md) "the menu's stage pictures",
+    `tools/mimic/road/stages.py`); empty, no foes.
+    (Before, from 2026-12-15: an indoor corridor per chapter, the concept's own for chapter 1.) `ArtTables ▸ Refresh UiArt` lists them as `stage_{chapter}`; a
     chapter without one falls back to its `menu_` picture. `LockedDim` covers the whole page.
   - **Off:** `Jaws` (no mouth any more: the view is third person, behind the slime), `TopBand`, `Below` and `Lower`
     (its layout groups; its buttons moved out, see next).
@@ -407,43 +439,53 @@ went, 2026-12-15.)
 ### First-launch intro
 
 A new player (never started a run: `SaveFile.Runs` 0, `IntroComic.ForNewPlayer`) gets a motion comic instead of
-the menu (2026-11-04, the user's comic and call): the sleeping Mimic, adventurers at the door, it wakes ("!?"),
-rages, the heroes ready up, it charges them ("!!!"). Then it goes straight into the first run (no How to play: the
-popup was dropped the same day, the user's call): the Play page's dive (`DiveCurtain`, on chapter 1's picture),
-chapter 1 Normal. Killing the app mid-intro shows it again next time (a run is only counted and saved as it starts).
-`UIManager.Start` plays it; `Sync` opens no menu while it plays.
+the menu. Since 2026-12-16 (the user's story and reference GIF, replacing the Mimic comic of 2026-11-04): an ordinary
+slime, alone and bullied, dreams of a crown; a holy light, a goddess, her touch; its belly becomes the power-up grid
+(the bag); it sets out on the road to the crown castle, and the crown lands on its head. Then it goes straight into
+the first run: the Play page's dive (`DiveCurtain`, on chapter 1's picture), chapter 1 Normal. Killing the app
+mid-intro shows it again next time (a run is only counted and saved as it starts). `UIManager.Start` plays it; `Sync`
+opens no menu while it plays.
 
 - **Where.** `UIRoot/Intro` (`IntroComic`), right above `Menu` and under `Dive` and `Dialogs`, so the dive plays
   over it. `Ground` (opaque, the tap target: a tap cuts the current hold short), `Stage` (fades in
   from the ground): `Backs` (two blurred copies of the current panel, envelope-fitted to the screen, cross-faded,
-  alpha `_backAlpha`), `Frame` (a `FrameRect`, the 720x1280 view) > `Camera` (shakes) > `Content` (moved and scaled
-  so a shot fits the view) > the three layouts and `Panels`; `Frame/Skip` (the pack's small grey button, top right:
-  straight to the dive); `Flash`.
+  alpha `_backAlpha`), `Frame` (a `FrameRect`, the 720x1280 view) > `Camera` > `Content` (moved and scaled so a shot
+  fits the view) > `Strip` (the `IntroLayout`) and `Panels`; `Frame/Skip` (purple, top right: straight to the dive);
+  `Flash`.
+- **The look** (the user's reference: a cutscene where panels pop in one by one and fill a page on a dark ground, the
+  camera scrolls to the next page): three pages on one strip. Page 1 = panels 1-3 (alone in the dungeon, kicked by a
+  knight, the rainy dream), page 2 = 4-7 (the light, the goddess, her touch, the belly grid; taller than the view, so
+  the camera pulls back to x0.9), page 3 = 8 (wider than the screen: the camera pans from the slime to the castle)
+  and 9 (the hero shot). Panels 2, 3 and 7 sit a little tilted. A band at the top of every page is left to SKIP.
 - **A beat per panel** (`IntroPanel`, in story order): the camera moves to the panel's shot (`_moveTime`), the panel
-  comes in (`_inTime`: Fade, Slide from the right, Drop from above, Pop, Slam), and lands: its sound, a screen flash
-  (its `_flash` colour; alpha 0 = none), a camera shake (`_shake` px), its blur behind; its **bits** (`IntroBit`:
-  cut-outs of its own art laid over themselves, a hit that only grows, then maybe a breathe loop) and **lights**
-  (`IntroLight`: the white `glow_torch` tinted in the prefab, pulsing, or flickering for flames) start on their own
-  delays. Over its `_hold` the camera pans to the beat's Pan, or creeps in by `_drift`. After the last beat the
-  camera goes to the layout's End (`_endTime`, `_endHold`). Panel 1 Fade, silent, zZ breathing + torch; 2 Slide,
-  `wave`, alert strokes, eyes light up; 3 Pop, "!?" (`steal`); 4 Slam, `fire`, red flash, shake, anger mark throbs;
-  5 Drop, `shield`, alert strokes, orb; 6 Slam, `boom`, white flash, big shake, "!!!" (`zap`), sweat, pan along the
-  charge. 16-18 s untouched (fewer camera moves in One panel).
-- **Three layouts** (`IntroLayout`, the user wanted all three to compare): each is a set of empty RectTransforms
-  under `Content` (anchored top-left, so they are rects to drag in the Scene view): a slot per panel (the panel is
-  scaled to its width), a shot per beat (fitted inside the view; the same object twice = the camera stays), a pan per
-  beat (optional) and End. **Page**: the comic's own page, in its pixels; the camera flies from panel to panel
-  (3 and 4 share a shot), closes on the Mimic for 6 and pans to the heroes, then pulls back to the whole page.
-  **Webtoon**: the panels stacked in one 680-wide column, the camera scrolling down two at a time; panel 6 breaks
-  out wider than the screen and the camera pans along it; End shows the whole strip. **One panel**: every panel
-  alone in the middle, fitted to the width, the last one pushed off to the left; 6 is 600 tall and panned; End is
-  6 whole.
-  **The intro plays Page.** Webtoon and One Panel are hidden for now (2026-11-25, the user's call): their rects
-  stay in the prefab, only their menu items are gone (behind the `MIMIC_INTRO_LAYOUTS` define).
-- **Tools ▸ Mimic ▸ Intro**: *Layout: Page* writes `IntroComic._layout` into UIRoot.prefab (and into the running
-  game; with `MIMIC_INTRO_LAYOUTS` defined, *Webtoon* and *One Panel* are back next to it); *Play Now* plays it from
-  the menu in Play mode and fades back to the menu, no run.
-  To see the real first launch: Edit ▸ Clear All PlayerPrefs, then Play.
+  comes in (`_inTime`: Fade, Slide from the right, SlideLeft, Drop from above, Pop, Slam; `_tilt` degrees more than
+  its slot, settling with an OutBack), and lands: its sound, a screen flash (its `_flash` colour; alpha 0 = none),
+  its blur behind; its **lights** and **bits** start on their own delays. Over its `_hold` the camera pans to the
+  beat's Pan, or creeps in by `_drift`. After the last beat the camera goes to the layout's End (`_endTime`,
+  `_endHold`), a close look at the crowned slime. **Nothing shakes** (the project's rule): a strong moment is a
+  flash, a sound, a pop, light.
+  - **Lights** (`IntroLight`): `intro_glow` tinted in the prefab, under each panel's `Glow` (a RectMask2D, so light
+    stays inside its panel), pulsing, or flickering for the torch. The art is flat, as in the reference: the glows
+    are the panels' light (the moonbeam, the torch, the dream, the holy beam, the halo, the touch, the belly grid,
+    the sun and the castle's crown, the crown).
+  - **Bits** (`IntroBit`), over the lights and free to stick out of the panel: a **Pop** is a sticker hidden until it
+    pops in (OutBack), or falls from `_drop` px and lands with one `_bump`, then may breathe and turn (`_spin`); a
+    **Burst** is a flash (`Fx/ring_glow`, `intro_glow`) that grows from `_from` while it fades out, once.
+  - The beats: 1 Fade, the camera opens close on the slime and pulls back over the panel; 2 Slide, `hurt`, a ring
+    flash at the kick, the torch flickers; 3 SlideLeft, the dream glows, twinkles; 4 Slam, `bell`, gold flash, rays
+    turn in the cloud hole, "!?" pops (`ui_popup`); 5 Drop, `heal`, the halo, twinkles; 6 Pop, `ui_upgrade`, white
+    flash, a ring and a turning sparkle at the fingertip, the slime glows; 7 Slam, `card_revealed`, cyan flash, the
+    grid glows, three stars pop; 8 Slide, `wave`, the pan to the castle, its crown glints; 9 Pop, gold flash, the
+    crown falls on the slime's head (`evolve`), rays turn behind it, a ring and a glow burst, twinkles.
+    About 27 s untouched.
+- **The layout** (`IntroLayout` on `Strip`): empty RectTransforms under `Content` (anchored top-left, logical px of
+  the view, so they are rects to drag in the Scene view): a slot per panel (place, width, tilt), a shot per beat
+  (fitted inside the view; the same rect again = the camera stays: `Shot Page1`, `Shot Page2`), a pan per beat
+  (optional: `Pan1`, `Pan8`) and `End`. `tools/mimic/intro/make_intro.py` computed them (and every light and bit) from
+  the pictures; once in the prefab, the prefab is the truth.
+- **Tools ▸ Mimic ▸ Intro ▸ Play Now** plays it from the menu in Play mode and fades back to the menu, no run.
+  To see the real first launch: Edit ▸ Clear All PlayerPrefs, then Play. (The old comic's three layouts, Page /
+  Webtoon / One Panel, and their menu went with it on 2026-12-16.)
 - **Scaled time**, unlike the other overlays: it runs on the menu (never paused) and its first beat starts on the
   game's first frames, where an unscaled DOTween tick can be seconds long (the first-frame hitch).
 - **Music** (2026-11-11, the user's call): `_music` (`bgm_intro`) plays from the first beat in place of the game's
@@ -461,38 +503,51 @@ menu, went on 2026-12-15.)
 - **Page frame.** A list page is a flat navy ground (no icon pattern), its title on a
   `Title_Ribbon_02_Purple` banner (the old `PageHeader`; the Encyclopedia's two pages have the Items | Enemies
   switch in its place), then the page body down to the tab bar.
-- **Items = the old Units page, view only** (the Encyclopedia's Items page since 2026-11-04). UNLOCKED (gobbled at least once) over TO BE UNLOCKED,
-  each a ribbon over a 3-column grid of `ItemCard`s: name pill over the top edge, the item block with its
-  picture over it (`ItemArt`: two preserve-aspect Images, centred over one rect; each sprite is baked
-  once, so each Image is turned on its own, its sides swapped on a quarter turn),
-  best stars, a tag (rarity, or EVOLVED with the evolution's name as the card name). **Rarity is hidden since
+- **Items, an album** (the Encyclopedia's Items page since 2026-11-04; cards since 2026-12-16, the old menu's Units
+  page with UNLOCKED over TO BE UNLOCKED before). One grid (`Cards/Grid`, 3 columns of 204 x 280, gaps 14 x 16) in the
+  demo's item order (chapter, then rarity), each item where it belongs, face up once gobbled and face down before
+  ("Collectible cards" above). A face-up `ItemCard`: the best stars along the top (24), the item's picture alone
+  (`ItemArt`, block off, 170 x 132) in the window, EVOLVED over the banner for an evolved item (whose card takes the
+  evolution's name, `CollectionPage.NameAt`), the name (24, auto to 20) on the banner. Face down: the lock on the
+  seal and the chapter it drops in on the banner. (`ItemArt`: two preserve-aspect Images, centred over one rect; each
+  sprite is baked once, so each Image is turned on its own, its sides swapped on a quarter turn.) **Rarity is hidden since
   2026-11-09** (the user's call: items are not told apart by rarity for now): `CollectionPage._showRarity` is off,
-  so a card has no rarity tag (only EVOLVED shows) and no rare / epic frame, and `ItemDialog` drops its rarity
-  text from its `SubRow`. Tick it to bring it all back; the page's order and the
-  drop weights still go by rarity. A locked card
-  shows the shadow under a lock and its chapter. The shadow of anything not met yet (`ItemArt`,
-  `BookTile`, `FoeDialog`) is the sprite tinted pure black (2026-11-04): an Image tint multiplies, so any
-  other colour lets the sprite's detail through. A card opens `ItemDialog` (or first collects its coins:
-  "Item rewards" above). Items have no level to buy: the old page's UPGRADE was left out on purpose (it would
-  change the demo's balance).
-- **The item popup** (`Dialogs/Item`, `ItemDialog`; 2026-12-03, the user's call from another game's item card, laid
-  out as the pack's chest info popup): the item (`Art/Item`, 300 x 170) hangs over the panel's top edge on a soft gold
-  glow (`Art/Glow`, `Image_Glow_Circle_03`, owned items only), so the panel's top ornament (`SkinTop`) is off. Under
-  it the name (54), the `SubRow` (the tags as pills in their colours, as on the info card, then the best stars on a
-  dark pill), what it does (26), then its key numbers as up to three `ItemStatBox`es (icon + number over a label,
-  188 x 108): Damage or Heal / Shield, then Cooldown, then Armor, Coins per wave, or a booster's Damage / Speed boost;
-  the Bomb, with none of these, shows its Blast damage (the spit). The numbers are the item's own at one star
+  so a card has no rarity tag (only EVOLVED shows), and `ItemDialog` drops its rarity text from its `SubRow`. Tick it
+  to bring them back (the rare / epic frame colours went with the cards); the page's order and the drop weights still
+  go by rarity. The shadow of an item not found that still shows (an enemy's drops) is the sprite tinted pure black
+  (2026-11-04): an Image tint multiplies, so any other colour lets the sprite's detail through. A card opens the big
+  card (or first collects its coins: "Item rewards" above). Items have no level to buy: the old page's UPGRADE was
+  left out on purpose (it would change the demo's balance).
+- **The item card** (`Dialogs/Item`, `ItemDialog`; "Collectible cards" above for the card itself). Its front: the
+  item on a soft glow (`Image_Glow_Circle_03`), its tags top left (`SubRow`: pills in their colours, 26), its best
+  stars top right (`Best`, 30 on a dark pill). Its back (`Card/Back/Content`): the name, what it does (26, white with
+  the dark rim), its key numbers as up to three `ItemStatBox`es on dark wells (icon + number over a label, 152 x 104):
+  Damage or Heal / Shield, then Cooldown, then Armor, Coins per wave, or a booster's Damage / Speed boost; the Bomb,
+  with none of these, shows its Blast damage (the spit). The numbers are the item's own at one star
   (`ItemDef.At(..., 1)`), before mutations and its neighbours' buffs. No "damage x1.85" a star any more
   (the user's call): only the two evolutions keep a row (`Evos/Evo0`, `Evo1`, `TierRow`: stars, "Evolves: name", its
   line), then where it drops. A row reached (the item's best star is at least its star) and one not reached look
   apart at a glance (the user's call, 2026-12-03: a row only dimmed read the same): reached, a lit purple fill in a
   3-px gold ring (`Border`, the fill's sprite 3 px bigger behind it), gold stars, the name in the evo style and a green
-  check (`Mark/Check`); not reached, a dark fill, grey stars (`ItemIcon_Star_Disable`), grey name and line and a lock
-  (`Mark/Lock`). Not owned yet: the shadow, "???", "Gobble it once to see more." and where it drops; no tags, numbers
-  or evolutions. The popup has its own `Dim` (first child, `#082326` at 0.3, no raycast: a tap still reaches the
+  check (`Mark/Check`); not reached, a dark fill (`TierRow._fillOff` `#0F5F64`, the well's teal), grey stars (`ItemIcon_Star_Disable`), grey name and line and a lock
+  (`Mark/Lock`). Not owned yet: the card face down, "Drops in Chapter N" (or "Starting kit") on its banner. The
+  dialog has its own `Dim` (first child, `#082326` at 0.3, no raycast: a tap still reaches the
   backdrop) over the dialogs' shared backdrop (0.975), which alone let the menu show through (the user's call,
   2026-12-03); together about 16 % of the menu's brightness is left (blending is linear; 0.97, about 10 %, was too
   dark). It was 0.92 over a 0.78 backdrop until the backdrop went near black (2026-12-15), the same 16 %.
+- **The enemy card** (`Dialogs/Foe`, `FoeDialog`). Its front: the enemy, the BOSS tag (the page tile's, x1.5) top
+  left for a boss. Its back: the name, `Sub` ("Killed N", the number gold), the four numbers in two rows of two
+  (`Stats`, a grid of 236 x 84: `Hp`, `Attack`, `Speed`, `Armor`), each a dark well with an icon and the number (32,
+  white) over a label (22, auto down to 20): `ItemIcon_Skill_Health`, the sword (`FoeDialog._attackIcon`; a healer's
+  heal with `_healIcon`, the heart, "+15" over "healing / 2.4s"), `ItemIcon_Energy_Blue` for speed,
+  `ItemIcon_Skill_Defense`. Then the trait lines (`FoeNotes`, 22) on dark wells, then `Drops`: "Drops" over a row of
+  the items' pictures, each on its own well (70; the picture alone at x0.78; the shadow and "?" for an item not found
+  yet). A boss's intro line is not shown (its traits say what it does). Not met yet: the card face down, "Appears in
+  Chapter N" on its banner.
+- **Enemies, the same cards** (2026-12-16; framed tiles before): `BookTile`s in 4 columns of 156 x 214 (gaps 10 x 12)
+  under each chapter's title: the portrait (134 x 128) in the window, BOSS top left on a boss, the name on the banner
+  (2 lines at most, auto to 20); not met yet, face down with a "?" on the seal (no BOSS tag: it would give away what is
+  coming).
 
 ### Overlays and popups
 
@@ -528,61 +583,56 @@ menu, went on 2026-12-15.)
   is padded 8 px out left, right and top, so the corner tags and the tiles' pop are not cut. On show the emblem
   lands from 0.6, the rays turn (24 s a turn, win only) and the tiles pop one by one; it plays once
   per show, not on every `Refresh`.
-- **Reward** (`RewardOverlay`, 2026-11-02, the user's call: three cards side by side, after the pack)
-  is laid out as the pack's `Play_Choice_Skill`, its pieces cloned and scaled from the pack's 1080
-  canvas to ours (rects, sliced ppu x1.5, text x2/3), no popup box: a `Title_Ribbon_01_Purple`
-  ("Burp... so full!"), one line (wave cleared, belly cells, HP), three `FlagFrame_01` cards, then
-  the eye. **Buttons**: the eye centred under the cards (`Buttons` is top-anchored at -697, `Peek` at its top). REROLL
-  and GET ALL (rewarded ads, 2026-12-03 and 2026-12-11) went with the ads on 2026-12-15: a draft is picked from the set
-  it deals. Each set is dealt once (`RunManager.DealCount`). **The eye** (`Buttons/Peek`, 2026-11-12, the user's call:
-  Route Raid's "eye", to look the board over before picking): a 104-wide `Button_01_Mian_s_Bg_Blue` plate with the
-  white `Pictoicon_View` (GUI Pro-CasualGame). It is a `PeekButton`, not a Button: **held**, the overlay's group (dim,
-  title, cards) fades to nothing over `_peekFade` 0.18 s and stops taking taps (`interactable` off; the dim
-  still swallows them), so the belly, the field and the HUD show; let go (or the finger slides off and lifts, or the
-  overlay goes) and it fades back. The eye keeps showing: its own `CanvasGroup` ignores the overlay's. It sinks to
-  0.88 while held. **A tap on a card takes it** (the pack's SELECT button
-  and its select-then-confirm were tried and dropped, the user's call); the card shrinks while pressed
-  (`UiPress`). An item card's item then **flies out of the card's picture** onto the shelf under the belly (into the tray until 2026-12-15) as the
-  overlay goes (2026-12-09, the user's call; `_frame` is `UIRoot/ToastFrame`, read to turn the picture's place into
-  logical px; see [belly-and-input.md](belly-and-input.md) "A reward card's item flies in"). Cards sit at a fixed step (`_cardStep` 220, the flags overlap at their clear edges),
-  centred when fewer than three. A card (`RewardCardView`): a tag (`Label_Grade_Tapered_01`: ITEM /
-  MUTATION / MERGE), the name, the icon, the description (auto 16-22, down to just above the bottom
-  row), then an item's stars or a mutation's level gems (`Grade_Gem`, a slot per level up to `Max`,
-  filled up to the level it would reach; "Lv N" past four). No item shape cells: they read as stray
-  squares (the user's call). `Rules > Reward.ItemCards` is 1 (one item card, two mutation cards; see
-  [designer.md](designer.md)). **Coloured by kind** (`RewardCardView._item / _mutation / _owned`, the
-  user's call, 2026-11-11): ITEM green (`FlagFrame_01_Bg_Green`), MUTATION blue (`_Blue`), and an item card
-  with a twin in the belly (`RewardCard.Owned`: an owned copy, or a new item that happens to match one)
-  is a MERGE card in orange (`_Yellow`); taken, it merges at once. No twin, it says ITEM (bug 54, 2026-11-12). The star row and the level gems
-  carry the grade. (On 2026-11-09 cards were coloured by star / level on one scale, green to red, and the
-  MERGE look was dropped; before that items were blue, owned copies orange, mutations purple.)
-- **Pause** (`PauseOverlay`, 2026-11-05, laid out after the user's reference screenshot; until then a
-  480-wide `Popup_Rate` box with a ribbon, a corner X and three stacked labelled buttons): no popup box, the
-  `Panel` a bare 720x1280 frame on the game over's opaque dark dim, every piece at a fixed place (anchored
-  top) so nothing moves with the number of mutations. Every text on the dim uses an `_OutlineDark` font.
-  Top to bottom:
-  - `Title` "Paused" (Germania One, 64, y −230).
-  - `Head` "Mutations" between two `Title_LineDivider_02` lines that run out to the screen sides (y −345).
-  - `Mutations` (y −385, 572 wide, a vertical layout): `Grid` (5 columns, 104x128 cells, left-aligned as in
-    the reference), `Empty` ("None yet", when the run has none) and `Detail` (the name in yellow, the
-    description). One `MutationTile` per mutation with a level above 0, in the data's order (`Grid/Tile` is
-    the template): the `mut_*` icon on a purple `ItemFrame_Square_02`, its level as the reward card's gems
-    under it (a slot per level up to `Max`, "Lv N" when `Max` is over four: Nap). Nothing is picked on open; a
-    tap rings a tile (yellow, `Selected`) and shows its name and line in `Detail`, a second tap hides them. A
-    run takes at most 9 rewards (one per wave but the last), so the grid never passes two rows.
-  - `Toggles` (y −886): three square `Button_01_Mian_l` plates, icon only, 196x112: Sound
-    (`PictoIcon_Sound` / `_Sound_Mute`, all sound: `SfxOn` and `MusicOn` go off and on together and the music
-    mutes at once, 2026-11-20 feedback; it reads on while either is on, Settings still keeps them apart), Vibration (`PictoIcon_Vibration`,
-    `GameSettings.HapticOn`) and Home (back to the menu; the run is dropped, nothing is left to continue:
-    the user's call, 2026-11-05. `RunManager.Quit` clears `File.Run`; coins and XP were paid wave by wave). **Home
-    asks first** (2026-11-12, feedback): the `ConfirmDialog` ("Quit?" in its title band over the worried slime and
-    "Your current progress will be lost.", a red Quit on the left and a green Cancel on the right, as the resume popup's
-    Abandon / Continue; "Are you sure you want to quit?" until the title band, 2026-12-15) opens over the pause (`Dialogs` sits after `Pause` in UIRoot);
-    Cancel or a tap outside closes it and the game stays paused, Esc resumes and drops it (`UIManager.OnPause`). An off switch
-    turns its plate grey (`_plateOff`, `Button_01_Mian_l_Bg_Gary`) and its icon dim (`_iconOff`).
-  - `Resume` (y −1060, 276x140, `PictoIcon_Arrow_Next`).
-  All four plates are orange as in the reference, the notches (`SkinDeco`) white 50 % so the grey swap keeps
-  them right, the icons in the pack's orange label colour.
+- **Reward** (`RewardOverlay`): **a basic popup since 2026-12-16** (the user's call: "Ui roguelike đang lỗi", then "đổi
+  UI là phải đổi cả UX cho khác game cũ"; from 2026-11-02 it was the pack's `Play_Choice_Skill`, three `FlagFrame_01`
+  flags side by side, whose narrow tag broke "MUTATION" in two and whose white text on the yellow MERGE flag did not
+  read). `Reward/Panel` is a clone of the Confirm popup's panel, 660 wide (padding 24 / 96 + 18 / 30, spacing 16), centred:
+  the title band ("Burp... so full!"), what the wave gave on a dark pill (`Info/Pill`, `popup_well`; `_sub`: "Wave 1
+  cleared! +1 belly cell, +10% HP", 26), then `Cards`, a vertical layout of the three cards as **wide rows** (612 x 150,
+  spacing 16; a set of fewer than three just shows fewer rows), and the eye under the panel. The dim is `#050D10` at 0.9.
+  A card (`RewardCardView`): `Body/Card` (`draft_card_<kind>`: a dark face inside a rim in the kind's colour), `Slot` at
+  the left (`draft_slot_<kind>`, a jelly square 118, the icon 92 on it, an item's stars 36 or a mutation's level gems or
+  "Lv N" on its foot), the name (Nunito Black 32, auto down to 22, one line) and what it does (ExtraBold 24, auto down to
+  20, up to three lines) on the dark face at the right, and the kind's pill (`Tag`, `draft_tag_<kind>`, 36 high, sized to
+  its word, no wrap) on the card's top edge at the right. **Coloured by kind** (`RewardCardView._item / _mutation /
+  _owned`, each a card, slot and tag sprite; the user's call, 2026-11-11): ITEM green, MUTATION blue, and an item card
+  with a twin in the belly (`RewardCard.Owned`: an owned copy, or a new item that happens to match one) is a MERGE card
+  in orange; taken, it merges at once. No twin, it says ITEM (bug 54, 2026-11-12). The sprites are drawn by
+  `tools/mimic/skin/build_skin.py` (`draft_*` in `CUSTOM`). No item shape cells: they read as stray squares (the user's
+  call). `Rules > Reward.ItemCards` is 1 (one item card, two mutation cards; see [designer.md](designer.md)).
+  **A tap on a card takes it** (the pack's select-then-confirm was tried and dropped, the user's call); the card shrinks
+  while pressed (`UiPress`) and pops in when dealt. An item card's item then **flies out of the card's picture** onto
+  the shelf under the belly as the overlay goes (2026-12-09, the user's call; `_frame` is `UIRoot/ToastFrame`, read to
+  turn the picture's place into logical px; see [belly-and-input.md](belly-and-input.md) "A reward card's item flies
+  in"). Each set is dealt once (`RunManager.DealCount`); REROLL and GET ALL went with the ads on 2026-12-15.
+  **The eye** (`Panel/Peek`, 2026-11-12, the user's call: Route Raid's "eye", to look the board over before picking): a
+  round teal button (`menu_round`, 100) 18 px under the panel with the white `Pictoicon_View`. It is a `PeekButton`, not
+  a Button: **held**, the overlay's group (dim, panel, cards) fades to nothing over `_peekFade` 0.18 s and stops taking
+  taps (`interactable` off; the dim still swallows them), so the belly, the field and the HUD show; let go (or the
+  finger slides off and lifts, or the overlay goes) and it fades back. The eye keeps showing: its own `CanvasGroup`
+  ignores the overlay's. It sinks to 0.88 while held.
+- **Pause** (`PauseOverlay`): **a basic popup since 2026-12-16** (the user's call, same day as the reward's; from
+  2026-11-05 it was a bare full-screen layout after a reference: a big title, the mutations, three icon-only plates and
+  a big arrow). `Pause/Panel` is a clone of the Confirm popup's panel, 600 wide, centred, on a `#050D10` 0.94 dim. Top
+  to bottom:
+  - the title band "Paused" and its red X (`Close`, a clone of Settings'): the X **resumes**, as Resume does;
+  - where the run is on a dark pill (`Info/Pill/Text`, `_info`): "Chapter 1   Wave 2/10" (" Nightmare" after the
+    chapter in Nightmare), worded as the resume popup's;
+  - `Mutations`, a dark card (`popup_well`): the head "Mutations", `Grid` (5 columns of 96 x 124, centred), `Empty`
+    ("None yet", when the run has none) and `Detail` (the name in yellow, the description). One `MutationTile` per
+    mutation with a level above 0, in the data's order (`Grid/Tile` is the template): the `mut_*` icon on its frame,
+    its level as the reward card's gems under it (a slot per level up to `Max`, "Lv N" when `Max` is over four: Nap).
+    Nothing is picked on open; a tap rings a tile (yellow, `Selected`) and shows its name and line in `Detail`, a
+    second tap hides them. A run takes at most 9 rewards (one per wave but the last), so the grid never passes two rows;
+  - two labelled switch rows cloned from Settings (`UiSwitch`, 92 high): **Sound** (all sound: `SfxOn` and `MusicOn` go
+    off and on together and the music mutes at once, 2026-11-20 feedback; it reads on while either is on, Settings
+    still keeps them apart) and **Vibration** (`GameSettings.HapticOn`);
+  - `Buttons`: **Quit** (red, left) and **Resume** (lime, 1.35x, right: the answer the game hopes for, as in every
+    basic popup). Quit drops the run (back to the menu, nothing is left to continue: the user's call, 2026-11-05;
+    `RunManager.Quit` clears `File.Run`; coins and XP were paid wave by wave) and **asks first** (2026-11-12,
+    feedback): the `ConfirmDialog` ("Quit?" over the worried slime, "Your current progress will be lost.", a red Quit
+    left of a green Cancel) opens over the pause (`Dialogs` sits after `Pause` in UIRoot); Cancel or a tap outside
+    closes it and the game stays paused, Esc resumes and drops it (`UIManager.OnPause`).
 - `UiDialogs` is the popup layer: one dialog at a time, tap outside to close (not a modal one: the resume
   popup), and an optional callback when it closes. Leaving the menu closes any popup without
   running its callback. Its `Backdrop` is near black (`#050D10` at 0.975, about 19 % of the menu's brightness
@@ -610,7 +660,9 @@ menu, went on 2026-12-15.)
     confirm puts its red OK left of Cancel, a plain one its lime OK right of it (`ConfirmDialog.Show` moves `Ok`);
     the buttons share the row by their flexible width (same base width), the resume's Continue 1.35x.
   The Level popup keeps its crown, XP bar (40 high), "Level up: +N coins" and the unlock rows, now on dark cards.
-  The content popups (Chests, Foe, Item, Rune, Rewards) keep their own layout and the menu-teal box.
+  The run's reward draft and pause share this look too (2026-12-16, above), and the Encyclopedia's
+  big cards borrow its X and dark wells ("Collectible cards"). The other content popups (Chests, Rune, Rewards) keep
+  their own layout and the menu-teal box.
 - **Every tween** is `SetUpdate(true)` (MimicGameManager sets `Time.timeScale = 0` while paused) and
   `SetLink(gameObject)`.
 
@@ -711,8 +763,8 @@ size and 9-slice border, `Art/Ui/Skin/skin_<pack name>.png`, and the references 
   - `restyle.py` also moved the fonts (Afacad Flux → Nunito ExtraBold, Germania One → Nunito Black, see "Where things
     are") and turned the titles' yellow and cream white. Every text in a button is Nunito Black `_OutlineDark`
     white, a pictogram on a button `#12303A`; popup faces `#1D7F81` (the concept's bar teal, was `#216971`).
-  - **No orange** (not in the concept's palette): GameOver's Home and Pause's Resume are lime (`_Yellow`), Pause's
-    three toggles mint (`_Mint`, `PauseOverlay._plateOn`), off still grey.
+  - **No orange** (not in the concept's palette): GameOver's Home is lime (`_Yellow`). (Pause's lime Resume and mint
+    toggle plates went on 2026-12-16, when the pause became a basic popup.)
 - **Button colours** keep their pack names: `_Yellow` is the lime main button, `_Green` a mint green
   (`#35C98F`), `_Mint` aqua, `_Gary` / `_Gray` grey (disabled only), the rest as named. Button labels are white
   with the dark outline (the dark green `#2D5711` label went with the second pass).
@@ -737,10 +789,10 @@ inside. The table below names the pack sprite each piece was built on; the skin'
 | Close | the skin's own `popup_close` + `popup_x` (2026-12-15; the pack's `Button_Convex_Circle_02_Red` + `Icon_Close_02` before) |
 | Buttons | `Button_01_Mian_s_Bg_*` under 80 px, `_l_Bg_*` above; `SkinDeco` child = the side notches, white 50 % so a script's sprite swap keeps it right. **Grey means disabled** (2026-11-12, the user's call): a grey plate only for a button that is off, locked or has nothing to do (a locked chapter, a switched-off toggle), never for a live one such as Cancel (green) |
 | Secondary rows (Show other cards, the chest popup's `Idle` pill) | `Button_Border_Rectangle_H35_White_Bg` + `_Border` |
-| Pause | no box: `Title_LineDivider_02` head lines, `Button_01_Mian_l_Bg_Orange` / `_Gary` square plates (see "Overlays and popups") |
+| Pause | a basic popup (2026-12-16): `popup_*` panel pieces, Settings' switch rows, `popup_btn_red` / `_lime` (see "Overlays and popups") |
 | List rows, blurb, chest popup rows | `ListFrame_01_Bg` / `_Border` (+ `SkinInner` white 12 %) on the old `Fill` / `Ring` |
-| Reward cards | `FlagFrame_01_Bg_Green` / `_Blue` / `_Purple` / `_Yellow` / `_Red` + `FlagFrame_01_InnerDeco` (tinted), `Label_Grade_Tapered_01_*` tag, `Grade_Star` / `Grade_Gem_Bg` + `Grade_Gem_Purple` |
-| Bestiary tiles, item cards | `ItemFrame_Square_02_White_Bg` / `_Border` |
+| Reward cards | rows (2026-12-16): `draft_card_*` / `draft_slot_*` / `draft_tag_*` (green, blue, orange; `build_skin.py` `CUSTOM`), `Grade_Star` / `Grade_Gem_Bg` + `Grade_Gem_Purple` |
+| Encyclopedia cards (items, enemies) | `card_frame`, `card_window`, `card_banner`, `card_back` (the skin's own, 2026-12-16) |
 | Filter chips | `Tab_Middle_02_Bg` / `_Border` |
 | Tags (NEW, rarity, BOSS, NIGHTMARE), name pills | `Label_Grade_Rectangle_01`, `Label_Grade_Tapered_01` / `_02` |
 | Tab bar | the skin's own `menu_tabbar` panel + `menu_tab_on` tile (see "Play tab: the stage"; the pack's flush `Tab_BottomFlush_01` tabs are no longer used there) |
@@ -787,7 +839,7 @@ inside. The table below names the pack sprite each piece was built on; the skin'
   texts are a bit small"): every popup line (item star rows and foot, enemy traits and foot, level / news /
   confirm text) 24, stat labels under a number (enemy popup, game over) 22, reward card descriptions 20-24 (24 fits
   every text), the bestiary names 18-24, the HUD boss bar 24; in the belly, the
-  item info card's description 24 (22 at the least). A Bestiary tile is portrait + name (+ BOSS, the red "!"; the kill count is in the foe popup); the foe popup lists drops,
+  item info card's description 24 (22 at the least). An enemy card is portrait + name (+ BOSS, the red "!"; the kill count is on the big card's back); the big card shows its drops' pictures,
   the item popup its chapter.
 - **Nothing under 20 px** (2026-12-03, the user's call: "many texts are too small, hard to read"; "the minimum must
   be 20"). On the 720 canvas a px is about 0.55 pt on a phone, so 16-18 was under the platforms' own floor (iOS
@@ -799,8 +851,8 @@ inside. The table below names the pack sprite each piece was built on; the skin'
     and wave counts, the belly's stat tip) 24;
   - floats over the field (`FieldLabels`) at least 27, since a far foe draws them at x0.75, and at least 20 in
     the mouth band and the belly (blocked 20).
-  To make the longest real names fit at their min, the Encyclopedia item card's name pill is 196 wide (text 188:
-  "Chronomancer's Watch" needs 187). A new or changed text keeps to this; check its longest real
+  To make the longest real names fit at their min, the Encyclopedia item card's name is 188 wide (since 2026-12-16 on
+  the card's banner, auto down to 20: "Chronomancer's Watch" needs 187). A new or changed text keeps to this; check its longest real
   string at its min size.
 
 ## Editing

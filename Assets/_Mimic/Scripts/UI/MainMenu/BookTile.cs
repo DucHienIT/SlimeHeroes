@@ -3,29 +3,26 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// One card of the Bestiary grid (demo .ec): portrait, name (none while unknown), a BOSS tag, a red "!" while its
-// coins wait (as the Items page's cards), a frame coloured by boss / unknown. The kill count lives in the foe's dialog.
+// One card of the Enemies page (demo .ec): a collectible card (2026-12-16), slate for an enemy and gold for a boss:
+// the portrait in its window, a BOSS tag, the name on its banner, a red "!" while its coins wait (as the Items page's
+// cards). Not met yet: the card face down. The kill count lives on the big card's back (FoeDialog).
 public class BookTile : MonoBehaviour
 {
     [SerializeField] private Button _button;
-    [SerializeField] private Image _fill;
     [SerializeField] private Image _frame;
+    [SerializeField] private Image _window;
+    [SerializeField] private GameObject _face;
+    [SerializeField] private GameObject _back;
     [SerializeField] private Image _portrait;
-    [SerializeField] private GameObject _unknownMark;
     [SerializeField] private TMP_Text _name;
     [SerializeField] private GameObject _reward;
     [SerializeField] private GameObject _bossTag;
     [Header("Look")]
-    [SerializeField] private Color _fillPlain;
-    [SerializeField] private Color _fillBoss;
-    [SerializeField] private Color _fillUnknown;
-    [SerializeField] private Color _framePlain;
-    [SerializeField] private Color _frameBoss;
-    [SerializeField] private Color _frameUnknown;
-    [SerializeField] private Color _nameKnown;
-    [SerializeField] private Color _nameUnknown;
-    [SerializeField] private Color _portraitKnown;
-    [SerializeField] private Color _portraitShadow;
+    // The art window: the card's colour washed toward _windowWash by _windowMix, so the picture stands out on it.
+    [SerializeField] private Color _windowWash;
+    [SerializeField] private float _windowMix;
+    [SerializeField] private Color _plainTint;
+    [SerializeField] private Color _bossTint;
 
     private Action _onClick;
 
@@ -34,15 +31,15 @@ public class BookTile : MonoBehaviour
     // unpaid: coins wait to be collected (the red "!").
     public void SetFoe(Sprite portrait, string name, bool known, bool boss, bool unpaid, Action onClick)
     {
+        _face.SetActive(known);
+        _back.SetActive(!known);
         _portrait.sprite = portrait;
-        _portrait.color = known ? _portraitKnown : _portraitShadow;
-        _unknownMark.SetActive(!known);
         _name.text = name;
-        _name.color = known ? _nameKnown : _nameUnknown;
         _reward.SetActive(unpaid);
-        _bossTag.SetActive(boss);
-        _fill.color = boss ? _fillBoss : known ? _fillPlain : _fillUnknown;
-        _frame.color = boss ? _frameBoss : known ? _framePlain : _frameUnknown;
+        _bossTag.SetActive(boss && known);
+        var tint = boss ? _bossTint : _plainTint;
+        _frame.color = tint;
+        _window.color = Color.Lerp(tint, _windowWash, _windowMix);
         _onClick = onClick;
     }
 }

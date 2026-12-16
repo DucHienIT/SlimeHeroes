@@ -36,6 +36,7 @@ public class DamageSystem : UnityEngine.MonoBehaviour
         e.Flash = 0.12f;
         fb.Burst(e.X, e.Y - 6f, opt.PierceArmor ? Tint.HitSparkPierce : Tint.HitSpark, 3);
         run.Stats.Dmg += v;
+        if (opt.By != null) opt.By.Dealt += v;
         // An item's number is in its type's colour, a crit's too (bigger); any other in its tint as before.
         var tint = opt.From != null ? Tint.ItemType
             : opt.Tint != Tint.Plain ? opt.Tint : opt.PierceArmor && e.Armor > 0 ? Tint.ArmorPierce : Tint.Plain;
@@ -89,10 +90,11 @@ public class DamageSystem : UnityEngine.MonoBehaviour
             }
         }
         if (o.Stun > 0) e.StunT = Math.Max(e.StunT, o.Stun * stunK);
-        if (o.BurnDur > 0) Burn(e, o.BurnDps, o.BurnDur);
+        if (o.BurnDur > 0) Burn(e, o.BurnDps, o.BurnDur, o.By);
         if (o.PoisonDur > 0)
         {
             if (e.PoisonT <= 0) e.PoisonN = 0;
+            if (e.PoisonT <= 0 || o.PoisonDps >= e.PoisonDps) e.PoisonBy = o.By;
             e.PoisonN = Math.Min(Math.Max(1, T.PoisonMaxStacks), e.PoisonN + 1);
             e.PoisonDps = Math.Max(e.PoisonT > 0 ? e.PoisonDps : 0f, o.PoisonDps);
             e.PoisonT = Math.Max(e.PoisonT, o.PoisonDur);
@@ -105,9 +107,11 @@ public class DamageSystem : UnityEngine.MonoBehaviour
         }
     }
 
-    // Sets a foe burning: the stronger burn and the longer time win.
-    private static void Burn(Enemy e, float dps, float dur)
+    // Sets a foe burning: the stronger burn and the longer time win. by: the belly item it is counted on (the stronger
+    // burn's).
+    private static void Burn(Enemy e, float dps, float dur, ItemInstance by)
     {
+        if (e.BurnT <= 0 || dps >= e.BurnDps) e.BurnBy = by;
         e.BurnDps = Math.Max(e.BurnT > 0 ? e.BurnDps : 0f, dps);
         e.BurnT = Math.Max(e.BurnT, dur);
     }
@@ -128,17 +132,18 @@ public class DamageSystem : UnityEngine.MonoBehaviour
             if (d < bd) { bd = d; best = o; }
         }
         if (best == null) return;
-        Burn(best, e.BurnDps, e.BurnT);
+        Burn(best, e.BurnDps, e.BurnT, e.BurnBy);
         _c.Fb.Line(FxKind.Beam, e.X, e.Y, best.X, best.Y, false, Tint.Burn);
     }
 
-    // Damage over time: taken quietly, shown as one number every 0.5 s.
-    public void Dot(Enemy e, float amount, Tint tint, float dt)
+    // Damage over time: taken quietly, shown as one number every 0.5 s. by: the belly item it is counted on (null: none).
+    public void Dot(Enemy e, float amount, Tint tint, float dt, ItemInstance by)
     {
         if (!e.CanBeHit) return;
         e.Hp -= amount;
         e.DotAcc += amount;
         _c.Run.Stats.Dmg += amount;
+        if (by != null) by.Dealt += amount;
         e.DotTxt -= dt;
         if (e.DotTxt <= 0 && e.DotAcc >= 1f)
         {
@@ -269,8 +274,11 @@ public class DamageSystem : UnityEngine.MonoBehaviour
         if (src != null && src.Def.Atk.Kind == AttackKind.Melee && !src.Dead)
         {
             float refl = 0f;
-            foreach (var it in run.Bag.ItemList) if (it.Stun <= 0) refl = Math.Max(refl, it.Fx.Reflect);
-            if (refl > 0) Hit(src, dmg * refl, HitOpts.Pierce(Tint.Block));
+            ItemInstance by = null;
+            foreach (var it in run.Bag.ItemList) if (it.Stun <= 0 && it.Fx.Reflect > refl) { refl = it.Fx.Reflect; by = it; }
+            var ro = HitOpts.Pierce(Tint.Block);
+            ro.By = by;
+            if (refl > 0) Hit(src, dmg * refl, ro);
         }
         if (run.Hp <= 0 && !run.PhoenixUsed) TryPhoenix();
         if (run.Hp <= 0) run.Fall();
@@ -280,14 +288,16 @@ public class DamageSystem : UnityEngine.MonoBehaviour
     private void Scorch(Enemy src)
     {
         float dps = 0f;
+        ItemInstance by = null;
         var items = _c.Run.Bag.ItemList;
         for (int i = 0; i < items.Count; i++)
         {
             var it = items[i];
             if (it.Stun > 0 || it.Def.Scorch <= 0) continue;
-            dps = Math.Max(dps, it.Def.At(ItemStat.Scorch, it.Star, _c.R));
+            float d = it.Def.At(ItemStat.Scorch, it.Star, _c.R);
+            if (d > dps) { dps = d; by = it; }
         }
-        if (dps > 0) Burn(src, dps, _c.T.ScorchDur);
+        if (dps > 0) Burn(src, dps, _c.T.ScorchDur, by);
     }
 
     // The Quartz Shell's shield breaks with a burst: every foe within ShieldBurstReach of the feet takes the item's
@@ -304,6 +314,7 @@ public class DamageSystem : UnityEngine.MonoBehaviour
         opt.Item = true;
         opt.Blast = true;
         opt.From = src.Def;
+        opt.By = src;
         opt.SetOnHit(src.Fx.OnHit);
         float reachY = _c.L.MouthY - _c.T.ShieldBurstReach;
         var es = _c.EnemyList;
@@ -346,6 +357,7 @@ public class DamageSystem : UnityEngine.MonoBehaviour
         _c.Fb.Sound(Sfx.Evolve);
         var opt = HitOpts.Pierce(Tint.Burp);
         opt.From = ph.Def;
+        opt.By = ph;
         float reachY = _c.L.MouthY - _c.T.PhoenixBlastReach;
         var es = _c.EnemyList;
         for (int i = 0; i < es.Count; i++)

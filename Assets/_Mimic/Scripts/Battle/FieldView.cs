@@ -2,8 +2,9 @@ using UnityEngine;
 
 // The corridor and everything in it (demo: render.js draw() between clipView and drawJaws, plus drawTexts): the
 // corridor, fire pools, floor loot, foes, shots, field fx, the slime hero at its near end, and the floating texts.
-// One LateUpdate draws every layer in the demo's order. It also decides where the eyes look (camX, bob) and
-// writes it to FpvEye for everything else that projects into the corridor.
+// One LateUpdate draws every layer in the demo's order. It also decides the view's head bob and drop and writes
+// them to FpvEye for everything else that projects into the corridor. The camera never pans sideways (camX 0): it
+// stands behind the slime, it does not follow the foes as the Mimic's eyes did (the user's call, 2026-12-16).
 // Runs after FeedbackRouter so the fx it dispatched this frame are drawn this frame.
 [DefaultExecutionOrder(100)]
 public class FieldView : MonoBehaviour
@@ -28,13 +29,7 @@ public class FieldView : MonoBehaviour
     [SerializeField] private string _bombIcon;
     [SerializeField] private string _coinIcon;
 
-    [Header("Eyes (demo R.tick)")]
-    // The eyes follow the nearest foe that is through the gate by this much.
-    [SerializeField] private float _gateMargin;
-    [SerializeField] private float _glanceClamp;
-    [SerializeField] private float _glanceRate;
-    [SerializeField] private float _idleSway;
-    [SerializeField] private float _idleSwayFreq;
+    [Header("View (demo R.tick)")]
     [SerializeField] private float _bobAmp;
     [SerializeField] private float _bobFreq;
     // On the walk to the next tunnel the eyes look ahead, and the view dips this far (logical px) at each hop.
@@ -57,7 +52,6 @@ public class FieldView : MonoBehaviour
     private RunManager _run;
     private ChapterDef _chapter;
     private float _lastTime;
-    private float _camX;
     private float _bob;
     private RunPhase _phase;
     // Share of the arrival done (1: none playing).
@@ -131,8 +125,8 @@ public class FieldView : MonoBehaviour
         float fight = frame != null ? frame.Fight : 0f;
         float drop = frame != null ? frame.HeroDrop : 0f;
         float grow = frame != null ? frame.HeroScale : 1f;
-        Look(rules, combat, run.Time, dt, walk, drop);
-        var f = new FieldFrame(rules, run.Time, simDt, dt, _camX, _bob, drop);
+        Look(run.Time, walk, drop);
+        var f = new FieldFrame(rules, run.Time, simDt, dt, 0f, _bob, drop);
 
         if (run.Chapter != _chapter)
         {
@@ -178,26 +172,13 @@ public class FieldView : MonoBehaviour
         return Mathf.Max(0, fought ? run.Wave : run.Wave - 1);
     }
 
-    // The sideways glance follows the nearest foe through the gate; with none, the eyes drift. Plus the head bob,
-    // and the hops of a walk to the next tunnel (walk below 1), strongest halfway. The floor's drop goes with them.
-    private void Look(Rules rules, BattleManager combat, float t, float dt, float walk, float drop)
+    // The head bob, and the hops of a walk to the next tunnel (walk below 1), strongest halfway. The floor's drop goes
+    // with them. No sideways glance (camX stays 0, see the class comment).
+    private void Look(float t, float walk, float drop)
     {
-        Enemy near = null;
-        float minY = rules.Layout.GateY + _gateMargin;
-        var es = combat.Enemies;
-        for (int i = 0; i < es.Count; i++)
-        {
-            var e = es[i];
-            if (!e.Dead && e.Y > minY && (near == null || e.Y > near.Y)) near = e;
-        }
-        bool walking = walk < 1f;
-        float target = walking ? 0f
-            : near != null ? Mathf.Clamp((near.X - rules.Layout.W / 2f) * rules.Fpv.CamFollow, -_glanceClamp, _glanceClamp)
-            : Mathf.Sin(t * _idleSwayFreq) * _idleSway;
-        _camX = Mathf.Lerp(_camX, target, Mathf.Min(1f, dt * _glanceRate));
         _bob = Mathf.Sin(t * _bobFreq) * _bobAmp;
-        if (walking) _bob -= Mathf.Abs(Mathf.Sin(walk * _walkHops * Mathf.PI)) * Mathf.Sin(walk * Mathf.PI) * _walkDip;
-        _eye.Set(_camX, _bob, drop);
+        if (walk < 1f) _bob -= Mathf.Abs(Mathf.Sin(walk * _walkHops * Mathf.PI)) * Mathf.Sin(walk * Mathf.PI) * _walkDip;
+        _eye.Set(0f, _bob, drop);
     }
 
     private void OnFeedback(in FxEvent e)

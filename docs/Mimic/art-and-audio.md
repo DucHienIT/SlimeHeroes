@@ -4,7 +4,7 @@ Everything under `Assets/_Mimic/Art/` and `Sound/` is **generated or downloaded 
 Nothing is hand-drawn, and no PNG or WAV is edited by hand: change the job that makes it and re-run.
 The UI chrome and fonts are the exception: they come from the Layer Lab **GUI Pro-FantasyHero** pack
 (`Assets/Layer Lab/GUI Pro-FantasyHero/`, bought, never edited; see [ui.md](ui.md), "Look"), and so are the
-recorded ColorTD sounds in `Sound/ColorTD/` (see "Audio: the ColorTD clips" below). The per-file list (size, pivot, which demo function draws it) is
+unused ColorTD leftovers in `Sound/ColorTD/` (see "Audio: the ColorTD leftovers" below). The per-file list (size, pivot, which demo function draws it) is
 [tools/mimic/bake/MANIFEST.md](../../tools/mimic/bake/MANIFEST.md).
 
 ## Art: baked from the demo's canvas code
@@ -381,25 +381,39 @@ a picture on a white or baked-in checkerboard ground instead of a transparent on
 `python tools/mimic/max_art/cut_bg.py in.png out.png` cuts it out (a flood fill from the edges that stops at the
 thick outline) before it goes in `base/` or `src/`.
 
-## Art: the intro comic (cut from one picture)
+## Art: the intro comic (gpt-image, 2026-12-16)
 
-`Art/Intro/` is the one folder not baked from the demo: the first-launch intro ([ui.md](ui.md), "First-launch
-intro") plays a 6-panel comic page the user supplied on 2026-11-04, kept at `tools/mimic/intro/intro_comic.png`.
+`Art/Intro/` is the first-launch intro ([ui.md](ui.md), "First-launch intro"): nine comic panels of the slime's
+story, drawn with the gpt-image skill and framed by a script. It replaced the Mimic comic cut from the user's
+picture (2026-11-04; its art, `cut_intro.py` and the source page are in git before this).
+
+- **The look** (the user's reference GIF, after two rejected rounds, kept in `GPTImage/intro_comic/v1`, `v2`): a
+  simple 2D cartoon web-animation, thick even outlines, flat colours with one shade, plain backgrounds, a muted
+  palette with one mood colour per panel, characters big in the frame. Not the game's glossy UI look ("too flat, no
+  comic feel") and not ink key art ("too grand"). Light and FX are not painted in: the intro lays glows and stickers
+  over the panels and animates them, as the reference does.
+- **Presets** (`.claude/gpt-image/presets/`): `intro_comic` (the panels, `cx/gpt-image-2.5`) and `intro_sticker`
+  (the stickers, transparent). The hero is held to a model sheet, `.claude/gpt-image/refs/intro_comic/slime_sheet.png`
+  (six poses: calm, sad, crying in flight, shocked, eyes closed glowing, brave grin), the preset's only reference;
+  each prompt names the pose, the slime's size in the frame and the mood colour.
+- **The proxy picks the ratio** from the prompt (a "wide" shot comes back 3:1, a portrait ask may come back
+  landscape) and the script's `fit: cover` then crops it: take the raw file from `Temp/gpt_image_raw/` and lay the page
+  out around it instead. The picks, as returned, are kept in `tools/mimic/intro/src/` (`p1`..`p9`, `huh`, `sparkle`,
+  `star`, `crown`).
 
 ```
-python tools/mimic/intro/cut_intro.py [--out dir] [--sheet bits.png]
+python tools/mimic/intro/make_intro.py [--src dir] [--out dir] [--json layout.json] [--board storyboard.png]
 ```
 
-writes `intro_p{N}.png` (panel N, the white page around its rounded border made transparent, the border's soft
-edge un-blended so it sits on any ground), `intro_p{N}_blur.png` (96 px wide, blurred: stretched behind the comic)
-and the **bits**: pieces of a panel's own art (zZ, alert strokes, the crown, "!?", the anger mark, "!!!", sweat
-drops) cut out on their ink outline (a white or yellow fill the box's edge cannot reach without crossing ink, or,
-for strokes with a broken outline, the fill colour grown by 2 px). A bit is never painted out of its panel: it is
-laid exactly over itself and only grows (`IntroBit`), so no hole is ever seen. It prints where each panel sits on
-the page and each bit in its panel; the prefab uses those numbers. If the comic is redrawn: fix `PANELS` / `BITS`
-in the script, re-run, and re-place the bits under `Intro/.../Panels` in UIRoot.prefab. The importer gives these
-the folder's defaults (no json entry: PPU 200, centred pivot); they are UI Images sized by hand, so neither
-matters. They are in no atlas (one panel at a time, a cutscene).
+writes `intro_p{N}.png` (panel N, cropped, corners rounded, a black ink outline), `intro_p{N}_blur.png` (32 px wide,
+blurred: stretched behind the comic, the beat's colour on the ground, not a picture), the stickers (`intro_huh`, `intro_sparkle`, `intro_star`, `intro_crown`, and
+`intro_rays`, drawn by the script) and `intro_glow` (the lights' round soft glow, drawn by the script:
+`Fx/glow_torch` shows its square edge under a strong tint). It lays the strip out (slots, shots, pans, every light
+and bit, all from shares of the source pictures) and prints how big each panel is shown against its pixels (the
+biggest, panel 9 at the End, x1.05 of its picture). `--board` draws the pages as a storyboard. If a picture or the
+layout changes: re-run, and re-place the rects under `Intro/.../Content` in UIRoot.prefab. The importer gives these
+the folder's defaults (no json entry: PPU 200, centred pivot); they are UI Images sized by hand, so neither matters.
+They are in no atlas (a cutscene).
 
 ## Art: the runes (gpt-image, 2026-12-15)
 
@@ -460,8 +474,66 @@ a light unsharp mask, the corridor's own pixels blended into its top 24 logical 
 the bottom, 14% at the sides) and an alpha feather over its top 20 logical px. Drafts, previews and the scripts' outputs
 are in `GPTImage/near_floor/` (`preview_all.png`: each theme under its corridor). The .meta files are written by hand
 (PPU 150, pivot (0.5, 1), GUID = md5 of `Art/Corridor/Near/near_{theme}`; `MimicArtPostprocessor.NearRoot` leaves them
-alone). Known: the castle's corridor picture ends its carpet with a gold border at y ~600..614, a line at the seam;
-the swamp's floor is busy and its perspective reads weakly.
+alone).
+
+**Painted again for the road pictures** (2026-12-16, [field-view.md](field-view.md) "Every chapter is a road"), the same
+way but with a preset, `road_extend` (`.claude/gpt-image/presets/`): the same canvas (the picture's band at x 74, 876 x
+355), one generation a theme, the band's drift measured and the crop shifted by it (0 to 2 px), then the same finish
+(unsharp mask, the picture's pixels over the top 24 logical px, the vignette measured on the 12-15 finals: the middle
+x0.995 / 0.927 / 0.833 at rows ~200 / 700 / 1400 of 1650, the outer quarter on each side 8-14% darker; the alpha
+feather). Inputs and drafts in `GPTImage/road_extend/` (`inputs/near_{theme}.png`, `ext_near_{theme}.png`).
+
+## Art: the menu's stage pictures (gpt-image, 2026-12-16)
+
+Since the road maps walk on (the same day): `tools/mimic/road/stages.py` puts each chapter's far picture 1024 wide on a
+1024 x 1536 grey canvas with the landmark's door (800, 410 of 1600 x 1096, the horizon's middle) at (512, 645) =
+(0.5, 0.42), and the model paints the sky above, the path below, and the chapter's tall things as an avenue on both
+sides with a few small things by the path, leaving the middle open; Lanczos to 1080 x 1620, a light unsharp mask.
+Drafts `GPTImage/road_extend/ext_stage2_{theme}.png`. The paragraph below is the first version (the corridor-style
+road pictures).
+
+`Art/Menu/stage_{chapter}.png` (1080 x 1620, [ui.md](ui.md) "Play tab: the stage") are the chapter's road picture
+painted on up and down with the same preset `road_extend`: the whole picture 1024 wide on a 1024 x 1536 grey canvas
+with its gate (790, 244 of 1600 x 1096) at (512, 645) = (0.5, 0.42), `DiveCurtain._gate`, so PLAY's dive goes into
+its entrance; the model paints sky above and the road below (it may draw the scene a little smaller, as long as the
+entrance stays at 0.42; castle's first try put it at 0.37 and was drawn again). Lanczos to 1080 x 1620, a light unsharp
+mask. Drafts `GPTImage/road_extend/ext_stage_{theme}*.png`.
+
+## Art: the road maps' roadside props (gpt-image, 2026-12-16)
+
+For the walk along the road ([field-view.md](field-view.md) "Road maps walk on along the road"): per chapter, the
+road picture with every roadside thing painted out (an edit of the approved picture, `road_map` preset, no refs;
+castle: `road_castle_base.png`) replaces `Art/Corridor/corridor_{theme}.png` (its near floor painted again from it), and
+the roadside things are drawn one by one with the preset `road_props` (transparent, the chapter's road picture as
+`--ref`): eight a chapter, four tall for the tree line and four small by the path (castle: four dead trees; a grass
+tuft, a thorny bush, a rose bush, rocks with petals. A lamp post, a coffin, a broken wall, a candelabra, a gargoyle and
+an iron fence were drawn too and dropped: cluttered next to the reference). The other eight chapters' lists, their
+far bases and tiles are in `tools/mimic/road/chapters.py` (`SPEC`), installed by `tools/mimic/road/chapter_install.py <theme> <base>
+<side darkness>` (side tiles at 0.85, mine 0.72 so its dirt path reads on its dirt, glacier 0.95). The install script (`tools/mimic/road/props_install.py`, castle; `chapter_install.py` the others) crops each to the
+object + 4 px, scales it to at most 512 px, writes `Art/Corridor/Props/{theme}/prop_{theme}_{name}.png` with its own
+.meta (PPU 100, pivot on the base's middle, tight mesh, GUID = md5 of `Art/Corridor/Props/{theme}/prop_{theme}_{name}`;
+`MimicArtPostprocessor.PropsRoot` leaves them alone) and the theme's `_props` rows: `Height` and `Lane` per prop by
+eye (castle: trees 290-360 lane 1, out 320-800; bushes 40-60 lane 0, out 30-300). Each is kept up to
+1024 px (512 was too few: a tree sliding out at the side is about 600 logical px tall). Not in an atlas yet (one draw
+per prop texture on screen).
+
+**The ground tiles** (`Art/Corridor/Ground/{theme}_road.png` / `_side.png`, 1024 x 1024, preset `ground_tile`: top-down,
+the chapter's road picture as `--ref`): the road's with big stones (castle: about three across, so a tile covers only
+`RoadTile` 270 sim units and has 3.8 texture px a unit: about 1:1 on a 1080-wide screen right in front of the slime; the
+first, six stones across over 520 units, was blurred there), the side ground's (`SideTile` 360; castle's a dense dark
+meadow, installed at 0.8 brightness so the path reads on it). Made exactly seamless by
+`tools/mimic/road/ground_art.py seam`: one axis at a time, a strip of 1.5 periods (1536 x 1024 or 1024 x 1536, the sizes the
+proxy answers in, so nothing is squashed) with the tile's edge seam in its middle, the seam repainted through a mask
+(feather 20) and one period cropped back. Plain textures, not sprites: .meta by `tools/mimic/road/ground_install.py` (Default,
+mipmaps, repeat, trilinear, aniso 8; `MimicArtPostprocessor.GroundRoot`). ⚠️ The postprocessor only skips a folder once
+its code is compiled: a tile imported in the same refresh as the code that adds its folder got the sprite settings
+(clamped: the floor smeared into stripes on a walk) and had to be written and imported again. The skill's AI upscaler
+answered 503 again, so bigger features in the tile were the way to more texture px.
+
+⚠️ **The proxy may answer a landscape edit in portrait** (2026-12-16: 5 of 20 `road_map` edits of a 1600 x 1096
+corridor came back 1086 x 1448), and the skill's script resizes whatever comes back to the source's size, so the
+picture is squashed (flat stones, a wide crown) with no warning. Check the raw sizes in `Temp/gpt_image_raw/` (about
+1516 x 1038 is right for these) before picking; dungeon's and forest's first picks had to be drawn again.
 
 ## Sprite atlases and batching
 
@@ -587,54 +659,52 @@ They were the biggest pieces of the `UI` page and are drawn 1:1 or less on a 108
 As atlas sources they also become RGBA32 (packed once, not twice). The other pack sprites in `UI` are left as the
 pack ships them. The `UI` page went from 2048² to 1024×2048 with it (4.2 → 2.1 MB).
 
-## Audio: synthesized from the demo's recipes
+## Audio: generated with ElevenLabs (the slime set)
+
+Since 2026-12-16 every sound the game plays (33 SFX, the music and the intro's music) is made for the slime theme
+with ElevenLabs, through the Imba plugin `imba-audio` (skill `elevenlabs-audio`). Two steps, both in `tools/mimic/audio/`:
 
 ```
-python tools/mimic/synth_sfx.py             # Assets/_Mimic/Sound/sfx_<name>.wav, 25 clips
+python tools/mimic/audio/gen_slime_audio.py [--only ui,hit] [--n 3] [--dry-run]   # drafts -> AudioDraft/slime/
+python tools/mimic/audio/install_slime_audio.py [--only ...]                       # drafts -> Assets/_Mimic/Sound/ + SfxMix
 ```
 
-A port of `js/audio.js`: band-limited oscillators (WebAudio's normalized Fourier series) with the
-same exponential frequency and gain ramps, and highpass-filtered decaying noise (biquad, Q = 1 dB
-as in WebAudio), through the same 0.35 master gain. Noise is seeded, so a re-run is byte-identical.
-**Every clip is written at full scale**, peaking at -1 dBFS (since 2026-11-13). The demo's own levels are quiet
-(boom peaked at 0.25, throw at 0.03), 15 to 25 dB under the game's music, and an AudioSource can only turn a clip
-down. How loud each one plays is the mix (below). Names are the demo's (`chomp`, `throw` … `burp`). Play them with `AudioManager.Play("sfx_chomp")`,
-which looks the clip up by file name on `Prefabs/Shared/AudioManager.prefab`. That prefab's
-`audioClips` starts with these 25: the 24 of `audio.js` in its order, then the port's `bell` (the Holy Bell's
-toll, `Sfx.Bell`; port recipes go after the demo's, since each clip's noise seed is its position). A new sound needs a
-recipe in `synth_sfx.py`, a slot in that array and a row in the mix, or it plays as a `Clip not found` warning
-(`SoundTests` fails first).
+- **`slime_audio.json`** is the source: one job per clip, named as the game plays it (`sfx_<name>`, `bgm_<name>`),
+  with its group (ui, belly, fight, stinger, music), preset, prompt, length and `level` (see the mix below). A clip
+  that needs another draft: re-generate it (`--only name --n 3`), listen, put `"pick": "sfx_hit_2"` on the job if
+  the one wanted is not the first, re-install it.
+- **Presets** (`.claude/elevenlabs/presets/mg_*.json`) carry the shared style: a squishy jelly slime against cartoon
+  adventurers, bouncy and toy-like, clean and tonal (the user hates hiss). `mg_ui` for menus and popups, `mg_sfx` for
+  the belly and the fight, `mg_sting` for win / lose, `mg_loop` for the music.
+- ⚠️ **The account is on the free plan: the Music API refuses it** (HTTP 402). So win / lose (`mg_sting`) and the
+  music (`mg_loop`, a seamless 30 s loop) come from the sound-effects model. `mg_jingle` / `mg_bgm` are the Music
+  API presets, for a paid plan (a 90 s track).
+- The key is `ELEVENLABS_API_KEY` in `.claude/elevenlabs/.env` (gitignored) or `~/.claude/elevenlabs.env`. It needs the
+  Sound Effects (and, paid, Music) permissions; User read lets the plugin's `usage` show the credits. The 36 drafts
+  of 2026-12-16 cost about 300 of the 10,000 monthly credits.
+- **Install** overwrites the clip in place, so its `.meta` (GUID, import settings) and every reference stay. SFX:
+  leading and trailing silence cut (ElevenLabs makes 0.5 s at least), a 15 ms fade out, mono (the stings stay
+  stereo), peak at -1 dBFS, 16-bit WAV. Music: stereo OGG, nothing cut, gained in the file.
 
-⚠️ **The demo's noise is white noise over a highpass alone, so at full scale it is a hiss** ("xa"). Two recipes are
-the port's own since 2026-11-16 (the user's call: the hiss after a ★4/★5 evolve, which is `evolve` then `boom` on
-the landing, and `boom` again under the showcase's title):
+Play a clip with `AudioManager.Play("sfx_chomp")`, which looks it up by file name on
+`Prefabs/Shared/AudioManager.prefab`. That prefab's `audioClips` holds every one-shot (the music is not in it); a new
+sound needs a job, a slot in that array and a row in the mix, or it plays as a `Clip not found` warning (`SoundTests`
+fails first). The 25 sim sounds (`Sfx`, the demo's names: `chomp`, `throw` ... `burp`, then the port's `bell`) come
+first, in `audio.js`'s order. `spit` is the one left from the demo's synthesis (`synth_sfx.py`, deleted 2026-12-16
+with the slime set; in git before it): nothing plays it since the spit went (2026-12-15).
 
-- `boom` is a thud: its noise goes under a 500 Hz lowpass too (`noise(..., lp=)`, not in the demo), and the square
-  drop is a triangle. Even so the user wanted it gone (2026-11-16): it is **off in the mix** (volume 0, see the mix
-  below), everywhere it plays: the evolved item landing, the showcase's title, a bomb or a bomb goblin going off, a
-  boss down. Their buzz stays.
-- `evolve` keeps the demo's arpeggio; its tail (a 2 kHz-highpassed noise and an 80 Hz sawtooth growl) is now a held
-  chord and three high sparkles, all sines.
+## Audio: the ColorTD leftovers
 
-`chomp`, `fire`, `spit`, `stone`, `burp` and `hit` are still the demo's white noise.
+`Assets/_Mimic/Sound/ColorTD/` keeps the recorded ColorTD clips nothing plays (restored 2026-11-10 from
+`Assets/_TDColor/Sound/` with their original `.meta`): `sfx_ui_confirm` (the old `ui_tap`), `ui_skill_rotating`,
+`ui_skill_rotate_done`, `card_flip`, `talent_card_merge`, `fail`, `base_attacked`, `bomb_blast`,
+`building_destroy`, `eff_cannon_shoot`, `monster_explode` (still in `audioClips`), and four music tracks in `BGM/`
+(`bgm_menu_A`, `bgm_menu_B`, `bgm_win`, `bgm_lose`). The nine ColorTD clips the UI did play, and the two music
+tracks, were replaced by the slime set and moved to `Sound/` with their `.meta`.
 
-## Audio: the ColorTD clips
-
-`Assets/_Mimic/Sound/ColorTD/` holds the 25 recorded clips the old ColorTD game had in
-`Assets/_TDColor/Sound/` (deleted by the port, `bd7f4d84`; restored 2026-11-10 with their original `.meta`, so the
-GUIDs and import settings are the old ones). They are not synthesized; `synth_sfx.py` never touches the folder.
-
-- **20 SFX** (`sfx_ui_tap`, `sfx_ui_popup`, `sfx_ui_switch_tab`, `sfx_ui_confirm`, `sfx_ui_cancel`, `sfx_ui_upgrade`,
-  `sfx_ui_collect_coin`, `sfx_ui_skill_rotating`, `sfx_ui_skill_rotate_done`, `sfx_card_flip`, `sfx_card_shuffle`,
-  `sfx_card_revealed`, `sfx_talent_card_merge`, `sfx_reward_appear`, `sfx_fail`, `sfx_base_attacked`,
-  `sfx_bomb_blast`, `sfx_building_destroy`, `sfx_eff_cannon_shoot`, `sfx_monster_explode`) sit after the 25
-  synthesized ones in `AudioManager.audioClips`, so `AudioManager.Play("sfx_ui_tap")` finds them. The menu, the
-  popups and the HUD's buttons play them (see "Which sound a UI action plays" below). `sfx_ui_confirm` is the same file as
-  `sfx_ui_tap`. Unused: `ui_confirm`, `ui_skill_rotating`, `ui_skill_rotate_done`, `fail` and the five battle clips.
-- **6 music tracks** in `ColorTD/BGM/` (`bgm_menu_A`, `bgm_menu_B`, `bgm_battle`, `bgm_win`, `bgm_lose`,
-  `bgm_intro`) are not in `audioClips` (that array keeps every clip loaded). The game's music is `bgm_battle` on the
-  AudioManager prefab's looping AudioSource (volume 0.2), menu and fights alike; the intro comic swaps `bgm_intro` onto that same
-  source while it plays (`IntroComic._music`, [ui.md](ui.md) "First-launch intro"). The other four are unused.
+**Music**: `Sound/bgm_battle.ogg` on the AudioManager prefab's looping AudioSource (volume 0.2), menu and fights
+alike; the intro comic swaps `Sound/bgm_intro.ogg` onto that same source while it plays (`IntroComic._music`,
+[ui.md](ui.md) "First-launch intro"). Both stream (Vorbis).
 
 ## Audio: the mix
 
@@ -651,7 +721,14 @@ too: an asset keeps what Play mode changes, a component does not. The music's le
 
 The first levels (2026-11-13) were measured, not listened to. Each clip's loudest 100 ms was measured K-weighted
 (as LUFS) and brought to a target set by the clip's role. `bgm_battle` at 0.2 sits at about -26 LUFS, and about -20
-at its loudest:
+at its loudest.
+
+**The slime set (2026-12-16) kept that balance.** Each job's `level` in `slime_audio.json` is how loud the clip it
+replaced played (its loudest 100 ms K-weighted, plus its volume in dB), and `install_slime_audio.py` sets the new
+clip's volume to play at that level. `ui_popup` went up to -22 (it was -27, see below); `boom`'s level is -15.5 and
+its `"mute": true` keeps it off. A clip too quiet even at volume 1 has its peaks limited instead (`merge`, the
+limiter driven 7.8 dB). The music has its own level (whole-file loudness: `battle` -15.4, `intro` -23.4, the old
+tracks'), reached by gaining the file, so the AudioSource stays at 0.2. The roles, as first set:
 
 | Role | Target (LUFS) | Clips |
 |---|---|---|
@@ -665,13 +742,12 @@ at its loudest:
 The new `evolve` (2026-11-16) was brought to the level the old one had: 0.65 (-15). The new `boom` measured -15.5 at
 0.74, before it was turned off.
 
-⚠️ **Three recorded clips stay under their target even at volume 1**: `ui_popup` (-27), `card_flip` (-30) and `ui_tap`
-(-22). To make one of them louder, you need a louder file.
+The old ColorTD `ui_popup` stayed at -27 even at volume 1 (and `card_flip`, unused, at -30); the slime `ui_popup` reaches its -22.
 
 ## Audio: which sound a UI action plays
 
-The menu, the popups and the HUD's buttons use the ColorTD clips. The belly and the fight keep the demo's: the
-sim's `Sfx`, played by `FeedbackRouter`. `UiSfx` names each UI clip by what it means:
+The menu, the popups and the HUD's buttons play the `mg_ui` clips; the belly and the fight the sim's `Sfx`, played by
+`FeedbackRouter`. `UiSfx` names each UI clip by what it means:
 
 | `UiSfx` | Clip | Played by |
 |---|---|---|

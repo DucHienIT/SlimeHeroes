@@ -1,5 +1,5 @@
 // UI sounds, played as sfx_<name> through AudioManager (how loud: Data/SfxMix). The menu, the popups and the HUD's
-// buttons speak with the ColorTD clips (Sound/ColorTD); the belly and the fight keep the demo's synthesized ones.
+// buttons speak with the slime set's UI clips (tools/mimic/audio, mg_ui); the belly and the fight with the sim's Sfx.
 public static class UiSfx
 {
     // Any button that does what it says: opens a popup, closes one, picks a card, flips a switch.

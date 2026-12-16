@@ -15,8 +15,15 @@ public class HudView : MonoBehaviour
 
     [SerializeField] private CanvasGroup _group;
     [SerializeField] private HudTopBar _top;
-    // The slime's HP, on the top bar (the belly's until the third-person fight, 2026-12-15).
+    // The slime's HP between waves: on the left half of the stats strip under the slime (BellyFrame.StatsY; on the top
+    // bar's second row until 2026-12-16), the same line the fight panel starts with. _hpRoot sits on the strip's middle
+    // and grows and shrinks with it (BellyFrame.Board), so the HP goes away with the strip at FIGHT and the fight panel's
+    // takes over; _hpGroup fades with it.
     [SerializeField] private HudHp _hp;
+    [SerializeField] private RectTransform _hpRoot;
+    [SerializeField] private CanvasGroup _hpGroup;
+    // The slime's card under it in a fight: HP, attack / DEF / heal, the damage ranking (2026-12-16).
+    [SerializeField] private HudFightPanel _fightPanel;
     [SerializeField] private HudBossBar _boss;
     [SerializeField] private HudWavePreview _preview;
     [SerializeField] private HudToasts _toasts;
@@ -58,6 +65,7 @@ public class HudView : MonoBehaviour
     private void Start()
     {
         _top.Bind(_game, _messages);
+        _fightPanel.Bind(_icons, _palette, _game.Data.Rules.Star.Max);
         _preview.Bind(_game, _messages, _icons);
         _showcase.Bind(_game);
         _newItem.Bind(_game);
@@ -101,18 +109,31 @@ public class HudView : MonoBehaviour
         float dt = Time.deltaTime;
         TickBlocker(dt);
         _coinFly.Tick();
-        _top.Tick(run, _coinFly.Flying);
+        _top.Tick(run, _coinFly.Flying, dt);
         // The damage ghost drains on screen time, not the fight's x2.
-        _hp.Tick(run, dt);
+        var fr = _game.BellyFrame;
+        _fightPanel.Tick(run, fr, dt);
+        TickHp(run, fr, dt);
         _boss.Tick(run);
         _preview.Tick(run, _game.ItemHeld, _game.Arriving);
         _toasts.Tick(dt, _boss.Visible);
         _banner.Tick(dt);
-        var fr = _game.BellyFrame;
         _speech.Tick(dt, _banner.Active || _showcase.Active || _newItem.Active, fr != null ? fr.HeroTopDrop : 0f);
         var c = _hurtFlash.color;
         c.a = Mathf.Clamp01(run.HurtFlash * _hurtAlpha);
         _hurtFlash.color = c;
+    }
+
+    private void TickHp(RunManager run, BellyFrame fr, float dt)
+    {
+        float size = fr != null ? fr.Board : 0f;
+        _hpGroup.alpha = size;
+        if (size <= 0f) return;
+        var pos = _hpRoot.anchoredPosition;
+        pos.y = -fr.StatsY;
+        _hpRoot.anchoredPosition = pos;
+        _hpRoot.localScale = new Vector3(size, size, 1f);
+        _hp.Tick(run, dt);
     }
 
     private void OnToast(in FxEvent e) =>

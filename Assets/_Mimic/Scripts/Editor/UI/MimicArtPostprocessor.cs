@@ -20,6 +20,12 @@ public class MimicArtPostprocessor : AssetPostprocessor
     // The corridors' near floors (painted on from each picture with gpt-image, 2026-12-15): their .meta is written by
     // hand (PPU 150: 1.5 texture px a logical px; pivot on the top edge's middle).
     public const string NearRoot = ArtRoot + "Corridor/Near/";
+    // The road maps' roadside props (gpt-image, 2026-12-16): .meta written by their install script (PPU 100: one
+    // texture px a logical px; pivot on the middle of the object's base).
+    public const string PropsRoot = ArtRoot + "Corridor/Props/";
+    // The road maps' ground tiles (gpt-image, 2026-12-16): plain textures, not sprites (mipmaps, repeat, trilinear for
+    // the RoadGround shader), .meta written by their install script.
+    public const string GroundRoot = ArtRoot + "Corridor/Ground/";
     const float DefaultPpu = 200f;
     const int MaxSize = 2048;
 
@@ -79,7 +85,8 @@ public class MimicArtPostprocessor : AssetPostprocessor
 
     static bool OwnMeta(string path) =>
         path.StartsWith(SkinRoot, StringComparison.Ordinal) || path.StartsWith(SlimeRoot, StringComparison.Ordinal) ||
-        path.StartsWith(NearRoot, StringComparison.Ordinal);
+        path.StartsWith(NearRoot, StringComparison.Ordinal) || path.StartsWith(PropsRoot, StringComparison.Ordinal) ||
+        path.StartsWith(GroundRoot, StringComparison.Ordinal);
 
     static void Apply(TextureImporter importer, Entry entry)
     {

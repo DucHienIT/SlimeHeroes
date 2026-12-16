@@ -142,6 +142,9 @@ public class RunManager : UnityEngine.MonoBehaviour
     // This run was continued from the save (an app closed mid-run), not started fresh.
     public bool Resumed { get; private set; }
 
+    // The foes this wave sends (summons not counted), for the top bar's wave progress.
+    public int WaveFoes => SpawnQueue.Count;
+
     // Foes still to come this wave plus those alive on the field (the HUD's "N left").
     public int FoesLeft
     {
@@ -404,7 +407,12 @@ public class RunManager : UnityEngine.MonoBehaviour
         Combat.ClearT = 0f;
         PhoenixUsed = false;
         Phase = RunPhase.Fight;
-        foreach (var it in Bag.ItemList) it.Charge = Math.Min(it.Charge, R.Combat.ChargeCapAtWaveStart);
+        foreach (var it in Bag.ItemList)
+        {
+            it.Charge = Math.Min(it.Charge, R.Combat.ChargeCapAtWaveStart);
+            // The fight's damage ranking counts this wave's alone.
+            it.Dealt = 0f;
+        }
         // No "Wave n - name" toast (the user's call, 2026-11-16): the prep preview already showed the name.
         // ToastKind.WaveStart stays in the enum, the palette and HudMessages index by it.
         Feedback.Sound(Sfx.Wave);

@@ -30,10 +30,10 @@ by hand, no builders. The port's pure-C# sim and its demo-parity harness were gi
 | Scene | `Assets/_Mimic/Scene/Gameplay.unity`, the only game scene (the only scene in Build Settings), edited by hand. `BotLab.unity` next to it is the balance bench, not in the build ([sim.md](docs/Mimic/sim.md) "Bot Lab") |
 | Code | `Assets/_Mimic/Scripts/` (Assembly-CSharp, no namespace): `Core/` (MimicGameManager, Run, screen frame), `Battle/` (combat, foes, shots, field view), `Belly/` (bag, items, belly view), `Draft/` (reward cards, mutations), `Bot/` (GreedyBot, BotLab), `Meta/`, `Save/`, `Tutorial/`, `FX/` (feedback, shake), `Data/` (+ `Defs/`, `Rules/`), `UI/` (`MainMenu/`, `Popup/`, `HUD/`, `Common/`), `Input/`, `Utils/`, `Editor/` |
 | Data | `Assets/_Mimic/Data/`: `MimicDatabase` + rules, items, enemies, hexes, mutations, chapters; `Runes`, `SkillTree`; `MimicPalette`, `IconCatalog` |
-| Art / sound / fonts | `Assets/_Mimic/Art`, `Sound`. Baked from the demo's own canvas code (`tools/mimic/bake/`), emoji from Noto Color Emoji (OFL). UI chrome, most UI icons and every font: the Layer Lab GUI Pro-FantasyHero pack ([ui.md](docs/Mimic/ui.md), "Look") |
+| Art / sound / fonts | `Assets/_Mimic/Art`, `Sound`. Art baked from the demo's own canvas code (`tools/mimic/bake/`), sound made with ElevenLabs (`tools/mimic/audio/`), emoji from Noto Color Emoji (OFL). UI chrome, most UI icons and every font: the Layer Lab GUI Pro-FantasyHero pack ([ui.md](docs/Mimic/ui.md), "Look") |
 | Branding | `Assets/_Mimic/Branding/`: app icon and the Imba splash logo (ProjectSettings and LionSplash point at them by GUID) |
 | Tests | `Assets/_Mimic/Tests/EditMode/Editor/`: EditMode suite on the real assets (data, bot runs, save/resume, economy, gestures, allocations) |
-| Tools | `tools/mimic/`: `export_config.js`, `strings_en.json`, `compile_check.py`, `bake/`, `synth_sfx.py`, `intro/` (cuts the intro comic) |
+| Tools | `tools/mimic/`: `export_config.js`, `strings_en.json`, `compile_check.py`, `bake/`, `audio/` (ElevenLabs SFX + music), `intro/` (frames and lays out the intro comic) |
 
 Kept on purpose: `Plugins/` (DOTween), TMP, URP, and every third-party pack. `MyAssets/Scripts/AudioManager` is
 still the sound entry point. **No ads, analytics or publisher SDK** (Lion, MAX, Adjust, Facebook, Firebase, Unity

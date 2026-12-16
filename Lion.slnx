@@ -8,8 +8,8 @@
   <Project Path="ToonyColorsPro.Runtime.csproj" />
   <Project Path="LineworkLite.csproj" />
   <Project Path="PathCreator.csproj" />
-  <Project Path="LineworkLite.Editor.csproj" />
   <Project Path="Assembly-CSharp-Editor.csproj" />
+  <Project Path="LineworkLite.Editor.csproj" />
   <Project Path="Assembly-CSharp-firstpass.csproj" />
   <Project Path="Assembly-CSharp-Editor-firstpass.csproj" />
   <Project Path="PathCreatorEditor.csproj" />

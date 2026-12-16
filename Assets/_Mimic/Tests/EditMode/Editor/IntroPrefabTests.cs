@@ -6,8 +6,8 @@ using UnityEngine.UI;
 
 namespace Mimic.Tests
 {
-    // The first-launch intro is hand-edited in UIRoot.prefab: every layout has a slot and a shot per panel, every
-    // panel and bit has its picture, and the parts IntroComic drives are wired.
+    // The first-launch intro is hand-edited in UIRoot.prefab: the layout has a slot and a shot per panel, every panel,
+    // bit and light has its picture, and the parts IntroComic drives are wired.
     public class IntroPrefabTests
     {
         private const string PrefabPath = "Assets/_Mimic/Prefabs/UI/UIRoot.prefab";
@@ -23,7 +23,7 @@ namespace Mimic.Tests
                 problems.Add("UIManager._intro is not the intro");
 
             var so = new SerializedObject(intro);
-            foreach (var name in new[] { "_group", "_stage", "_view", "_camera", "_content", "_flash", "_tap", "_skip", "_dive", "_music" })
+            foreach (var name in new[] { "_layout", "_group", "_stage", "_view", "_content", "_flash", "_tap", "_skip", "_dive", "_music" })
                 if (so.FindProperty(name).objectReferenceValue == null) problems.Add("IntroComic." + name + " is empty");
             for (int i = 0; i < 2; i++)
             {
@@ -44,20 +44,25 @@ namespace Mimic.Tests
                 }
                 if (panel.GetComponent<Image>().sprite == null) problems.Add(panel.name + " has no picture");
                 if (panel.Blur == null) problems.Add(panel.name + " has no blur");
+                var pso = new SerializedObject(panel);
+                foreach (var list in new[] { "_bits", "_lights" })
+                    for (int b = 0; b < pso.FindProperty(list).arraySize; b++)
+                        if (pso.FindProperty(list).GetArrayElementAtIndex(b).objectReferenceValue == null) problems.Add(panel.name + "." + list + "[" + b + "] is empty");
                 foreach (var bit in panel.GetComponentsInChildren<IntroBit>(true))
-                    if (bit.GetComponent<Image>().sprite == null) problems.Add(panel.name + "/" + bit.name + " has no picture");
+                {
+                    var graphic = new SerializedObject(bit).FindProperty("_graphic").objectReferenceValue as Image;
+                    if (graphic == null || graphic.sprite == null) problems.Add(panel.name + "/" + bit.name + " has no picture");
+                }
+                foreach (var light in panel.GetComponentsInChildren<IntroLight>(true))
+                {
+                    var image = new SerializedObject(light).FindProperty("_image").objectReferenceValue as Image;
+                    if (image == null || image.sprite == null) problems.Add(panel.name + "/" + light.name + " has no picture");
+                }
             }
 
-            var layouts = so.FindProperty("_layouts");
-            if (layouts.arraySize != System.Enum.GetValues(typeof(IntroComic.Layout)).Length) problems.Add("one IntroLayout per IntroComic.Layout");
-            for (int i = 0; i < layouts.arraySize; i++)
+            var layout = (IntroLayout)so.FindProperty("_layout").objectReferenceValue;
+            if (layout != null)
             {
-                var layout = (IntroLayout)layouts.GetArrayElementAtIndex(i).objectReferenceValue;
-                if (layout == null)
-                {
-                    problems.Add("layout " + i + " is empty");
-                    continue;
-                }
                 if (layout.Count != count) problems.Add(layout.name + " has " + layout.Count + " slots for " + count + " panels");
                 for (int p = 0; p < Mathf.Min(layout.Count, count); p++)
                 {

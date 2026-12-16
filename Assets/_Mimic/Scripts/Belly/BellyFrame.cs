@@ -72,6 +72,9 @@ public class BellyFrame
     public float ArtScale => Cell / ItemView.BakedCell;
     // How far the fight has come in, 0 (the board) .. 1 (the items over the slime), eased (BellyView drives it).
     public float Fight { get; private set; }
+    // How much of the board and the stats strip over it shows, 1 in prep .. 0 once the fight has taken it away (BellyView
+    // drives it; the HUD's HP on the strip's left grows and shrinks with it).
+    public float Board { get; private set; }
     // How far under the field's bottom the slime stands now, its feet, its size (x its prep size), its middle, and how
     // far its top has come down (the HUD's speech bubble over it).
     public float HeroDrop => FightDrop * Fight;
@@ -80,6 +83,8 @@ public class BellyFrame
     public float HeroScale => 1f + (HeroGrow - 1f) * Fight;
     public float HeroMidY => HeroY - HeroRise * HeroScale;
     public float HeroTopDrop => HeroDrop - 2f * HeroRise * (HeroScale - 1f);
+    // Its feet once the fight is in (Fight 1): the HUD's fight panel hangs under them (HudFightPanel).
+    public float FightFeetY => _viewBot + FightDrop;
 
     // The shelf board's frame: its top, and its height (ShelfWidth wide, centred).
     public float ShelfY { get; private set; }
@@ -117,6 +122,7 @@ public class BellyFrame
 
     // How far the fight has come in (0..1, eased).
     public void SetFight(float fight) => Fight = fight;
+    public void SetBoard(float board) => Board = board;
 
     public float CellX(int x) => X0 + x * Cell;
     public float CellY(int y) => Top + y * Cell;

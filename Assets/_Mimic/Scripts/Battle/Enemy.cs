@@ -57,6 +57,9 @@ public class Enemy : MonoBehaviour
     public int PoisonN;
     public float PoisonDps;
     public float PoisonT;
+    // The belly items its burn and its poison are counted on (ItemInstance.Dealt; the stronger one's). Null: none.
+    [System.NonSerialized] public ItemInstance BurnBy;
+    [System.NonSerialized] public ItemInstance PoisonBy;
     // Takes Combat.ShockMul more from every hit while it runs.
     public float ShockT;
     public float DotAcc;
@@ -70,6 +73,7 @@ public class Enemy : MonoBehaviour
     {
         SlowP = SlowT = StunT = FrozenT = BurnDps = BurnT = PoisonDps = PoisonT = ShockT = 0f;
         ChillN = PoisonN = 0;
+        BurnBy = PoisonBy = null;
     }
     public bool CanBeHit => !Dead && !Under && !Phased && !(ReviveT > 0);
 

@@ -1,0 +1,14 @@
+{
+  "description": "First-launch intro comic (2026-12-16, slime theme): one full-bleed comic panel of the story 'an ordinary slime is blessed by a goddess, gets the power-up system and sets out to become the Slime King'. The look the user pointed at (their reference cutscene): a simple 2D cartoon web-animation, thick even outlines, flat colours with one shade, plain backgrounds, muted palette with one mood colour per panel; not the game's glossy UI look, not epic key art. The hero is held to refs/intro_comic/slime_sheet.png (poses 1-6, numbered left to right). The proxy picks the picture's ratio from the prompt: take the raw file from Temp/gpt_image_raw, not the cropped draft. Laid out and animated by IntroComic (UIRoot/Intro), framed by tools/mimic/intro/make_intro.py.",
+  "size": "1536x1024",
+  "background": "opaque",
+  "fit": "cover",
+  "margin": 0.0,
+  "out_dir": "intro_comic",
+  "prefix": "ic",
+  "refs": [
+    ".claude/gpt-image/refs/intro_comic/slime_sheet.png"
+  ],
+  "system_prompt": "One panel of the motion-comic intro of a casual mobile game, drawn like a simple 2D cartoon web-animation: thick, even, dark brown-black outlines round every shape; flat colours with only one soft darker shade per shape; NO gradients, NO texture, NO halftone, NO glow, NO bloom, NO lens flare, NO speed lines and NO sparkles unless the prompt asks; simple plain backgrounds with very few details (a flat wall, a simple tiled floor, simple rounded hills, flat clouds); a muted, slightly desaturated palette with one clear mood colour for the whole panel (the prompt names it); the characters big in the frame, simple chibi proportions, tiny dot eyes, readable at a glance; calm, simple, slightly funny comic framing, never epic or grand. THE HERO SLIME is exactly the slime of the reference model sheet, identical in every panel: a simple dome of flat sky-blue jelly wider than tall (about 1.6 to 1) with a flat bottom, a thick dark outline, one white highlight at its top-left, two black dot eyes, a small simple mouth; no arms, no legs, no blush, nothing stuck in it, no hat or crown unless the prompt asks. The sheet's poses, left to right: 1 calm, 2 sad with a tear, 3 crying squashed in flight, 4 shocked, 5 eyes closed glowing inside, 6 brave grin; the prompt names the pose and the slime's size in the frame. A full-bleed picture filling the whole frame edge to edge: no panel border, no frame, no speech bubbles, no captions, no letters, no words.",
+  "model": "cx/gpt-image-2.5"
+}

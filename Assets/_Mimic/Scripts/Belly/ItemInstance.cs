@@ -83,6 +83,9 @@ public class ItemInstance
     // fight numbered RingLaid (it keeps it through the fight: a theft does not move the others).
     public float RingX, RingY, RingCell;
     public int RingLaid;
+    // The damage it has dealt this wave (from 0 at FIGHT, RunManager.StartWave): its hits (HitOpts.By), the burn and the
+    // poison it left on foes, its fire pools. Read by the fight's damage ranking (HudFightPanel); counts in nothing.
+    public float Dealt;
     // Its own picture thrown at a foe (a Throw, Pierce or Lob shot: Projectile.From): how many are in flight. It is away
     // from its place meanwhile (BellyView does not draw it there) and flies back from where the last one ended (Dash).
     public int Thrown;

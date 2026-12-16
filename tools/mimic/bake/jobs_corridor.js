@@ -5,6 +5,8 @@
  * tools/mimic/bake/source/corridor/corridor_{theme}.png (1600 x 1096 = the box below at k = 2). The flames are
  * sprites (source/corridor/flame_{theme}.png, also ChatGPT), so they flicker in the game; CORRIDOR_TORCHES says
  * where each holder's cup is. CorridorTheme_{theme}.asset carries the same spots, edited by hand.
+ * Since 2026-12-16 the pictures are outdoor roads up to each chapter's landmark (docs/Mimic/field-view.md), with no
+ * torches: source/corridor/corridor_{theme}.png are copies of Assets/_Mimic/Art/Corridor/.
  *
  * corridor_{theme}.png covers logical x -40..760, y 76..624: the view rect (hudH..viewBot)
  * plus 40 px each side for the camera pan and 8 px above / below for the head bob.
@@ -12,12 +14,13 @@
  */
 'use strict';
 
-// per theme: the top middle of each torch holder's cup, logical px at camX = 0 (flame base sits there)
+// per theme: the top middle of each torch holder's cup, logical px at camX = 0 (flame base sits there).
+// Empty since 2026-12-16: the pictures are outdoor roads now (gpt-image preset road_map), with no torch holders.
 const CORRIDOR_TORCHES = {
-  dungeon: [[87.5, 192], [622.5, 192]],
-  mine: [[90, 196], [621.5, 196]],
-  tomb: [[87.5, 191], [625, 192]],
-  lair: [[86, 194], [625, 194]],
+  dungeon: [],
+  mine: [],
+  tomb: [],
+  lair: [],
 };
 const FLAME_H = 58;            // flame height at scale 1, logical px
 const FLAME_SINK = 4;          // the flame's base sits this far inside the cup

@@ -114,19 +114,19 @@ public class ProjectileManager : UnityEngine.MonoBehaviour
             case ProjKind.Fireball:
                 dmg.Aoe(p.Tx, p.Ty, p.R, p.Dmg, p.Hit, p.Knock);
                 fb.Fx(FxKind.Blast, p.Tx, p.Ty, p.R, Tint.FireBlast);
-                if (p.ZoneDur > 0) AddZone(p.Tx, p.Ty, p.R * T.ZoneRadiusFireball, p.ZoneDps, p.ZoneDur);
+                if (p.ZoneDur > 0) AddZone(p.Tx, p.Ty, p.R * T.ZoneRadiusFireball, p.ZoneDps, p.ZoneDur, p.Hit.By);
                 break;
             case ProjKind.Lob:
                 dmg.Explode(p.Tx, p.Ty, p.Dmg, p.R, p.Look, p.Hit, true, p.Knock);
-                if (p.ZoneDur > 0) AddZone(p.Tx, p.Ty, p.R * T.ZoneRadiusLob, p.ZoneDps, p.ZoneDur);
+                if (p.ZoneDur > 0) AddZone(p.Tx, p.Ty, p.R * T.ZoneRadiusLob, p.ZoneDps, p.ZoneDur, p.Hit.By);
                 break;
         }
     }
 
-    private void AddZone(float x, float y, float r, float dps, float dur)
+    private void AddZone(float x, float y, float r, float dps, float dur, ItemInstance by)
     {
         var z = _c.NewZone();
-        z.X = x; z.Y = y; z.R = r; z.Dps = dps; z.T = dur; z.Max = dur;
+        z.X = x; z.Y = y; z.R = r; z.Dps = dps; z.T = dur; z.Max = dur; z.By = by;
     }
 
     public void TickZones(float dt)
@@ -142,7 +142,7 @@ public class ProjectileManager : UnityEngine.MonoBehaviour
             {
                 var e = es[j];
                 if (!e.Dead && !e.Def.Fly && BattleManager.Dist(e.X, e.Y, z.X, z.Y) < z.R + e.Def.R * k)
-                    _c.Damage.Dot(e, z.Dps * dt, Tint.ZoneFire, dt);
+                    _c.Damage.Dot(e, z.Dps * dt, Tint.ZoneFire, dt, z.By);
             }
         }
         for (int i = zones.Count - 1; i >= 0; i--)

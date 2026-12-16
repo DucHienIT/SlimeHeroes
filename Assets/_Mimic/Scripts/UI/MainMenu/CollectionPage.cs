@@ -1,24 +1,24 @@
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 
-// The Encyclopedia's Items page, laid out as the old menu's Units page: UNLOCKED (gobbled at least once) over
-// TO BE UNLOCKED, each in the demo's item order (first chapter, then rarity). A card shows the best star ever
-// owned, and an evolved item its evolution name. Every star an item reaches pays coins once
+// The Encyclopedia's Items page: an album of collectible cards (2026-12-16; the old menu's Units page, UNLOCKED over TO
+// BE UNLOCKED, before), one grid in the demo's item order (first chapter, then rarity), each card face up once the item
+// was gobbled and face down before. A card shows the best star ever owned, and an evolved item its evolution name. Every star an item reaches pays coins once
 // (CollectionManager): a card with coins waiting wears a red "!" and a tap collects them; COLLECT ALL (shown
 // only while some wait) takes them all. Items have no level to buy.
 public class CollectionPage : MenuPage
 {
     private static readonly string[] RarityNames = { "STARTER", "COMMON", "RARE", "EPIC" };
 
-    // An item's rarity on its card (the tag, the rare / epic frame) and in its dialog. Off since 2026-11-09 (the user's
+    // An item's rarity on its card (the tag) and on the big card. Off since 2026-11-09 (the user's
     // call: items are not told apart by rarity for now); tick it to bring them back. The order still goes by rarity.
     [SerializeField] private bool _showRarity;
     [SerializeField] private ScrollRect _scroll;
     [SerializeField] private TMP_Text _summary;
-    [SerializeField] private ItemSection _unlocked;
-    [SerializeField] private ItemSection _locked;
+    [FormerlySerializedAs("_unlocked")] [SerializeField] private ItemSection _cards;
     [Header("Rewards")]
     [SerializeField] private Button _collectAll;
     // The coins COLLECT ALL pays.
@@ -26,6 +26,7 @@ public class CollectionPage : MenuPage
     [SerializeField] private CoinBurst _burst;
     // COLLECT ALL pops in as it comes on.
     [SerializeField] private float _popTime;
+
 
     protected override void OnInit() => _collectAll.onClick.AddListener(CollectAll);
 
@@ -37,20 +38,21 @@ public class CollectionPage : MenuPage
         var items = Ctx.Collection;
         var order = Menu.Lists.ItemOrder;
         int evolveAt = data.Rules.Star.EvolveAt;
-        int got = 0, missing = 0;
-        foreach (var id in order)
+        int got = 0;
+        for (int i = 0; i < order.Count; i++)
         {
+            string id = order[i];
             var def = data.Item(id);
             int best = items.ItemBest(id);
             bool owned = best > 0;
-            var card = owned ? _unlocked.Card(got++) : _locked.Card(missing++);
-            card.Set(owned ? NameAt(def, best, evolveAt) : "???", best, owned ? Tag(def, best, evolveAt) : "",
-                owned, _showRarity ? def.Rarity : 0, UiFormat.ChapterLabel(def.Chapter), items.ItemStarsUnpaid(id) > 0,
+            if (owned) got++;
+            var card = _cards.Card(i);
+            card.Set(owned ? NameAt(def, best, evolveAt) : "", best, owned ? Tag(def, best, evolveAt) : "",
+                owned, Ctx.Palette.ItemType(def.Type), UiFormat.ChapterLabel(def.Chapter), items.ItemStarsUnpaid(id) > 0,
                 () => Tap(id, card));
-            card.Art.Set(Ctx, def, owned);
+            if (owned) card.Art.Set(Ctx, def, true);
         }
-        _unlocked.End(got);
-        _locked.End(missing);
+        _cards.End(order.Count);
         _summary.text = "Found " + UiFormat.Hi(got + "/" + order.Count);
 
         bool waiting = items.UnpaidItems > 0;
@@ -61,8 +63,7 @@ public class CollectionPage : MenuPage
 
     protected override void Cascade(List<Transform> into)
     {
-        _unlocked.AddCards(into);
-        _locked.AddCards(into);
+        _cards.AddCards(into);
     }
 
     // Coins waiting: collect them; else the item's details.
@@ -74,7 +75,8 @@ public class CollectionPage : MenuPage
             return;
         }
         UiSfx.Play(UiSfx.Tap);
-        Ctx.Dialogs.Item.Show(Menu.Lists, id, _showRarity);
+        var order = Menu.Lists.ItemOrder;
+        Ctx.Dialogs.Item.Show(order, order.IndexOf(id), _showRarity, (RectTransform)card.transform);
     }
 
     private void CollectAll()
@@ -90,7 +92,8 @@ public class CollectionPage : MenuPage
         if (coins > 0) _burst.Play(from, coins);
     }
 
-    private static string NameAt(ItemDef def, int best, int evolveAt)
+    // The evolution's name once the best star has evolved it, else the item's.
+    public static string NameAt(ItemDef def, int best, int evolveAt)
     {
         if (best >= evolveAt)
             foreach (var evo in def.Evos) if (evo.Star == best) return evo.Name;

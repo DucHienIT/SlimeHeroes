@@ -28,6 +28,9 @@ public struct HitOpts
     public bool Holy;
     // The item whose hit it is: its number shows in the colour of the item's type (Tint.ItemType). Null: no item's.
     public ItemDef From;
+    // The belly item that dealt it: the damage is counted on it (ItemInstance.Dealt, the fight's damage ranking), and so
+    // is the burn or poison it leaves (Enemy.BurnBy / PoisonBy). Null: no belly item's.
+    public ItemInstance By;
 
     public static HitOpts Pierce(Tint tint) => new HitOpts { PierceArmor = true, Tint = tint };
 

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 // How loud each sound plays, set by ear: AudioManager reads it on every Play. The demo's sounds are written at full
-// scale (synth_sfx.py peaks every one at -1 dBFS) and the ColorTD ones are as recorded, so this is the game's only mix.
+// scale (tools/mimic/audio/install_slime_audio.py peaks every one at -1 dBFS and sets its row), so this is the game's only mix.
 // An asset, not fields on the AudioManager, so a level changed in Play mode stays. A clip with no row plays at full volume.
 // A row at volume 0 turns the sound off: AudioManager plays nothing, while the sim still sends it, so its buzz stays.
 [CreateAssetMenu(menuName = "Mimic/Sfx Mix", fileName = "SfxMix")]

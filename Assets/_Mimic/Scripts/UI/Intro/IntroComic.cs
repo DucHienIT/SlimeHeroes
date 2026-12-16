@@ -3,24 +3,20 @@ using DG.Tweening;
 using UnityEngine;
 using UnityEngine.UI;
 
-// The first-launch intro: the comic of the sleeping Mimic woken by adventurers and charging them, told beat by beat.
-// On each beat the camera frames that panel's shot, the panel comes in, lands (sound, flash, shake), its bits pop and
-// its lights come up while the camera creeps in or pans over its hold. Then the camera takes its last look (the
-// layout's End) and the hero goes into its first run: the Play page's dive (DiveCurtain), chapter 1.
-// A tap cuts the current hold short; SKIP goes straight to the dive.
-// The six panels are shared by three layouts (IntroLayout under Content); Tools > Mimic > Intro picks one.
+// The first-launch intro: the comic of an ordinary slime, blessed by a goddess, that sets out to become the Slime King,
+// told beat by beat on a strip of pages (IntroLayout under Content). On each beat the camera frames that panel's shot,
+// the panel comes in, lands (sound, screen flash), its bits pop and its lights come up while the camera creeps in or
+// pans over its hold; the pages build up panel by panel and the camera scrolls on to the next. Then the camera takes
+// its last look (the layout's End) and the hero goes into its first run: the Play page's dive (DiveCurtain), chapter 1.
+// A tap cuts the current hold short; SKIP goes straight to the dive. Nothing shakes.
 // On UIRoot under the Dive and the popups, so both play over it. Scaled time: it runs on the menu (never paused),
 // and its first beat starts on the game's first frames, when an unscaled tick can be seconds long.
 // Music: the comic has its own track, played on the game's music source (AudioManager's looping AudioSource, so the
 // Music switch still mutes it); it fades out under the dive and the game's track starts over as the run does.
 public class IntroComic : MonoBehaviour
 {
-    public enum Layout { Page, Webtoon, OnePanel }
-
-    [SerializeField] private Layout _layout;
-    // In Layout order.
-    [SerializeField] private IntroLayout[] _layouts;
-    // In story order, one per slot of every layout.
+    [SerializeField] private IntroLayout _layout;
+    // In story order, one per slot of the layout.
     [SerializeField] private IntroPanel[] _panels;
     [Header("Parts")]
     // The whole intro (Play Now fades it out to the menu) and the comic over its dark ground (fades in from it).
@@ -28,8 +24,6 @@ public class IntroComic : MonoBehaviour
     [SerializeField] private CanvasGroup _stage;
     // The 720x1280 frame a shot is fitted inside.
     [SerializeField] private RectTransform _view;
-    // Shakes.
-    [SerializeField] private RectTransform _camera;
     // Moved and scaled so a shot fills the view.
     [SerializeField] private RectTransform _content;
     // Two blurred copies of the panel behind the comic, cross-faded from panel to panel.
@@ -57,8 +51,6 @@ public class IntroComic : MonoBehaviour
     [SerializeField] private float _backAlpha;
     [SerializeField] private float _backFade;
     [SerializeField] private float _flashTime;
-    [SerializeField] private float _shakeTime;
-    [SerializeField] private int _shakeVibrato;
     // Play Now: the fade back to the menu.
     [SerializeField] private float _outTime;
     [Header("Music")]
@@ -79,12 +71,6 @@ public class IntroComic : MonoBehaviour
     private Rect _shot;
 
     public bool Playing => gameObject.activeSelf;
-
-    public Layout CurrentLayout
-    {
-        get => _layout;
-        set => _layout = value;
-    }
 
     // A brand new player: has never started a run (a run is counted and saved as it starts).
     public bool ForNewPlayer => _ctx.Chapters.Runs == 0;
@@ -109,7 +95,7 @@ public class IntroComic : MonoBehaviour
 
     private IEnumerator Run()
     {
-        var layout = _layouts[(int)_layout];
+        var layout = _layout;
         for (int i = 0; i < _panels.Length; i++) _panels[i].Place(layout.Slot(i));
         Frame(Of(layout.Shot(0)));
         _skip.gameObject.SetActive(true);
@@ -129,7 +115,6 @@ public class IntroComic : MonoBehaviour
             }
             // the same shot: the camera eases back from its creep while the panel comes in
             else if (i > 0) Move(shot, _inTime, Ease.InOutSine);
-            if (i > 0 && layout.OnePanelAtATime) _panels[i - 1].Leave(_inTime, _slide);
             ShowBack(panel.Blur);
             panel.Enter(_inTime, _slide);
             yield return Wait(_inTime, false);
@@ -193,12 +178,6 @@ public class IntroComic : MonoBehaviour
             DOTween.Kill(_flash);
             _flash.color = panel.Flash;
             _flash.DOFade(0f, _flashTime).SetEase(Ease.OutQuad).SetId(_flash).SetLink(gameObject);
-        }
-        if (panel.Shake > 0f)
-        {
-            DOTween.Kill(_camera);
-            _camera.anchoredPosition = Vector2.zero;
-            _camera.DOShakeAnchorPos(_shakeTime, panel.Shake, _shakeVibrato, 90f, false, true).SetId(_camera).SetLink(gameObject);
         }
     }
 
@@ -297,9 +276,7 @@ public class IntroComic : MonoBehaviour
         _hurry = false;
         DOTween.Kill(this);
         DOTween.Kill(_content);
-        DOTween.Kill(_camera);
         DOTween.Kill(_flash);
-        _camera.anchoredPosition = Vector2.zero;
         SetAlpha(_flash, 0f);
         foreach (var b in _backs)
         {

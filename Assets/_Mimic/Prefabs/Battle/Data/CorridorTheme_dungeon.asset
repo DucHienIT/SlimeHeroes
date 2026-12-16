@@ -16,29 +16,50 @@ MonoBehaviour:
   _corridor: {fileID: 2800000, guid: 9a5c866c293460c42baf6b373aad4aa3, type: 3}
   _lava: {fileID: 0}
   _near: {fileID: 21300000, guid: f6fa1a3d781d65ccf6ac9011730c8d6e, type: 3}
-  _flames:
-  - {fileID: 21300000, guid: 0cfc42730b5de5c4f9cae56f4cb5b49c, type: 3}
-  - {fileID: 21300000, guid: 26671eae46a0f5749a561c07f8c0dd4a, type: 3}
-  - {fileID: 21300000, guid: 3f7a51a0086f826438fc1c0f8b915555, type: 3}
-  - {fileID: 21300000, guid: fbcdb0478f7be3a4a88d1d7141980a3a, type: 3}
-  - {fileID: 21300000, guid: 9a12fdb37fe29c447900df31d024908f, type: 3}
-  - {fileID: 21300000, guid: c873174db667fc24b8c4e00c1dc30106, type: 3}
-  - {fileID: 21300000, guid: 3d56a36f8a356b14882fe75c91d9f610, type: 3}
-  _gate: {x: 355, y: 198}
+  _flames: []
+  _gate: {x: 358, y: 228}
   _ember: {r: 1, g: 1, b: 1, a: 1}
   _mote: {r: 1, g: 0.8627451, b: 0.6666667, a: 1}
-  _torches:
-  - At: {x: 87.5, y: 192}
-    S: 1.35
-    Scale: 1
-    FlameY: 196
-    FlamePhaseX: 30
-    FlamePhaseY: 230
-  - At: {x: 622.5, y: 192}
-    S: 1.35
-    Scale: 1
-    FlameY: 196
-    FlamePhaseX: 690
-    FlamePhaseY: 230
+  _torches: []
   _twinkles: []
   _embers: []
+  _props:
+  - Sprite: {fileID: 21300000, guid: 91f5335a28b280eca1b83c0267872020, type: 3}
+    Height: 320
+    Out: {x: 320, y: 800}
+    Lane: 1
+  - Sprite: {fileID: 21300000, guid: 94ed5cf156021e85e693034927d16a7e, type: 3}
+    Height: 320
+    Out: {x: 320, y: 800}
+    Lane: 1
+  - Sprite: {fileID: 21300000, guid: 619fc8b568ef4a7d3747d53c68eaaa35, type: 3}
+    Height: 320
+    Out: {x: 320, y: 800}
+    Lane: 1
+  - Sprite: {fileID: 21300000, guid: 0e7c43fa856202f1c975a4fb95edd96c, type: 3}
+    Height: 320
+    Out: {x: 320, y: 800}
+    Lane: 1
+  - Sprite: {fileID: 21300000, guid: f9b600f7a3ce89cda4e99a1c5a06cfd5, type: 3}
+    Height: 55
+    Out: {x: 30, y: 300}
+    Lane: 0
+  - Sprite: {fileID: 21300000, guid: 523618039b131a3f15e1ee15a4827784, type: 3}
+    Height: 55
+    Out: {x: 30, y: 300}
+    Lane: 0
+  - Sprite: {fileID: 21300000, guid: b18c231a4db7e653e6c1e3bdd6d2f234, type: 3}
+    Height: 45
+    Out: {x: 30, y: 300}
+    Lane: 0
+  - Sprite: {fileID: 21300000, guid: b2095e95e5baa0a5e43641981fd60d63, type: 3}
+    Height: 55
+    Out: {x: 30, y: 300}
+    Lane: 0
+  _roadHalf: 130
+  _groundRoad: {fileID: 2800000, guid: 83fd6e4f4efc6a4b40c471360511f25a, type: 3}
+  _groundSide: {fileID: 2800000, guid: 051b287e3ec03b7ab86c8f33213b9ed7, type: 3}
+  _roadTile: 270
+  _sideTile: 360
+  _groundTint: {r: 1, g: 1, b: 1, a: 1}
+  _groundHaze: {r: 0.520, g: 0.743, b: 0.174, a: 0.45}

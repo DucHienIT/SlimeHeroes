@@ -1,0 +1,11 @@
+{
+  "description": "Mimic Gobble background music as a seamless 30 s loop on the sound-effects model (the Music API needs a paid plan; mg_bgm is the paid-plan version).",
+  "kind": "sfx",
+  "style_prompt": "Seamless looping instrumental background music for a cute fantasy dungeon mobile game starring a bouncy jelly slime: marimba, pizzicato strings, glockenspiel, plucky bass and light hand percussion, playful and a little mischievous, steady tempo, no voice",
+  "duration": 30,
+  "loop": true,
+  "prompt_influence": 0.5,
+  "out_dir": "slime/music",
+  "prefix": "bgm",
+  "to": "ogg"
+}

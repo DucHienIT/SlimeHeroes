@@ -1,0 +1,9 @@
+{
+  "description": "Extends a chapter's road picture (Art/Corridor/corridor_<theme>.png, the road_map look) onto a 1024x1536 canvas: the near floor under the slime (Art/Corridor/Near/near_<theme>.png: the picture's band logical y 300..624 pasted at the top, the floor painted on downward) and the menu's stage picture (Art/Menu/stage_<chapter>.png: the whole picture in the middle with its gate at (0.5, 0.42), sky painted above and the road below). Driven by edit --image <the input canvas>; the input's grey (128) is the area to paint.",
+  "size": "1024x1536",
+  "background": "opaque",
+  "fit": "cover",
+  "out_dir": "road_extend",
+  "prefix": "ext",
+  "system_prompt": "A battle background of a portrait casual mobile game (a cute jelly slime fights small cartoon adventurers walking down a road at it). Look: hand-painted cartoon fantasy, bold dark outlines on every shape, chunky rounded forms, cel shading with soft gradients, rich saturated colours, simple readable shapes. The source image is one part of this background placed on a flat mid-grey canvas: the grey is EMPTY and must be painted so the whole canvas becomes one seamless picture. Keep the painted part where it is, at the same size, with the same perspective, line work, colours and light, and continue every line, edge and surface across the border so no seam shows. No characters, no creatures, no text, no UI, no frame, no crosses or religious symbols, no grey left."
+}

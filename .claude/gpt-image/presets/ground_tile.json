@@ -1,0 +1,10 @@
+{
+  "description": "Ground tiles of the road maps' scrolling floor (2026-12-16): a top-down, seamless, square texture of a chapter's road surface or of the ground beside it, drawn in the look of the chapter's road picture (pass it with --ref). The RoadGround shader lays it on the floor in perspective and scrolls it as the slime walks on. The seams are made exact afterwards (rolled by half, the cross repainted through a mask).",
+  "size": "1024x1024",
+  "background": "opaque",
+  "fit": "cover",
+  "out_dir": "ground_tile",
+  "prefix": "tile",
+  "refs": [],
+  "system_prompt": "A seamless tileable ground texture for a casual mobile game, viewed straight from above (orthographic top-down: no perspective, no horizon, no vanishing point), filling the whole square edge to edge with an even pattern and no focal point, so copies of it can sit side by side in every direction. Even flat lighting, no cast shadows, no vignette. Match the reference picture exactly in style and palette: hand-painted cartoon, bold dark outlines, chunky rounded shapes, cel shading with soft gradients. No objects standing up, no characters, no text, no frame."
+}

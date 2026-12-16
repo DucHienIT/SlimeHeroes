@@ -163,13 +163,13 @@ public class EnemyManager : UnityEngine.MonoBehaviour
             if (e.BurnT > 0)
             {
                 e.BurnT -= dt;
-                _c.Damage.Dot(e, e.BurnDps * dt, Tint.Burn, dt);
+                _c.Damage.Dot(e, e.BurnDps * dt, Tint.Burn, dt, e.BurnBy);
                 if (e.Dead) continue;
             }
             if (e.PoisonT > 0)
             {
                 e.PoisonT -= dt;
-                _c.Damage.Dot(e, e.PoisonDps * e.PoisonN * dt, Tint.Poison, dt);
+                _c.Damage.Dot(e, e.PoisonDps * e.PoisonN * dt, Tint.Poison, dt, e.PoisonBy);
                 if (e.PoisonT <= 0) e.PoisonN = 0;
                 if (e.Dead) continue;
             }

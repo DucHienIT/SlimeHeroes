@@ -1,0 +1,11 @@
+{
+  "description": "Roadside props for the road maps' walk between waves (2026-12-16): one object standing beside a chapter's road (tree, lamp post, wall, rock...), isolated on transparent, drawn in the look of the chapter's road picture (pass it with --ref). The game places them along both sides of the road in perspective and moves them toward the camera on the walk (CorridorTheme props). Cropped to the object and pivoted on its base by the install script.",
+  "size": "1024x1536",
+  "background": "transparent",
+  "fit": "trim",
+  "margin": 0.02,
+  "out_dir": "road_props",
+  "prefix": "prop",
+  "refs": [],
+  "system_prompt": "One roadside scenery object for a portrait casual mobile game whose battle background is a hand-painted cartoon road (the reference picture). Match the reference exactly in style: bold dark outlines on every shape, chunky rounded forms, cel shading with soft gradients, the same palette and light. The object stands upright on flat ground, seen from the road at eye level, a little from the front, its base flat along the bottom; whole object visible, nothing cropped. No ground patch, no cast shadow, no other objects, no characters, no text, no crosses or religious symbols. Isolated on a fully transparent background."
+}

@@ -106,7 +106,17 @@ namespace Mimic.Tests
         public void TapRightOfTheBoardIsNotTheBars()
         {
             Prep();
-            Assert.IsFalse(_stats.Press(new Vector3(LogicalFrame.Units(240f), _stats.transform.position.y, 0f)));
+            // The board is 680 wide (x +-340) since the HP joined it (2026-12-16).
+            Assert.IsFalse(_stats.Press(new Vector3(LogicalFrame.Units(352f), _stats.transform.position.y, 0f)));
+            Assert.AreEqual(-1, Open);
+        }
+
+        [Test]
+        public void TapOnTheHpHalfIsNotTheBars()
+        {
+            Prep();
+            // The strip's left half is the HUD's HP bar (HudView), not a number.
+            Assert.IsFalse(_stats.Press(new Vector3(LogicalFrame.Units(-200f), _stats.transform.position.y, 0f)));
             Assert.AreEqual(-1, Open);
         }
 

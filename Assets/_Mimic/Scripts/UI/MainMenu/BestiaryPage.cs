@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -15,6 +16,9 @@ public class BestiaryPage : BookPage
     [SerializeField] private CoinBurst _burst;
     // COLLECT ALL pops in as it comes on.
     [SerializeField] private float _popTime;
+
+    // The tiles in the order they show (under the chapter filter): the foe popup pages through it.
+    private readonly List<string> _shown = new List<string>(80);
 
     protected override void OnInit()
     {
@@ -40,6 +44,7 @@ public class BestiaryPage : BookPage
         SetSummary("Met " + UiFormat.Hi(foes.FoesMet + "/" + lists.FoeTotal));
 
         int used = 0;
+        _shown.Clear();
         for (int si = 0; si < lists.FoeChapters.Count; si++)
         {
             int ci = lists.FoeChapters[si];
@@ -51,6 +56,7 @@ public class BestiaryPage : BookPage
             for (int i = 0; i < list.Count; i++)
             {
                 string type = list[i];
+                _shown.Add(type);
                 var e = data.Enemy(type);
                 bool known = foes.FoeSeen(type);
                 var tile = section.Tile(i);
@@ -71,7 +77,7 @@ public class BestiaryPage : BookPage
             return;
         }
         UiSfx.Play(UiSfx.Tap);
-        Ctx.Dialogs.Foe.Show(Menu.Lists, type);
+        Ctx.Dialogs.Foe.Show(Menu.Lists, _shown, _shown.IndexOf(type), (RectTransform)tile.transform);
     }
 
     private void CollectAll()

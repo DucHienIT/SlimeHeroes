@@ -134,6 +134,7 @@ public class ItemFiring : UnityEngine.MonoBehaviour
             Item = true,
             Holy = it.Def.HasTag(ItemTags.Healer),
             From = it.Def,
+            By = it,
             Shatter = fx.Shatter,
             CritAdd = it.CritAdd,
             CritDmgAdd = it.CritDmgAdd,

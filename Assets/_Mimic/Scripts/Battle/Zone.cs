@@ -12,6 +12,8 @@ public class Zone : MonoBehaviour
     public float Dps;
     public float T;
     public float Max;
+    // The belly item whose fire pool it is: its burning is counted on it (ItemInstance.Dealt). Null: none.
+    [System.NonSerialized] public ItemInstance By;
 
     public ZoneView View => _view;
 }

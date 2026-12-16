@@ -1,0 +1,9 @@
+{
+  "description": "Mimic Gobble win / lose sting on the sound-effects model (the Music API needs a paid plan). 2-4 s.",
+  "kind": "sfx",
+  "style_prompt": "Short instrumental music sting for a cute fantasy mobile game starring a bouncy jelly slime: marimba, pizzicato strings, glockenspiel, light percussion, clear start and clean ending, no voice",
+  "prompt_influence": 0.6,
+  "out_dir": "slime/jingle",
+  "prefix": "sfx",
+  "to": "wav"
+}

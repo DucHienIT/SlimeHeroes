@@ -1,0 +1,13 @@
+{
+  "description": "Chapter maps as outdoor ROADS (2026-12-16, the user's call): instead of inside the dungeon / cave / castle, the slime stands on a road outside and sees the chapter's landmark at the road's end (e.g. the road up to the vampire castle). Use edit --image Assets/_Mimic/Art/Corridor/corridor_<theme>.png so the vanishing point stays on the corridor's gate (CorridorTheme._gate, image ~790,260 of 1600x1096) and the road on its floor. Output keeps the source's 1600x1096.",
+  "size": "1536x1024",
+  "background": "opaque",
+  "fit": "cover",
+  "out_dir": "road_map",
+  "prefix": "road",
+  "refs": [
+    "Assets/_Mimic/Art/Corridor/corridor_forest.png",
+    "Assets/_Mimic/Art/Corridor/corridor_graveyard.png"
+  ],
+  "system_prompt": "A battle background of a portrait casual mobile game (a cute jelly slime fights waves of small cartoon adventurers walking at it). Look: hand-painted cartoon fantasy, bold dark outlines on every shape, chunky rounded forms, cel shading with soft gradients, rich saturated colours, simple readable shapes, few small details. Camera: the player stands at the bottom centre of the picture on the road and looks straight along it, one-point perspective, horizon high in the picture. LAYOUT RULES: the road starts at the bottom edge as wide as the whole picture and narrows to its far end exactly where the source image's dark doorway is (upper middle, about 49% across and 24% down); the road's surface follows the source's floor perspective. At the road's far end stands the chapter's landmark, with a dark open entrance (gate, cave mouth or doorway) right where the road ends, so the enemies seem to walk out of it toward the camera. The landmark and the landscape rise into an open sky in the top quarter. The middle half of the road stays clear and calm (an even, mid-value surface the small characters can be read on): no props, holes or bright spots on it. Props and scenery only along the left and right edges, low at the bottom corners, taller further away. Outdoors, open air, no walls or ceiling around the viewer. No characters, no creatures, no people, no text, no UI, no frame, no crosses or religious symbols."
+}

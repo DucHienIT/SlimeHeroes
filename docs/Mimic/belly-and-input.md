@@ -110,6 +110,9 @@ under the slime; the item's own picture shrinking from the item's size). An item
 - **When the fight ends** (the reward cards, a loss) the items fly back into their cells over `_fightBack` (0.45 s) and
   the board, the strip and the shelf grow back in its last stretch. A thrown or dashing item is home at once
   (`ItemInstance.StopDash` at the wave's end and when the shots are cleared).
+- **Under the slime, the fight panel** (2026-12-16, the user's call: the empty floor under it shows the character's
+  info): the HUD's `HudFightPanel` holds the HP, the stats strip's three numbers (the strip itself shrinks away with the
+  board) and the damage ranking of the items this wave ([hud-and-scene.md](hud-and-scene.md), `HudFightPanel`).
 - **The loot tray is gone** (`TrayGrid`, `TrayView`, `Tray` in `BellyView.prefab`, `RunManager.Tray`, `AddToTray`,
   `PlaceInTray`, `ItemInstance.Tx` / `Ty`, `DropZone.Tray`, `FxKind.TrayOpen`, `SortingBand.Tray`, `Rules.Mimic.TrayCap` /
   `TrayMax` / `TrayRows`): what went into it goes on the shelf ([sim.md](sim.md) "No loot tray"); Second Stomach left the
@@ -250,8 +253,8 @@ the views and the touches use `BellyFrame` instead (`BellyGestures.Frame`). `Bel
 camera's bottom, which `FrameCamera` puts below the 1280 frame on a tall screen. Its cell shares the height from
 `ViewBot` to the screen's bottom, less the stats strip (`BellyFrame.StatsH` 54 + `StatsGap` 2, not scaled), among 4
 belly rows, 2 tray rows, the board's rim (`BoardRim` 16 a side, scaled with it), the gap to the tray (`TrayGap` 6) and
-the tray's frame (not scaled), at most `Layout.CellMax` (100). The slime's HP bar is on the HUD's top bar since
-2026-12-15 (it had its own 36-px strip here from 2026-11-05), so the cells grew:
+the tray's frame (not scaled), at most `Layout.CellMax` (100). The slime's HP bar has no row of its own since
+2026-12-15 (it had its own 36-px strip here from 2026-11-05; since 2026-12-16 it shares the stats strip), so the cells grew:
 
 - 9:16 (bottom 1280): cells of about 88.9, the stats strip 616..670 right under the field, the board's top on 672, the
   tray's frame 1066..1276. (Cells of 80.7 while the HP bar had its strip, 86 before that.)
@@ -271,9 +274,13 @@ board, the tray and the hexes are laid out again whenever the frame changes (`Be
 Since 2026-11-03 (the user's call, from a UX sketch: sword, shield, heart, a number each) what the belly's items add
 to the slime sits on a strip right under the field, in the room the belly's fifth row left. `Content/Stats`
 (`MimicStatsView`) is centred on `BellyFrame.StatsY`, `StatsGap` over the board's top edge. Its board (`Stats/Main/Bar`)
-is the tray's teal frame (`tray_panel`, sliced, x0.8, 440 x 52; the wooden `stat_bar` until 2026-12-15); it must stay
-inside x ±220 (`StatsTooltipTests.TapRightOfTheBoardIsNotTheBars` taps at 240). Each number is the items' share only (2026-11-04, the user's call, from a
-second sketch); the Mimic's total HP is on the HP bar (below).
+is the tray's teal frame (`tray_panel`, sliced, x0.8, 680 x 52 since 2026-12-16; 440 wide before, the wooden
+`stat_bar` until 2026-12-15); it must stay inside x ±340 (`StatsTooltipTests.TapRightOfTheBoardIsNotTheBars` taps at
+352). **Its left half is the slime's HP** (the HUD's, below), its right half the three numbers, laid out as the fight
+panel's top line (`HudFightPanel`), so at FIGHT the strip goes and the same line comes back in the panel: 34-px icons
+(scale 0.267) centred at x 450 / 535 / 620, each number (26 px, left-aligned) from 19 px right of its icon. A press on
+the HP half opens no tip (`MimicStatsView.StatAt`; `TapOnTheHpHalfIsNotTheBars`). Each number is the items' share only
+(2026-11-04, the user's call, from a second sketch); the slime's total HP is on the HP bar (below).
 
 | Icon (pack, `Icon_ItemIcons/128`) | Number | Reads |
 |---|---|---|
@@ -356,9 +363,11 @@ the same tap closes it, the split left of an icon, taps off the bar,
 
 ## The HP bar (not in the demo; on the HUD since 2026-12-15)
 
-**Moved to the HUD's top bar on 2026-12-15** (the third-person fight's concept): `HudCanvas/Frame/TopBar/Hp`, the same
-objects with the slime's picture in place of the heart, its script `HudHp` (was `MimicHpView`) ticked by `HudView`;
-see [hud-and-scene.md](hud-and-scene.md) "The HUD". What follows is how it was laid out on the belly.
+**On the HUD since 2026-12-15** (the third-person fight's concept): the same objects with the slime's picture in place
+of the heart, its script `HudHp` (was `MimicHpView`) ticked by `HudView`. On the top bar's second row until 2026-12-16;
+since then **on the stats strip's left half** (`HudCanvas/Frame/SlimeHp/Hp`, x0.8), so between waves and in a fight
+(the fight panel's copy) the HP is always the line right under the slime; see [hud-and-scene.md](hud-and-scene.md)
+"The HUD". What follows is how it was laid out on the belly.
 
 Since 2026-11-05 (the user's call, after Bag Master Isekai: the stats row, then a heart and the HP bar under it) the
 Mimic's total HP sat right under the stats bar, over the chest; it was on the HUD's top bar. `Content/Hp`

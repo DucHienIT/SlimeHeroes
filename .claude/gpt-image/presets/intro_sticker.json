@@ -1,0 +1,14 @@
+{
+  "description": "Stickers that pop over a panel of the first-launch intro comic (2026-12-16): the '!?', a sparkle burst, a star, the Slime King's crown, in the comic's simple flat cartoon look (thick even outline, flat colours). Laid over the panel by IntroBit (appear: pops in, may drop and spin).",
+  "size": "1024x1024",
+  "background": "transparent",
+  "fit": "trim",
+  "margin": 0.02,
+  "out_dir": "intro_comic",
+  "prefix": "st",
+  "model": "cx/gpt-image-2.5",
+  "refs": [
+    ".claude/gpt-image/refs/intro_comic/slime_sheet.png"
+  ],
+  "system_prompt": "One sticker for the motion-comic intro of a casual mobile game, drawn like a simple 2D cartoon web-animation, matching the reference's line and colour: a thick, even, dark brown-black outline round every shape; flat colours with one soft darker shade and one simple white highlight; no gloss gradient, no glow, no texture. Warm yellow-gold for gold and light, sky blue for jelly gems, red for gems. The object alone, centred, straight-on, nothing else: no background, no ground shadow, no scenery, no text unless asked. Transparent background."
+}

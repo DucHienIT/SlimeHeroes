@@ -47,7 +47,6 @@ MonoBehaviour:
       GateH: 260
       ViewBot: 616
       JawSnap: 95
-      CamFollow: 0.25
       DropCurve: 1.5
     Mimic:
       Hp: 240

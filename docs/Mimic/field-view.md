@@ -16,7 +16,7 @@ loot (`TongueView`, `LootLayer`'s tongues) went with it; it had taken no loot si
 | Prefab | `Prefabs/Battle/FieldView.prefab`, instanced under the shaken `World` root in `Gameplay.unity` |
 | Code | `Scripts/Battle/` (root `FieldView`, one LateUpdate drives every layer, `[DefaultExecutionOrder(100)]`) |
 | Parts | `Prefabs/Battle/Parts/`. **Entities** (logic + view on one prefab, pooled by the battle managers): FoeView (`Enemy`, EnemyManager), ShotView (`Projectile`, BattleManager), ZoneView (`Zone`, BattleManager), LootView (`FloorLoot`, LootManager). **View-only**, pooled by their layer: FloatText, Spark, ChompView, BlastView, Slash, Bolt, Beam. The slime is the prefab's own `Slime` child (`SlimeView`), not a part |
-| Data | `Prefabs/Battle/Data/`: FoeArt (67 foe types: sprites, glow colours; the crocs' `Burrow` frames are a water ripple, the Zombie's and the Ghoul King's the miner's mound; the Pixie, the Grave Crow, the Vampire Bat and the Gargoyle hover like the Dragon Rider; the Vampire Bat flaps its own wings like the rider, faster and wider (`FoeArt.WingFreq` / `WingFlap`, 0 = FoeView's `_wingFreq` / `_wingFlap`, 2026-12-10); the Zombie lies in its grave and the Vampire Lord in his coffin before they rise, `Bones`), CorridorTheme_{dungeon,mine,tomb,lair,glacier,swamp,forest,graveyard,castle} (animated corridor bits from `tools/mimic/bake/out/tables/`; glacier, swamp, forest, graveyard and castle are dungeon's copied, each with its own picture, flames and colours, 2026-12-08 to 2026-12-10; graveyard has no flames since 2026-12-11), FieldLabels (the text of every `FloatKind`, English), CorridorMesh |
+| Data | `Prefabs/Battle/Data/`: FoeArt (67 foe types: sprites, glow colours; the crocs' `Burrow` frames are a water ripple, the Zombie's and the Ghoul King's the miner's mound; the Pixie, the Grave Crow, the Vampire Bat and the Gargoyle hover like the Dragon Rider; the Vampire Bat flaps its own wings like the rider, faster and wider (`FoeArt.WingFreq` / `WingFlap`, 0 = FoeView's `_wingFreq` / `_wingFlap`, 2026-12-10); the Zombie lies in its grave and the Vampire Lord in his coffin before they rise, `Bones`), CorridorTheme_{dungeon,mine,tomb,lair,glacier,swamp,forest,graveyard,castle} (animated corridor bits from `tools/mimic/bake/out/tables/`; glacier, swamp, forest, graveyard and castle are dungeon's copied, each with its own picture and colours, 2026-12-08 to 2026-12-10; no theme has torch flames since the road pictures, 2026-12-16), FieldLabels (the text of every `FloatKind`, English), CorridorMesh |
 | Shaders | `Assets/_Mimic/Shaders/`: FieldSprite (clips to the view rect), CorridorPan (per-vertex pan; the walk's zoom, mirror and soft edge), SpriteAdditive (shared) |
 | Editing | The prefabs and data assets are edited by hand (the field builder and its `FieldSnapshot` preview were retired on 2026-10-29). A new foe type needs its `FoeArt` entry added to `FoeArtTable` |
 
@@ -74,7 +74,8 @@ dark ground).
 - **The near floor** (`CorridorTheme._near`, `Art/Corridor/Near/near_{theme}.png`, one per theme): the picture's floor
   painted on downward with gpt-image from each corridor (the subagent's run, 2026-12-15: inputs the corridor's band
   300..624 pasted in place on a 1024 x 1536 canvas, `cx/gpt-6.1-terra-image`, the whole corridor as a reference; the
-  middle kept plain floor, the carpet and the rails carried on), 1200 x 1650 = 1.5 px a logical px over logical x
+  middle kept plain floor, the carpet and the rails carried on; painted again the same way for the road pictures on
+  2026-12-16, preset `road_extend`, [art-and-audio.md](art-and-audio.md)), 1200 x 1650 = 1.5 px a logical px over logical x
   -40..760, y 600..1700, feathered over its top 20 px onto the picture's bottom, darkening toward the bottom. Its .meta is
   written by hand (PPU 150, pivot on the top edge's middle; `MimicArtPostprocessor.NearRoot`). `CorridorView` draws it
   (`Corridor/Near`, and `Corridor/NearNext` for the next tunnel on a walk) at `_nearTop` 600 in its tunnel's pose: zoomed
@@ -82,10 +83,8 @@ dark ground).
   CorridorMesh's uv1 there, so the seam holds), faded and darkened with it (the run's walk out of the dark too). It
   shows as painted in every phase: it was dimmed to `_nearDim` between waves under the belly until 2026-12-16 (the
   user's call: "the background need not darken when the bag is up"). The picture and the near floor have 40 px
-  to spare on each side at the seam (the picture's uv 0..1 spans 800 px there), so the eye pan at that row (x
-  `_nearPan` 2.318) must stay under about 17 px: `FieldView._glanceClamp` is 30 since that day (60 before, which showed
-  the dark past their edges at the screen's sides). Castle's corridor picture draws the carpet's gold end border at y ~600..614, which shows as a line
-  at the seam (under the slime); retouching the picture's bottom would remove it.
+  to spare on each side at the seam (the picture's uv 0..1 spans 800 px there), so an eye pan at that row (x
+  `_nearPan` 2.318) would have to stay under about 17 px; there is none since 2026-12-16 ("The eye", below).
 - **The items** float in a half ring over the slime (under its feet until 2026-12-16; see "The slime"), over the near
   floor (the belly's bands draw over the field's). Their shots leave from them (`ShotView.FromItem`, `Projectile.From`), a
   chain's first bolt too (`FieldFx`, `Live.From`), and a thrown or striking item flies out to the foe and back itself
@@ -139,21 +138,38 @@ dark ground).
 - **Floor loot is drawn ×2** (the user's call, 2026-11-10: a dropped item read too small): `LootView._size` on the
   LootView prefab scales glow, rays, picture, stars, lift and bob about the floor point the same way. View only: the
   tongue's reach and the floor pick radius keep their numbers.
-- **The eye:** camX follows the nearest live foe (demo `camFollow`; ±30 since 2026-12-16, the demo's ±60 slid the near
-  floor past its edges, see "The near floor"; lerped) with an idle sway, plus a
-  head bob. Both are written to the shared `FpvEye` every frame; the belly's spit aim reads them, and the hex lines
-  when the caster has no view to read.
+- **The eye:** the camera stands still behind the slime: no sideways pan, in a fight or between waves (the user's
+  call, 2026-12-16: "no need to move the camera back and forth as in the Mimic days"). Until then camX followed the
+  nearest live foe through the gate (demo `camFollow` 0.25, clamped ±30, lerped) with an idle sway of 15 px when none
+  was; `FieldView.Look`, its five fields and `Rules.Fpv.CamFollow` went with it. Only the head bob is left
+  (`_bobAmp` 3 px at `_bobFreq` 1.6) and a walk's dips. `FieldView` writes camX 0, the bob and the fight's drop to the
+  shared `FpvEye` every frame; the belly's dashes, the hex lines and the floor pick read them. The pan stays a
+  parameter of the projection, the corridor mesh and the ground shader (`FpvProjection.Project`, `CorridorPan`,
+  `RoadGround`'s `_CamX`), always 0.
 - **The corridor** is a mesh of the demo's own floor / wall / ceiling quads, with each vertex's depth factor
   `s` in uv1. `CorridorPan` shifts every vertex by `-camX·kx·s`, which reproduces drawCorridor's parallax
   exactly (this answered PORT_PLAN's corridor-pan question). Torch flames, twinkles, embers and motes
   are sprites that pan by their own `s`.
-- **The corridor pictures are painted** (2026-11-03): chapter 1 is the user's picture, chapters 2-4 were drawn
-  by ChatGPT from it with everything at the same spots, all with empty torch holders
-  (`tools/mimic/bake/source/corridor/`, baked by `jobs_corridor.js`). Each theme has two torches, at the
-  holders' cups (`CORRIDOR_TORCHES` in the bake = `_torches` in `CorridorTheme_{theme}`, edited by hand), and
-  their flames are the painted flame sprites, flickering through 7 baked frames. The lair's lava overlay,
-  gold twinkles and embers belonged to the demo's drawn decor and were dropped with it. The menu's chapter
-  pictures use the same painted corridor and flames, so the menu matches the fight.
+- **Every chapter is a road** (2026-12-16, the user's call: "instead of inside the vampire's castle, we are on the
+  road outside, seeing it"). Each picture (`Art/Corridor/corridor_{theme}.png`, still named so) is an outdoor road
+  running from the bottom edge to the chapter's landmark, whose dark entrance stands where the road ends, so the foes
+  walk out of it: the ruin of the Ancient Dungeon with an adventurers' camp, the mine's timber mouth with the rails
+  running into it, the Necropolis temple-tomb between mausoleums, the dragon-head mountain of the lair, the ice cave
+  of Frostfang under a far ice palace, the swamp's totem gate and stilt village, the Elder Tree's root arch, the open
+  iron gate of Gravemoor, the vampire castle's gate under the moon. Drawn by gpt-image (preset `road_map`) as an edit
+  of the chapter's old corridor, so the road lies on the sim's floor (as wide as the picture at the mouth line, about
+  logical x 241..479 at the gate line) and the entrance near the old gate; the user picked one of 2-4 variants a
+  chapter (drafts and review sheets in `GPTImage/road_map/`). No torches: every theme's `_torches` and `_flames` are
+  empty (the `torch_flame_{dungeon,mine,tomb,lair,castle}_*` sprites are no longer drawn). `_gate` was measured
+  again on each (the entrance's middle across, 40% down it), 20 to 72 px lower than the corridors' (dungeon 358,228;
+  mine 360,262; tomb 360,223; lair 358,217; glacier 357,245; swamp 360,244; forest 360,270; graveyard 355,233; castle
+  360,231). Dungeon's and forest's first picks had come back from the proxy in portrait and were squashed into the
+  frame; they were drawn again in landscape from the same design the same day (`road_{dungeon,forest}_fix_2`). The bake's copies (`tools/mimic/bake/source/corridor/`, the first four themes) were replaced with them.
+- **The corridor pictures before the roads** (2026-11-03 to 2026-12-15): chapter 1 was the user's picture, chapters
+  2-4 drawn by ChatGPT from it with everything at the same spots, with torch holders whose flames were the painted
+  flame sprites flickering through 7 baked frames (`CORRIDOR_TORCHES` in the bake = `_torches`); forest, glacier,
+  swamp and graveyard had no torches. The lair's lava overlay, gold twinkles and embers belonged to the demo's drawn
+  decor and were dropped with it.
 - **Walk to the next tunnel** (2026-11-03, the user's call: the Mimic moves through different tunnels, one per
   wave). At the FIGHT press of every wave after the first, the sim holds the wave for `WalkTime` 1.8 s
   (`RunManager.WalkT`, [sim.md](sim.md)); `FieldView` turns it into `walk` 0..1. Since 2026-12-16 it starts only once
@@ -165,6 +181,53 @@ dark ground).
   derived from the run (`FieldView.Tunnel`: the wave being fought, or after a won wave the one it was fought in), so
   resume needs nothing saved. Every odd tunnel is the chapter's picture mirrored (`_Flip` in `CorridorPan` flips the
   uv; the mesh is symmetric, flames and twinkles take x → 720 − x and `flipX`). The walk itself:
+  - **Road maps walk on along the road** (2026-12-16, the user's calls: "like an adventure: the road and what is far
+    away stay the same, only the scenery on both sides changes, as if walking on", then with a reference GIF of a
+    first-person walk down a forest road: "no fades, walk on along the road like the gif", "nothing may look broken",
+    then a second GIF: "the transition and the map design exactly like the gif": a narrow path through a meadow to
+    the horizon, a wall of trees far out on both sides with the far land showing between them, a few bushes by the
+    path, an even walking pace; castle first, then all nine chapters the same day: "ok, do all the other chapters").
+    A theme with `CorridorTheme._props` and ground tiles is a road map; its walk never zooms, mirrors or fades, it
+    walks on (the zoom cross-fade below is left for a theme without them; none has none now):
+    - **The picture** keeps only what is far: the sky, the landmark small on the horizon, the far land
+      (`GPTImage/road_map/road_<theme>_far_base[_2].png`, an edit of the chapter's approved road picture: the ruin, the
+      mine's mountain, the temple-tomb, the dragon-head volcano, the ice cave, the totem gate, the Elder Tree, the
+      graveyard gate, the castle on its hill; each horizon on the crest, within ~25 px). It is a backdrop at an
+      endless distance: it never moves but for the bob.
+    - **The floor** from the crest down past the screen's bottom is `Corridor/Ground` (the built-in quad over
+      `_groundRect`, sorting `Corridor + 45`), shader `Mimic/RoadGround`: per pixel, the point of the floor under it
+      in the ground's camera, read from two seamless top-down tiles (`Art/Corridor/Ground/{theme}_road` / `_side`,
+      `RoadTile` 270 / `SideTile` 360 sim units each), road within `CorridorTheme._roadHalf` 130 of the middle (a path
+      about 12% of the screen wide at the crest and 40% at the mouth line, like the reference's; soft edge `_edgeSoft` 8,
+      22 blurred it near the slime, with a darker line `_edgeDark` 0.45), scrolled by the walked distance; hazed toward the crest (`GroundHaze`, from `_hazeFrom` 0.45 of
+      the crest's depth) and darkened toward the bottom and sides (`_groundVignette`, as the near floors were). The
+      near floor sprite is hidden on a road map.
+    - **The ground's camera** (`CorridorView.RoadCamera`): the sim floor's vanishing point (360, H0 + bob) and its lines
+      across (so the road lies where the painted one did and props stand where foes' x would put them), depth
+      `_groundDepth` 3 times the sim's (`z = 3 * F * Hgt / (Y - horizon)`): with the sim's own depth a stone right
+      in front of the slime was drawn 3x as tall as wide and blurred ("vỡ hình"); at 3 it is about 1.4x. The crest is
+      the gate line (y 289 + bob), where the painted road meets the landmark.
+    - **The props** (`Art/Corridor/Props/{theme}/`, gpt-image preset `road_props`) stand on that floor in that camera,
+      so they go past with it, in two lanes a side (`Prop.Lane`): 0 the things by the path (four a chapter: bushes,
+      rocks, mushrooms, bones...; 35-70 px tall where s = 1, 30-300 sim units out from the path's edge), 1 the tree
+      line (four a chapter: trees, rock spires, crystals, pillars, totems...; 150-360 px, 320-800 out, so the far land
+      shows between the two walls). Prop k
+      of a lane and side at road distance (k ± `_propJitter` 0.3) x `_laneGap` (150 by the path, 110 the trees), at
+      depth (that - walked); which of the lane's props, how far out and whether it is mirrored come from a hash of (k,
+      side, lane), so a tunnel always shows the same ones and resume needs nothing saved. Fewer kinds read better: a
+      first try with lamp posts, gargoyles, coffins, candelabras, walls and fences by the path was cluttered. Sized by the lateral scale at their depth (`Prop.Height`, logical px where it is the
+      sim's s = 1). **No fade:** beyond the crest a prop rises from behind it over `_riseDepth` 600 (drawn under the
+      floor, `Corridor + 10..39`, its base below the crest line by the share left); nearer, it stands on the floor over
+      its shadow (`CorridorAnimated + 11..49` far to near, so always under the foes; shadows `+ 10`, `Fx/enemy_shadow`,
+      `_propShadowWidth` 0.7, alpha 0.6); it is dropped once it has slid out past the screen's side or nearer than
+      `_propNear` 150. Pool `Corridor/Props/Prop00-95`, `Corridor/PropShadows/Shadow00-95` (a lane's far props are
+      dropped first if it ever runs out).
+    - **A walk** moves the eyes `_walkLength` 1100 further at an even pace (`Even`: speeding up over the first
+      `_walkRamp` 0.15 of it, slowing down over the last): the floor streams toward the slime, the trees rise at the
+      crest and slide out at the sides, the bushes go past close. A run's arrival walks in from tunnel −1 the same way
+      while the picture, the floor and the props come out of the dark (`_Shade`). The foes still walk the whole sim
+      floor, so on the grass as well as on the path.
+    - The menu's stage picture is the same scene painted whole ([ui.md](ui.md) "Play tab: the stage").
   - **A zoom cross-fade** since 2026-12-16 (the user's call: "the change between backgrounds looks cut and
     overlapping"). Until then the next tunnel grew out of the gate as a small framed room (zoomed by 1/8 up to 1,
     soft-edged) while the picture zoomed x8 into it; once the whole screen was corridor its hard-edged near floor and
@@ -180,7 +243,7 @@ dark ground).
   - Torches: flames 0..n-1 go with the tunnel being left (fading out with the fade), n..2n-1 with the next one
     (fading in), same flicker phases. Twinkles and embers fade out with the old tunnel by halfway and back in with the
     new one.
-  - The eyes look straight ahead (camX → 0) and the view dips `_walkDip` 12 px at each of `_walkHops` 3 hops
+  - The view dips `_walkDip` 12 px at each of `_walkHops` 3 hops
     (`FieldView._walkHops`, strongest halfway), the slime hopping with them (see "The slime"). The zoom is applied
     before the pan and bob in the shader and in `CorridorView.Place`, so neither is magnified.
   - **A run starts with the same walk out of the dark** (2026-11-03, the other half of the PLAY dive, see
@@ -189,24 +252,14 @@ dark ground).
     `CorridorPan`), so the run's tunnel fades in out of the dark (with the cross-fade above); its flames come with it,
     and the slime hops in with
     the walk's hops (until 2026-12-15 the jaws started shut here and opened by 0.45 of it). Leaving Prep before it
-    ends (a quick FIGHT) cuts it short. The hops and the straight look are the walk's. Meanwhile `MimicGameManager.Arriving` is
+    ends (a quick FIGHT) cuts it short. The hops are the walk's. Meanwhile `MimicGameManager.Arriving` is
     true, and the HUD's wave preview and FIGHT wait for it ([hud-and-scene.md](hud-and-scene.md)).
-  - **Forest, glacier and swamp have no torches** (2026-12-09, the user's call): ChatGPT pictures drawn over
-    dungeon's layout so the opening sits on the same `_gate`; forest is outdoors (a stone path into a hollow of giant
-    tree roots), glacier a natural ice cave lit by glowing crystals, swamp outdoors (open mossy mud, murky puddles
-    and lily pads up to a tunnel of mangroves and hanging moss). Their `CorridorTheme_{forest,glacier,swamp}` have empty
-    `_torches` and `_flames`, so `CorridorView` shows no flame; their `torch_flame_*` sprites were deleted (with
-    their lines in the Field atlas and `art_pivots.json`), and `menu_{forest,glacier,swamp}.png` were rebuilt
-    from the new pictures with no flames.
-  - **Graveyard has no torches either** (2026-12-11, the user's call): its picture was redrawn outdoors (a
-    moonlit graveyard, a flagstone path up to a crypt doorway on the same `_gate`, tombstones with skulls, moons and
-    rings and no crosses, dead trees, an iron fence), brightened a little; `_torches` / `_flames` emptied, its
-    `torch_flame_graveyard_*` deleted the same way. **Castle** was redrawn the same day on dungeon's layout as a
-    gothic vampire hall (pointed arch, rose window, gargoyles, candelabras, coffins with a rose and a bat, no
-    crosses), with the empty torch holders kept at the same spots, so its torches and flames stay. Both menu
-    pictures were rebuilt.
-  - New corridor art for a theme needs its `_gate` set. Real variety beyond the mirror needs more painted
-    pictures per chapter (same spots).
+  - New corridor art for a theme needs its `_gate` set (and its near floor and menu stage picture painted again,
+    [art-and-audio.md](art-and-audio.md)). Real variety beyond the mirror needs more painted pictures per chapter
+    (same spots).
+  - The walk zooms about the gate down to 0.94 of the picture's size, which lifts its top edge by 6% of the gate's
+    height over it: with the road gates (up to y 270) that is up to 12 px, past the picture's 8 px over the field's
+    top, for the moment the next tunnel fades in (the tunnel left still covers it then).
 - **No light halos** (user's call, 2026-10-30: too bright, not needed). The demo's additive torch halos (every
   theme) and the mine's crystal glows were dropped from `CorridorView`, `CorridorTheme` and the prefab. Only
   the flames are left on the torches. The bake tables still carry the glow data; nothing reads it.
@@ -267,6 +320,8 @@ was checked in offline renders, `Tools ▸ Mimic ▸ Fight Snapshot`, not yet in
 
 ## Known gaps
 
+- The road pictures (2026-12-16) were checked in `Fight Snapshot` renders (a fight in each of the nine chapters, the
+  castle's walk to wave 2), not yet in Play mode; the menu's stage pictures not on the menu itself.
 - Not yet seen on screen: fire pools, the slime's burp, phased ghost alpha,
   the coin icon on the coins float. (The carried item and its "!!" were reworked on 2026-11-13 without a check on
   screen: it shows once the item's flight up from the belly lands, pops in, and its glow throbs while held;
