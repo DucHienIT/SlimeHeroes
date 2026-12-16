@@ -27,25 +27,30 @@ namespace Mimic.Tests
             for (float t = 0f; t < seconds; t += GreedyBot.Step) run.Tick(GreedyBot.Step);
         }
 
+        // The belly's items, then the shelf's (a gift with no room in the belly lies there, as do the kit's loose items).
+        private static System.Collections.Generic.List<ItemInstance> Owned(RunManager run)
+        {
+            var list = new System.Collections.Generic.List<ItemInstance>(run.Bag.Items);
+            list.AddRange(MimicTestData.FloorItems(run));
+            return list;
+        }
+
         private static bool Holds(RunManager run, string id, bool waiting)
         {
-            foreach (var it in run.Bag.Items) if (it.Id == id && it.InBanner == waiting) return true;
-            foreach (var it in run.Tray.Items) if (it.Id == id && it.InBanner == waiting) return true;
+            foreach (var it in Owned(run)) if (it.Id == id && it.InBanner == waiting) return true;
             return false;
         }
 
         private static int Count(RunManager run, string id)
         {
             int n = 0;
-            foreach (var it in run.Bag.Items) if (it.Id == id) n++;
-            foreach (var it in run.Tray.Items) if (it.Id == id) n++;
+            foreach (var it in Owned(run)) if (it.Id == id) n++;
             return n;
         }
 
         private static bool AnyWaiting(RunManager run)
         {
-            foreach (var it in run.Bag.Items) if (it.InBanner) return true;
-            foreach (var it in run.Tray.Items) if (it.InBanner) return true;
+            foreach (var it in Owned(run)) if (it.InBanner) return true;
             return false;
         }
 
@@ -100,12 +105,12 @@ namespace Mimic.Tests
             Assert.AreEqual(id, gift.Id);
             Assert.AreEqual(1, gift.Star);
             Assert.AreEqual(kit + 1, Count(run, id));
-            Assert.IsTrue(gift.InBag || gift.InTray, "the gift lies nowhere");
+            Assert.IsTrue(gift.InBag || MimicTestData.FloorItems(run).Contains(gift), "the gift lies nowhere");
             Assert.IsTrue(gift.InBanner && gift.FromShowcase, "the gift is not waiting up unseen");
             Assert.IsTrue(meta.Save.Meta.GiftsShown.Contains(id), "the introduction is not kept");
             bool saved = false;
             foreach (var o in meta.Save.File.Run.Items) saved |= o.Id == gift.Id;
-            foreach (var o in meta.Save.File.Run.Tray) saved |= o.Id == gift.Id;
+            foreach (var o in meta.Save.File.Run.Floor) saved |= o.Id == gift.Id;
             Assert.IsTrue(saved, "the prep save does not hold the gift");
 
             // Again, either mode: given, silently.

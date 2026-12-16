@@ -25,8 +25,6 @@ public class CoinsManager : MonoBehaviour
         Instance = this;
         collectedCoins = PlayerPrefs.GetInt("CoinsAmount", 0);
         ShowAndSave();
-        // A rewarded ad shown without callbacks pays 150 coins.
-        AdsManager.DefaultReward = () => AddCoins(150);
     }
 
     // Editor and development builds only — this is a cheat, not a feature.

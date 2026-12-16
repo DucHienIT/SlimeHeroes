@@ -3,8 +3,8 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Menu top bar (demo .mtop): level badge + XP bar, coins, settings. Coins gained or spent in the menu (a chest,
-// a quest, a talent draw) count to the new total while the coin punches.
+// Menu top bar (demo .mtop): level badge + XP bar, coins, settings. Coins gained in the menu (a chest, an
+// Encyclopedia reward) count to the new total while the coin punches.
 public class MenuTopBar : MonoBehaviour
 {
     [SerializeField] private Button _level;

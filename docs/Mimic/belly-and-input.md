@@ -1,70 +1,285 @@
 # Belly view and input
 
-The bottom half of the screen and every touch on it: the Mimic's stats bar and HP bar, the chest, the 6x4 belly grid, the items, the hex
-warnings, the loot tray, the held item with its aim, and the item info card. It is a port of `render.js`
+The bottom half of the screen and every touch on it: the slime's stats strip, its jelly board with the 6x4 belly grid, the items, the hex
+warnings, the shelf under the board (the loot between waves), the held item, and the item info card; in a fight, the items
+floating in a half ring over the slime. It is a port of `render.js`
 (`drawMimic`, `drawItem`, `drawItemInBag`, `drawAura`, `evoBadge`, `drawTeleCells`, `drawTeleLines`,
 `drawFxBelly`, `drawTray`, `mergeTag`, `drawDrag`, `drawInfo`) and of the touch half of `ui.js`.
 
 | | |
 |---|---|
 | Prefab | `Assets/_Mimic/Prefabs/Belly/BellyView.prefab` (instance under `World` in `Gameplay.unity`) |
-| Item prefab | `Prefabs/Belly/ItemView.prefab`, nested 64 times (30 bag, 12 tray, 20 shelf, the drag ghost, the info card) |
+| Item prefab | `Prefabs/Belly/ItemView.prefab`, nested 52 times (30 bag, 20 shelf, the drag ghost, the info card; the 12 tray ones went with the tray) |
 | Sprites | `Prefabs/Belly/BellyArt.asset`: per item its picture (and its top star's, `PictureMax`, `PictureAt(star, max)`: [art-and-audio.md](art-and-audio.md), "The top star's pictures"), its shape's block, shape, ring, glow, stone and the ice, mud and root coats (shared by the items with that shape) and their turn, each baked once and turned with the item; hex sprites per kind, stage and carpet per theme. The menu's `UiArt` reads the items from it |
 | Code | `Scripts/Belly/` (the `Bag` grid component and the views), `Scripts/Input/` (gestures) |
 
+## The fight behind the slime, no loot tray, the shelf at the bottom (2026-12-15, the user's call)
+
+From a reference video (a bag battler: the bag over a dimmed battle between waves, the items flying out to fight beside
+the hero): "at FIGHT the belly frame and the loot disappear, the items fly behind the slime's back and attack from there
+instead of staying in the bag; remove the loot tray, nothing is arranged during a fight any more; between waves the
+temporary item area sits at the bottom, where the loot tray was". The user chose to have the corridor's floor go on
+down the whole screen for it (the near floor, [field-view.md](field-view.md) "The near floor").
+
+- **Between waves** the screen is as before but for the bottom: the stats strip, the jelly board and, under it, the
+  **shelf** (`ShelfView`, the last wave's loot, the reward's item, the kit's loose items) on the board the tray had
+  (`tray_panel`, `BellyFrame.ShelfWidth` 704 wide, `ShelfRows` 2.1 cells tall plus its well; `BellyFrame.ShelfY`), shown
+  whenever the belly is, empty or not. Behind them the near floor shows as painted (dimmed as the reference's battle
+  behind its bag until 2026-12-16, when the user asked for no darkening). The wave preview in the field keeps its whole panel and FIGHT where they are
+  (`HudWavePreview`: the compact mode that made room for the shelf in the field is gone).
+- **FIGHT**: over the sim's `Rules.Combat.DeployTime` (0.5 s, `RunManager.Deployed`: the wave waits for it, and the walk
+  to the next tunnel comes after it, [sim.md](sim.md); `_fightOut` in screen time until 2026-12-16, when both played at
+  once and read as a glitch) the board, the stats strip and the shelf shrink away about
+  their middles (gone by `_boardGone` 0.6 of it; `ChestView` / `MimicStatsView` / `ShelfView` take a `size`), the
+  **slime hops down the screen** `BellyFrame.FightDrop` 390 px (its feet from 616 to about 1006 on a 9:16 screen, the
+  middle of the circle the user drew on 2026-12-16; the same on every screen, a taller one's spare height left under it;
+  [field-view.md](field-view.md) "The slime") and the items fly out of their cells on a bow (`_fightArc` 0.7 cell) to
+  float in a **half ring over it** (`BellyView.LayRing`; the user's call, 2026-12-16, after a first try that kept the
+  belly's layout under the slime's feet: "the main character here, the items evenly along a half circle round it,
+  over it a little is fine", the top half chosen over the bottom). The ring goes round the slime's middle
+  (`BellyFrame.HeroMidY`, `HeroRise` 48 px over its feet times its size: it grows `HeroGrow` 1.6 x on the way down), the items evenly round its top half, half a step in from each
+  end, left to right in the order they lie in the belly (by their middle's column, then row), so none crosses another
+  on the way out. Its radius is `_ringRadius` 195 px or what `_ringGap` 88 px an item needs, up to `_ringMax` 300 (the
+  screen's sides; past it they are drawn as much smaller as they are closer). A one-cell item is `_ringItem` 80 px
+  there, a bigger one's longer side that times the root of the cells it spans (a 2x2 hammer about 113 px). The ring is
+  laid as the items leave and kept all fight (`ItemInstance.RingX` / `RingY` / `RingCell` / `RingLaid`: a theft moves
+  no one; an item come in during the fight lays it again). The items draw over the slime (`SortingBand.Items` over
+  `Hero`) and over a foe biting it. Past halfway out they are **bare pictures** (no tile block), each bobbing
+  `_hoverBob` 5 px at `_hoverFreq` 2.4 rad/s at its own phase, the charge filling them from the bottom as in the belly
+  (no tile flash when one fires: `ItemPose.NoFlash`; its pop shows it; and no tile-shaped gold glow at a full charge,
+  which read as a box round a bare picture: the full-colour picture says it).
+- **A booster that never attacks stays in the belly** (`ItemInstance.BuffOnly`: no act, a passive; the Lucky Clover,
+  the Golden Pocket Watch, the Anvil, the Bullseye, the Spellbook; the user's call, 2026-12-16: "a buff item that can't
+  attack need not come out beside the slime; show which items it buffs with an effect flying into them, and its icon
+  on them"). `LayRing` gives it no place (the ring is laid for the attackers alone) and `BellyView.StayHome` shrinks it
+  away with the board about the board's middle (`BellyFrame.BoardMidX` / `BoardMidY`), its cells' spots the board's (a
+  hex on it shows on the slime's middle, a thief pulls it out of there). Instead **its picture flies into each item it
+  buffs** (`ItemInstance.Buffs`) and stays there as a **badge**: `ItemView.DrawBuffs`, called by `BellyView` after each
+  ring item's `Render`, up to 3 per item (`_buffGlows` / `_buffDiscs` / `_buffIcons` in `ItemView.prefab`, orders 22-24,
+  over everything else on the item). A badge is a `BuffDisc` 42-px round disc (`Ui/Skin/menu_round`, the menu's teal
+  round) with the booster's picture on it, on the box's bottom-right corner, the next to its left, a soft gold glow
+  (`_buffGlowColor`) breathing behind it. On the way out (the fight's `Fight` 0..1) the picture leaves the booster's
+  cells as big as it is there, flies on a bow (`BuffBow` 60 px) in a glow peaking halfway, gains its disc over the last
+  stretch and swells as it lands; it goes back the same way when the fight ends, the booster growing back with the
+  board. Fixed px on any ring size; smaller with its item on a dash, gone with it while thrown. Items that neither attack
+  nor buff (the Dragon Scale, the Coin Pouch, the Bomb at star 1 to 3) and the healers and shields still go to the ring.
+  Test: `BoosterStaysInTheBellyAndBadgesWhatItBuffs`; look: `FightSnapshot.Render(.., give: { "target", "gem", "whet" })`.
+- **The cells go with their items** (`BellyFrame.Spot*`): each frame `BellyView` lays every cell on the board (shrunk
+  with it, `ClearSpots`), then each drawn item's cells where the item is (`LaySpots`; its home in the ring, not its
+  dash). Whatever is drawn on cells uses the spots: a hex's warning cell by cell on its items and its tele line to
+  their middle (on the slime's middle when it covers none; `HexView.Place`), a stone, broken-spell or theft flash
+  (`BellyFxView`), a sparkle or evolve ring and the boosts' motes (`ItemCenter`), the coins an item pays after a wave
+  (`HudView.OnPaid`). A theft flies up from where the item was drawn. The belly's grid itself never moves any more
+  (`Cell` / `X0` / `Top`, the board's: one grid since 2026-12-16; the `Board*` names went).
+- **They fight from there.** `BellyView` writes where it draws each item (`ItemInstance.ShowX` / `ShowY` / `ShowCell`),
+  and an item's shot leaves from it (`Projectile.From`; `ShotView.FromItem` eases its first `_fromItemReach` 150 floor px
+  from the item straight to where the sim will have it at that reach, so it never dips under the item to the sim's start
+under the slime; the item's own picture shrinking from the item's size). An item whose shot is
+  its own picture (a throw or cleave, a pierce, a lobbed bomb: `Projectile.Away`) is **away** while it flies
+  (`ItemInstance.Thrown`; not drawn at its place) and **flies back** from where it ended (`ProjectileManager.ComeBack`,
+  `StartDash(.., ThrowBackTime 0.3 s, back)`). A **bite** (the War Hammer, the Croc Tooth: a hit at the slime's feet)
+  dashes out to the foe and back (`BellyView.Dash`, shrinking to `_dashScale` of the floor's sprite scale there, aimed
+  `_dashLift` over its feet). A chain's first bolt leaves from the item (`Feedback.Line(.., from)`, `FieldFx`). The sim
+  is unchanged: shots still set off from under the slime (`MouthGapY`), only their picture leaves the item. Heals,
+  shields and rings sparkle on the item where it floats.
+- **The attacks' look** (the user's call, 2026-12-16: "improve the weapons' attack animations, melee most of all"; view
+  only, the sim and its numbers unchanged; the item's swing is `ItemPose.Tilt`, degrees clockwise about its middle):
+  - **A melee strike** (a bite: the War Hammer, the Croc Tooth; `ItemInstance.BiteDashTime` 0.42 s, was 0.34;
+    `BellyView.Strike`): a **wind-up** to `_windEnd` 0.12 of it (pulled `_windBack` 24 px back from the foe and
+    `_windLift` 16 up, `_windGrow` 1.12 bigger, cocked `_windTurn` 55 degrees away from it), the **swing** to `_hitAt` 0.3
+    (faster and faster, turning through to `_smashTurn` 40 degrees toward the foe: it lands about 0.13 s in, when the
+    sim's bite snaps shut, `ChompView` `_closing` 0.45 of 0.28 s), **held on the foe** to `_holdEnd` 0.42 (swelling
+    `_hitPunch` 0.2), then home. It swings clockwise when the foe is to its right.
+  - **A cleave** (the Sword, the Thorn Whip: a `ProjKind.Throw` that spun like a thrown star until now) flies blade first
+    (`ShotView.Slash`: along its way, its icon pointing up), cocked `_slashFrom` 75 degrees back to one side as it leaves
+    and swinging through to `_slashTo` 55 the other way, faster and faster, as it reaches the foe (the hit's slash,
+    `FxKind.Slash`, lands with it); it comes home still turning, `_cleaveSpin` 220 degrees as it leaves the foe, none at
+    home. The Scythe, the Mace and the other throws still spin.
+  - **A recoil** for an item that shoots from where it floats (a snipe, a fireball, a chain: `ItemInstance.Kick`, set by
+    `ItemFiring`): it kicks `_recoil` 16 px back from its aim and `_recoilTurn` 12 degrees away as it fires, easing back
+    with its pop (`Pop` squared; 1 as it fires, down 3 a second).
+  - **What leaves an item is drawn over the slime** (the user's call, the same day: "items always over the slime"): an
+    item's shot or its own thrown picture (`Projectile.From`; `ShotLayer`) in `SortingBand.ItemShots` 1050-1099, a
+    chain's first bolt at 1099 (`FieldFx`); a foe's shots stay in `Shots` 700, under it. Before, a thrown weapon left
+    its item under the slime's body.
+  - Look at one offline: `FightSnapshot.RenderAttack(chapter, id, after[], .., give)` plays the fight until that item
+    fires and draws the moments after it side by side (`Captures/attack_<id>.png`).
+- **No touch in a fight.** `BellyGestures.Down` takes nothing outside the prep phase: no drag, no turn, no info card,
+  **no spit** (the spit aim, its landing ellipses and the thrown item's curve went, and the Acid Spit and Leftovers
+  mutations left the draft). The Bomb's star 1 to 3 no longer has a use in a fight but its booby trap.
+- **When the fight ends** (the reward cards, a loss) the items fly back into their cells over `_fightBack` (0.45 s) and
+  the board, the strip and the shelf grow back in its last stretch. A thrown or dashing item is home at once
+  (`ItemInstance.StopDash` at the wave's end and when the shots are cleared).
+- **The loot tray is gone** (`TrayGrid`, `TrayView`, `Tray` in `BellyView.prefab`, `RunManager.Tray`, `AddToTray`,
+  `PlaceInTray`, `ItemInstance.Tx` / `Ty`, `DropZone.Tray`, `FxKind.TrayOpen`, `SortingBand.Tray`, `Rules.Mimic.TrayCap` /
+  `TrayMax` / `TrayRows`): what went into it goes on the shelf ([sim.md](sim.md) "No loot tray"); Second Stomach left the
+  draft and the skill tree's Tray Column nodes are Belly Slot's ([skill-tree.md](skill-tree.md)).
+
+What follows below is kept as it was written; where it speaks of the tray, the spit or the shelf in the field, this
+section is what holds now.
+
 ## Look
 
-Since 2026-10-30 the belly has the look of the user's mock-up (an AI picture: only its style counts, the grid
+**The slime's jelly (2026-12-15, the user's call: the hero is a slime, the fight third person; concept
+`GPTImage/ui_concept/img_sl2_fight.png`).** The belly is the slime's insides now, not a chest: a light-blue jelly board
+(`Chest/Board`, `Art/Slime/board.png` 9-sliced, sized round the grid plus `BellyFrame.BoardRim` 16 px a side in the
+prefab, 560 x 384 at a baked cell) under rounded jelly slots (`cell_open`), closed slots in a duller blue with a pale
+padlock (`cell_locked`, its unlock parts `cell_closed`, `lock_shackle`, `lock_body`), the stats strip, the tray and the
+shelf on one teal frame round a dark teal well (`tray_panel.png`), on a flat dark ground (`Stage` / `StageBelow`: the
+white `ground.png` tinted `#241D3A`, the page grounds' navy, no chapter picture). The board flushes red while the slime
+is hurt (`ChestView._hurt` over `_hurtTime` 0.25 s). The pieces were painted with gpt-image (preset `fight_slime`) and
+cut into sprites by `tools/mimic/slime/build_slime.py` ([art-and-audio.md](art-and-audio.md) "The slime fight's
+sprites"). The wood chest, its wet flesh and breathing, gold corners, the rim under the jaws, the red carpet and the
+chapter's stage picture went (their PNGs are still in `Art/Mimic/`, unused). The items keep their look (below).
+
+Until 2026-12-15 (the Mimic): since 2026-10-30 the belly had the look of the user's mock-up (an AI picture: only its style counts, the grid
 stays regular; 6x4 since 2026-11-03, see [sim.md](sim.md)): a light wooden frame with dark ink round a dark board (`chest_body`, `belly`),
 sunken tan tiles for open cells (`socket`), dark planks with a sunken lock for closed ones (`cell_locked`), and
 the tray as the same wood round a dark well holding a small grid of the same cells and a gold "LOOT" plaque
-(`Ui/ribbon_gold`, text in plain Afacad Flux, dark brown). An item is a tile block in its type's colour (the GD's tag sheet, 2026-11-06: melee royal blue since 2026-11-09, ranged
+(`Ui/ribbon_gold`, text in plain Afacad Flux, dark brown). An item is a tile block in its type's colour (since 2026-12-15 the six roles of
+"The item set" below; before, the GD's tag sheet, 2026-11-06: melee royal blue since 2026-11-09, ranged
 green, magic cyan, defense steel blue, boost pink (yellow until 2026-11-12), explosion orange, heal salmon, holy cream, softened from the sheet's, so the synergy
 groups read at a glance) with a
 cartoon picture over the whole shape, turned with the item. The demo's flesh, veins, gradient blocks, rarity
 line and emoji icons are gone. All of it is baked (`tools/mimic/bake/item_art.js`, `jobs_items.js`,
 `jobs_mimic.js`; see [art-and-audio.md](art-and-audio.md)).
 
+## The item set (2026-12-15, the user's calls)
+
+The same day, in steps: the art alone was not enough to differ from the old game, so the items got new names, types
+and effects; a first set (elements, cores, a lamp that dazes, a mirror that pierces) read too hard to understand; a
+second one (familiar fantasy gear in six roles, keeping the first set's rules) was better but most of it still did not
+fit; so **the old Mimic items came back in 26 slots, and seven new ones stayed**: the War Hammer (now 2x2, the
+starter), the Frost Star, the Reaper Scythe, the Thunder Ring, the Lucky Clover, the Boomerang and the Mace. The old
+items are back with their old names and effects (an old bleed became poison on the Venom Flask and the Thorn Whip,
+burn on the Hellfire Anvil; a slow is a chill), drawn again in the new style ([art-and-audio.md](art-and-audio.md):
+plain gear at star 1, grand at the top star). The roles and the status rules below stay. Each item keeps its slot's
+chapter, rarity and the foes that drop it (`Enemies.asset` loot). Balance was not re-measured (the user's call:
+"không quan trọng cân bằng" for now).
+
+**Roles** (`ItemTags`, one an item; the block colour, `MimicPalette.ItemType`): Warrior (red), Ranger (green), Mage
+(purple), Guardian (blue), Healer (pink), Treasure (brown). A Healer's hits are holy: an undead it finishes stays down.
+
+**Statuses** (`OnHitDef`, numbers in `Rules > Combat`), set by each item's own act, written in plain words in its text:
+
+| Status | What it does |
+|---|---|
+| Burn (the Hellfire / Smith God's Anvil's Warrior items) | damage a second; a foe that dies burning hands its burn to the nearest foe within `BurnSpreadR` |
+| Chill (frost star, snowball, frost spear, cursed skull, bow / trident evolved) | the slow; `ChillToFreeze` chills in a row (each within the last one's slow) **freeze** it for `FreezeTime` ("frozen!") |
+| Shock (thunder ring) | the foe takes `ShockMul` (+25%) more from every hit while it lasts |
+| Poison (venom flask, thorn whip) | stacks up to `PoisonMaxStacks` (5), each stack its own damage a second |
+| Daze (mace, scythe, holy bell, sword / trident evolved) | the stun |
+| Strip armor (scythe, croc tooth) | armor taken off for good (`Shred`) |
+
+A boss takes `BossStunMul` of a daze or a freeze. **Shatter** (`EvoFxDef.Shatter`): more damage to a dazed or frozen foe.
+
+**Synergy** (`Bag.Recompute`):
+- **Resonance**: an active item gains `Combat.Resonance` (+10%) damage for each touching item of its role
+  (`ItemInstance.Resonance`); its chips show it with the other buffs.
+- **Boosters of one role** are back (the Anvil Warrior, the Bullseye Ranger, the Spellbook Mage: `PassiveDef.ToTag`),
+  with the old rule that none is handed out while nothing of its role is held (`RunManager.BoostsNothing`,
+  `NoBoosterBeforeAnItemItBuffs`). An evolution's `GrantOnHit` gives its status to the items it reaches (the Hellfire
+  Anvil's burn; several add up, the stronger of a kind wins). `PassiveDef.Infuse` (a passive that gives a status from
+  star 1) is still in the code; no item uses it now.
+- **Lucky Clover**: `StatKind.Crit`, crit chance for the items next to it (the info card's crit chip); its star 5
+  adds `CritDmg`. Brutal Crits is offered once a Lucky Clover is held (`RunManager.HoldsCrit`).
+- **Golden Seed**: `PassiveDef.PerWave`: its buff x waves cleared (`Bag.Waves`, kept by `RunManager.Wave`).
+- Super Boost (`greed`) grows Treasure passives; Mighty Swing (`shark`, the old Long Fangs) the War Hammer
+  (`ItemFiring.FistId`).
+
+New effects: `ActDef.Shots` (targets from star 1: the Boomerang's 2), knockback on a bite, a
+throw / cleave, a lob and a ring (`DamageSystem.Knock`), lifesteal on a ring, `EvoFxDef.Overheal` (healing past max HP
+becomes shield), `EvoFxDef.ShieldBurst` (a broken shield bursts on every foe within `ShieldBurstReach`),
+`ItemDef.Scorch` (a melee attacker burns for `ScorchDur`). Blasts carry the item's statuses (`DamageSystem.Aoe` takes
+its `HitOpts`); a spat item's blast carries its act's (`ProjectileManager.SpitHit`). A thrown item flies as
+`Icons/shot_<id>` when there is one (`FieldIcons.Shot`; none today), else its icon.
+
+| Item | Role | Cells | Star 1 | Star 4 / star 5 |
+|---|---|---|---|---|
+| **War Hammer** (new, starter) | Warrior | 2x2 | smashes the closest foe at your feet | Iron Hammer: knockback / Titan Hammer: every foe at your feet, far knockback |
+| Sword | Warrior | 1x3 | slash, half damage around | Whirlwind Blade: full / Dawnbringer: huge, daze |
+| **Reaper Scythe** (new) | Warrior | L | throw through armor, strips 1 armor | Grim Scythe: daze / Death Scythe: bursts, half around, strips 2 |
+| Anvil | Warrior | 2x1 | Warrior items next to it hit harder | Hellfire Anvil: 8 cells, they burn / Smith God's Anvil: burn, pierce armor |
+| Croc Tooth (ch 6) | Warrior | 1x2 | bites at your feet, strips armor | Croc Jaw: strips 2 / Kingjaw: every foe at your feet, strips 3 |
+| Thorn Whip (ch 7) | Warrior | 1x3 | lash, half around, poison | Briar Lash: full, more poison / Worldroot Whip: huge, roots, deadly poison |
+| **Mace** (new, ch 8) | Warrior | 1x2 | throw, daze | Spiked Mace: longer / King Mace: 2, Shatter |
+| **Frost Star** (new) | Ranger | 1x1 | throws at the closest foe, chills | Twin Stars: 2 / Blizzard Star: 4, Shatter |
+| Bow | Ranger | 1x2 | shoots the farthest | Triple-Shot Bow: 3, chill / Moonlight Bow: 5 through armor, chill |
+| Trident | Ranger | T | pierces a line | Tidal Trident: knockback, chill / Sea King's Trident: fan of 3, daze |
+| Bullseye | Ranger | 1x2 | Ranger items next to it charge faster | Hawk Eye: 8 cells / Eye of Heaven: 8 cells, +30% damage |
+| Bomb | Ranger | 1x1 | never attacks; spit it, booby trap | Cluster Bomb: throws itself every 9s / Mini Nuke: every 6.5s |
+| **Boomerang** (new, ch 2) | Ranger | L | hits the 2 closest foes | Hunter Boomerang: 3 / Golden Boomerang: 4 through armor |
+| Dynamite (ch 2) | Ranger | 2x1 | every 8s a blast at a crowd | Chain Detonator: 2 / Cave-In: 3, fire on the ground |
+| Frost Spear (ch 5) | Ranger | 1x3 | pierces a line, chills | Glacier Pike: more chill / Everfrost Lance: fan of 3, freeze |
+| Snowball (ch 5) | Ranger | 1x1 | throws at the closest, chills | Ice Boulder: 2 / Frozen Comet: 3, freeze |
+| Elven Longbow (ch 7) | Ranger | 1x3 | the farthest through armor | Thornwood Bow: 2 / Starsong Bow: 3, execute 15% |
+| Silver Crossbow (ch 9) | Ranger | T | heavy bolt at the farthest | Hunter's Crossbow: 2 / Nightbane Crossbow: 3 through armor |
+| Fire Staff | Mage | 1x3 | fireball at the biggest crowd | Hellfire Staff: burning ground / Meteor Staff: 2, burning ground |
+| **Thunder Ring** (new) | Mage | 1x1 | chain, shocks | Storm Ring: 6 jumps / Tempest Ring: every foe |
+| Spellbook | Mage | 2x1 | Mage items next to it hit harder | Ancient Grimoire: 8 cells / Celestial Tome: 8 cells, charge faster |
+| Cursed Skull (ch 3) | Mage | 1x1 | the farthest through armor, chills | Lich Skull: 2 / Crown of the Dead: 3, execute 20% |
+| Venom Flask (ch 6) | Mage | 1x1 | throws poison at the closest | Toxic Brew: 2, more poison / Witch's Venom: 3 through armor |
+| Shield | Guardian | 2x2 | shield, armor | Spiked Shield: reflects 60% / Unbreakable Bastion: shield up to max HP, reflects all |
+| Dragon Scale (ch 4) | Guardian | 2x1 | armor | Dragonscale Armor: reflects 40% / Dragon God's Aegis: reflects 80%, ward |
+| Health Potion | Healer | 1x1 | heals | Cleansing Flask: cures all / Phoenix Tear: revives once a wave |
+| Holy Bell | Healer | T | ring: hurts, dazes, cures next to it | Grand Holy Bell: cures all / Angel's Bell: ward |
+| Holy Candle (ch 3) | Healer | 1x2 | heals, reveals | Cathedral Lamp: cures all / Eternal Flame: ward |
+| Holy Water (ch 8) | Healer | 1x1 | lob at a crowd | Blessed Vial: 2 / Saint's Grace: 3 |
+| Wooden Stake (ch 9) | Healer | 1x2 | pierces a line | Ashwood Stake: execute 15% / Sunpiercer: fan of 3, execute 25% |
+| **Lucky Clover** (new) | Treasure | 1x1 | crit chance next to it, bait | Four-Leaf Charm: 8 cells / Golden Clover: crits x3 |
+| Golden Pocket Watch | Treasure | 1x1 | all items next to it charge faster, bait | Chronomancer's Watch: 8 cells / Watch of Eternity: +20% damage |
+| Coin Pouch | Treasure | 1x1 | coins after each wave | Treasure Sack / Bottomless Purse |
+
+The start kit (`Rules > Mimic > Starter`, every chapter but chapter 1's own kit): the War Hammer at (2, 0), the Frost
+Star at (1, 1), the Lucky Clover at (4, 1) (two 1x1 Fangs before). Tests that used the Fang as a 1x1 filler use the
+Snowball.
+
+On a foe (`FoeView`): a small flame rises up its side while it burns (`_burn`, `Fx/zone_flame_0`), a green dot up the
+other while poisoned (`_poison`, `Fx/dot` in `_poisonColor`), its body turns `_frozenTint` while frozen and flickers
+to `_shockTint` at `_shockFreq` while shocked; the chill keeps the old slow ring. The pictures: [art-and-audio.md](art-and-audio.md).
+Tests that read the new rules: `HeldItemShowsTheBuffsWhereItLands`, `MergeShowsTheTwinsBuffs`,
+`TrayItemCountsOnlyOnceOverTheBelly` (resonance of two Rangers), `BrutalCritsWaitsForSomeCritChance` (a clover),
+`NoBoosterBeforeAnItemItBuffs` (boosters of one role).
+
 ## Size: drawn to the screen (not the demo's)
 
-Since 2026-11-03 (the user's call) the stats bar, the belly and the tray fill the height under the field, as big as the
+Since 2026-11-03 (the user's call) the stats strip, the belly and the tray fill the height under the field, as big as the
 height under the field allows, and the field keeps the demo's size on every screen (down to `Fpv.ViewBot` 616). The logic keeps the
 demo's belly (`Layout.CellSize` 88 from `BellyTop` 640: its edge `BellyX0` sets the foes' lanes; see [sim.md](sim.md));
 the views and the touches use `BellyFrame` instead (`BellyGestures.Frame`). `BellyView` fits it every frame to the
 camera's bottom, which `FrameCamera` puts below the 1280 frame on a tall screen. Its cell shares the height from
-`ViewBot` to the screen's bottom, less the stats bar's strip and the HP bar's under it (`BellyFrame.StatsH` 54 +
-`HpH` 36, not scaled), among 4 belly rows, 2 tray rows, the chest's wood (scaled with it) and the tray's frame (not
-scaled), at most `Layout.CellMax` (100):
+`ViewBot` to the screen's bottom, less the stats strip (`BellyFrame.StatsH` 54 + `StatsGap` 2, not scaled), among 4
+belly rows, 2 tray rows, the board's rim (`BoardRim` 16 a side, scaled with it), the gap to the tray (`TrayGap` 6) and
+the tray's frame (not scaled), at most `Layout.CellMax` (100). The slime's HP bar is on the HUD's top bar since
+2026-12-15 (it had its own 36-px strip here from 2026-11-05), so the cells grew:
 
-- 9:16 (bottom 1280): cells of 80.7, the stats bar 621..665 right under the jaws, the HP bar's strip 670..706 (its
-  40-px frame 668..708), the chest 528 wide with its wood's top on 706, the tray's frame 1079..1276. (Cells of 86
-  before the HP bar came down, 2026-11-05.)
-- From about 9:17.6 (bottom 1407): cells of 100, the chest 655 wide. On a taller screen the bars, the chest and the
-  tray stay right under the jaws, as on 9:16, and the height left over is under the tray (`StageBelow`'s wall: about
-  150 px on 9:19.5). Until 2026-11-05 they stayed on the screen's bottom and the wall showed between the jaws and the
-  stats bar; the user wanted the stack pulled up so nothing reads as empty there.
+- 9:16 (bottom 1280): cells of about 88.9, the stats strip 616..670 right under the field, the board's top on 672, the
+  tray's frame 1066..1276. (Cells of 80.7 while the HP bar had its strip, 86 before that.)
+- From about 9:16.9 (bottom 1351): cells of 100. On a taller screen the strip, the board and the tray stay right under the field,
+  as on 9:16, and the height left over is under the tray (`StageBelow`'s ground). Until 2026-11-05 they stayed on the
+  screen's bottom and the wall showed between the field and the stats bar; the user wanted the stack pulled up so
+  nothing reads as empty there.
 
 The cell art is baked for 88-px cells (`ItemView.BakedCell`). `ItemView` scales by `pose.Cell / BakedCell`, the views
 by `BellyFrame.ArtScale` (drop cells, cell glows, hex tiles, tray cells, the boost zone, arrows and motes, the merge rings), and `ChestView`
-scales `Content/Chest` as a whole (the red carpet under it, body, flesh, corners, shadow, every socket and plank, and
-the wood rim under the lower jaw, `Chest/Rim`, which was `FieldView`'s `Jaws/Rim` before) so that its first socket lands on the frame's
-top-left corner. The prefab holds a 9:16 layout (the chest and the tray still at the cells of 86); in play the stats
-bar, the HP bar, the chest, the tray and the hexes are laid out again whenever the frame changes (`BellyFrame.Version`).
+scales `Content/Chest` as a whole (the jelly board and every slot) so that its first slot lands on the frame's
+top-left corner. The prefab holds a 9:16 layout (the tray still at the cells of 86); in play the stats strip, the
+board, the tray and the hexes are laid out again whenever the frame changes (`BellyFrame.Version`).
 
 ## The stats bar (not in the demo)
 
 Since 2026-11-03 (the user's call, from a UX sketch: sword, shield, heart, a number each) what the belly's items add
-to the Mimic sits on a bar right under the lower jaw, in the room the belly's fifth row left, with the HP bar under it.
-`Content/Stats` (`MimicStatsView`) is centred on `BellyFrame.StatsY`, `StatsH / 2` over the HP bar's strip (5 px under
-the jaws on every screen). Each number is the items' share only (2026-11-04, the user's call, from a
+to the slime sits on a strip right under the field, in the room the belly's fifth row left. `Content/Stats`
+(`MimicStatsView`) is centred on `BellyFrame.StatsY`, `StatsGap` over the board's top edge. Its board (`Stats/Main/Bar`)
+is the tray's teal frame (`tray_panel`, sliced, x0.8, 440 x 52; the wooden `stat_bar` until 2026-12-15); it must stay
+inside x ±220 (`StatsTooltipTests.TapRightOfTheBoardIsNotTheBars` taps at 240). Each number is the items' share only (2026-11-04, the user's call, from a
 second sketch); the Mimic's total HP is on the HP bar (below).
 
 | Icon (pack, `Icon_ItemIcons/128`) | Number | Reads |
 |---|---|---|
 | `ItemIcon_Gear_Sword` | attack: the belly's damage per shot | `ItemFiring.BellyDamage` (sum of each firing item's info-card DMG, petrified ones left out; see [sim.md](sim.md)) |
 | `ItemIcon_Skill_Defense` | DEF the items add, taken off every hit the Mimic takes (the Mimic has none of its own) | `Bag.Armor` (one decimal when it has one: an item gives 1.5 a star) |
-| `ItemIcon_Gear_Sword` + the same green `Plus` | damage every item hit gets on top of its own: the Equipment's Attack (2026-11-06) | `RunManager.BonusAtk` (`TalentEffects.Atk`, added at the end of `ItemFiring.ItemDamage`, so the attack number already counts it once per firing item) |
-| `ItemIcon_Skill_Health` (red, the set of `_Skill_Defense`; the pink `ItemIcon_Heart` until 2026-11-04) + a green `Plus` (`Demo_IconMisc/Icon_Add_02`, tinted in the prefab) | HP the belly's healers give back each time they go off, 0 with none | `ItemFiring.BellyHeal` (the `Amount` at its star of every unstunned `Heal` item, e.g. the potion; the user's call, 2026-11-10: items only. Max HP from the HP talent, the Equipment and the Hide mutation is not counted here and still goes on the HP bar; until then this was `MaxHp − Rules.Mimic.Hp`) |
+| `ItemIcon_Skill_Health` (red, the set of `_Skill_Defense`; the pink `ItemIcon_Heart` until 2026-11-04) + a green `Plus` (`Demo_IconMisc/Icon_Add_02`, tinted in the prefab) | HP the belly's healers give back each time they go off, 0 with none | `ItemFiring.BellyHeal` (the `Amount` at its star of every unstunned `Heal` item, e.g. the potion; the user's call, 2026-11-10: items only. Max HP from the Hide mutation is not counted here and still goes on the HP bar; until then this was `MaxHp − Rules.Mimic.Hp`) |
 
 when it changes (`SetText`, no allocation), and a number that goes up pops (`DOPunchScale`, `SetLink`).
 
@@ -106,18 +321,16 @@ go now, and only a drop that lands in the belly counts:
 | attack | Attack Damage | Total damage of all items in your belly |
 | DEF | Defense | Total armor of your belly items. Each enemy hit is reduced by this much. |
 | heal | Healing | Total heal of all your healing items, added up per item trigger. |
-| +Attack | Bonus Attack | Bonus damage from your Equipment, added to every item hit. |
 
-The titles are the mock-up's, except two (the user's calls, 2026-11-23): the heart's, which the mock-up called "HP"
-(it reads as the HP bar under it), is "Healing", and the +Attack's, "Attack Increment" there, is "Bonus Attack". The lines say what each number really is: the mock-up's Defense line
+The titles are the mock-up's, except the heart's (the user's call, 2026-11-23): the mock-up called it "HP" (it reads
+as the HP bar under it), here it is "Healing". The lines say what each number really is: the mock-up's Defense line
 was a copy of Attack's, and the heart is the sum of every healing item's heal per trigger (`ItemFiring.BellyHeal`), not
 total HP and not what one trigger heals. The Defense line was reworded on 2026-11-23 to say where the number comes
 from. They are `MimicStatsView._tips` on the prefab (title, line), in the bar's order.
 
 - **Where a tap counts.** `BellyInput` gives a new press to the items first (`BellyGestures.Down`); one no item takes
-  goes to `MimicStatsView.Press` (a world point). It is on the `+Attack` board while that shows
-  (`_bonusBar`'s box), else on the main board (`_mainBar`'s box), split 8 px (`HitGap`) left of the DEF and heal
-  icons. Both count only within the bar's strip (`BellyFrame.StatsH`, ±27 px). A press over UI never gets here.
+  goes to `MimicStatsView.Press` (a world point). It counts on the board (`_mainBar`'s box), split 8 px (`HitGap`)
+  left of the DEF and heal icons, and only within the bar's strip (`BellyFrame.StatsH`, ±27 px). A press over UI never gets here.
 - **Open and close.** A tap on a number opens its tooltip; the same tap again closes it, a tap on another number
   switches. It closes on the next press anywhere (`Input`, so a HUD button counts too; not the press that opened
   it), when a drag starts, on a phase change or a pause (`BellyView.OnStateChanged` / `OnPauseChanged` ->
@@ -138,13 +351,17 @@ from. They are `MimicStatsView._tips` on the prefab (title, line), in the bar's 
   would draw over it. Keep the lines to one.
 
 Tests: `StatsTooltipTests` (each number's tap opens its tooltip with the tail on its icon and the box on the screen,
-the same tap closes it, the split left of an icon, `+Attack` only while its board shows, taps off the bar,
+the same tap closes it, the split left of an icon, taps off the bar,
 `CloseTip`).
 
-## The HP bar (not in the demo)
+## The HP bar (not in the demo; on the HUD since 2026-12-15)
+
+**Moved to the HUD's top bar on 2026-12-15** (the third-person fight's concept): `HudCanvas/Frame/TopBar/Hp`, the same
+objects with the slime's picture in place of the heart, its script `HudHp` (was `MimicHpView`) ticked by `HudView`;
+see [hud-and-scene.md](hud-and-scene.md) "The HUD". What follows is how it was laid out on the belly.
 
 Since 2026-11-05 (the user's call, after Bag Master Isekai: the stats row, then a heart and the HP bar under it) the
-Mimic's total HP sits right under the stats bar, over the chest; it was on the HUD's top bar. `Content/Hp`
+Mimic's total HP sat right under the stats bar, over the chest; it was on the HUD's top bar. `Content/Hp`
 (`MimicHpView`, ticked by `BellyView` after the stats) is centred on `BellyFrame.HpY`, `HpH / 2` over the chest's wood.
 `HpH` (36) is a shade under the frame's 40 px, so the frame comes within about 3 px of the stats bar (the user found
 the first cut's gap too wide, 2026-11-05) and just touches the chest's rim.
@@ -173,63 +390,54 @@ the line stays centred. The fill is `_width` 466 at full HP (at least `_minWidth
 drains `_ghostDrain` 0.6 of max HP a second on screen time (not the fight's x2), and the texts are written with
 `SetText` (no allocation).
 
-## The tray: a 2 x 6 grid (not in the demo)
+## The tray (2026-11-03 to 2026-12-15, gone)
 
-Since 2026-11-03 (the user's call) the loot tray is a grid like the belly's, not the demo's row of slots, so an item
-shows the cells it takes. `TrayGrid` (a plain class `RunManager.Tray` owns, the sim's side; see [sim.md](sim.md)) is
-`Rules.Mimic.TrayRows` (2) x `TrayMax` (6) cells, `TrayCap` (4) columns open when a run starts; the tray talent
-(Tray Column, +1 column a level) and the Second Stomach mutation (+1 column, offered until all 6 are open) open one
-more. The open columns are the middle ones and the closed ones are split between both sides (the user's call,
-2026-11-03: `TrayGrid.FirstOpen`; 4 open = columns 1..4, the 5th opens column 0, the 6th column 5), so a column
-opening never closes one in use. Items keep their shape and turn in it, as in the belly, but nothing in it fires or
-buffs.
-
-`TrayView` lays it out from `BellyFrame`: the belly's cells, centred, so its 6 columns sit right under the belly's
-(`TrayX0` / `TrayTop`). The board (`Tray/Tray`, `Mimic/tray.png` sliced, `SpriteFit.Board` as the shelf's) is sized
-round the grid (`BellyFrame.TrayFrame`: its well inset 14 / 18 / 14 / 14 plus a 2 px pad) with its frame's top on
-`BellyFrame.TrayY`, just under the chest's bottom, and its bottom 4 px above the screen's (on a screen taller than
-the cells need, above the wall left under it). `Tray/Cell0..11` show
-`socket` for an open cell and `cell_locked` for a closed one, re-laid when a column opens or the frame changes. The
-board and the cells are tinted 0.7 grey on their SpriteRenderers in the prefab (2026-11-04, the user's call), so the
-whole tray reads about 30% more sunken than the belly; its items and the plaque keep full colour. Each
-tray item (`Tray/TrayItem0..11`, one per cell) is drawn on its cells. The "LOOT" plaque (`Tray/Plaque`: ribbon and
-text) sits on the frame's top edge: it only overlaps the chest's bottom rim. (The "Tray full!" text that sat 28 px
-above it, `TrayView._fullWarning`, went on 2026-12-14 with the tongue: loot never waits for the tray any more.)
+A 2 x 6 grid under the belly (`TrayGrid`, `TrayView`), 4 columns open at the start, Second Stomach and the Tray Column
+skill opening more, where loot, rewards and the kit's loose items waited and from which items were spat in a fight. It
+went with the fight behind the slime (above); its place under the board is the shelf's. Its history is in git
+(`TrayView.cs`, this section before 2026-12-15).
 
 **A cell unlocking** (2026-11-10, the belly since 2026-11-11). A closed cell that opens mid-run plays
-`CellUnlockFx`, one on the tray (`Tray/Unlock`, 2 slots, one per tray row) and one on the belly
-(`Content/BellyUnlock`, 6 slots; parts over the belly's cells at orders 1201..1203, the ring at 1510):
+`CellUnlockFx` on the belly (`Content/BellyUnlock`, 6 slots; parts over the belly's cells at orders 1201..1203, the ring
+at 1510; the tray had its own until it went):
 - **Belly.** The belly grows `GrowPerWave` cells at a wave's end and `GrowCells` with the Grow mutation, and each
   pushes `FxKind.Grow`. `ChestView.OnGrown` seals those cells: they stay locked while the reward cards are up, and
   the next `Tick` in a prep or a fight hands them over, staggered in growth order. A wave's cells and a Grow pick
-  then unlock together, right after the pick. The free slots' ad (`RunManager.TakeSlotAd`, in prep; [sim.md](sim.md)
-  "Free belly slots for an ad") pushes `Grow` too, and its cells unlock at the next `Tick`. The green glow
+  then unlock together, right after the pick. The green glow
   `BellyFxView` once drew for `Grow` is gone.
-- **Tray.** Second Stomach opens a column (`RunManager.OpenTray` pushes `FxKind.TrayOpen` with that column's cells,
-  in tray coordinates). `TrayView.OnOpened` keeps them locked until its next `Tick` hands them over, staggered by
-  row. The talent's columns are open when the run starts and do not play it.
-
 For each cell, the lock rattles while a gold glow builds over the cell. Then the shackle springs open on its right
 leg with a flash, a ring (`RingBurst`, a copy of the belly fx's) and `sfx_ui_upgrade`, the cell opens, and the open
-lock hops up and fades. During it the cell's renderer shows `cell_plank` and the lock is two sprites, `lock_shackle`
-(pivot on the foot of its right leg) and `lock_body`, baked by the `lockfx` job (`node tools/mimic/bake/bake.js
-lockfx`) from the same drawing as `cell_locked`. At `_hingeAt` / `_bodyAt` they redraw it exactly, and they take the
-cell's tint (0.7 on the tray). The parts are placed from the cell's own transform, so they work whether the cell is
+lock hops up and fades. During it the cell's renderer shows `cell_closed` (`_plankSprite`) and the lock is two sprites, `lock_shackle`
+(pivot on the foot of its right leg) and `lock_body`, cut by `build_slime.py` from the same padlock it draws on
+`cell_locked` (the bake's `lockfx` job made the Mimic's wooden ones). At `_hingeAt` (54.24, 45) / `_bodyAt` (44,
+56.25), which the script prints, they redraw it exactly, and they take the cell's tint (0.7 on the tray). The parts are placed from the cell's own transform, so they work whether the cell is
 scaled itself (tray) or through its board (the chest). At the click the cell's owner opens it through a callback.
 All timings, distances and colours are on each component. A re-layout (the frame changing) or the run leaving ends
 the unlock on the open cell. **Cheats ▸ Prep: Grow The Belly / Open A Tray Column** play them.
 
-## The shelf (prep only, not in the demo)
+## The shelf (between waves, not in the demo)
+
+**Under the belly since 2026-12-15** (the tray's place, see the top section): the board is `BellyFrame.ShelfWidth` 704 x
+`ShelfH` (`ShelfRows` 2.1 cells plus its well, `ShelfWell` 14 and `ShelfPad` 6 a side), its top on `ShelfY`, laid out
+with the belly (`BellyLayout` takes the frame: `LayShelf(fr, ..)`, `ShelfDropAt(fr, ..)`; the item area is
+`ShelfLeft` / `ShelfTop` / `ShelfAreaWidth` / `ShelfAreaHeight`). It shows whenever the belly does, empty too; its items in
+prep only. It also takes what the tray took: a reward card's item (flying in from its card), the kit's loose items
+(`StarterTray`) and the Start Items skill's at a run's start, an old save's tray items. A belly item dragged down over it
+(its centre, still lifted `DragLift` over the finger, past `ShelfY - ShelfZoneLead` 6) lies on it, as low in the well as
+the well lets it; a shelf item is on it the same way. (Lifting it less over the shelf, as over the tray, put the zone's
+edge under the belly's bottom row, which a finger then could hardly reach.) Over the field a drop goes back. The paragraphs below were written for the shelf in the field
+(2026-11-02 to 2026-12-15: 140..424, the FIGHT button moved down while loot waited): the pile, the toss, the merges, the
+NEW tag and the sale at FIGHT are unchanged.
 
 Since 2026-11-02 the loot the last wave left (see [sim.md](sim.md)) waits between waves on the shelf, so the
 player can take it with a finger instead of hunting small icons in the corridor. `Content/Shelf` in
-`BellyView.prefab` (`ShelfView`) is the tray's board (`Mimic/tray.png` 9-sliced, no plaque) with 20 nested
+`BellyView.prefab` (`ShelfView`) is the tray's board (`Slime/tray_panel.png` 9-sliced, no plaque) with 20 nested
 `ItemView`s and **no slots** (the user's call: hold more, no slot layout). Since 2026-11-02 the board is bigger and
 the items lie tossed in, not lined up (the user's call): its frame is 704 x 284 (`ShelfWidth` / `ShelfHeight`), from
-`ShelfTop` 140 (under the upper teeth) down to 424. To make room, the FIGHT button moves down to y 436 while loot
-waits (`HudWavePreview._compactFightY` -436, back to its authored -400 otherwise), its bottom at 532, just over the
-lower teeth (their tips reach 541 at rest). `ShelfView.PlaceBoard` (`SpriteFit.Board`, shared with the tray) sizes
-the sliced sprite from the baked 680 x 154 frame and moves it down so the frame's top stays on `ShelfTop`. The board
+`ShelfTop` 140 (under the HUD's HP row) down to 424. To make room, the FIGHT button moves down to y 426 while loot
+waits (`HudWavePreview._compactFightY` -426, back to its authored -400 otherwise), its bottom at 522, just over the
+slime's top (521; it was 436 / 532 over the Mimic's lower teeth until 2026-12-15). `ShelfView.PlaceBoard`
+(`SpriteFit.Board`, shared with the tray) sizes the sliced sprite to the frame, its top on `ShelfTop`. The board
 is in the field and does not follow `BellyFrame`; its items do (below).
 
 **Loot waits for the wave's end** (a mechanic on test from 2026-11-06, `Rules.Mimic.LootWaitsForWaveEnd`; the game's
@@ -238,8 +446,8 @@ loot (`LootManager.TickFloor` only ages it), and when the wave ends `LootManager
 tray: everything the wave dropped lies on the shelf for the finger to drag into the tray or the belly (what is still
 there at FIGHT is sold, as always; past the shelf's 20 places it is sold unseen).
 `FloorLootTests.LootWaitsForWaveEndShelvesEverything`. **A dropped item the finger takes counts as eaten**
-(`LootManager.Take` adds to `Stats.Eaten`, 2026-12-12; only the tongue's gulp did before, so the daily quest "Pick
-up 60 dropped items" and the result's Eaten tile never moved). A belly or tray item the finger put down on the shelf
+(`LootManager.Take` adds to `Stats.Eaten`, 2026-12-12; only the tongue's gulp did before, so the result's Eaten
+tile never moved). A belly or tray item the finger put down on the shelf
 (`Shelve`, `FloorLoot.Own`) is the player's own: taking it back counts nothing.
 `FloorLootTests.ADroppedItemTheFingerTakesCountsAsEaten`.
 
@@ -325,8 +533,8 @@ top as before. `ShelfTwinsMergeOnTheShelf`, `ShelfCopyOfAnotherStarDoesNotMerge`
 
 **Sold at FIGHT** (the user's call, 2026-11-04; until then what was left was given up for nothing, as in the demo).
 `RunManager.StartWave` sells every floor item still there (`SellFloor`, before `ClearFloor`) for
-`Rules.Loot.ShelfPrice(star)` coins (`ShelfCoins`, by star: 0, 2, 4, 8, 16, 32 in `Rules.asset`, no chapter, Nightmare
-or talent multiplier): into the wallet and `RunManager.Earned`, the prep save's floor emptied and the save written at
+`Rules.Loot.ShelfPrice(star)` coins (`ShelfCoins`, by star: 0, 2, 4, 8, 16, 32 in `Rules.asset`, no chapter or Nightmare
+multiplier): into the wallet and `RunManager.Earned`, the prep save's floor emptied and the save written at
 once, so leaving mid-fight and resuming cannot sell the same items twice. Each one the shelf showed (the first
 `ShelfCapacity`) pushes `FxKind.Sold` with where it lay: `BellyLayout.LayShelf` keeps each laid item's centre on its
 floor entry (`FloorLoot.ShelfX` / `ShelfY`, screen px), as it keeps its toss. The HUD flies the coins up
@@ -377,7 +585,7 @@ showcase's place (its own screen, `HudNewItem`, "NEW ITEM!"): `RunManager.GiveCh
    `EvolveMax`), `sfx_evolve` and the Mimic's line (no knock), but not the evolve rings or a booster's boosts: those
    wait for the landing. The top star also sets `RunManager.Showcase` and raises
    `StateChanged`: `RunManager.StandsStill` is true, so `MimicGameManager.Frozen` steps nothing and `Time.timeScale` is 0
-   (as for the revive offer), belly touches are off (`BellyInput`) and Space starts no wave.
+   (as for a pause), belly touches are off (`BellyInput`) and Space starts no wave.
 2. **Up there** (`InBanner`, while `BannerHold` runs). `BellyView`, `TrayView` and `ShelfView` hide the item, so its
    cells show empty, and `BellyFxView` draws no ring on it. A finger cannot take it (`BellyGestures.Down` picks
    nothing), nothing swaps with it (`RunManager.CanSwap`) and nothing merges into it (`RunManager.CanMerge`). In a
@@ -517,8 +725,8 @@ was the demo's `drawInfo` text lines ("DMG 26 EVERY 0.8s BUFF ... SPIT 86" and a
 
 - **The type colour** (the user's call, 2026-11-05: tell the kinds of item apart): the slot is drawn in the item's
   type (since 2026-11-10 the slot alone, the GD's feedback: the whole card tinted by type read badly, so the card
-  itself looks the same for every item), `ItemDef.Type` = its first tag (the lowest `ItemTags` bit, the demo's `tags[0]`), through
-  `MimicPalette.ItemType`. The tags are the GD's tag sheet (2026-11-06), in this order in `ItemTags`, in the sheet's hues
+  itself looks the same for every item), `ItemDef.Type` = its type (since 2026-12-15 its role, one of the six of "The
+  item set" above, in the colours there; one pill), through `MimicPalette.ItemType`. Until then the tags were the GD's tag sheet (2026-11-06), in this order in `ItemTags`, in the sheet's hues
   softened the same day (the user's call: the sheet's neon green, cyan and yellow glared; Ranged is the old green
   again; Melee is royal blue since 2026-11-09, the user's call, until then a dark brown-red `#9c4636`; on 2026-11-10
   Melee and Defense swapped blues, the user's call: Melee takes the sheet's steel blue, Defense a light periwinkle
@@ -546,18 +754,17 @@ was the demo's `drawInfo` text lines ("DMG 26 EVERY 0.8s BUFF ... SPIT 86" and a
   (`ItemIcon_Skill_Defense`, as `Bag.Armor` counts it), the coins a Resource item makes after each wave
   (`ItemIcon_Coin_Gold`, "+4", as `RunManager.PayResources` pays them; 2026-11-19), spit (`Icons/ui_spit`) and, last,
   for an item that hits (the sword chip), **the crit chance** (`Icons/mut_critrate`, the Lucky Hits icon; the user's
-  call, 2026-12-14): `RunManager.CritChance`, the talent + the Equipment + Lucky Hits, as `DamageSystem.Hit` rolls it
-  on every item hit, so the same for every item, "0%" too, "4.5%" for three talent levels. Each other
+  call, 2026-12-14): `RunManager.CritChance`, Lucky Hits alone, as `DamageSystem.Hit` rolls it on every item hit,
+  so the same for every item, "0%" too. Each other
   number at the item's star from
   `ItemDef.At` (typed per star in the Designer, or the star rules). Sword and shield are the stats bar's icons. The
   prefab has 5 chips (`ChipIcon0..4` / `ChipValue0..4`). A chip that would run past the card's right padding starts a
-  second row 40 px lower (`ChipRows`, `ChipRowStep`) and the description goes down with it: a buffed attack with the
-  Equipment's "+n", a buffed cooldown, spit and crit do not fit one row.
+  second row 40 px lower (`ChipRows`, `ChipRowStep`) and the description goes down with it: a buffed attack, a
+  buffed cooldown, spit and crit do not fit one row.
   **A buff from the neighbours** (the user's calls, 2026-11-13: the band's "Buff +15% Damage" line read as the item's
   description, and the number without the buff followed by "+15%" made the player work it out): the number it changes
   is the one it gives, as the hits and the stats bar count it, in `_gainColor` (green), with the buff after it in
-  brackets at `BuffNoteSize` (75 %): the damage `ItemFiring.OwnDamage(it, dmgMul)` "16 (+15%)", then the Equipment's
-  "+3" apart as before; the cooldown `ItemCooldown(it, spdMul)` "1.9s (-15%)", how much shorter the buff makes it
+  brackets at `BuffNoteSize` (75 %): the damage `ItemFiring.OwnDamage(it, dmgMul)` "16 (+15%)"; the cooldown `ItemCooldown(it, spdMul)` "1.9s (-15%)", how much shorter the buff makes it
   (for +18% speed; a "+" by a timer read as slower). The buffs are the item's `DmgMul` / `SpdMul` on a hold, and while
   dragged the ones it gets where it would land (`RunManager.HeldBuffsIf`; none over the tray, the shelf or the
   field), so the number turns green and goes up as it nears a booster; a change refills the chips alone. Then **what it
@@ -661,12 +868,11 @@ authored on the prefabs; no script builds a colour.
    press no item takes goes to the stats bar (`MimicStatsView.Press`, its tooltips).
 2. `LateUpdate` draws from the run: `ChestView`, `HexView` x8 plus the tele lines, the bag `ItemView`s,
    `BellyFxView`, `TrayView`, `ShelfView`, `DragView`, `BoostView`, `ItemInfoCard`. Animation time is `RunManager.Time` (the demo's `G.time`),
-   so it stops on pause and doubles at x2 speed. In the Menu phase only the stage background shows.
-   The stage is two sprites: `Stage` (the 720x1280 picture) and `StageBelow`, the same picture flipped
-   under it, because on screens taller than 9:16 `FrameCamera` shows the spare height below the tray. Since
-   2026-11-03 the demo's red carpet under the chest is not in the stage picture (it would stay where the demo's chest
-   was) but `Chest/Carpet` (`carpet_<theme>`, cut from the same stage by the bake, so its vignette and tint match;
-   order 1, in the stage's band), which `ChestView` scales and moves with the chest.
+   so it stops on pause and doubles at x2 speed. In the Menu phase only the ground shows.
+   The ground is two sprites: `Stage` (720x1280 over the frame) and `StageBelow` under it, because on screens taller
+   than 9:16 `FrameCamera` shows the spare height below the tray. Both are `Slime/ground.png` tinted in the prefab
+   (since 2026-12-15; until then the chapter's stage picture, `BellyArt.Stage`, with the red carpet, `Chest/Carpet`,
+   under the chest; `BellyArt` still lists both, nothing draws them).
 3. The router hands over `Sparkle`, `Evolve`, `MergeFx` (rings that follow the item into the tray),
    `StoneBurst` / `HexBroken` (glowing cells and a ring, copied out of `Feedback.Cells` inside the handler; see
    Hexes), `Grow` / `TrayOpen` (the cells'
@@ -681,12 +887,12 @@ Views keep no per-item state that outlives a frame, so an `ItemView` can show a 
 | Tap an item | `Bag.TryRotate` / `TrayGrid.TryRotate` (turn, nudged if it must), or `bad` + float "stuck!" (`FloatKind.Jammed`). The nudges are `ShapeMath.TurnNudges`: the demo's eight first, in its order, then every other spot where the turned item still covers one of its own cells, nearest its middle first (bug 26, 2026-11-13: the demo's eight missed some, so a bow standing in the tray's last open column with a potion left of its top was "stuck!" though the cell left of its foot was free; `TrayItemAtTheEdgeLiesDownOnTheRowThatIsFree`, `BellyItemAtTheEdgeLiesDownOnTheRowThatIsFree`). A shape the same after a quarter turn (1x1, 2x2: `ItemDef.Turns` false) never turns: the tap does nothing, and `ItemInstance.SetRot` keeps it at 0 everywhere (tray spots, auto-place, swaps, old saves), so its picture never turns either (the user's call, 2026-11-05) |
 | Touch a petrified item | `bad` + float "stoned!" (`FloatKind.Stoned`), nothing picked |
 | Tap a number on the stats bar (no item there) | Its tooltip, until the next press (see The stats bar, "Tooltips") |
-| Hold 380 ms without moving | Item info card until release (no rotate on release), then it fades out where it was (see The item info card), just over the lower teeth (`ItemInfoCard`: its bottom `OverJaw` 86 px over `Fpv.ViewBot`; the user's call, 2026-11-04, it was at the top of the screen). During a drag it stays there until the ghost reaches up to it (`DragView.GhostTop`), then goes down over the belly (`TopLow` 924) out of its way. While the card (fading out too) or a drag is up, `MimicGameManager.ItemHeld` is true and the HUD hides the prep wave preview, which would cover both |
-| Move 12 px | The item lifts out of the belly / tray (`place` sound) and is drawn `DragLift` above the finger. A tray item leaves the grid but its cells stay held for it until the drop (`TrayGrid.Hold` / `Release`): loot, chew-backs and the wave-end sweep pass them by, so it always has its place to go back to |
+| Hold 380 ms without moving | Item info card until release (no rotate on release), then it fades out where it was (see The item info card), just over the slime (`ItemInfoCard`: its bottom `OverHero` 100 px over `Fpv.ViewBot`, 86 over the Mimic's teeth until 2026-12-15; the user's call, 2026-11-04, it was at the top of the screen). During a drag it stays there until the ghost reaches up to it (`DragView.GhostTop`), then goes down over the belly (`TopLow` 924) out of its way. While the card (fading out too) or a drag is up, `MimicGameManager.ItemHeld` is true and the HUD hides the prep wave preview, which would cover both |
+| Move 12 px | The item lifts out of the belly (`place` sound) and is drawn `DragLift` above the finger. Between waves only: in a fight nothing is touched (2026-12-15) |
 | Release over the belly | Merge into an identical item under the lifted point (over a twin, in the belly, the tray or on the shelf, the ghost shows turned the way the twin lies, as the merged item will: `BellyGestures.EvalDrop` sets the twin's `Rot`, and the next frame's `EvalPlace` turns it back to `_dragRot`; the user's call, 2026-11-23), else swap with the item under it where both fit (below), else place if it fits, **turned to fit** (`place`, mouth opens 0.4), else swap with the one item in the way (below), else `bad` and back. Turned to fit (not in the demo; the user's calls, 2026-11-09, belly and tray alike, `BellyGestures.TurnToFit`): where the held item does not fit at the player's turn (`_dragRot`: its own, or R), it tries the others, upright, a quarter clockwise, a quarter back, upside down (`RotPreference`), each centred on the lifted point, and takes the first that fits at once, so the ghost, its cells, the boost zone and the stats bar show how it will lie. A sword lying in the tray with no three free cells in a row under it stands up into three in a column; since its cells are the same at turns 0 and 2, and at 1 and 3, it stands blade up and lies blade right, never upside down. Where nothing fits it shows at the player's turn. Wherever it does not fit it turns back, and a drop that goes back (`Restore`) goes back at that turn. `ItemTurnsToFitTheBelly`, `ItemKeepsItsTurnWhereItFits` |
 | Release on another item (belly or tray; not in the demo, the user's calls: 2026-11-05 a copy of itself, 2026-11-11 any item) | **Swap** where both fit (`BellyGestures.FindSwap`, `RunManager.CanSwap`: any item, any stars, not petrified). Twins that can merge merge instead; ★5 twins, with no merge left, swap. The other item is the one under the lifted point or, where the held item fits under it at no turn, the one item alone its cells would land on, the rest open and free (`SwapWithBlocker`, each turn in `TurnToTry` order; the user's screenshot, 2026-11-11: a 2x2's centre is the corner between four cells, so held half over a 1x2 standing at the belly's edge it was on the free cell beside it, and the drop was only blocked). When that one item is a twin it can merge with, it is a merge, never a swap (the user's call, 2026-12-14: held in the gap of an L-shaped pickaxe twin, or just off a twin in a full belly, it showed "SWAP"; `TwinInTheWayMergesNeverSwaps`). The held item lies over as many of the other's cells as it can, and the other over as many of the cells the held item left, in the belly or the tray it came from (a shelf item's partner goes to its shelf place, `PutBack`); each turns if it must, never on the other, on open cells free of anything else. Ties go to the held item at the player's turn (`TurnToTry`), centred nearest the lifted point, and to the other at its own turn, centred nearest the middle of the cells it takes. So two items of one shape (a copy, a bow and a tome) take each other's cells exactly, and a bow on a dagger lies over the dagger's cell and a free one next to it while the dagger takes one of the bow's. Where there is no such pair of places it is not a swap: the drop works out as over any item (turn to fit, the first tray spot, else `bad` and back). If the other's place is gone at the drop it goes where a cancel would. `place` sound, mouth opens 0.4 when the held item goes into the belly. Drawn as a merge: gold ring, glow, and the tag "SWAP" + star + the held item's star over the other (`MergeTag.Show(..., swap)`, `DragView` in the belly, `TrayView` in the tray), with the held item's landing cells green and the cells the other goes to in `DragView._swapTo` (gold, `Drag/DropCell4..7`; none for a shelf item's partner). `DifferentItemsSwapPlaces`, `BiggerItemLiesOverTheOtherWhichTakesItsOldCells`, `SameShapesTakeEachOthersCells`, `HeldHalfOverAnItemSwapsWithItThoughTheHeldPointIsBesideIt`, `NoSwapWhereTheOtherCannotGoBack`, `BellyItemSwapsWithAnotherTrayItem`, `ShelfItemSwapsWithAnotherBellyItem`, `SwapPreviewKeepsTheBellysOrder`, `SwapDragFrameAllocatesNothing`. **They move there** (the user's call, 2026-11-11): `DropSwap` starts a flight on each (`ItemInstance.StartFly`: `Fly` seconds left of `FlyFor`, from `FlyX, FlyY`, the logical px its grid's centre showed at, `FlyArc` cells of bow, `FlyTurn` degrees of turn). The held item settles in from where its ghost was (`SwapSettleTime` 0.16 s, a 0.12-cell bow); the other hops over from its old cells (`SwapFlyTime` 0.32 s, a 0.55-cell bow, swelling up to 1 + 0.25 x bow at the top) turning from its old turn to its new one the short way. `ItemFlight.Apply` moves the pose of the views that draw items where they lie (`BellyView`, `TrayView`, `ShelfView`): the centre eased (smoothstep) from there to where it lies, lifted on the bow, the leftover turn as `Tilt`. While it flies its `ItemView` draws at `ItemFlight.Order` (1760, `ItemView.SetFlying`: over the belly, the tray and the shelf, so a tray item flying into the belly does not pass under the tray board; under the drag), then back at its own order. `RunManager.Tick` runs `Fly` out with `Hop` (screen time, x2 in a fight); lifting the item again ends it. A shelf item's partner flies to its shelf place, keeping its toss's tilt from the start. `SwappedItemsFlyToTheirPlaces`, `SwappedItemTurnsOnItsWay`, `SwapFlightFrameAllocatesNothing` |
-| Release over the tray (below `BellyFrame.TrayY - 6`) | Over the tray the item is lifted only `BellyGestures.TrayDragLift` (36) above the finger, at cell size, so the bottom row can be reached, and its landing cell is kept inside the grid. Merge into an identical item under the lifted point, else swap with the item under it where both fit, else place on the cells under it, **turned to fit** as over the belly (above), here inside the grid: a sword (1x3) lies down over the 2-row tray and a bow lies flat where only one row is free. Else swap with the one tray item in the way where both fit (any of those turns; a shelf item's partner takes the shelf place), else take the first spot it fits (`TrayGrid.FirstSpot`: open columns left to right, any turn), else `bad` and back, shown at the first turn the grid can hold (a sword lies down over a full tray too). `DragView` draws the landing cells (the held item's own) green, or red when nothing fits. `TallItemTurnsToFitTheTray`, `ItemTurnsToFitTheFreeCellsUnderIt`, `ItemTurnedByTheTrayTurnsBackOverTheBelly`, `TurnedItemGoesHomeAtItsOwnTurn`, `LeftoverTurnedOverTheTrayGoesBackAtItsOwnTurn` |
-| Release above `SpitLineY` | Fight: `RunManager.Spit` at `FpvProjection.Unproject` of the lifted point. The spat item then flies the aim's dashed arc (`ShotView.SpitMouth` / `SpitControl`, shared with `DragView`; see [field-view.md](field-view.md) "Spat items"), and its landing ellipse (dashes + fill) stays where it was aimed until it lands: `DragView.DrawLandings`, one per spit in flight, fills `Drag/SpitLanding0..1` (order 1808, as `SpitArea`; a third spit at once gets the dashes alone). The arc and the "SPIT!" label go with the finger (the user's call, 2026-11-09; not in the demo). Prep: with the lifted point over the shelf's board, a belly or tray item goes onto the shelf (zone `Shelf`, see The shelf: "Put on the shelf"), or merges into a shelf twin under it ("Merge on the shelf"); a full shelf sends it back (`bad`) unless it merges; under the board, back where it came from. The demo refused the spit with a toast; `ToastKind.SpitFightOnly` is no longer raised |
+| Release over the shelf (the held centre past `BellyFrame.ShelfY - 6`) | Onto the shelf where it shows, or into a shelf twin under it (see The shelf). The tray this row was about went on 2026-12-15 |
+| Release above `SpitLineY` (over the field) | Back where it came from. Until 2026-12-15 a fight spat it there (`RunManager.Spit`, the aim's arc and landing ellipse) and prep put it on the shelf, which was in the field then |
 | Cancel (phase ends, pause, app loses the finger) | Back to its cell and rotation (belly or tray), else the first tray spot, any fit in the belly, or the floor |
 | Prep only: press an item on the shelf (not in the demo) | Picked on top under the finger (`BellyLayout.ShelfPickAt`); hold = info card, tap = nothing. The drag holds its floor entry (`LootManager.Hold`, `FloorState.Held`: its place stays, empty) and drops like a tray item: belly, merge, a tray spot, then `Take`. On another item, or over a tray item that alone is in its way, the two swap (`PutBack`: that item takes the shelf place). It is held where the finger took it, in every zone (no `DragLift`). With its centre over the board its zone is `Shelf` and it merges into a shelf twin under it (see The shelf: "Merge on the shelf"), else lies on top where it is let go (`Reshelve`, "Arranged by hand"); under the board but above `SpitLineY`, `None`. Let go there or anywhere else it cannot go, it goes back to its place as it lay (`PutBack`). A leftover past the shelf has zone `None` over the field (unless over a shelf twin, which it merges into) and goes back to its place on the floor. Leftovers past the shelf's 20 stay on the floor and are picked within 48 px of their picture, projected with `FpvEye` (`Down` takes `camX`, `bob`). In a fight nothing takes floor loot: it waits for the wave's end (The shelf; the demo's tongue took it) |
 | R while dragging | Rotate the held item (keyboard, editor convenience; not a 1x1 / 2x2). It turns the player's turn: over the belly or the tray it is still turned from there to fit |
@@ -696,16 +902,17 @@ and read the run.
 
 ## Draw order
 
-Bands from `SortingBand`: stage 0, chest 1100-1104, stats bar 1105-1107 and the HP bar's canvas 1106 (in the chest's band), sockets 1200, hex fills 1210 (under the items, as in the
+Bands from `SortingBand`: ground 0, the slime 1000-1002 and what leaves an item in a fight 1050-1099 (`ItemShots`: shots,
+thrown weapons, a chain's first bolt), the jelly board 1101, stats strip 1105-1107, slots 1200, hex fills 1210 (under the items, as in the
 demo), items `1300 + i` (one `SortingGroup` per item, so the order is item by item like the demo), hex borders, rune,
 countdown arc and icon 1480-1483 (over the items, see Hexes), the boost zone 1490-1491
 (fill, frame: over the items), cell glows and rings 1500-1511, boost arrows 1516, boost mote glows and rings 1517,
-motes 1518, boost numbers and icons 1519, tele lines 1520, a hex's spell in flight 1525-1526 (orb, icon), tray 1600-1664 (board 1600, plaque 1601-1602, warning 1603, cells 1604, items 1610-1621, rings on tray items 1650), shelf 1700-1729 (rings on shelf items 1730), a swap's items in flight and a top-star item coming down from the evolve banner 1760 (`ItemFlight.Order`), the boost zone off the belly 1780-1781, merge lines 1790, drag 1800-1820 (the boost arrow on the ghost 1821), info card
+motes 1518, boost numbers and icons 1519, tele lines 1520, a hex's spell in flight 1525-1526 (orb, icon), shelf 1700-1729 (rings on shelf items 1730), a swap's items in flight, a top-star item coming down from the evolve banner and the items on their way to or from the fight, or dashing out, 1760 (`ItemFlight.Order`), the boost zone off the belly 1780-1781, merge lines 1790, drag 1800-1820 (the boost arrow on the ghost 1821), info card
 1849-1856 (shadow, fill, wash, band and slot, frame and slot border, item, stars and chip icons, texts), the stats
-bar's tooltip canvas 1860. Inside an item: rays, aura, merge glow and full-charge glow and the Rapid Fire glow, block, evolve ring, the top star's rim comets (order 6), sweep
+bar's tooltip canvas 1860. Inside an item: rays, aura, merge glow and full-charge glow, block, evolve ring, the top star's rim comets (order 6), sweep
 (`SpriteMask` from the item's `_shape`, custom range inside the group), picture (its shadow, or its evolve glow,
 behind it), the grey picture of the charge (`ChargeMask`, custom range 8-9: `IconEmpty` alone), pips / badge,
-stone, flash, plague. The stone layer wears the coat of the hex that stunned the item (`ItemInstance.StunLook`,
+stone, flash, plague, the NEW tag (21), and in a fight the buff badges (22-24: glow, disc, picture). The stone layer wears the coat of the hex that stunned the item (`ItemInstance.StunLook`,
 `BellyArt.ItemLayers.Coat`: stone, ice, mud, roots or blood, 2026-12-08 / 2026-12-10; see [sim.md](sim.md) "Hex coats"). The plague layer (the
 shape tinted, the specks, the corner mark) is drawn in the sick hex's style (`ItemView` `_plague`, `_frost`, `_mud`, `_spore`, `_blood`:
 `SickStyle` tint, speck colour, mark sprite, speck speed; negative = the specks drift down, the frost's snow).
@@ -719,17 +926,6 @@ picture again in `Mimic/SpriteGrey` (luminance x `_chargeEmptyColor`) over the c
 the mask are off and the shape's glow pulses gold behind the tile (`_chargeFull`, the merge glow's sprite). A
 petrified, passive or out-of-fight item draws neither. Each filling item costs the mask's two stencil draws
 plus the grey picture's draw.
-
-## Rapid Fire
-
-While the Rapid Fire booster runs in a fight (`RunManager.HasteActive`; [sim.md](sim.md) "The Rapid Fire booster")
-every item that charges glows electric: `ItemView`'s `Haste` child (the shape's glow, the merge glow's sprite, order
-3 behind the tile, x1.06) in `_hasteColor` cyan, its alpha flickering fast (0.75 to 1, `sin(16 t)` on the run's
-clock, offset per item), off for a petrified, passive or tray item. As it comes on (the run let go after the HUD's
-burst, or a fight starting with it on) `BellyView` runs a flash down the belly, on screen time: an item lights
-`_hasteDelay` 0.05 s + `_hasteRowStep` 0.07 s a row after it starts (its top row, `Gy`); for `_hasteFlashTime`
-0.45 s its glow swells (full alpha, up to x1.18 with `_hasteSwell` 1.5) and the fire flash's sprite covers it in
-`_hasteFlashColor` (pale cyan), fading out. `ItemPose.Haste` / `HasteFlash` carry it; no other caller sets them.
 
 ## Differences from the demo
 

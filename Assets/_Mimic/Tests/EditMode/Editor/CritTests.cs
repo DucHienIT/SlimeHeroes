@@ -4,8 +4,8 @@ using NUnit.Framework;
 namespace Mimic.Tests
 {
     // Crit for every weapon (the GD's sheet, 2026-12-07): an item hit has no crit chance of its own and a crit deals x2;
-    // Lucky Hits (critrate) and Brutal Crits (critdmg) add to the talents and the Equipment, and Brutal Crits is not
-    // offered while nothing can crit.
+    // Lucky Hits (critrate) and Brutal Crits (critdmg) give the crit, and Brutal Crits is not offered while nothing can
+    // crit.
     public class CritTests
     {
         private const int Seed = 7;
@@ -24,9 +24,6 @@ namespace Mimic.Tests
             var run = MimicTestData.NewRun(_data, Seed, out _);
             run.Feedback.Enabled = false;
             run.NewRun(0, false);
-            // nothing from the meta: the run's own crit only
-            run.Talents.CritRate = 0f;
-            run.Talents.CritDmg = 0f;
             return run;
         }
 
@@ -40,22 +37,24 @@ namespace Mimic.Tests
         }
 
         [Test]
-        public void TheMutationsAddToTheTalents()
+        public void TheMutationsGiveTheCrit()
         {
             var run = NewRun();
             var v = _data.Rules.MutVal;
-            run.Talents.CritRate = 0.03f;
-            run.Talents.CritDmg = 0.2f;
             SetMutationMethod.Invoke(run, new object[] { "critrate", 2 });
             SetMutationMethod.Invoke(run, new object[] { "critdmg", 3 });
-            Assert.AreEqual(0.03f + 2 * v.CritRate, run.CritChance, 1e-5f);
-            Assert.AreEqual(2f + 0.2f + 3 * v.CritDmg, run.CritMul, 1e-5f);
+            Assert.AreEqual(2 * v.CritRate, run.CritChance, 1e-5f);
+            Assert.AreEqual(2f + 3 * v.CritDmg, run.CritMul, 1e-5f);
         }
 
         [Test]
         public void BrutalCritsWaitsForSomeCritChance()
         {
             var run = NewRun();
+            // No Lucky Clover in the belly either (the start kit may have one): it gives the items next to it crit chance.
+            // The kit's one on the shelf gives nothing.
+            foreach (var it in new System.Collections.Generic.List<ItemInstance>(run.Bag.Items))
+                if (it.Def.Passive.Stat == StatKind.Crit) run.Bag.Remove(it);
             for (int i = 0; i < 200; i++)
             {
                 RollRewardMethod.Invoke(run, null);

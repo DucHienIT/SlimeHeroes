@@ -33,6 +33,8 @@ public class FieldFx : MonoBehaviour
         public float Vy;
         public Color Color;
         public Sprite Sprite;
+        // A bolt's first jump leaves from this belly item where it floats behind the slime (ItemInstance.ShowX).
+        public ItemInstance From;
     }
 
     [SerializeField] private SpriteRenderer _sparkPrefab;
@@ -84,9 +86,13 @@ public class FieldFx : MonoBehaviour
     private ViewPool<SpriteRenderer> _slashPool;
     private ViewPool<SpriteRenderer> _boltPool;
     private ViewPool<SpriteRenderer> _beamPool;
+    // The lines' own orders (their prefabs'): a bolt leaving an item goes over the slime instead (SortingBand.ItemShots).
+    private int _boltOrder, _beamOrder;
 
     public void Init()
     {
+        _boltOrder = _boltPrefab.sortingOrder;
+        _beamOrder = _beamPrefab.sortingOrder;
         _sparkPool = new ViewPool<SpriteRenderer>(_sparkPrefab, transform, _sparkPrewarm);
         _chompPool = new ViewPool<ChompView>(_chompPrefab, transform, _chompPrewarm);
         _blastPool = new ViewPool<BlastView>(_blastPrefab, transform, _blastPrewarm);
@@ -95,8 +101,8 @@ public class FieldFx : MonoBehaviour
         _beamPool = new ViewPool<SpriteRenderer>(_beamPrefab, transform, _linePrewarm);
     }
 
-    // The jaws snap shut with every bite (demo: R.jawClose).
-    public float JawClose()
+    // The strongest bite landing now, 0..1 (demo: R.jawClose, which snapped the jaws shut): the slime squashes with it.
+    public float Bite()
     {
         float c = 0f;
         foreach (var ch in _chomps) c = Mathf.Max(c, Mathf.Sin(Mathf.PI * (1f - ch.Life / ch.Max)));
@@ -134,7 +140,7 @@ public class FieldFx : MonoBehaviour
     }
 
     public void Bolt(in FxEvent e) =>
-        _bolts.Add(new Live<SpriteRenderer> { View = _boltPool.Get(), Life = _boltLife, Max = _boltLife, X = e.X, Y = e.Y, X2 = e.X2, Y2 = e.Y2 });
+        _bolts.Add(new Live<SpriteRenderer> { View = _boltPool.Get(), Life = _boltLife, Max = _boltLife, X = e.X, Y = e.Y, X2 = e.X2, Y2 = e.Y2, From = e.Item });
 
     public void Beam(in FxEvent e, Color c) =>
         _beams.Add(new Live<SpriteRenderer> { View = _beamPool.Get(), Life = _beamLife, Max = _beamLife, X = e.X, Y = e.Y, X2 = e.X2, Y2 = e.Y2, Color = c });
@@ -199,9 +205,13 @@ public class FieldFx : MonoBehaviour
             var a = f.Project(l.X, l.Y);
             var b = f.Project(l.X2, l.Y2);
             float ax = a.X, ay = a.Y - _lineLift * a.K, bx = b.X, by = b.Y - _lineLift * b.K;
+            bool fromItem = l.From != null && l.From.ShowCell > 0f;
+            if (fromItem) { ax = l.From.ShowX; ay = l.From.ShowY; }
             float dx = bx - ax, dy = by - ay;
             float len = Mathf.Sqrt(dx * dx + dy * dy);
             var r = l.View;
+            int order = fromItem ? SortingBand.Chest - 1 : bolt ? _boltOrder : _beamOrder;
+            if (r.sortingOrder != order) r.sortingOrder = order;
             if (bolt) FieldSpace.Use(r, _boltVariants[UnityEngine.Random.Range(0, _boltVariants.Length)]);
             r.transform.localPosition = FieldSpace.Screen(ax, ay);
             r.transform.localRotation = FieldSpace.Turn(Mathf.Atan2(dy, dx));

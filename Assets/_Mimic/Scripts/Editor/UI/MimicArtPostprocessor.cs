@@ -15,6 +15,11 @@ public class MimicArtPostprocessor : AssetPostprocessor
     const string ArtRoot = "Assets/_Mimic/Art/";
     const string PivotFile = ArtRoot + "art_pivots.json";
     public const string SkinRoot = ArtRoot + "Ui/Skin/";
+    // The slime fight's sprites (tools/mimic/slime/build_slime.py) write their own .meta too.
+    public const string SlimeRoot = ArtRoot + "Slime/";
+    // The corridors' near floors (painted on from each picture with gpt-image, 2026-12-15): their .meta is written by
+    // hand (PPU 150: 1.5 texture px a logical px; pivot on the top edge's middle).
+    public const string NearRoot = ArtRoot + "Corridor/Near/";
     const float DefaultPpu = 200f;
     const int MaxSize = 2048;
 
@@ -41,8 +46,9 @@ public class MimicArtPostprocessor : AssetPostprocessor
     {
         if (!assetPath.StartsWith(ArtRoot, StringComparison.Ordinal)) return;
         var importer = (TextureImporter)assetImporter;
-        // The UI skin (tools/mimic/skin/build_skin.py) writes its own .meta (PPU, 9-slice border): not in the json.
-        if (!assetPath.StartsWith(SkinRoot, StringComparison.Ordinal)) Apply(importer, Lookup(assetPath));
+        // The UI skin (tools/mimic/skin/build_skin.py) and the slime fight's sprites (tools/mimic/slime/build_slime.py)
+        // write their own .meta (PPU, pivot, 9-slice border): not in the json.
+        if (!OwnMeta(assetPath)) Apply(importer, Lookup(assetPath));
         TextureOverrides.Apply(importer, assetPath);
     }
 
@@ -56,7 +62,7 @@ public class MimicArtPostprocessor : AssetPostprocessor
         foreach (string guid in AssetDatabase.FindAssets("t:Texture2D", new[] { ArtRoot.TrimEnd('/') }))
         {
             string path = AssetDatabase.GUIDToAssetPath(guid);
-            if (justImported.Contains(path) || path.StartsWith(SkinRoot, StringComparison.Ordinal)) continue;
+            if (justImported.Contains(path) || OwnMeta(path)) continue;
             if (AssetImporter.GetAtPath(path) is TextureImporter importer && !Matches(importer, Lookup(path))) stale.Add(path);
         }
         if (stale.Count == 0) return;
@@ -70,6 +76,10 @@ public class MimicArtPostprocessor : AssetPostprocessor
             AssetDatabase.StopAssetEditing();
         }
     }
+
+    static bool OwnMeta(string path) =>
+        path.StartsWith(SkinRoot, StringComparison.Ordinal) || path.StartsWith(SlimeRoot, StringComparison.Ordinal) ||
+        path.StartsWith(NearRoot, StringComparison.Ordinal);
 
     static void Apply(TextureImporter importer, Entry entry)
     {

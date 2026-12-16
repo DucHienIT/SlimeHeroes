@@ -9,6 +9,7 @@ public class FieldIcons
 
     private readonly IconCatalog _catalog;
     private readonly Dictionary<ItemDef, Sprite> _items = new Dictionary<ItemDef, Sprite>(32);
+    private readonly Dictionary<ItemDef, Sprite> _shots = new Dictionary<ItemDef, Sprite>(32);
 
     public FieldIcons(IconCatalog catalog, string bombKey, string coinKey)
     {
@@ -19,6 +20,16 @@ public class FieldIcons
 
     public Sprite Bomb { get; }
     public Sprite Coin { get; }
+
+    // What a thrown item flies as: its own shot sprite when it has one (shot_<id>: the Bee Hive's bees), else its icon.
+    public Sprite Shot(ItemDef d)
+    {
+        if (d == null) return null;
+        if (_shots.TryGetValue(d, out var s)) return s;
+        if (!_catalog.TryGet("shot_" + d.Id, out s)) s = Item(d);
+        _shots[d] = s;
+        return s;
+    }
 
     public Sprite Item(ItemDef d)
     {

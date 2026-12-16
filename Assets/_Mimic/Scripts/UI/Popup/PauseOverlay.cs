@@ -3,25 +3,20 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Pause (demo #pause), laid out after the user's reference (2026-11-05): no popup box, a title, the mutations
-// taken this run, a row of three square buttons (sound, vibration, home: asks, then the run ends, nothing kept to
-// continue) and a big resume under them. MimicGame holds Time.timeScale at 0 meanwhile; every tween here is
-// SetUpdate(true).
+// Pause (demo #pause), a basic popup since 2026-12-16 (the user's call: "đổi UI là phải đổi cả UX"; until then a bare
+// full-screen layout of icon plates and a big arrow): the title band "Paused" with its X (resume), where the run is
+// (chapter, wave) on a dark pill, the mutations taken this run on a dark card, two labelled switches (sound,
+// vibration) and Quit (red, asks first: the run ends, nothing kept to continue) left of Resume (lime). MimicGame holds
+// Time.timeScale at 0 meanwhile; every tween here is SetUpdate(true).
 public class PauseOverlay : UiOverlay
 {
-    // A square on / off button: the plate goes grey and the icon dims while off.
-    [Serializable]
-    private class Toggle
-    {
-        public Button Button;
-        public Image Plate;
-        public Image Icon;
-    }
-
     [SerializeField] private Button _resume;
+    [SerializeField] private Button _close;
     [SerializeField] private Button _quit;
-    [SerializeField] private Toggle _sound;
-    [SerializeField] private Toggle _haptic;
+    [SerializeField] private UiSwitch _sound;
+    [SerializeField] private UiSwitch _haptic;
+    // "Chapter 4   Wave 2/10", as the resume popup words it
+    [SerializeField] private TMP_Text _info;
     [Header("Mutations")]
     // One tile per mutation the run has, in the data's order (the grid's inactive template child). A tap rings
     // the tile and shows its name and line under the grid; a second tap hides them. Nothing is picked on open.
@@ -31,13 +26,6 @@ public class PauseOverlay : UiOverlay
     [SerializeField] private GameObject _detail;
     [SerializeField] private TMP_Text _detailName;
     [SerializeField] private TMP_Text _detailDesc;
-    [Header("Look")]
-    [SerializeField] private Sprite _soundOn;
-    [SerializeField] private Sprite _soundOff;
-    [SerializeField] private Sprite _plateOn;
-    [SerializeField] private Sprite _plateOff;
-    [SerializeField] private Color _iconOn;
-    [SerializeField] private Color _iconOff;
 
     private UiRows<MutationTile> _tiles;
     private Action<MutationTile> _onTile;
@@ -48,43 +36,51 @@ public class PauseOverlay : UiOverlay
     {
         _tiles = new UiRows<MutationTile>(_tile);
         _onTile = OnTile;
-        _resume.onClick.AddListener(() =>
-        {
-            UiSfx.Play(UiSfx.Tap);
-            Ctx.Game.Resume();
-        });
+        _resume.onClick.AddListener(Resume);
+        _close.onClick.AddListener(Resume);
         _sound.Button.onClick.AddListener(() =>
         {
             SetSound(!SoundOn);
+            _sound.Set(SoundOn, true);
             UiSfx.Play(UiSfx.Tap);
-            ShowToggles();
         });
         _haptic.Button.onClick.AddListener(() =>
         {
             GameSettings.HapticOn = !GameSettings.HapticOn;
+            _haptic.Set(GameSettings.HapticOn, true);
             UiSfx.Play(UiSfx.Tap);
-            ShowToggles();
         });
         _quit.onClick.AddListener(AskQuit);
     }
 
-    // Home asks first (2026-11-12, feedback): the run is dropped for good. Cancel or a tap outside keeps the pause.
+    private void Resume()
+    {
+        UiSfx.Play(UiSfx.Tap);
+        Ctx.Game.Resume();
+    }
+
+    // Quit asks first (2026-11-12, feedback): the run is dropped for good. Cancel or a tap outside keeps the pause.
     private void AskQuit()
     {
         UiSfx.Play(UiSfx.Tap);
-        // A Tower climb: in its prep it is kept (Next Dungeon carries on); in the draft or a fight it ends, the floor reached stays.
-        var run = Ctx.Run;
-        string note = !run.IsTower ? "Your current progress will be lost."
-            : run.Phase == RunPhase.Prep ? "Your climb is kept: Next Dungeon carries on with it."
-            : "Leaving now ends your climb. The floor you reached stays.";
-        Ctx.Dialogs.Confirm.Show("Are you sure you want to quit?", note, "Quit", true,
+        Ctx.Dialogs.Confirm.Show("Quit?", "Your current progress will be lost.", "Quit", true,
             () => { UiSfx.Play(UiSfx.Tap); Ctx.Game.QuitToMenu(); });
     }
 
     public void Refresh()
     {
-        ShowToggles();
+        _sound.Set(SoundOn, false);
+        _haptic.Set(GameSettings.HapticOn, false);
+        ShowInfo();
         ShowMutations();
+    }
+
+    private void ShowInfo()
+    {
+        var run = Ctx.Run;
+        int count = run.WaveCount;
+        _info.text = UiFormat.ChapterLabel(run.ChapterIndex) + (run.Hard ? " Nightmare" : "") + "<space=0.6em>"
+            + UiFormat.Hi("Wave " + Mathf.Min(run.Wave + 1, count) + "/" + count);
     }
 
     // The pause has one sound switch for everything (2026-11-20, feedback: it muted the effects only): music and
@@ -97,20 +93,6 @@ public class PauseOverlay : UiOverlay
         GameSettings.MusicOn = on;
         var audio = AudioManager.Instance;
         if (audio != null) audio.SetMusicMuted(!on);
-    }
-
-    private void ShowToggles()
-    {
-        bool sound = SoundOn;
-        Show(_sound, sound);
-        _sound.Icon.sprite = sound ? _soundOn : _soundOff;
-        Show(_haptic, GameSettings.HapticOn);
-    }
-
-    private void Show(Toggle t, bool on)
-    {
-        t.Plate.sprite = on ? _plateOn : _plateOff;
-        t.Icon.color = on ? _iconOn : _iconOff;
     }
 
     private void ShowMutations()

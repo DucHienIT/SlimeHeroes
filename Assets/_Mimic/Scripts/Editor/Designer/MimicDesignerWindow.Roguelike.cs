@@ -256,13 +256,6 @@ public partial class MimicDesignerWindow
                     "Copy star cap = 1 + how many of these wave counts are cleared. \"2, 4, 9\": star 2 after wave 2, star 3 after 4, star 4 after 9.");
                 loot.Star2From = Float("Star 2 from wave", loot.Star2From, "Shared with floor drops. Chance = (wave - this) x per wave.");
                 loot.Star2Per = Percent("Star 2 per wave", loot.Star2Per, "Shared with floor drops.");
-                r.Reward.AdRerolls = IntIn("Rerolls for a video a run", r.Reward.AdRerolls, 0, 20,
-                    "Once the free rerolls are spent, REROLL can be paid with a rewarded video this many times a run (a chapter run or a Tower climb), in any of its drafts. 0: never.");
-                GUILayout.Label("Free rerolls per run come from the Extra Reroll talent.", EditorStyles.miniLabel);
-                r.Reward.AdTakeAllFrom = IntIn("Get All from chapter", r.Reward.AdTakeAllFrom, 0, 99,
-                    "Drafts of a run of this chapter or later show GET ALL: a rewarded video takes every card of the set. 1: every chapter. 0: never.");
-                r.Reward.AdTakeAlls = IntIn("Get All a run", r.Reward.AdTakeAlls, 0, 20,
-                    "How many times a run (a chapter run or a Tower climb) GET ALL can be taken, in any of its drafts. 0: never.");
             }, () =>
             {
                 Grid(new[] { "After wave", "Star 2 card", "Copy cap" }, RewardWaves(_dropChapter), (w, c) =>
@@ -300,7 +293,7 @@ public partial class MimicDesignerWindow
                 loot.Star3From = Float("Star 3 from wave", loot.Star3From, "Chance = (wave - this) x per wave.");
                 loot.Star3Per = Percent("Star 3 per wave", loot.Star3Per);
                 loot.MagnetMaxStar = IntIn("Magnet max star", loot.MagnetMaxStar, 1, r.Star.Max,
-                    "Magnet (mutation, talent, gear, items) raises a drop one star with its chance, up to this star. It never adds drops.");
+                    "Magnet (mutation, items) raises a drop one star with its chance, up to this star. It never adds drops.");
                 loot.BossStar = IntIn("Boss drop star", loot.BossStar, 1, r.Star.Max);
                 loot.BossStarLate = IntIn("Late boss drop star", loot.BossStarLate, 1, r.Star.Max);
                 loot.BossStarLateFrom = Int("Late from wave", loot.BossStarLateFrom, "0-based wave index from which a boss drops the late star.");
@@ -444,11 +437,7 @@ public partial class MimicDesignerWindow
                 if (Section("kit.mimic", "The Mimic"))
                     using (new EditorGUILayout.VerticalScope(EditorStyles.helpBox))
                     {
-                        m.Hp = Float("Max HP", m.Hp, "HP at the start of a run (the Max Health talent adds to it).");
-                        m.TrayCap = IntIn("Tray columns open", m.TrayCap, 0, m.TrayMax, "Columns open at the start (talent and Second Stomach open more).");
-                        m.TrayMax = IntIn("Tray columns", m.TrayMax, 1, 12);
-                        m.TrayRows = IntIn("Tray rows", m.TrayRows, 1, 4);
-                        DrawTrayPreview(m);
+                        m.Hp = Float("Max HP", m.Hp, "HP at the start of a run.");
                     }
                 if (Section("kit.items", "Starting belly items (star 1)"))
                     using (new EditorGUILayout.VerticalScope(EditorStyles.helpBox))
@@ -484,7 +473,7 @@ public partial class MimicDesignerWindow
                                 _placing = m.Starter.Count - 1;
                             });
                     }
-                if (Section("kit.tray", "Starting tray items (star 1)"))
+                if (Section("kit.tray", "Starting shelf items (star 1)"))
                     using (new EditorGUILayout.VerticalScope(EditorStyles.helpBox))
                     {
                         var tray = m.StarterTray;
@@ -495,14 +484,13 @@ public partial class MimicDesignerWindow
                             {
                                 DesignerStyle.DrawSprite(GUILayoutUtility.GetRect(22f, 22f, GUILayout.ExpandWidth(false)), _data.Icon(tray[i]));
                                 string id = ItemPopup(tray[i], GUILayout.Width(170f));
-                                if (id != tray[i]) { Record("Starting tray item"); tray[i] = id; }
+                                if (id != tray[i]) { Record("Starting shelf item"); tray[i] = id; }
                                 if (GUILayout.Button("x", EditorStyles.miniButton, GUILayout.Width(20f)))
-                                    _after.Add(() => Edit(_data.RulesAsset, "Remove tray item", () => tray.RemoveAt(row)));
+                                    _after.Add(() => Edit(_data.RulesAsset, "Remove shelf item", () => tray.RemoveAt(row)));
                             }
                         }
                         if (GUILayout.Button("Add item", EditorStyles.miniButton, GUILayout.Width(90f)))
-                            _after.Add(() => Edit(_data.RulesAsset, "Add tray item", () => tray.Add(_data.Items.Count > 0 ? _data.Items[0].Id : "")));
-                        GUILayout.Label("The Gift talent adds random Common items here too.", EditorStyles.miniLabel);
+                            _after.Add(() => Edit(_data.RulesAsset, "Add shelf item", () => tray.Add(_data.Items.Count > 0 ? _data.Items[0].Id : "")));
                     }
                 if (Section("kit.gifts", "Chapter gifts (star 1, every run)"))
                     using (new EditorGUILayout.VerticalScope(EditorStyles.helpBox))
@@ -640,16 +628,6 @@ public partial class MimicDesignerWindow
                 if (g >= 0) m.GrowOrder.RemoveAt(g);
             }
         });
-    }
-
-    private void DrawTrayPreview(MimicRules m)
-    {
-        const float c = 18f;
-        var area = GUILayoutUtility.GetRect(m.TrayMax * c + 4f, m.TrayRows * c + 4f, GUILayout.ExpandWidth(false));
-        if (Event.current.type != EventType.Repaint) return;
-        for (int y = 0; y < m.TrayRows; y++)
-            for (int x = 0; x < m.TrayMax; x++)
-                EditorGUI.DrawRect(new Rect(area.x + 2f + x * c, area.y + 2f + y * c, c - 2f, c - 2f), x < m.TrayCap ? DesignerStyle.OpenCell : DesignerStyle.EmptyCell);
     }
 
     // One authored chapter's gifts, a row per round (ChapterDef.Gifts).

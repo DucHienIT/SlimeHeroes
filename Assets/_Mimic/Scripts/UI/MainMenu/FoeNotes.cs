@@ -8,17 +8,17 @@ public static class FoeNotes
     {
         into.Clear();
         var rules = data.Rules;
-        string fang = ItemName(data, "fang");
+        string fang = ItemName(data, ItemFiring.FistId);
         if (e.Boss) into.Add("BOSS: fixed HP, not scaled by wave or chapter");
         if (!e.StopAtMouth) into.Add("Stays back in the rear ranks - " + fang + " cannot reach it, bring ranged items");
-        if (e.Armor > 0) into.Add("Armor " + UiFormat.Num(e.Armor) + ": taken off every hit (axe, magic and spit ignore armor)");
+        if (e.Armor > 0) into.Add("Armor " + UiFormat.Num(e.Armor) + ": taken off every hit (some items, lightning and spit ignore armor)");
         if (e.Thief) into.Add("Steals an item from your belly and runs for the gate - kill it to get the item back");
         // under the ground (the miner) or the water (chapter 6's crocs): the same rule, so the line names neither
         if (e.Burrow > 0) into.Add("Moves out of sight (cannot be hit) and surfaces " + (e.Burrow > 0.5f ? "close to your mouth" : "halfway"));
         if (e.Dodge > 0) into.Add("Dodges " + UiFormat.Pct(e.Dodge) + " of item hits (blasts always hit)");
         if (e.Lifesteal > 0) into.Add("Drinks your blood: heals " + UiFormat.Pct(e.Lifesteal) + " of the damage it deals you");
         if (e.Sapper) into.Add("BLOWS UP at the mouth (" + UiFormat.Num(e.Atk.Dmg) + " damage). Killed on the way, its bomb hits its own side");
-        if (e.Revive > 0) into.Add("Gets back up once with " + UiFormat.Pct(e.Revive) + " HP, unless a Holy item finishes it");
+        if (e.Revive > 0) into.Add("Gets back up once with " + UiFormat.Pct(e.Revive) + " HP, unless a Healer item finishes it");
         if (e.SplitN > 0 && !string.IsNullOrEmpty(e.SplitType))
         {
             string young = data.Enemy(e.SplitType).Name;

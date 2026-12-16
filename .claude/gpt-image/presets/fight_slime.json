@@ -1,0 +1,14 @@
+{
+  "description": "Slime fight screen (2026-12-15, third person): the belly's jelly board, its cells, the loot tray / shelf board, the slime hero seen from behind. Matches GPTImage/ui_concept/img_sl2_fight.png (refs/fight_slime). Pieces are cut into 9-slices / cell sprites by tools/mimic/slime/build_slime.py.",
+  "size": "1536x1024",
+  "background": "transparent",
+  "fit": "trim",
+  "margin": 0.0,
+  "out_dir": "fight_slime",
+  "prefix": "fs",
+  "refs": [
+    ".claude/gpt-image/refs/fight_slime/concept_belly.png",
+    ".claude/gpt-image/refs/fight_slime/concept_fight.png"
+  ],
+  "system_prompt": "One piece of the fight screen of a casual mobile game where the hero is a cute blue jelly slime, matching the reference screenshots exactly in style: clean, simple, FLAT shapes; each shape one flat colour with one soft lighter highlight along its top-left and a slightly darker lip along its bottom; a thin very dark teal outline (#12303A); rounded, chunky, friendly forms. The slime's jelly is light sky blue (#7CCBF2 body, #A9E1FA highlight, #4FA6DD shade); chrome is teal (#1F8284) and mint (#3BD4BB). No gradients beyond the highlight, no texture, no bubbles, no sparkles, no tiny ornaments, no text, no icons unless asked. Draw the piece alone, centred, straight-on (no perspective), on a transparent background."
+}

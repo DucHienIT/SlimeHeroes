@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-// Anything in flight: item shots, spat items, foe arrows and bolts. A component on the shot prefab, next to
+// Anything in flight: item shots, foe arrows and bolts. A component on the shot prefab, next to
 // the ShotView that draws it; BattleManager pools it (Prepare before reuse).
 public class Projectile : MonoBehaviour
 {
@@ -15,7 +15,7 @@ public class Projectile : MonoBehaviour
     public float Y;
     public float Tx;
     public float Ty;
-    // Where a spat item set off (under the jaws): ShotView flies its curve by the share of the way it has come.
+    // Where it set off: an item's shot's first stretch from the item (ShotView) goes by the share of the way it has come.
     public float StartX;
     public float StartY;
     // Homing target (null = fly to Tx/Ty).
@@ -24,9 +24,12 @@ public class Projectile : MonoBehaviour
     public float Dmg;
     // The foe that fired it (foe shots).
     [NonSerialized] public Enemy Src;
-    // Item drawn in flight / spat.
+    // Item drawn in flight.
     [NonSerialized] public ItemDef Look;
-    [NonSerialized] public ItemInstance SpatItem;
+    // The belly item that fired it (ItemFiring): it leaves from where that item floats behind the slime. Away: the shot
+    // is the item's own picture, and the item is away until it ends (ItemInstance.Thrown).
+    [NonSerialized] public ItemInstance From;
+    public bool Away;
     public float Spin;
     public float Splash;
     public float R;
@@ -52,7 +55,8 @@ public class Projectile : MonoBehaviour
         Target = null;
         Src = null;
         Look = null;
-        SpatItem = null;
+        From = null;
+        Away = false;
         Spin = Splash = R = Vx = Vy = Width = Ang = Life = Knock = ZoneDps = ZoneDur = StartX = StartY = 0f;
         Hit = default;
         Evo = false;

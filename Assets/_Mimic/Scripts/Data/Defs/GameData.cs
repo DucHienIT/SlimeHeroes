@@ -13,11 +13,6 @@ public class GameData
     public List<ChapterDef> Chapters = new List<ChapterDef>();
     public List<TeleDef> Tele = new List<TeleDef>();
     public List<MutationDef> Mutations = new List<MutationDef>();
-    public List<TalentDef> Talents = new List<TalentDef>();
-    // The order talent cards are drawn in (the Talents page): one talent id per step, each talent
-    // exactly Max times. Step k raises that talent to its count of appearances up to k.
-    public List<string> TalentPath = new List<string>();
-    public List<QuestDef> Quests = new List<QuestDef>();
 
     // The authored chapters at the head of Chapters (0 = all of them: data that has no loops). The Encyclopedia
     // lists only these.
@@ -53,12 +48,6 @@ public class GameData
     public int MutationIndex(string id)
     {
         for (int i = 0; i < Mutations.Count; i++) if (Mutations[i].Id == id) return i;
-        return -1;
-    }
-
-    public int TalentIndex(string id)
-    {
-        for (int i = 0; i < Talents.Count; i++) if (Talents[i].Id == id) return i;
         return -1;
     }
 }

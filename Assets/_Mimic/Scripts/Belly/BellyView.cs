@@ -1,8 +1,16 @@
 using UnityEngine;
 
-// The bottom half of the screen (demo: R.drawMimic, drawTeleLines, drawTray, drawDrag, drawInfo) and every
-// touch on it. Update polls the input, LateUpdate draws the belly from the run. The belly's own feedback
-// (merge / evolve / sparkle rings, stone and grow cells, the boosts' motes) arrives through the FeedbackRouter.
+// The bottom half of the screen (demo: R.drawMimic, drawTeleLines, drawDrag, drawInfo) and every touch on it. Update
+// polls the input, LateUpdate draws the belly from the run. The belly's own feedback (merge / evolve / sparkle rings,
+// stone and grow cells, the boosts' motes) arrives through the FeedbackRouter.
+// The fight (2026-12-15, the user's call, after a reference video; the ring since 2026-12-16): at FIGHT the board, the
+// stats strip and the shelf shrink away, the slime comes down the screen (BellyFrame.HeroDrop, FieldView) and the items
+// fly out of their cells to float in a half ring over it (LayRing), bare pictures bobbing in the air, where they charge
+// and fire (ShotView and FieldFx start their shots from them, ItemInstance.ShowX); one that strikes or throws itself
+// dashes out to the foe and back (ItemInstance.Dash, Thrown). A booster that never attacks (ItemInstance.BuffOnly; the
+// user's call, 2026-12-16) stays in the belly and shrinks away with the board; its picture flies into each item it buffs
+// instead and stays there as a badge (ItemView.DrawBuffs). When the fight ends they fly back into their cells and the
+// board comes back.
 [DefaultExecutionOrder(100)]
 public class BellyView : MonoBehaviour
 {
@@ -17,11 +25,12 @@ public class BellyView : MonoBehaviour
     // Stolen items flying up out of the belly at once (two thieves and a boss's rob, at most).
     private const int MaxThefts = 4;
 
-    // A belly item a foe took (FxKind.Stolen): where it lay, and the Run.Time it was taken.
+    // A belly item a foe took (FxKind.Stolen): where it was drawn (its top-left corner and cell), and the Run.Time it was
+    // taken.
     private struct Theft
     {
         public ItemInstance Item;
-        public int Gx, Gy;
+        public float X, Y, Cell;
         public float From;
     }
 
@@ -34,44 +43,85 @@ public class BellyView : MonoBehaviour
     [SerializeField] private GameObject _content;
     [SerializeField] private ChestView _chest;
     [SerializeField] private MimicStatsView _stats;
-    [SerializeField] private MimicHpView _hp;
     [SerializeField] private HexView[] _hexes;
     [SerializeField] private ItemView[] _bagItems;
     [SerializeField] private BellyFxView _fx;
     [SerializeField] private DashPool _teleLines;
-    [SerializeField] private TrayView _tray;
     [SerializeField] private ShelfView _shelf;
     [SerializeField] private DragView _drag;
     [SerializeField] private BoostView _boost;
     [SerializeField] private ItemInfoCard _info;
     // The tele line's alpha (demo: the hex colour at .75).
     [Range(0f, 1f)] [SerializeField] private float _teleLineAlpha;
-    // The Rapid Fire booster coming on (RunManager.HasteActive; HudHaste lets the run go as its bolt lands, or a fight
-    // starts with it on): a flash runs down the belly, row by row, lighting each item's glow (ItemPose.Haste), and the
-    // glow swells by _hasteSwell as the flash passes. Screen time.
-    [SerializeField] private float _hasteDelay = 0.05f;
-    [SerializeField] private float _hasteRowStep = 0.07f;
-    [SerializeField] private float _hasteFlashTime = 0.45f;
-    [SerializeField] private float _hasteSwell = 1.5f;
+
+    [Header("The fight: the items in a half ring over the slime")]
+    // The way out at FIGHT is the sim's (RunManager.Deployed, Rules.Combat.DeployTime: the wave waits for it, and the
+    // walk to the next tunnel comes after it); the way back into the belly when the fight ends takes _fightBack screen
+    // seconds. The board, the stats strip and the shelf are gone by _boardGone of the way out (and back from there on
+    // the way in).
+    [SerializeField] private float _fightBack = 0.45f;
+    [SerializeField] private float _boardGone = 0.6f;
+    // The bow the items fly on, in cells over the straight way, at its middle.
+    [SerializeField] private float _fightArc = 0.7f;
+    // Round the slime's middle (BellyFrame.HeroMidY), one half ring: at least _ringRadius across, wider as the items need
+    // _ringGap each round it, up to _ringMax (the screen's sides); past that they are drawn closer and as much smaller.
+    [SerializeField] private float _ringRadius = 195f;
+    [SerializeField] private float _ringMax = 300f;
+    [SerializeField] private float _ringGap = 88f;
+    // A one-cell item's picture out there (px); a bigger one's longer side is this x the root of the cells it spans.
+    [SerializeField] private float _ringItem = 80f;
+    // Each bobs _hoverBob px at _hoverFreq rad/s, at its own phase.
+    [SerializeField] private float _hoverBob = 5f;
+    [SerializeField] private float _hoverFreq = 2.4f;
+    // At the far end of a dash (a strike, a thrown copy's end) the picture is this share of the floor's sprite scale
+    // there, at most its size at home.
+    [SerializeField] private float _dashScale = 0.55f;
+    // It reaches the foe's body, this many sprite-scale px over its feet.
+    [SerializeField] private float _dashLift = 30f;
+
+    [Header("Attacks (the user's call, 2026-12-16: better weapon attacks, melee most of all)")]
+    // A melee strike (a bite: the War Hammer, the Croc Tooth; ItemInstance.BiteDashTime long), in shares of it: the
+    // wind-up to _windEnd (pulled _windBack px back from the foe and _windLift up, _windGrow bigger, cocked _windTurn
+    // degrees away from it), the swing to _hitAt (accelerating, turning through to _smashTurn degrees toward it: it lands
+    // when the sim's bite snaps shut, ChompView), held on the foe to _holdEnd (swelling _hitPunch), then home.
+    [SerializeField] private float _windEnd = 0.12f;
+    [SerializeField] private float _hitAt = 0.3f;
+    [SerializeField] private float _holdEnd = 0.42f;
+    [SerializeField] private float _windBack = 24f;
+    [SerializeField] private float _windLift = 16f;
+    [SerializeField] private float _windGrow = 1.12f;
+    [SerializeField] private float _windTurn = 55f;
+    [SerializeField] private float _smashTurn = 40f;
+    [SerializeField] private float _hitPunch = 0.2f;
+    // A cleave (the Sword, the Thorn Whip) comes home from its slash still turning: this many degrees as it leaves the
+    // foe, none once home (ShotView swings it on the way out).
+    [SerializeField] private float _cleaveSpin = 220f;
+    // An item that shoots from where it floats (an arrow, a fireball, a bolt) kicks _recoil px back from its aim and
+    // _recoilTurn degrees away as it fires, easing back with its pop (ItemInstance.Kicked, Pop).
+    [SerializeField] private float _recoil = 16f;
+    [SerializeField] private float _recoilTurn = 12f;
 
     private BellyGestures _gestures;
     private BellyInput _input;
-    private FxHandler _onItemFx, _onCellFx, _onBoost, _onTrayOpen, _onGrow, _onStolen;
+    private FxHandler _onItemFx, _onCellFx, _onBoost, _onGrow, _onStolen;
     private readonly Theft[] _thefts = new Theft[MaxThefts];
     private int _theftCount;
     private bool _shown = true;
     private bool _warnedHexes;
-    private bool _hasteOn;
-    private float _hasteT;
+    // How far the items are on their way out to the fight (0: in the belly, 1: over the slime), linear, screen time; the
+    // ring laid as they leave (its number: ItemInstance.RingLaid).
+    private float _fightT;
+    private bool _ringTaken;
+    private int _ring;
+    // LayRing's scratch: the items in their order and their sort keys.
+    private int[] _order;
+    private float[] _keys;
 
     // For tests and tools: the touch logic, driven with logical points.
     public BellyGestures Gestures => _gestures;
     // For the first-run guide, which points at items and foes: the camera the belly is drawn with, and the eyes.
     public Camera Camera => _camera;
     public FpvEye Eye => _eye;
-
-    // The guide's throw lesson: this frame, a tray item pops into its cells at u (TrayView.PopIn).
-    public void PopInTray(ItemInstance it, float u) => _tray.PopIn(it, u);
 
     private void Awake()
     {
@@ -84,7 +134,6 @@ public class BellyView : MonoBehaviour
         _onItemFx = OnItemFx;
         _onCellFx = OnCellFx;
         _onBoost = OnBoost;
-        _onTrayOpen = OnTrayOpen;
         _onGrow = OnGrow;
         _onStolen = OnStolen;
     }
@@ -112,7 +161,6 @@ public class BellyView : MonoBehaviour
         _router.Subscribe(FxKind.HexBroken, _onCellFx);
         _router.Subscribe(FxKind.Grow, _onGrow);
         _router.Subscribe(FxKind.Boost, _onBoost);
-        _router.Subscribe(FxKind.TrayOpen, _onTrayOpen);
         _router.Subscribe(FxKind.Stolen, _onStolen);
         _game.StateChanged += OnStateChanged;
         _game.PauseChanged += OnPauseChanged;
@@ -128,7 +176,6 @@ public class BellyView : MonoBehaviour
         _router.Unsubscribe(FxKind.HexBroken, _onCellFx);
         _router.Unsubscribe(FxKind.Grow, _onGrow);
         _router.Unsubscribe(FxKind.Boost, _onBoost);
-        _router.Unsubscribe(FxKind.TrayOpen, _onTrayOpen);
         _router.Unsubscribe(FxKind.Stolen, _onStolen);
         _game.StateChanged -= OnStateChanged;
         _game.PauseChanged -= OnPauseChanged;
@@ -140,17 +187,27 @@ public class BellyView : MonoBehaviour
 
     private void OnGrow(in FxEvent e) => _chest.OnGrown(e, _game.Run.Feedback, _game.Run.Bag);
 
-    private void OnTrayOpen(in FxEvent e) => _tray.OnOpened(e, _game.Run.Feedback, _game.Run.Tray);
-
     private void OnBoost(in FxEvent e) => _boost.Play(_game.Run, e.Item, e.Code == 1);
 
-    // A foe took a belly item: the cells it left flash, and it flies from them up to the foe's hand (DrawThefts).
+    // A foe took a belly item: the cells it left flash, and it flies from where it was drawn up to the foe's hand
+    // (DrawThefts).
     private void OnStolen(in FxEvent e)
     {
         var run = _game.Run;
         _fx.OnStolen(e, run.Feedback);
         if (_theftCount == _thefts.Length) return;
-        _thefts[_theftCount++] = new Theft { Item = e.Item, Gx = (int)e.X, Gy = (int)e.Y, From = run.Time };
+        var it = e.Item;
+        var fr = _gestures.Frame;
+        var t = new Theft { Item = it, X = fr.CellX((int)e.X), Y = fr.CellY((int)e.Y), Cell = fr.Cell, From = run.Time };
+        // From where it floated, out in a fight.
+        if (it.ShowCell > 0f)
+        {
+            ShapeMath.Bounds(it.Cells, out int bw, out int bh);
+            t.X = it.ShowX - bw * it.ShowCell / 2f;
+            t.Y = it.ShowY - bh * it.ShowCell / 2f;
+            t.Cell = it.ShowCell;
+        }
+        _thefts[_theftCount++] = t;
     }
 
     // A held item goes back where it came from when the fight ends or the game pauses (demo: syncState), and a stats
@@ -165,8 +222,10 @@ public class BellyView : MonoBehaviour
             _theftCount = 0;
             _fx.Clear();
             _boost.Clear();
-            _tray.StopFx();
             _chest.StopFx();
+            // A new run starts with its items in the belly.
+            _fightT = 0f;
+            _ringTaken = false;
         }
     }
 
@@ -195,7 +254,6 @@ public class BellyView : MonoBehaviour
     // One frame of the belly. Apart from LateUpdate so the allocation tests can drive it without a MimicGame.
     private void Draw(RunManager run, float dt)
     {
-        _chest.TickStage(run);
         bool show = run.Phase != RunPhase.Menu && run.Bag != null;
         if (show != _shown)
         {
@@ -210,65 +268,179 @@ public class BellyView : MonoBehaviour
         var stars = run.Data.Rules.Star;
         var g = _gestures;
         var fr = g.Frame;
-        _chest.Tick(run, fr);
-        _stats.Tick(run, fr, g);
-        // The damage ghost drains on screen time, not the fight's x2 (as it did on the HUD).
-        _hp.Tick(run, fr, Time.deltaTime);
+        float board = Fight(run, fr);
+        // The items first: the cells go where they are (BellyFrame.Spot*), and the rest is drawn on them.
+        fr.ClearSpots(board);
+        DrawBag(run, fr, stars, time, board);
+        fr.EndSpots();
+        _chest.Tick(run, fr, board);
+        _stats.Tick(run, fr, g, board);
         DrawHexes(run, fr, time);
-        DrawBag(run, fr, stars, time);
         _fx.Tick(run, fr, dt, stars);
-        _tray.Tick(run, fr, g, time);
-        _shelf.Tick(run, fr, g.ShelfWanted, g.Dragging ? g.Merge : null, time);
-        _drag.Tick(run, _gestures, _eye, time);
+        _shelf.Tick(run, fr, board, g.Dragging ? g.Merge : null, time);
+        _drag.Tick(run, _gestures, time);
         _boost.Tick(run, _gestures, _drag, time, dt);
         DrawInfo(run, time);
     }
 
-    // The booster's flash reaches an item's top row _hasteRowStep later per row; its glow is on from then.
-    private void Haste(ItemInstance it, ref ItemPose pose)
+    // The items on their way out to the fight (the sim's clock) or back (screen time, the pause stops it;
+    // BellyFrame.SetFight), to the ring laid as they leave (and again for an item come in during the fight). Returns how
+    // much of the board, the stats strip and the shelf shows, 1..0: they shrink away in the first _boardGone of the way
+    // out, and grow back in its last on the way in.
+    private float Fight(RunManager run, BellyFrame fr)
     {
-        float d = _hasteT - _hasteDelay - it.Gy * _hasteRowStep;
-        if (d < 0f) return;
-        float flash = d < _hasteFlashTime ? 1f - d / _hasteFlashTime : 0f;
-        pose.HasteFlash = flash;
-        pose.Haste = 1f + _hasteSwell * flash;
+        bool fight = run.Phase == RunPhase.Fight;
+        float dt = Time.deltaTime;
+        if (fight) _fightT = Mathf.Max(_fightT, run.Deployed);
+        else _fightT = Mathf.Max(0f, _fightT - (_fightBack > 0f ? dt / _fightBack : 1f));
+        if (_fightT <= 0f) _ringTaken = false;
+        else if (!_ringTaken || Unlaid(run.Bag)) LayRing(run.Bag);
+        float e = _fightT * _fightT * (3f - 2f * _fightT);
+        fr.SetFight(e);
+        float gone = _boardGone > 0f ? Mathf.Clamp01(_fightT / _boardGone) : 1f;
+        return 1f - gone * gone * (3f - 2f * gone);
     }
 
-    private void DrawBag(RunManager run, BellyFrame fr, StarRules stars, float time)
+    private bool Unlaid(Bag bag)
+    {
+        var items = bag.Items;
+        for (int i = 0; i < items.Count; i++)
+            if (items[i].RingLaid != _ring) return true;
+        return false;
+    }
+
+    // The half ring over the slime (the user's call, 2026-12-16: "evenly along a half circle"): the items evenly round
+    // its top half, half a step in from each end, left to right in the order they lie in the belly (by their middle's
+    // column, then row), so none crosses another on the way out. A booster that never attacks takes no place in it
+    // (ItemInstance.BuffOnly: it stays in the belly).
+    private void LayRing(Bag bag)
+    {
+        _ringTaken = true;
+        _ring++;
+        if (_order == null)
+        {
+            _order = new int[_bagItems.Length];
+            _keys = new float[_bagItems.Length];
+        }
+        var items = bag.Items;
+        // _order[s] is the item index in place s, sorted by _keys[s] as they come (an insertion sort).
+        int n = 0;
+        for (int i = 0; i < items.Count; i++)
+        {
+            var it = items[i];
+            // Laid for this fight with a place or without (one past the views: never, the bag has fewer cells).
+            it.RingLaid = _ring;
+            if (it.BuffOnly || n == _order.Length) continue;
+            ShapeMath.Bounds(it.Cells, out int bw, out int bh);
+            float key = (it.Gx + bw / 2f) * 100f + it.Gy + bh / 2f;
+            int j = n++;
+            for (; j > 0 && _keys[j - 1] > key; j--)
+            {
+                _keys[j] = _keys[j - 1];
+                _order[j] = _order[j - 1];
+            }
+            _keys[j] = key;
+            _order[j] = i;
+        }
+        float r = Mathf.Max(_ringRadius, n * _ringGap / Mathf.PI), crowd = 1f;
+        if (r > _ringMax)
+        {
+            crowd = _ringMax / r;
+            r = _ringMax;
+        }
+        for (int s = 0; s < n; s++)
+        {
+            var it = items[_order[s]];
+            float a = Mathf.PI * (s + 0.5f) / n;
+            ShapeMath.Bounds(it.Cells, out int bw, out int bh);
+            it.RingX = -r * Mathf.Cos(a);
+            it.RingY = -r * Mathf.Sin(a);
+            it.RingCell = _ringItem * crowd / Mathf.Sqrt(Mathf.Max(bw, bh));
+        }
+    }
+
+    // `board`: how much of the board shows (Fight), which a booster that stays in the belly shrinks away with.
+    private void DrawBag(RunManager run, BellyFrame fr, StarRules stars, float time, float board)
     {
         var items = run.Bag.Items;
         // The charge shows only while fighting (demo: drawItemInBag).
         bool fight = run.Phase == RunPhase.Fight;
-        bool haste = fight && run.HasteActive && !_game.Held;
-        if (haste != _hasteOn)
-        {
-            _hasteOn = haste;
-            _hasteT = 0f;
-        }
-        if (haste) _hasteT += Time.unscaledDeltaTime;
+        float e = fr.Fight;
+        // Past halfway out the items are bare pictures, as they float over the slime.
+        bool bare = e > 0.5f;
+        float bow = Mathf.Sin(e * Mathf.PI) * _fightArc * fr.Cell;
+        // The ring's middle: the slime's, where it is now.
+        float midX = fr.HeroX, midY = fr.HeroMidY;
         int n = Mathf.Min(items.Count, _bagItems.Length);
         for (int i = 0; i < n; i++)
         {
             var it = items[i];
+            var view = _bagItems[i];
             // Up in the evolve banner: it comes down into its cells from there (ItemFlight).
-            if (it.InBanner) { _bagItems[i].Hide(); continue; }
+            if (it.InBanner) { view.Hide(); continue; }
+            ShapeMath.Bounds(it.Cells, out int bw, out int bh);
+            float cell = fr.Cell;
+            float cx = fr.CellX(it.Gx) + bw * cell / 2f;
+            float cy = fr.CellY(it.Gy) + bh * cell / 2f;
+            if (e > 0f && it.RingLaid == _ring && it.BuffOnly)
+            {
+                if (!StayHome(it, fr, board, bw, bh, ref cx, ref cy, ref cell)) { view.Hide(); continue; }
+                var home = new ItemPose { X = cx - bw * cell / 2f, Y = cy - bh * cell / 2f, Cell = cell, Alpha = 1f, Charge = -1f, InBag = true };
+                view.SetFlying(ItemFlight.Apply(it, ref home));
+                view.Render(it, stars, time, home);
+                view.HideBuffs();
+                continue;
+            }
+            if (e > 0f && it.RingLaid == _ring)
+            {
+                cx += (midX + it.RingX - cx) * e;
+                cy += (midY + it.RingY - cy) * e - bow - Mathf.Sin(time * _hoverFreq + it.Uid * 1.7f) * _hoverBob * e;
+                cell += (it.RingCell - cell) * e;
+            }
+            it.ShowX = cx;
+            it.ShowY = cy;
+            it.ShowCell = cell;
+            fr.LaySpots(it, cx - bw * cell / 2f, cy - bh * cell / 2f, cell);
+            // Thrown at a foe: the picture in flight is the item (ShotView); it is not here meanwhile.
+            if (fight && it.Thrown > 0) { view.Hide(); continue; }
+            float tilt = 0f;
+            bool dashing = fight && Dash(it, ref cx, ref cy, ref cell, Mathf.Max(bw, bh), out tilt);
+            if (fight && !dashing && e >= 1f) Recoil(it, ref cx, ref cy, ref tilt);
             var pose = new ItemPose
             {
-                X = fr.CellX(it.Gx), Y = fr.CellY(it.Gy), Cell = fr.Cell,
-                Alpha = 1f, Charge = fight ? it.Charge : -1f, InBag = true,
+                X = cx - bw * cell / 2f, Y = cy - bh * cell / 2f, Cell = cell, Tilt = tilt,
+                Alpha = 1f, Charge = fight ? it.Charge : -1f, InBag = true, Bare = bare, NoFlash = bare,
             };
-            if (haste) Haste(it, ref pose);
-            _bagItems[i].SetFlying(ItemFlight.Apply(it, ref pose));
-            _bagItems[i].Render(it, stars, time, pose);
+            view.SetFlying(ItemFlight.Apply(it, ref pose) || dashing || e > 0f && e < 1f);
+            view.Render(it, stars, time, pose);
+            // The boosters that stayed in the belly, on it as badges (smaller with it on a dash).
+            view.DrawBuffs(it, fr, stars, e, it.RingCell > 0f ? Mathf.Min(1f, cell / it.RingCell) : 1f, time);
         }
-        n = DrawThefts(run, fr, stars, time, n);
+        n = DrawThefts(run, stars, time, n);
         for (int i = n; i < _bagItems.Length; i++) _bagItems[i].Hide();
     }
 
-    // The items foes took this moment, flying from the cells they left up to the foe's hand (ItemFlight.Steal), on the
+    // A booster that never attacks, in a fight (ItemInstance.BuffOnly): it stays in its cells and shrinks away with the
+    // board about its middle, as an empty cell does (its cells' spots are the board's, ClearSpots). Moves its centre
+    // and cell there; false once the board is gone. Where it shows is where a thief pulls it from: out of the slime's
+    // middle once the board is gone.
+    private bool StayHome(ItemInstance it, BellyFrame fr, float board, int bw, int bh, ref float cx, ref float cy, ref float cell)
+    {
+        float mx = fr.BoardMidX, my = fr.BoardMidY;
+        cx = mx + (cx - mx) * board;
+        cy = my + (cy - my) * board;
+        cell *= board;
+        bool shows = cell > 0f;
+        it.ShowX = shows ? cx : fr.HeroX;
+        it.ShowY = shows ? cy : fr.HeroMidY;
+        it.ShowCell = shows ? cell : _ringItem / Mathf.Sqrt(Mathf.Max(bw, bh));
+        return shows;
+    }
+
+    // The items foes took this moment, flying from where they were drawn up to the foe's hand (ItemFlight.Steal), on the
     // bag views from `next` on (a theft leaves one free). One whose foe let go of it (killed: it fell to the floor; a
     // stolen bomb that went off) stops. Returns the first view still free.
-    private int DrawThefts(RunManager run, BellyFrame fr, StarRules stars, float time, int next)
+    private int DrawThefts(RunManager run, StarRules stars, float time, int next)
     {
         for (int i = _theftCount - 1; i >= 0; i--)
         {
@@ -281,13 +453,105 @@ public class BellyView : MonoBehaviour
                 continue;
             }
             if (next >= _bagItems.Length) continue;
-            var pose = new ItemPose { X = fr.CellX(t.Gx), Y = fr.CellY(t.Gy), Cell = fr.Cell, Alpha = 1f, Charge = -1f, Bare = true };
+            var pose = new ItemPose { X = t.X, Y = t.Y, Cell = t.Cell, Alpha = 1f, Charge = -1f, Bare = true };
             ItemFlight.Steal(t.Item, ref pose, hand.CarryPoint, hand.CarryBox, u);
             _bagItems[next].SetFlying(true);
             _bagItems[next].Render(t.Item, stars, time, pose);
+            _bagItems[next].HideBuffs();
             next++;
         }
         return next;
+    }
+
+    // An item on its dash (a strike at a foe, or back from a thrown copy's end): its centre, cell and tilt (degrees
+    // clockwise, its swing) moved out toward the floor point it dashes to (projected where the eyes look now), shrinking
+    // to _dashScale of the floor's sprite scale there. False when it is home.
+    private bool Dash(ItemInstance it, ref float cx, ref float cy, ref float cell, int box, out float tilt)
+    {
+        tilt = 0f;
+        if (it.Dash <= 0f || it.DashFor <= 0f) return false;
+        var p = FpvProjection.Project(_game.Run.Data.Rules, it.DashX, it.DashY, _eye.CamX, _eye.Bob, _eye.Drop);
+        float tx = p.X, ty = p.Y - _dashLift * p.K;
+        float far = Mathf.Min(cell, p.K * _dashScale * ItemView.BakedCell / box);
+        // It swings toward the side the foe is on: clockwise when it is to the right.
+        float side = tx >= cx ? 1f : -1f;
+        float u = 1f - it.Dash / it.DashFor;
+        if (it.DashBack)
+        {
+            // Back from where its thrown copy ended; a cleave still turning out of its slash.
+            float v = 1f - u, back = v * v * (3f - 2f * v);
+            cx += (tx - cx) * back;
+            cy += (ty - cy) * back;
+            cell += (far - cell) * back;
+            if (it.Act.Type == ActType.Cleave) tilt = side * _cleaveSpin * back * back;
+            return true;
+        }
+        Strike(u, side, tx, ty, far, ref cx, ref cy, ref cell, out tilt);
+        return true;
+    }
+
+    // A melee strike `u` of the way (see _windEnd): from home (cx, cy, cell) to the foe (tx, ty, far) and back.
+    private void Strike(float u, float side, float tx, float ty, float far, ref float cx, ref float cy, ref float cell, out float tilt)
+    {
+        float hx = cx, hy = cy, hc = cell;
+        float dx = tx - hx, dy = ty - hy, d = Mathf.Sqrt(dx * dx + dy * dy);
+        float ux = d > 0f ? dx / d : 0f, uy = d > 0f ? dy / d : -1f;
+        // The wind-up: pulled back from the foe and up, a little bigger (nearer the camera), cocked away from it.
+        float wx = hx - ux * _windBack, wy = hy - uy * _windBack - _windLift, wc = hc * _windGrow, wt = -side * _windTurn;
+        if (u < _windEnd)
+        {
+            float w = Smooth(u / _windEnd);
+            cx = hx + (wx - hx) * w;
+            cy = hy + (wy - hy) * w;
+            cell = hc + (wc - hc) * w;
+            tilt = wt * w;
+        }
+        else if (u < _hitAt)
+        {
+            // The swing: faster and faster, turning through toward the foe.
+            float v = (u - _windEnd) / (_hitAt - _windEnd), s = v * v;
+            cx = wx + (tx - wx) * s;
+            cy = wy + (ty - wy) * s;
+            cell = wc + (far - wc) * s;
+            tilt = wt + (side * _smashTurn - wt) * s;
+        }
+        else if (u < _holdEnd)
+        {
+            // On the foe: it swells with the blow and settles a little back.
+            float v = (u - _hitAt) / (_holdEnd - _hitAt), bump = Mathf.Sin(Mathf.PI * v);
+            cx = tx;
+            cy = ty;
+            cell = far * (1f + _hitPunch * bump);
+            tilt = side * _smashTurn * (1f - 0.25f * v);
+        }
+        else
+        {
+            float e = Smooth((u - _holdEnd) / (1f - _holdEnd));
+            cx = tx + (hx - tx) * e;
+            cy = ty + (hy - ty) * e;
+            cell = far + (hc - far) * e;
+            tilt = side * _smashTurn * 0.75f * (1f - e);
+        }
+    }
+
+    // An item that just shot from where it floats (ItemInstance.Kicked) kicks back from its aim and away from it, easing
+    // back with its pop (ItemFiring: 1 when it fires, down 3 a second).
+    private void Recoil(ItemInstance it, ref float cx, ref float cy, ref float tilt)
+    {
+        if (!it.Kicked || it.Pop <= 0f) return;
+        var p = FpvProjection.Project(_game.Run.Data.Rules, it.KickX, it.KickY, _eye.CamX, _eye.Bob, _eye.Drop);
+        float dx = p.X - cx, dy = p.Y - cy, d = Mathf.Sqrt(dx * dx + dy * dy);
+        if (d <= 0f) return;
+        float k = it.Pop * it.Pop;
+        cx -= dx / d * _recoil * k;
+        cy -= dy / d * _recoil * k;
+        tilt = -(dx >= 0f ? 1f : -1f) * _recoilTurn * k;
+    }
+
+    private static float Smooth(float t)
+    {
+        t = Mathf.Clamp01(t);
+        return t * t * (3f - 2f * t);
     }
 
     // The view of the living foe holding `it`, or null (none, or not drawn yet).
@@ -343,7 +607,7 @@ public class BellyView : MonoBehaviour
     {
         var v = e.View;
         if (v != null && v.Enemy == e && v.BoundUid == e.Uid) return v.CastPoint;
-        var cp = FpvProjection.Project(r, e.X, e.Y, _eye.CamX, _eye.Bob);
+        var cp = FpvProjection.Project(r, e.X, e.Y, _eye.CamX, _eye.Bob, _eye.Drop);
         return new Vector2(cp.X, cp.Y - TeleLineRise * cp.K);
     }
 

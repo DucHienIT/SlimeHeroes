@@ -16,8 +16,7 @@ public class DesignData
     // Item ids the code itself names; the reason is shown in the Check tab.
     public static readonly Dictionary<string, string> CodeIds = new Dictionary<string, string>
     {
-        { "fang", "the Shark mutation and the bestiary notes (ItemFiring, FoeNotes)" },
-        { "bomb", "the blast look of every lobbed bomb (ProjectileManager, DamageSystem)" },
+        { "hammer", "the Mighty Swing mutation and the bestiary notes (ItemFiring.FistId, FoeNotes)" },
     };
 
     public MimicDatabase Db { get; private set; }
@@ -25,7 +24,6 @@ public class DesignData
     public RulesAsset RulesAsset { get; private set; }
     public EnemyTableAsset Enemies { get; private set; }
     public MutationTableAsset MutationTable { get; private set; }
-    public TalentTableAsset TalentTable { get; private set; }
     public MimicPalette Palette { get; private set; }
     public IconCatalog Icons { get; private set; }
     public BellyArt Belly { get; private set; }
@@ -35,8 +33,6 @@ public class DesignData
 
     public List<ItemDef> Items => Table.Items;
     public List<MutationDef> Mutations => MutationTable.Mutations;
-    public List<TalentDef> Talents => TalentTable.Talents;
-    public List<string> DrawPath => TalentTable.DrawPath;
     public Rules Rules => RulesAsset.Rules;
     public string Problem { get; private set; }
 
@@ -69,7 +65,6 @@ public class DesignData
         RulesAsset = so.FindProperty("_rules").objectReferenceValue as RulesAsset;
         Enemies = so.FindProperty("_enemies").objectReferenceValue as EnemyTableAsset;
         MutationTable = so.FindProperty("_mutations").objectReferenceValue as MutationTableAsset;
-        TalentTable = so.FindProperty("_talents").objectReferenceValue as TalentTableAsset;
         Chapters.Clear();
         ChapterAssets.Clear();
         var ch = so.FindProperty("_chapters");
@@ -82,9 +77,9 @@ public class DesignData
         Palette = AssetDatabase.LoadAssetAtPath<MimicPalette>(DataDir + "MimicPalette.asset");
         Icons = AssetDatabase.LoadAssetAtPath<IconCatalog>(DataDir + "IconCatalog.asset");
         Belly = AssetDatabase.LoadAssetAtPath<BellyArt>(BellyArtPath);
-        if (Table == null || RulesAsset == null || Enemies == null || MutationTable == null || TalentTable == null)
+        if (Table == null || RulesAsset == null || Enemies == null || MutationTable == null)
         {
-            Problem = "MimicDatabase is not wired to its item, rules, enemy, mutation and talent tables.";
+            Problem = "MimicDatabase is not wired to its item, rules, enemy and mutation tables.";
             return false;
         }
         Refresh();
@@ -128,7 +123,7 @@ public class DesignData
         }
     }
 
-    // IconCatalog key "{kind}_{id}": item, mut, talent ...
+    // IconCatalog key "{kind}_{id}": item, mut ...
     public Sprite IconOf(string kind, string id) => _icons.TryGetValue(kind + "_" + id, out var s) ? s : null;
     public Sprite Icon(string itemId) => IconOf("item", itemId);
     public bool HasBellyArt(string id) => _pictures.TryGetValue(id, out var s) && s != null;
@@ -148,12 +143,6 @@ public class DesignData
     public int MutationIndex(string id)
     {
         for (int i = 0; i < Mutations.Count; i++) if (Mutations[i].Id == id) return i;
-        return -1;
-    }
-
-    public int TalentIndex(string id)
-    {
-        for (int i = 0; i < Talents.Count; i++) if (Talents[i].Id == id) return i;
         return -1;
     }
 
@@ -188,8 +177,6 @@ public class DesignData
         return parts.Length > 1 && (parts[1] == "tan" || System.Enum.TryParse(parts[1], true, out type));
     }
 
-    public Color GradeColor(TalentGrade g) => Palette != null ? Palette.Grade(g) : Color.white;
-
     // ---- item references --------------------------------------------------------------------------------------
 
     public List<EnemyDef> DroppedBy(string id)
@@ -219,12 +206,12 @@ public class DesignData
         var list = new List<string>();
         foreach (var e in DroppedBy(id)) list.Add("dropped by " + e.Name + " (" + e.Id + ")");
         foreach (var s in Rules.Mimic.Starter) if (s.Id == id) list.Add("starts in the belly at " + s.X + "," + s.Y);
-        foreach (var s in Rules.Mimic.StarterTray) if (s == id) list.Add("starts in the tray");
+        foreach (var s in Rules.Mimic.StarterTray) if (s == id) list.Add("starts on the shelf");
         foreach (var c in Chapters)
         {
             if (!c.OwnKit) continue;
             foreach (var s in c.Starter) if (s.Id == id) list.Add("starts in " + c.Name + "'s belly at " + s.X + "," + s.Y);
-            foreach (var s in c.StarterTray) if (s == id) list.Add("starts in " + c.Name + "'s tray");
+            foreach (var s in c.StarterTray) if (s == id) list.Add("starts on " + c.Name + "'s shelf");
         }
         foreach (var c in Chapters)
             for (int r = 0; c.Gifts != null && r < c.Gifts.Count; r++)
@@ -305,7 +292,6 @@ public class DesignData
             yield return Enemies;
             yield return RulesAsset;
             yield return MutationTable;
-            yield return TalentTable;
             foreach (var c in ChapterAssets) yield return c;
         }
     }

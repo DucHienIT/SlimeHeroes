@@ -17,7 +17,7 @@ MonoBehaviour:
     Name: Crystal Mine
     Horde: The Dwarf Mining Crew
     Blurb: Timbered tunnels, crystals glowing on the walls. Miners dig up from below;
-      bomb goblins run straight for your mouth.
+      bomb goblins run straight at you.
     Theme: mine
     HpMul: 0.55
     DmgMul: 0.75
@@ -297,5 +297,5 @@ MonoBehaviour:
         Gap: 6
         HpMul: 1
     Gifts:
-    - pick
+    - boomerang
     - tnt

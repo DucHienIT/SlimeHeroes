@@ -51,18 +51,24 @@ namespace Mimic.Tests
             return GameRig.Build(_rigScene, data, meta, new Rng(seed));
         }
 
-        // Every free open tray cell gets a 1x1 `id`.
-        public static void FillTray(RunManager run, string id)
+        // The items waiting on the floor (the shelf's first BellyLayout.ShelfCapacity, then the ones past it), in order:
+        // a wave's loot, a reward card's item, the kit's loose items at a run's start.
+        public static System.Collections.Generic.List<ItemInstance> FloorItems(RunManager run)
         {
-            var t = run.Tray;
-            for (int x = 0; x < t.Cols; x++)
-                for (int y = 0; y < t.Rows; y++)
-                    if (t.IsOpen(x, y) && t.At(x, y) == null) run.PlaceInTray(run.MakeItem(id, 1), x, y);
+            var list = new System.Collections.Generic.List<ItemInstance>();
+            var floor = run.Combat.Floor;
+            for (int i = 0; i < floor.Count; i++) if (floor[i].Item != null) list.Add(floor[i].Item);
+            return list;
         }
 
-        public static void EmptyTray(RunManager run)
+        // Everything waiting on the floor goes (a run starts with the kit's loose items on the shelf), as if a finger
+        // took each, with Stats.Eaten left as it was.
+        public static void EmptyShelf(RunManager run)
         {
-            foreach (var it in new System.Collections.Generic.List<ItemInstance>(run.Tray.Items)) run.Tray.Remove(it);
+            var floor = run.Combat.Floor;
+            int eaten = run.Stats.Eaten;
+            while (floor.Count > 0) run.Combat.Loot.Take(floor[floor.Count - 1]);
+            run.Stats.Eaten = eaten;
         }
 
         public static void CloseRigs()

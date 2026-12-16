@@ -64,19 +64,6 @@ public class ChapterManager : MonoBehaviour
         return Math.Max(Best(prev, false).Wave, Best(prev, true).Wave) >= ch.UnlockWave;
     }
 
-    // Chapter `chapter` (1-based) won on Normal at least once: "after beating chapter N" in the features' unlock table
-    // (2026-12-04: Daily Quests and AFK rewards after chapter 3). 0 or less: open from the start; past the last chapter:
-    // never.
-    public bool Beaten(int chapter)
-    {
-        if (chapter <= 0) return true;
-        if (chapter > Data.Chapters.Count) return false;
-        return Best(Data.Chapters[chapter - 1], false).Wins > 0;
-    }
-
-    // The Quests tab (the daily quests) is open: chapter Rules.Meta.QuestChapter beaten.
-    public bool QuestsOpen => Beaten(M.QuestChapter);
-
     // The chapter whose first Normal win opens Nightmare on every chapter (Rules.Meta.HardChapter, a chapter number:
     // chapter 5), or null (0, or past the last chapter): each chapter's own first Normal win opens its Nightmare.
     public ChapterDef HardGate
@@ -139,18 +126,18 @@ public class ChapterManager : MonoBehaviour
 
     public float RewardMul(ChapterDef ch, bool hard) => ch.Reward * (hard ? M.HardMul : 1f);
 
-    public Reward WaveReward(ChapterDef ch, bool hard, int wave, bool boss, TalentEffects tal)
+    public Reward WaveReward(ChapterDef ch, bool hard, int wave, bool boss)
     {
         float k = RewardMul(ch, hard);
-        int coins = JsMath.Round((M.WaveCoins(wave) + (boss ? M.BossCoins : 0f)) * k * (1f + tal.Purse));
+        int coins = JsMath.Round((M.WaveCoins(wave) + (boss ? M.BossCoins : 0f)) * k);
         int xp = JsMath.Round((M.WaveXp(wave) + (boss ? M.BossXp : 0f)) * k);
         return new Reward(coins, xp);
     }
 
-    public Reward WinReward(ChapterDef ch, bool hard, TalentEffects tal)
+    public Reward WinReward(ChapterDef ch, bool hard)
     {
         float k = RewardMul(ch, hard);
-        return new Reward(JsMath.Round(M.WinCoins * k * (1f + tal.Purse)), JsMath.Round(M.WinXp * k));
+        return new Reward(JsMath.Round(M.WinCoins * k), JsMath.Round(M.WinXp * k));
     }
 
     // The Play tab's chapter and mode, saved so the menu reopens on it.

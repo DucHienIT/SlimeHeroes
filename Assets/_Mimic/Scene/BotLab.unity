@@ -1285,7 +1285,6 @@ MonoBehaviour:
   _runs: 80
   _seed: 1
   _nightmare: 0
-  _talentSteps: 0
   _runOnPlay: 1
   _frameBudgetMs: 60
 --- !u!4 &1772658029
@@ -1315,12 +1314,9 @@ GameObject:
   - component: {fileID: 1980799975}
   - component: {fileID: 1980799974}
   - component: {fileID: 1980799973}
-  - component: {fileID: 1980799972}
   - component: {fileID: 1980799971}
   - component: {fileID: 1980799970}
   - component: {fileID: 1980799969}
-  - component: {fileID: 1980799968}
-  - component: {fileID: 1980799967}
   - component: {fileID: 1980799966}
   m_Layer: 0
   m_Name: Meta
@@ -1348,12 +1344,9 @@ MonoBehaviour:
   _save: {fileID: 1980799975}
   _coins: {fileID: 1980799974}
   _account: {fileID: 1980799973}
-  _talents: {fileID: 1980799972}
   _chapters: {fileID: 1980799971}
   _chests: {fileID: 1980799969}
-  _quests: {fileID: 1980799968}
   _collection: {fileID: 1980799970}
-  _equipment: {fileID: 1980799967}
   _menu: {fileID: 0}
   _intro: {fileID: 0}
   _reward: {fileID: 0}
@@ -1361,41 +1354,6 @@ MonoBehaviour:
   _pause: {fileID: 0}
   _dialogs: {fileID: 0}
   _toast: {fileID: 0}
---- !u!114 &1980799967
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1980799965}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9f58fb32cb3273f4f8065215b632e607, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _equipment: {fileID: 11400000, guid: 2eb8a6d4882849baaaa9e45dc0bc8445, type: 2}
-  _database: {fileID: 11400000, guid: 01b656549b57f854094e2d6059500273, type: 2}
-  _save: {fileID: 1980799975}
-  _coins: {fileID: 1980799974}
-  _talents: {fileID: 1980799972}
-  _rewards: {fileID: 11400000, guid: 496690a6a3e53ec4a875354f1c9fe068, type: 2}
---- !u!114 &1980799968
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1980799965}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7c784cde8a90057429b94099a06bf190, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _database: {fileID: 11400000, guid: 01b656549b57f854094e2d6059500273, type: 2}
-  _save: {fileID: 1980799975}
-  _coins: {fileID: 1980799974}
-  _account: {fileID: 1980799973}
-  _collection: {fileID: 1980799970}
 --- !u!114 &1980799969
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1441,21 +1399,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _database: {fileID: 11400000, guid: 01b656549b57f854094e2d6059500273, type: 2}
   _save: {fileID: 1980799975}
---- !u!114 &1980799972
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1980799965}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fae7c0a9110d92842bc91b1fb0ad8cb0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _database: {fileID: 11400000, guid: 01b656549b57f854094e2d6059500273, type: 2}
-  _save: {fileID: 1980799975}
-  _coins: {fileID: 1980799974}
 --- !u!114 &1980799973
 MonoBehaviour:
   m_ObjectHideFlags: 0

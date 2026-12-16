@@ -9,7 +9,7 @@ using UnityEngine.UI;
 // no view, as fast as the frame budget allows, and reports the win rate and the waves the runs are lost at. The
 // chapters, enemies and rules are the real assets, and ScriptableObject edits made in Play mode stay: retune a chapter,
 // press RUN again. Settings changed on this component in Play mode are lost when Play stops, as with any component.
-// The meta managers sit on an in-memory save (nothing reaches PlayerPrefs) with talents set by _talentSteps.
+// The meta managers sit on an in-memory save (nothing reaches PlayerPrefs).
 // One run = what the EditMode suite and Auto Play do: prep (tidy, take the shelf, tidy, FIGHT), a tidy every
 // GreedyBot.BagEvery steps, the reward pick, until Over. See docs/Mimic/sim.md "Bot Lab".
 [DefaultExecutionOrder(-100)]
@@ -36,8 +36,6 @@ public class BotLab : MonoBehaviour
     [Tooltip("Run i of a chapter plays on seed i x 7919 + this. Same seed, same data: same result.")]
     [SerializeField] private int _seed = 1;
     [SerializeField] private bool _nightmare;
-    [Tooltip("The first N steps of the talent DRAW path are owned (0 = a new player).")]
-    [SerializeField, Min(0)] private int _talentSteps;
     [SerializeField] private bool _runOnPlay = true;
     [Tooltip("Milliseconds of each frame the bot may use.")]
     [SerializeField, Range(10, 200)] private int _frameBudgetMs = 60;
@@ -68,7 +66,7 @@ public class BotLab : MonoBehaviour
 
     private void Awake()
     {
-        // Before any meta manager reads the save (EquipmentManager does in its Awake).
+        // Before any meta manager reads the save.
         _save.UseInMemory(new SaveFile());
         _run.Feedback.Enabled = false;
         // No chapter's gift (RunManager.ChapterGift): the chapters were tuned on runs without one. It is the same item
@@ -102,22 +100,12 @@ public class BotLab : MonoBehaviour
             return;
         }
         _run.Init(_data, _meta, new Rng(_seed));
-        SetTalents();
         _row = 0;
         _inRun = false;
         _seconds = 0f;
         _busy = true;
         _runButton.interactable = false;
         _runLabel.text = "RUNNING";
-    }
-
-    private void SetTalents()
-    {
-        var owned = _save.Meta.Talents;
-        owned.Clear();
-        var path = _data.TalentPath;
-        for (int i = 0; i < _talentSteps && i < path.Count; i++)
-            owned[path[i]] = owned.TryGetValue(path[i], out int lv) ? lv + 1 : 1;
     }
 
     private void Update()
@@ -200,8 +188,7 @@ public class BotLab : MonoBehaviour
         var sb = _sb;
         sb.Clear();
         sb.Append(_runs).Append(" runs each, seed ").Append(_seed)
-            .Append(_nightmare ? ", Nightmare" : ", normal")
-            .Append(", talent steps ").Append(_talentSteps).Append('\n');
+            .Append(_nightmare ? ", Nightmare" : ", normal").Append('\n');
         if (_busy) sb.Append("running... ").Append(_seconds.ToString("0")).Append(" s\n");
         else if (_rows.Count == 0) sb.Append("press RUN\n");
         sb.Append('\n');

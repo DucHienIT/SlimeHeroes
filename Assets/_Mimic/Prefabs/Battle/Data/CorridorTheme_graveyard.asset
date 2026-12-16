@@ -15,6 +15,7 @@ MonoBehaviour:
   _id: graveyard
   _corridor: {fileID: 2800000, guid: df8d0cff6aefd294589c0f60f7d28e32, type: 3}
   _lava: {fileID: 0}
+  _near: {fileID: 21300000, guid: 7144d39db8c44ab9497b7914fc555dd6, type: 3}
   _flames: []
   _gate: {x: 355, y: 198}
   _ember: {r: 0.74509805, g: 0.627451, b: 1, a: 1}

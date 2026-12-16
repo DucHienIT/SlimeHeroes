@@ -1,12 +1,17 @@
 using UnityEngine;
 
-// The corridor seen through the teeth (demo: render.js drawCorridor + scenery.js). The static picture is a mesh of
+// The corridor the slime stands at the near end of (demo: render.js drawCorridor + scenery.js). The static picture is a mesh of
 // the demo's own quads, re-projected for the eye pan by the CorridorPan shader; the torch flames, gold twinkles,
 // skull embers and dust motes are sprites moved here with the demo's time formulas. The demo's torch halos and
 // crystal glows were dropped (too bright over the picture), and so was its gate mist.
 // Every wave after the first starts with a walk to the next tunnel (the chapter's picture, every other one
-// mirrored): the picture zooms into its gate while the next tunnel, drawn small inside the gate, grows with it
-// until it fills the view. A run starts with the same walk out of the dark (tunnel -1).
+// mirrored): a zoom cross-fade since 2026-12-16 (the user's call: the next tunnel growing out of the gate as a framed
+// room read as cut and overlapping once the whole screen was corridor): the tunnel left pushes in toward its gate, and
+// the next one fades in over it a little smaller than its size and goes on pushing in to it as the walk ends; both
+// cover the screen all the way. A run starts with the same walk out of the dark (tunnel -1).
+// Under the picture the floor goes on down to the screen's bottom (the theme's Near sprite; 2026-12-15, the third-person
+// fight: the items float there round the slime), lit as painted in every phase (dimmed between waves until
+// 2026-12-16). It zooms, mirrors and fades with its tunnel.
 public class CorridorView : MonoBehaviour
 {
     // Base sizes the Fx sprites were baked at (tools/mimic/bake/MANIFEST.md).
@@ -44,6 +49,9 @@ public class CorridorView : MonoBehaviour
     [SerializeField] private MeshRenderer _picture;
     // The next tunnel, over the picture while the Mimic walks there.
     [SerializeField] private MeshRenderer _next;
+    // The near floor of the tunnel and of the next one (CorridorTheme.Near), over its picture.
+    [SerializeField] private SpriteRenderer _near;
+    [SerializeField] private SpriteRenderer _nearNext;
     [SerializeField] private MeshRenderer _lava;
     // One per torch of the tunnel, then one per torch of the next tunnel.
     [SerializeField] private SpriteRenderer[] _flames;
@@ -84,14 +92,21 @@ public class CorridorView : MonoBehaviour
     // Share of the eye pan the motes follow (they float right in front of the eyes).
     [SerializeField] private float _motePan;
 
+    [Header("Near floor")]
+    // Logical y of the near floor's top edge (its sprite's pivot): its feather lies over the picture's bottom.
+    [SerializeField] private float _nearTop = 600f;
+    // Its perspective factor for the eye pan: the picture's bottom row's (CorridorMesh uv1 there), so the seam holds.
+    [SerializeField] private float _nearPan = 2.318f;
+
     [Header("Walk to the next tunnel")]
-    // How far the picture zooms into its gate: the next tunnel starts this many times smaller, inside the gate.
-    [SerializeField] private float _walkZoom;
-    // Share of the walk by which the next tunnel has faded in.
-    [SerializeField] private float _walkFadeIn;
-    // Soft edge of the next tunnel while it is small (uv widths), sharpened between these shares of the walk.
-    [SerializeField] private Vector2 _walkEdge;
-    [SerializeField] private Vector2 _walkSharpen;
+    // How far the tunnel left pushes in toward its gate by the walk's end.
+    [SerializeField] private float _walkZoom = 1.8f;
+    // The next tunnel fades in over it between these shares of the walk, at _walkFrom times its size, and pushes in
+    // to its own size from there to the walk's end, so the way only ever goes forward (it settled down from 1.6 x for
+    // a day: the room drew away and the slime read as walking backward). At most 6% under its size: the pictures and
+    // the near floors have about 16 px to spare round the view then (40 at their own size).
+    [SerializeField] private Vector2 _walkCross = new Vector2(0.4f, 0.6f);
+    [SerializeField] private float _walkFrom = 0.94f;
 
     private MaterialPropertyBlock _pictureBlock;
     private MaterialPropertyBlock _nextBlock;
@@ -120,6 +135,7 @@ public class CorridorView : MonoBehaviour
         }
         ShowFirst(_motes, _motes.Length);
         _next.enabled = false;
+        _nearNext.enabled = false;
         SetTheme(null);
     }
 
@@ -132,6 +148,8 @@ public class CorridorView : MonoBehaviour
         _theme = theme;
         _pictureBlock.SetTexture(MainTexId, theme.Corridor);
         _nextBlock.SetTexture(MainTexId, theme.Corridor);
+        _near.sprite = theme.Near;
+        _nearNext.sprite = theme.Near;
         bool lava = theme.Lava != null;
         _lava.enabled = lava;
         if (lava) _lavaBlock.SetTexture(MainTexId, theme.Lava);
@@ -139,7 +157,7 @@ public class CorridorView : MonoBehaviour
         ShowFirst(_twinkles, 0);
     }
 
-    // to: the tunnel the Mimic stands in (the run's first is 0). walk below 1: how far it is on its way there from
+    // to: the tunnel the slime stands in (the run's first is 0). walk below 1: how far it is on its way there from
     // the tunnel `from` (below 0: the dark outside, at the start of a run).
     public void Tick(in FieldFrame f, int from, int to, float walk)
     {
@@ -150,19 +168,26 @@ public class CorridorView : MonoBehaviour
         bool dark = walking && from < 0;
         // Exponential, so the speed into the gate feels even; eased at both ends.
         float zoom = walking ? Mathf.Pow(_walkZoom, Mathf.SmoothStep(0f, 1f, walk)) : 1f;
+        float cross = walking ? Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(_walkCross.x, _walkCross.y, walk)) : 1f;
+        float settle = walking ? Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(_walkCross.x, 1f, walk)) : 1f;
         var here = new Pose { Flip = Mirrored(walking ? from : to), Zoom = zoom, Alpha = 1f, Shade = dark ? 0f : 1f };
-        var next = new Pose { Flip = Mirrored(to), Zoom = zoom / _walkZoom, Alpha = Mathf.Clamp01(walk / _walkFadeIn), Shade = 1f };
-        // Both pictures zoom about the gate of the tunnel being left; the next one is unzoomed when the walk ends.
+        var next = new Pose { Flip = Mirrored(to), Zoom = Mathf.Lerp(_walkFrom, 1f, settle), Alpha = cross, Shade = 1f };
+        // Each zooms about its own gate (the next one is at its own size when the walk ends).
         var gate = th.Gate;
         if (here.Flip) gate.x = LogicalFrame.Width - gate.x;
+        var nextGate = th.Gate;
+        if (next.Flip) nextGate.x = LogicalFrame.Width - nextGate.x;
+        // The sprites over the pictures (flames, the near floor's own order aside) fade out as the next tunnel comes in.
+        var hereSprites = here;
+        hereSprites.Alpha = 1f - cross;
+        if (!walking) hereSprites.Alpha = 1f;
 
         Picture(_picture, _pictureBlock, here, gate, pan, f.Bob, Vector2.zero);
         if (_next.enabled != walking) _next.enabled = walking;
-        if (walking)
-        {
-            var edge = _walkEdge * (1f - Mathf.InverseLerp(_walkSharpen.x, _walkSharpen.y, walk));
-            Picture(_next, _nextBlock, next, gate, pan, f.Bob, edge);
-        }
+        if (walking) Picture(_next, _nextBlock, next, nextGate, pan, f.Bob, Vector2.zero);
+        Near(_near, here, gate, pan, f.Bob, _bakedTint);
+        FieldSpace.Show(_nearNext, walking && _nearNext.sprite != null);
+        if (walking) Near(_nearNext, next, nextGate, pan, f.Bob, _bakedTint);
         if (_lava.enabled)
         {
             float glow = _lavaGlowBase + _lavaGlowAmp * Mathf.Sin(t * _lavaGlowFreq);
@@ -176,12 +201,14 @@ public class CorridorView : MonoBehaviour
         {
             bool ours = !dark && i < n, theirs = walking && i >= n && i < 2 * n;
             FieldSpace.Show(_flames[i], ours || theirs);
-            if (ours) DrawFlame(th, th.Torches[i], _flames[i], here, gate, t, pan, f.Bob);
-            else if (theirs) DrawFlame(th, th.Torches[i - n], _flames[i], next, gate, t, pan, f.Bob);
+            if (ours) DrawFlame(th, th.Torches[i], _flames[i], hereSprites, gate, t, pan, f.Bob);
+            else if (theirs) DrawFlame(th, th.Torches[i - n], _flames[i], next, nextGate, t, pan, f.Bob);
         }
 
         // Twinkles and embers go with the tunnel being left, then from halfway with the next one, faded across.
-        var deco = walking && walk >= 0.5f ? next : here;
+        bool late = walking && walk >= 0.5f;
+        var deco = late ? next : here;
+        var decoGate = late ? nextGate : gate;
         deco.Alpha = !walking ? 1f : dark && walk < 0.5f ? 0f : Mathf.Abs(1f - 2f * walk);
         for (int i = 0; i < _twinkles.Length; i++)
         {
@@ -190,7 +217,7 @@ public class CorridorView : MonoBehaviour
             FieldSpace.Show(r, on);
             if (!on) continue;
             var w = th.Twinkles[i];
-            r.transform.localPosition = Place(deco, gate, w.At.x, w.At.y, w.S, pan, f.Bob);
+            r.transform.localPosition = Place(deco, decoGate, w.At.x, w.At.y, w.S, pan, f.Bob);
             r.transform.localScale = FieldSpace.Scale(w.S / TwinkleSpriteSize * deco.Zoom);
             FieldSpace.Tint(r, _bakedTint, (1f - w.Fog) * deco.Alpha);
         }
@@ -198,7 +225,7 @@ public class CorridorView : MonoBehaviour
         {
             var e = th.Embers[i];
             var r = _embers[i];
-            r.transform.localPosition = Place(deco, gate, e.At.x, e.At.y, e.S, pan, f.Bob);
+            r.transform.localPosition = Place(deco, decoGate, e.At.x, e.At.y, e.S, pan, f.Bob);
             r.transform.localScale = FieldSpace.Scale(e.R / DotSpriteRadius * deco.Zoom);
             FieldSpace.Tint(r, th.EmberColor, (e.AlphaBase + e.AlphaAmp * Mathf.Sin(t * e.Freq + e.Phase)) * (1f - e.Fog) * deco.Alpha);
         }
@@ -226,6 +253,21 @@ public class CorridorView : MonoBehaviour
         b.SetFloat(AlphaId, p.Alpha);
         b.SetFloat(ShadeId, p.Shade);
         r.SetPropertyBlock(b);
+    }
+
+    // The near floor in a tunnel's pose: its top on _nearTop, zoomed about the gate with the picture, mirrored with it,
+    // panned as the picture's bottom row, faded and darkened with it.
+    private void Near(SpriteRenderer r, in Pose p, Vector2 gate, float pan, float bob, Color tint)
+    {
+        if (r.sprite == null) { FieldSpace.Show(r, false); return; }
+        FieldSpace.Show(r, true);
+        r.transform.localPosition = Place(p, gate, LogicalFrame.Width / 2f, _nearTop, _nearPan, pan, bob);
+        r.transform.localScale = FieldSpace.Scale(p.Zoom);
+        if (r.flipX != p.Flip) r.flipX = p.Flip;
+        tint.r *= p.Shade;
+        tint.g *= p.Shade;
+        tint.b *= p.Shade;
+        FieldSpace.Tint(r, tint, p.Alpha);
     }
 
     private void DrawFlame(CorridorTheme th, in CorridorTheme.Torch tc, SpriteRenderer flame, in Pose p, Vector2 gate, float t, float pan, float bob)

@@ -71,7 +71,7 @@ public class FloatTextLayer : MonoBehaviour
             float age = _life - t.Life;
             float pop = age < _popFor ? _popFrom - age * _popRate : 1f;
             float sx = t.X, sy = t.Y, k = 1f;
-            if (!t.OnBelly) FpvProjection.TextPos(f.R, t.X, t.Y, f.CamX, f.Bob, out sx, out sy, out k);
+            if (!t.OnBelly) FpvProjection.TextPos(f.R, t.X, t.Y, f.CamX, f.Bob, f.Drop, out sx, out sy, out k);
             t.View.Place(sx, sy, pop * k, Mathf.Min(1f, t.Life / _life * _fadeRate), FieldSpace.Order(SortingBand.FloatingText, 2 * i, _band));
         }
     }

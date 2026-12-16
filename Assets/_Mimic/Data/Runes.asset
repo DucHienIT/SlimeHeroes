@@ -1,0 +1,117 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77c925a6c75a0784fae4e223c9e09f63, type: 3}
+  m_Name: Runes
+  m_EditorClassIdentifier: 
+  _runes:
+  - Id: power
+    Name: Power Rune
+    Stat: 0
+    Effect: +{v} item damage
+    Values:
+    - 0.04
+    - 0.08
+    - 0.13
+    - 0.19
+    - 0.26
+    - 0.35
+  - Id: life
+    Name: Life Rune
+    Stat: 1
+    Effect: +{v} max HP
+    Values:
+    - 0.05
+    - 0.1
+    - 0.16
+    - 0.23
+    - 0.31
+    - 0.4
+  - Id: luck
+    Name: Luck Rune
+    Stat: 2
+    Effect: +{v} crit chance
+    Values:
+    - 0.02
+    - 0.04
+    - 0.06
+    - 0.09
+    - 0.12
+    - 0.16
+  - Id: fury
+    Name: Fury Rune
+    Stat: 3
+    Effect: +{v} crit damage
+    Values:
+    - 0.1
+    - 0.2
+    - 0.35
+    - 0.5
+    - 0.7
+    - 1
+  - Id: haste
+    Name: Haste Rune
+    Stat: 4
+    Effect: Items charge {v} faster
+    Values:
+    - 0.03
+    - 0.06
+    - 0.1
+    - 0.14
+    - 0.19
+    - 0.25
+  - Id: guard
+    Name: Guard Rune
+    Stat: 5
+    Effect: Take {v} less damage
+    Values:
+    - 0.03
+    - 0.06
+    - 0.09
+    - 0.13
+    - 0.17
+    - 0.22
+  - Id: gold
+    Name: Gold Rune
+    Stat: 6
+    Effect: +{v} coins from runs
+    Values:
+    - 0.05
+    - 0.1
+    - 0.16
+    - 0.23
+    - 0.31
+    - 0.4
+  - Id: wisdom
+    Name: Wisdom Rune
+    Stat: 7
+    Effect: +{v} XP from runs
+    Values:
+    - 0.05
+    - 0.1
+    - 0.16
+    - 0.23
+    - 0.31
+    - 0.4
+  _openChapter: 2
+  _giftId: power
+  _slotLevels: 010000000100000005000000080000000c00000010000000
+  _fuseCount: 3
+  _buyCost: 100
+  _buyStep: 10
+  _buyMax: 400
+  _buyTiers:
+  - 80
+  - 17
+  - 3
+  - 0
+  - 0
+  - 0

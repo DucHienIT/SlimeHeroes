@@ -3,27 +3,27 @@
 // Beside it, a few keys (MetaSave.TutorialSeen) for what happened once inside a step.
 public class TutorialProgress
 {
-    // The guide's first step was shown (analytics' tutorial_begin goes once).
-    public const string BeganKey = "begin";
-    // The Equipment / Talents tab's unlock reveal has played (it opens the tab before the EquipmentMenu / TalentMenu
-    // lesson).
-    public const string EquipmentKey = "equipment";
-    public const string TalentsKey = "talents";
-    // The Encyclopedia tab's unlock reveal has played (TalentMenu plays it before the Talents' one).
+    // The Encyclopedia tab's unlock reveal has played (EncyclopediaMenu).
     public const string EncyclopediaKey = "encyclopedia";
     // MergeMaxItem's copy was put on the shelf in this run (a resumed run does not find a second one).
     public const string GiftKey = "gift";
 
     // The last value of the ladder: a step added to it moves this on its own.
-    public const int StepCount = (int)TutorialStepId.TalentLearn;
+    public const int StepCount = (int)TutorialStepId.EncyclopediaMenu;
     // The ladder the save's numbers belong to (MetaSave.TutorialVersion). 0: the first one (DragIn, Merge, Fight,
     // FinishRun, TalentMenu, TalentDraw, 2026-11-04 to 11-13), whose numbers mean other steps. 2: this one without
     // LootTray (2026-11-13 to 11-20), every step from StartFight on one number lower. 3: with SelectEquipment (10) and
-    // EquipItem (11) where AutoEquip (10) is now (2026-11-20 to 12-03), every step from EquipItem on one number higher.
-    public const int Version = 4;
+    // EquipItem (11) where AutoEquip (10) was (2026-11-20 to 12-03), every step from EquipItem on one number higher. 4:
+    // with EquipmentMenu (9), AutoEquip (10), then TalentMenu (13) and TalentLearn (14) where EncyclopediaMenu (11) is now
+    // (2026-12-03 to 12-15).
+    public const int Version = 5;
 
-    // Version 3's SelectEquipment: from it on, a version 3 number is one higher than this ladder's.
+    // Version 3's SelectEquipment: from it on, a version 3 number is one higher than version 4's.
     private const int V3SelectEquipment = 10;
+    // Version 4's EquipmentMenu, NextMatch and TalentMenu.
+    private const int V4EquipmentMenu = 9;
+    private const int V4NextMatch = 11;
+    private const int V4TalentMenu = 13;
 
     private readonly SaveManager _save;
 
@@ -44,28 +44,23 @@ public class TutorialProgress
 
     public bool Seen(string key) => Meta.TutorialSeen.Contains(key);
 
-    // The Talents tab stays shut until the guide reaches its lesson and has revealed it. A save already past the lesson
-    // (or skipped) has it open.
-    public bool TalentsShut => Completed < (int)TutorialStepId.TalentMenu && !Seen(TalentsKey);
-
-    // The Equipment tab the same way, until the EquipmentMenu lesson.
-    public bool EquipmentShut => Completed < (int)TutorialStepId.EquipmentMenu && !Seen(EquipmentKey);
-
-    // The Encyclopedia tab opens with the Talents (the unlock table, 2026-12-04: it was always open): shut until the
-    // TalentMenu lesson has revealed it, just before the Talents.
-    public bool EncyclopediaShut => Completed < (int)TutorialStepId.TalentMenu && !Seen(EncyclopediaKey);
+    // The Encyclopedia tab opens after the second run (the unlock table, 2026-12-04: it was always open): shut until the
+    // EncyclopediaMenu step has revealed it. A save already past the step (or skipped) has it open.
+    public bool EncyclopediaShut => Completed < (int)TutorialStepId.EncyclopediaMenu && !Seen(EncyclopediaKey);
 
     // A Nightmare's unlock reveal waits until the guide's second run is played (FinishSecondRun): the guided run's win
-    // opens chapter 1's, and its reveal would land in the Equipment lesson and put the second run in Nightmare. Back on
-    // the menu after the second run it plays first, then the Talents' reveal and lesson (the user's call, 2026-11-14).
+    // opens chapter 1's, and its reveal would put the second run in Nightmare. Back on the menu after the second run it
+    // plays first, then the Encyclopedia's reveal (the user's call, 2026-11-14).
     public bool NightmareHeld => !Passed(TutorialStepId.FinishSecondRun);
 
     // A save from an older ladder. The first one: a player who had started that guide has played, and is not walked
     // through this one (its numbers would land on the wrong steps); a fresh one starts this ladder. Version 2 had no
     // LootTray: a save past DragItem moves one number up (LootTray banked with the steps it passed), one on LootTray
     // meets it. Version 3 had two Equipment steps where AutoEquip is: a save past SelectEquipment moves one number down
-    // (one on EquipItem meets AutoEquip, one past it has AutoEquip passed). A version 2 save goes through both. False if
-    // nothing changed.
+    // (one on EquipItem meets AutoEquip, one past it has AutoEquip passed). Version 4 had the Equipment steps before
+    // NextMatch and the Talents steps where EncyclopediaMenu is: a save on them meets NextMatch, one past them moves two
+    // numbers down, one on or past TalentMenu has the guide done (its Encyclopedia was revealed with it). An older save
+    // goes through each in turn. False if nothing changed.
     public bool Migrate()
     {
         if (Meta.TutorialVersion >= Version) return false;
@@ -79,8 +74,13 @@ public class TutorialProgress
         else
         {
             if (Meta.TutorialVersion < 3 && passed > (int)TutorialStepId.DragItem) passed++;
-            if (passed >= V3SelectEquipment) passed--;
+            if (Meta.TutorialVersion < 4 && passed >= V3SelectEquipment) passed--;
+            if (passed >= V4TalentMenu) passed = StepCount;
+            else if (passed >= V4NextMatch) passed -= 2;
+            else if (passed >= V4EquipmentMenu) passed = (int)TutorialStepId.FinishRun;
         }
+        Meta.TutorialSeen.Remove("equipment");
+        Meta.TutorialSeen.Remove("talents");
         Meta.Tutorial = System.Math.Max(0, System.Math.Min(StepCount, passed));
         Meta.TutorialVersion = Version;
         _save.Write();
@@ -120,18 +120,15 @@ public class TutorialProgress
     }
 
     // The guide put on `step` (None: every lesson taken), backwards too (the cheat's jump, Tools > Mimic > Cheats >
-    // Tutorial). The one-shot keys are set as a save that got there has them: a tab's reveal key only past its lesson
-    // (a jump onto EquipmentMenu or TalentMenu plays the reveal again, and a jump before it shuts the tab again), the
-    // gift's dropped before MergeMaxItem is passed (the copy comes again), the begin key only once DragItem is passed.
+    // Tutorial). The one-shot keys are set as a save that got there has them: the Encyclopedia's reveal key only past its
+    // step (a jump onto EncyclopediaMenu plays the reveal again, and a jump before it shuts the tab again), the
+    // gift's dropped before MergeMaxItem is passed (the copy comes again).
     public void JumpTo(TutorialStepId step)
     {
         int passed = step == TutorialStepId.None ? StepCount : System.Math.Max(0, System.Math.Min(StepCount, (int)step - 1));
         Meta.Tutorial = passed;
         Meta.TutorialVersion = Version;
-        KeepSeen(BeganKey, passed >= (int)TutorialStepId.DragItem);
-        KeepSeen(EquipmentKey, passed >= (int)TutorialStepId.EquipmentMenu);
-        KeepSeen(EncyclopediaKey, passed >= (int)TutorialStepId.TalentMenu);
-        KeepSeen(TalentsKey, passed >= (int)TutorialStepId.TalentMenu);
+        KeepSeen(EncyclopediaKey, passed >= (int)TutorialStepId.EncyclopediaMenu);
         if (passed < (int)TutorialStepId.MergeMaxItem) Meta.TutorialSeen.Remove(GiftKey);
         _save.Write();
     }

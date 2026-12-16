@@ -1,7 +1,7 @@
 using UnityEngine;
 
 // Fits the 720x1280 logical frame to any screen: the full width always shows, the frame's top sits under
-// the safe area (notch), and extra height on tall phones goes below the tray. On screens wider than 9:16
+// the safe area (notch), and extra height on tall phones goes below the shelf. On screens wider than 9:16
 // the frame fills the height and the sides show the stage background.
 [RequireComponent(typeof(Camera))]
 public class FrameCamera : MonoBehaviour

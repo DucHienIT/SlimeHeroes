@@ -6,9 +6,6 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/LionStudios/AnimatedLionLogoScene.unity
-    guid: 4f9f487dfb0e5fc4a86ff4ace39bdd19
-  - enabled: 1
     path: Assets/_Mimic/Scene/Gameplay.unity
     guid: d8b87b93528b16b4cb964d9b698ccc79
   m_configObjects: {}

@@ -15,6 +15,8 @@ public class HudView : MonoBehaviour
 
     [SerializeField] private CanvasGroup _group;
     [SerializeField] private HudTopBar _top;
+    // The slime's HP, on the top bar (the belly's until the third-person fight, 2026-12-15).
+    [SerializeField] private HudHp _hp;
     [SerializeField] private HudBossBar _boss;
     [SerializeField] private HudWavePreview _preview;
     [SerializeField] private HudToasts _toasts;
@@ -25,8 +27,6 @@ public class HudView : MonoBehaviour
     [SerializeField] private HudNewItem _newItem;
     [SerializeField] private HudSpeech _speech;
     [SerializeField] private HudCoinFly _coinFly;
-    // The Rapid Fire booster's button and burst (chapter 2 on, in a fight).
-    [SerializeField] private HudHaste _haste;
     [SerializeField] private Image _hurtFlash;
     // Hurt flash alpha = Run.HurtFlash x this (the demo's 1.4).
     [SerializeField] private float _hurtAlpha;
@@ -61,7 +61,6 @@ public class HudView : MonoBehaviour
         _preview.Bind(_game, _messages, _icons);
         _showcase.Bind(_game);
         _newItem.Bind(_game);
-        _haste.Bind(_game, _messages);
     }
 
     private void OnEnable()
@@ -93,7 +92,6 @@ public class HudView : MonoBehaviour
         if (!show)
         {
             _coinFly.Stop();
-            _haste.Stop();
             _evolving = null;
             Block(false);
             return;
@@ -104,12 +102,14 @@ public class HudView : MonoBehaviour
         TickBlocker(dt);
         _coinFly.Tick();
         _top.Tick(run, _coinFly.Flying);
+        // The damage ghost drains on screen time, not the fight's x2.
+        _hp.Tick(run, dt);
         _boss.Tick(run);
         _preview.Tick(run, _game.ItemHeld, _game.Arriving);
-        _haste.Tick(run, _game.ItemHeld);
         _toasts.Tick(dt, _boss.Visible);
         _banner.Tick(dt);
-        _speech.Tick(dt, _banner.Active || _showcase.Active || _newItem.Active || _haste.Bursting);
+        var fr = _game.BellyFrame;
+        _speech.Tick(dt, _banner.Active || _showcase.Active || _newItem.Active, fr != null ? fr.HeroTopDrop : 0f);
         var c = _hurtFlash.color;
         c.a = Mathf.Clamp01(run.HurtFlash * _hurtAlpha);
         _hurtFlash.color = c;
@@ -118,12 +118,15 @@ public class HudView : MonoBehaviour
     private void OnToast(in FxEvent e) =>
         _toasts.Show(_messages.Toast(e, _game.Run.ChapterIndex + 1), _palette.Toast((ToastKind)e.Code));
 
-    // A belly item's coins after a wave fly up from its picture, as the shelf's sold leftovers do.
+    // A belly item's coins after a wave fly up from its picture (where it is drawn: still out over the slime as the
+    // fight ends), as the shelf's sold leftovers do.
     private void OnPaid(in FxEvent e)
     {
         var fr = _game.BellyFrame;
         if (fr == null) return;
-        _coinFly.Add(new Vector2(fr.X0 + e.X * fr.Cell, fr.Top + e.Y * fr.Cell), (int)e.Value);
+        float x = fr.X0 + e.X * fr.Cell, y = fr.Top + e.Y * fr.Cell;
+        if (e.Item != null && e.Item.InBag) fr.ItemCenter(e.Item, out x, out y);
+        _coinFly.Add(new Vector2(x, y), (int)e.Value);
     }
 
     private void OnSpeech(in FxEvent e) => _speech.Say(_messages.Speech((SpeechKind)e.Code));

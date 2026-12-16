@@ -121,9 +121,9 @@ public partial class MimicDesignerWindow
     {
         using (new EditorGUILayout.HorizontalScope())
         {
-            EditorGUILayout.PrefixLabel(new GUIContent("Tags", "What passives look for (the Anvil buffs Melee ...). Boost passives grow with the "
-                + "Super Boost mutation. The info card shows every tag in its colour; the first tag (in this order) is the item's type, "
-                + "its colour in game (see Colour)."));
+            EditorGUILayout.PrefixLabel(new GUIContent("Role", "The item's role (one each): its colour in game (see Colour), resonance with "
+                + "touching items of the same role, a Healer's hits are holy, Treasure passives grow with Super Boost. Its status (burn, chill, "
+                + "shock, poison, daze, crack) is its act's on hit. A passive limited to some roles reads these too."));
             using (new EditorGUILayout.VerticalScope())
             {
                 var all = (ItemTags[])Enum.GetValues(typeof(ItemTags));
@@ -274,7 +274,7 @@ public partial class MimicDesignerWindow
             // At an evolution's star, a number scaled by star power says what it comes to there.
             string atStar = star > 0 ? " At star " + star + ": x" + N(StarPower(star)) + "." : "";
             if (!Typed(d, ItemStat.Cd, "Cooldown (s)", star))
-                a.Cd = Float("Cooldown (s)", a.Cd, "Seconds to charge. Speed buffs, the Gut mutation and talents shorten it.");
+                a.Cd = Float("Cooldown (s)", a.Cd, "Seconds to charge. Speed buffs and the Gut mutation shorten it.");
             if (ActInfo.HitsFoes(a.Type) && !Typed(d, ItemStat.Dmg, "Damage", star))
                 a.Dmg = Float("Damage", a.Dmg, (star > 0 ? "Per hit, then x star power." : "Per hit at star 1, then x star power (" + powers + ").") + atStar);
             if (ActInfo.UsesRange(a.Type) && !Typed(d, ItemStat.Range, ActInfo.RangeLabel(a.Type), star))
@@ -282,6 +282,11 @@ public partial class MimicDesignerWindow
                     : ActInfo.Shoots(a.Type) ? "How far up the corridor from the mouth it aims. 0 = the whole corridor ("
                         + N(_data.Rules.Layout.MouthY - _data.Rules.Layout.GateY - _data.Rules.Combat.LiveMargin) + " px)."
                     : "How far up the corridor from the mouth it reaches (the Shark mutation adds to it).");
+            if (a.Type == ActType.Throw || a.Type == ActType.Cleave || a.Type == ActType.Snipe || a.Type == ActType.Fireball || a.Type == ActType.Bomb)
+            {
+                int shots = EditorGUILayout.IntField(new GUIContent("Shots", "Targets per charge from star 1 (0 = 1); an evolution's Shots raise it."), a.Shots);
+                if (shots != a.Shots) { Record("Shots"); a.Shots = Mathf.Max(0, shots); }
+            }
             if (ActInfo.UsesSplash(a.Type) && !Typed(d, ItemStat.Splash, "Splash %", star))
                 a.Splash = Percent("Splash", a.Splash, "Share of the damage every other foe within the splash radius takes.");
             if (ActInfo.UsesRadius(a.Type) && !Typed(d, ItemStat.Radius, ActInfo.RadiusLabel(a.Type), star))
@@ -313,28 +318,40 @@ public partial class MimicDesignerWindow
         EditorGUI.indentLevel++;
         if (IsTyped(d, ItemStat.SlowPct) || IsTyped(d, ItemStat.SlowDur))
         {
-            if (!Typed(d, ItemStat.SlowPct, "Slow %", star)) o.SlowPct = Percent("Slow", o.SlowPct, "Speed taken off the foe.");
-            if (!Typed(d, ItemStat.SlowDur, "Slow for (s)", star)) o.SlowDur = Float("Slow for (s)", o.SlowDur, "0 = no slow.");
+            if (!Typed(d, ItemStat.SlowPct, "Chill %", star)) o.SlowPct = Percent("Chill", o.SlowPct, "Speed taken off the foe.");
+            if (!Typed(d, ItemStat.SlowDur, "Chill for (s)", star)) o.SlowDur = Float("Chill for (s)", o.SlowDur, "0 = no chill.");
         }
         else
             using (new EditorGUILayout.HorizontalScope())
             {
-                o.SlowPct = Percent("Slow", o.SlowPct, "Speed taken off the foe.");
-                o.SlowDur = Float("for (s)", o.SlowDur, "0 = no slow.", 50f);
+                o.SlowPct = Percent("Chill", o.SlowPct, "Speed taken off the foe; Combat.ChillToFreeze chills in a row freeze it.");
+                o.SlowDur = Float("for (s)", o.SlowDur, "0 = no chill.", 50f);
             }
-        if (!Typed(d, ItemStat.Stun, "Stun (s)", star)) o.Stun = Float("Stun (s)", o.Stun, "The foe stops for this long. 0 = none.");
-        if (IsTyped(d, ItemStat.BleedDps) || IsTyped(d, ItemStat.BleedDur))
+        if (!Typed(d, ItemStat.Stun, "Daze (s)", star)) o.Stun = Float("Daze (s)", o.Stun, "The foe stops for this long. 0 = none.");
+        if (IsTyped(d, ItemStat.BurnDps) || IsTyped(d, ItemStat.BurnDur))
         {
-            if (!Typed(d, ItemStat.BleedDps, "Bleed per s", star)) o.BleedDps = Float("Bleed per s", o.BleedDps, "Damage per second while it bleeds.");
-            if (!Typed(d, ItemStat.BleedDur, "Bleed for (s)", star)) o.BleedDur = Float("Bleed for (s)", o.BleedDur, "0 = no bleed.");
+            if (!Typed(d, ItemStat.BurnDps, "Burn per s", star)) o.BurnDps = Float("Burn per s", o.BurnDps, "Damage per second while it burns.");
+            if (!Typed(d, ItemStat.BurnDur, "Burn for (s)", star)) o.BurnDur = Float("Burn for (s)", o.BurnDur, "0 = no burn.");
         }
         else
             using (new EditorGUILayout.HorizontalScope())
             {
-                o.BleedDps = Float("Bleed per s", o.BleedDps, "Damage per second while it bleeds.");
-                o.BleedDur = Float("for (s)", o.BleedDur, "0 = no bleed.", 50f);
+                o.BurnDps = Float("Burn per s", o.BurnDps, "Damage per second while it burns; spreads when the foe dies.");
+                o.BurnDur = Float("for (s)", o.BurnDur, "0 = no burn.", 50f);
             }
-        if (!Typed(d, ItemStat.Shred, "Shred armor", star)) o.Shred = Float("Shred armor", o.Shred, "Armor taken off the foe for good on every hit.");
+        if (IsTyped(d, ItemStat.PoisonDps) || IsTyped(d, ItemStat.PoisonDur))
+        {
+            if (!Typed(d, ItemStat.PoisonDps, "Poison per s", star)) o.PoisonDps = Float("Poison per s", o.PoisonDps, "Damage per second per stack.");
+            if (!Typed(d, ItemStat.PoisonDur, "Poison for (s)", star)) o.PoisonDur = Float("Poison for (s)", o.PoisonDur, "0 = no poison.");
+        }
+        else
+            using (new EditorGUILayout.HorizontalScope())
+            {
+                o.PoisonDps = Float("Poison per s", o.PoisonDps, "Damage per second per stack; stacks up to Combat.PoisonMaxStacks.");
+                o.PoisonDur = Float("for (s)", o.PoisonDur, "0 = no poison.", 50f);
+            }
+        if (!Typed(d, ItemStat.Shock, "Shock (s)", star)) o.Shock = Float("Shock (s)", o.Shock, "The foe takes Combat.ShockMul more from every hit. 0 = none.");
+        if (!Typed(d, ItemStat.Shred, "Crack armor", star)) o.Shred = Float("Crack armor", o.Shred, "Armor taken off the foe for good on every hit.");
         EditorGUI.indentLevel--;
     }
 
@@ -412,7 +429,7 @@ public partial class MimicDesignerWindow
                         menu.ShowAsContext();
                     }
                 }
-            GUILayout.Label("Tick a row to type its number at each star: the game uses it as it is, no star power or multiplier on top (talents, "
+            GUILayout.Label("Tick a row to type its number at each star: the game uses it as it is, no star power or multiplier on top ("
                 + "mutations, touching items and evolution effects still add theirs). It starts from today's numbers. Untick it to go back to the "
                 + "fields above x the star rules (grey): star 1 and an evolution's own act keep the number typed for them.", DesignerStyle.MiniWrap);
         }
@@ -525,8 +542,11 @@ public partial class MimicDesignerWindow
             case ItemStat.SlowPct: a.OnHit.SlowPct = v; break;
             case ItemStat.SlowDur: a.OnHit.SlowDur = v; break;
             case ItemStat.Stun: a.OnHit.Stun = v; break;
-            case ItemStat.BleedDps: a.OnHit.BleedDps = v; break;
-            case ItemStat.BleedDur: a.OnHit.BleedDur = v; break;
+            case ItemStat.BurnDps: a.OnHit.BurnDps = v; break;
+            case ItemStat.BurnDur: a.OnHit.BurnDur = v; break;
+            case ItemStat.PoisonDps: a.OnHit.PoisonDps = v; break;
+            case ItemStat.PoisonDur: a.OnHit.PoisonDur = v; break;
+            case ItemStat.Shock: a.OnHit.Shock = v; break;
             case ItemStat.Shred: a.OnHit.Shred = v; break;
         }
     }
@@ -541,19 +561,23 @@ public partial class MimicDesignerWindow
         {
             var p = d.Passive;
             bool on = p.IsPassive;
-            bool now = EditorGUILayout.Toggle(new GUIContent("Buffs touching items", "A passive raises damage or speed of the ACTIVE items next to it (edges, "
-                + "or diagonals too with a Diagonal reach evolution)."), on);
+            bool now = EditorGUILayout.Toggle(new GUIContent("Buffs touching items", "A passive raises damage, speed or crits of the ACTIVE items next to it "
+                + "(edges, or diagonals too with a Diagonal reach evolution), and / or infuses its status into their hits (a core)."), on);
             if (now != on)
             {
                 Record("Passive");
                 if (now) { p.Val = 0.2f; p.ToAll = true; }
-                else { p.Val = 0f; p.ToAll = false; p.ToTag = ItemTags.None; }
+                else { p.Val = 0f; p.ToAll = false; p.ToTag = ItemTags.None; p.PerWave = false; p.Infuse.Clear(); }
             }
             if (!p.IsPassive) return;
-            int stat = EditorGUILayout.Popup(new GUIContent("Raises", "Damage multiplies the shot; Speed shortens the cooldown."), (int)p.Stat, new[] { "Damage", "Speed" });
+            int stat = EditorGUILayout.Popup(new GUIContent("Raises", "Damage multiplies the shot; Speed shortens the cooldown; Crit is a chance of a crit; "
+                + "Crit damage adds to the crit multiplier."), (int)p.Stat, new[] { "Damage", "Speed", "Crit chance", "Crit damage" });
             if (stat != (int)p.Stat) { Record("Passive stat"); p.Stat = (StatKind)stat; }
             if (!Typed(d, ItemStat.Buff, "Buff %", 0))
-                p.Val = Percent("Buff at star 1", p.Val, "x star buff (" + Join(_data.Rules.Star.Buff, 1) + "). Setting it to 0 turns the passive off.");
+                p.Val = Percent("Buff at star 1", p.Val, "x star buff (" + Join(_data.Rules.Star.Buff, 1) + "). 0 with no infusion turns the passive off.");
+            p.PerWave = Toggle("x waves cleared", p.PerWave, "The buff is this much for every wave cleared this run (0 in wave 1): the Golden Seed.");
+            EditorGUILayout.LabelField("Infuse", "the status the items it reaches add to their hits (a core)", EditorStyles.miniLabel);
+            DrawOnHit(p.Infuse, "Infuse");
             p.ToAll = Toggle("Every touching item", p.ToAll, "Off: only the items with one of the tags below.");
             if (!p.ToAll)
             {
@@ -575,8 +599,10 @@ public partial class MimicDesignerWindow
             if (!Typed(d, ItemStat.Armor, "Armor", 0))
                 d.Armor = Float("Armor per star", d.Armor, "Every hit on the Mimic is reduced by this x star (stoned items give none). Never below 1 damage.");
             if (!Typed(d, ItemStat.Coins, "Coins a wave", 0))
-                d.Coins = Float("Coins a wave", d.Coins, "Coins at star 1 it makes after each wave cleared while it lies in the belly (the tray's make "
-                    + "none), doubled each star. Give it the Resource tag first.");
+                d.Coins = Float("Coins a wave", d.Coins, "Coins at star 1 it makes after each wave cleared while it lies in the belly (the shelf's make "
+                    + "none), doubled each star. A Gold item.");
+            if (!Typed(d, ItemStat.Scorch, "Scorch per s", 0))
+                d.Scorch = Float("Scorch per s", d.Scorch, "A melee attacker that hits you burns this much a second for Combat.ScorchDur (x star power).");
             d.Bait = Toggle("Thief bait", d.Bait, "Thieves steal bait and booby-trap items before anything else.");
             d.Booby = Toggle("Booby trap", d.Booby, "Stolen, it blows up on the thief: spit damage x star POWER in the spit radius.");
             d.Reveal = Toggle("Reveals ghosts", d.Reveal, "While it is in the belly and not stoned, ghosts can not turn invisible.");
@@ -746,11 +772,11 @@ public partial class MimicDesignerWindow
         using (new EditorGUI.DisabledScope(game == null || !art))
         using (new EditorGUILayout.HorizontalScope())
         {
-            GUILayout.Label("Give to the tray:", GUILayout.Width(100f));
+            GUILayout.Label("Give:", GUILayout.Width(100f));
             for (int s = 1; s <= _data.Rules.Star.Max; s++)
                 if (GUILayout.Button("*" + s, EditorStyles.miniButton)) { int star = s; _after.Add(() => Give(d, star)); }
         }
-        string why = !Application.isPlaying ? "Enter Play mode and start a run: field edits are live, Give drops the item in the tray."
+        string why = !Application.isPlaying ? "Enter Play mode and start a run: field edits are live, Give puts the item on the shelf (prep) or in the belly."
             : game == null ? "Start a run (Give works in prep, fight and reward)."
             : !art ? "It has no icon or belly art yet, so the game can not draw it." : "Merge two of the same star to reach the next one.";
         GUILayout.Label(why, DesignerStyle.MiniWrap);
@@ -788,7 +814,7 @@ public partial class MimicDesignerWindow
         cols.Add(("Spit", 40f, s => ItemStats.Num(s.Spit)));
 
         EditorGUILayout.Space(4f);
-        GUILayout.Label(new GUIContent("Per star", "Before talents, mutations and the buffs of touching items. DPS = damage / cooldown on one foe; "
+        GUILayout.Label(new GUIContent("Per star", "Before mutations and the buffs of touching items. DPS = damage / cooldown on one foe; "
             + "Foes = distinct foes one charge can hit. Edit the numbers in Numbers per star."), EditorStyles.boldLabel);
         using (new EditorGUILayout.VerticalScope(EditorStyles.helpBox))
         {
@@ -824,7 +850,7 @@ public partial class MimicDesignerWindow
             }
             else if (d.Rarity == 0) GUILayout.Label("Starter rarity: never on a reward card.", EditorStyles.miniLabel);
             if (d.Rarity > 0 && d.Passive.IsPassive && !d.Passive.ToAll)
-                GUILayout.Label("Boosts " + d.Passive.ToTag + " only: no card, drop or gift hands it out while the belly and the tray hold no "
+                GUILayout.Label("Boosts " + d.Passive.ToTag + " only: no card, drop or gift hands it out while the belly holds no "
                     + d.Passive.ToTag + " item (RunManager.BoostsNothing).", DesignerStyle.MiniWrap);
         }
     }
@@ -976,7 +1002,7 @@ public partial class MimicDesignerWindow
             Id = UniqueId("new_item"),
             Name = "New Item",
             Desc = "Throws at the front foe.",
-            Tags = ItemTags.Melee,
+            Tags = ItemTags.Warrior,
             Rarity = 0,
             Chapter = 0,
             Shape = new List<Cell> { new Cell(0, 0) },
@@ -1052,6 +1078,6 @@ public partial class MimicDesignerWindow
         var g = RunningGame();
         if (g == null) return;
         _data.Reindex();
-        if (!g.Run.AddToTray(g.Run.MakeItem(d.Id, star))) ShowNotification(new GUIContent("The tray is full"));
+        if (!g.Run.CheatGive(g.Run.MakeItem(d.Id, star))) ShowNotification(new GUIContent("The belly is full"));
     }
 }

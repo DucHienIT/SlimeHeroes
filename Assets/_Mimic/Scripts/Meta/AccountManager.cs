@@ -20,8 +20,8 @@ public class AccountManager : MonoBehaviour
 
     public int XpNeeded(int level) => (int)Math.Round(M.XpNeeded(level));
 
-    // The Encyclopedia's Enemies half opens at this level, with no reveal (the user's call, 2026-11-13). The level's
-    // only unlock since the Quests went to chapter 3 (the unlock table, 2026-12-04; ChapterManager.QuestsOpen).
+    // The Encyclopedia's Enemies half opens at this level, with no reveal (the user's call, 2026-11-13): the level's
+    // only unlock.
     public int EnemiesLevel => M.UnlockFoeLevel;
     public bool EnemiesOpen => P.Lv >= EnemiesLevel;
 

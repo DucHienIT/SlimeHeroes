@@ -61,7 +61,7 @@ public class BellyInput
         if (phase == TouchPhase.Ended || phase == TouchPhase.Canceled)
         {
             _gestures.Move(p.x, p.y, id);
-            _gestures.Up(id, phase == TouchPhase.Canceled, _eye.CamX, _eye.Bob);
+            _gestures.Up(id, phase == TouchPhase.Canceled);
             return;
         }
         _gestures.Move(p.x, p.y, id);
@@ -77,7 +77,7 @@ public class BellyInput
         if (!_gestures.Pressed || _gestures.PointerId != MousePointer) return;
         var m = Logical(Input.mousePosition);
         _gestures.Move(m.x, m.y, MousePointer);
-        if (Input.GetMouseButtonUp(0) || !Input.GetMouseButton(0)) _gestures.Up(MousePointer, false, _eye.CamX, _eye.Bob);
+        if (Input.GetMouseButtonUp(0) || !Input.GetMouseButton(0)) _gestures.Up(MousePointer, false);
     }
 
     private static bool OverUi(int pointer)

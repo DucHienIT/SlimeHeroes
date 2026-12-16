@@ -5,7 +5,7 @@ using System;
 public class DamageSystem : UnityEngine.MonoBehaviour
 {
     private BattleManager _c;
-    // Lifesteal talent healing not yet shown: it heals and floats in whole points.
+    // The Lifesteal skill's healing not paid out yet (it heals in whole points).
     private float _leech;
 
     // Called by BattleManager.Init before the first fight.
@@ -17,7 +17,6 @@ public class DamageSystem : UnityEngine.MonoBehaviour
         if (!e.CanBeHit) return 0f;
         var run = _c.Run;
         var fb = _c.Fb;
-        var tal = run.Talents;
         // an elf's dodge (EnemyDef.Dodge): rolled only for a foe that dodges, so the other foes draw the same numbers
         if (opt.Item && !opt.Blast && e.Def.Dodge > 0 && _c.Rng.Chance(e.Def.Dodge))
         {
@@ -25,18 +24,24 @@ public class DamageSystem : UnityEngine.MonoBehaviour
             return 0f;
         }
         // the roll only happens with some crit chance, so a run without it draws the same numbers as before
-        float critChance = opt.Item ? run.CritChance : 0f;
+        float critChance = opt.Item ? run.CritChance + opt.CritAdd : 0f;
         bool crit = critChance > 0 && _c.Rng.Chance(critChance);
-        if (crit) amount *= run.CritMul;
+        if (crit) amount *= run.CritMul + opt.CritDmgAdd;
+        // Shock (Storm): more from every hit; Shatter: more on a dazed or frozen foe.
+        if (e.ShockT > 0) amount *= 1f + _c.T.ShockMul;
+        if (opt.Shatter > 0 && e.StunT > 0) amount *= 1f + opt.Shatter;
         float v = opt.PierceArmor ? amount : Math.Max(1f, amount - e.Armor - e.AuraArmor);
         v = JsMath.Round(v);
         e.Hp -= v;
         e.Flash = 0.12f;
         fb.Burst(e.X, e.Y - 6f, opt.PierceArmor ? Tint.HitSparkPierce : Tint.HitSpark, 3);
         run.Stats.Dmg += v;
-        var tint = opt.Tint != Tint.Plain ? opt.Tint : opt.PierceArmor && e.Armor > 0 ? Tint.ArmorPierce : Tint.Plain;
-        fb.Float(crit ? FloatKind.Crit : FloatKind.Damage, e.X + _c.Rng.Range(-8f, 8f), e.Y - e.Def.R - 8f, v, crit ? Tint.Gold : tint, crit);
-        if (opt.Item && tal.Lifesteal > 0) Leech(v * tal.Lifesteal);
+        // An item's number is in its type's colour, a crit's too (bigger); any other in its tint as before.
+        var tint = opt.From != null ? Tint.ItemType
+            : opt.Tint != Tint.Plain ? opt.Tint : opt.PierceArmor && e.Armor > 0 ? Tint.ArmorPierce : Tint.Plain;
+        if (crit && opt.From == null) tint = Tint.Gold;
+        fb.Float(crit ? FloatKind.Crit : FloatKind.Damage, e.X + _c.Rng.Range(-8f, 8f), e.Y - e.Def.R - 8f, v, tint, crit, opt.From);
+        if (opt.Item && run.Skills.Lifesteal > 0) Leech(v * run.Skills.Lifesteal);
         if (e.Hp <= 0) { Kill(e, opt.Holy); return v; }
         if (opt.HasOnHit) ApplyOnHit(e, opt);
         if (opt.Execute > 0 && !e.Def.Boss && e.Hp / e.MaxHp < opt.Execute)
@@ -50,7 +55,7 @@ public class DamageSystem : UnityEngine.MonoBehaviour
 
     public float Hit(Enemy e, float amount) => Hit(e, amount, default);
 
-    // The lifesteal talent: heals in whole points as they add up, never over max HP.
+    // The Lifesteal skill: heals in whole points as they add up, never over max HP.
     private void Leech(float amount)
     {
         var run = _c.Run;
@@ -63,25 +68,68 @@ public class DamageSystem : UnityEngine.MonoBehaviour
         _c.Fb.Float(FloatKind.Lifesteal, _c.L.W / 2f + _c.Rng.Range(-80f, 80f), _c.L.LidTop + 16f, h, Tint.Lifesteal);
     }
 
-    // Slow / stun / bleed / shred. Bosses take 30% of a stun.
+    // The statuses a hit leaves (OnHitDef). Bosses take BossStunMul of a daze or a freeze.
     private void ApplyOnHit(Enemy e, in HitOpts o)
     {
+        var T = _c.T;
+        float stunK = e.Def.Boss ? T.BossStunMul : 1f;
         if (o.SlowDur > 0)
         {
+            // Chill: each chill within the last one's slow counts; ChillToFreeze of them freeze the foe.
+            e.ChillN = e.SlowT > 0 ? e.ChillN + 1 : 1;
             e.SlowP = Math.Max(e.SlowT > 0 ? e.SlowP : 0f, o.SlowPct);
             e.SlowT = Math.Max(e.SlowT, o.SlowDur);
+            if (T.ChillToFreeze > 0 && e.ChillN >= T.ChillToFreeze)
+            {
+                e.ChillN = 0;
+                float f = T.FreezeTime * stunK;
+                e.StunT = Math.Max(e.StunT, f);
+                e.FrozenT = Math.Max(e.FrozenT, f);
+                _c.Fb.Float(FloatKind.Frozen, e.X, e.Y - e.Def.R - 34f, 0f, Tint.Freeze);
+            }
         }
-        if (o.Stun > 0) e.StunT = Math.Max(e.StunT, o.Stun * (e.Def.Boss ? _c.T.BossStunMul : 1f));
-        if (o.BleedDur > 0)
+        if (o.Stun > 0) e.StunT = Math.Max(e.StunT, o.Stun * stunK);
+        if (o.BurnDur > 0) Burn(e, o.BurnDps, o.BurnDur);
+        if (o.PoisonDur > 0)
         {
-            e.BleedDps = Math.Max(e.BleedT > 0 ? e.BleedDps : 0f, o.BleedDps);
-            e.BleedT = Math.Max(e.BleedT, o.BleedDur);
+            if (e.PoisonT <= 0) e.PoisonN = 0;
+            e.PoisonN = Math.Min(Math.Max(1, T.PoisonMaxStacks), e.PoisonN + 1);
+            e.PoisonDps = Math.Max(e.PoisonT > 0 ? e.PoisonDps : 0f, o.PoisonDps);
+            e.PoisonT = Math.Max(e.PoisonT, o.PoisonDur);
         }
+        if (o.Shock > 0) e.ShockT = Math.Max(e.ShockT, o.Shock);
         if (o.Shred > 0 && e.Armor > 0)
         {
             e.Armor = Math.Max(0f, e.Armor - o.Shred);
             _c.Fb.Float(FloatKind.ArmorShred, e.X + 20f, e.Y - e.Def.R, 0f, Tint.ArmorPierce);
         }
+    }
+
+    // Sets a foe burning: the stronger burn and the longer time win.
+    private static void Burn(Enemy e, float dps, float dur)
+    {
+        e.BurnDps = Math.Max(e.BurnT > 0 ? e.BurnDps : 0f, dps);
+        e.BurnT = Math.Max(e.BurnT, dur);
+    }
+
+    // A foe that dies burning hands its burn to the nearest live foe within BurnSpreadR (Fire, 2026-12-15).
+    private void SpreadBurn(Enemy e)
+    {
+        float r = _c.T.BurnSpreadR;
+        if (r <= 0 || e.BurnT <= 0 || e.BurnDps <= 0) return;
+        Enemy best = null;
+        float bd = r;
+        var es = _c.EnemyList;
+        for (int i = 0; i < es.Count; i++)
+        {
+            var o = es[i];
+            if (o == e || !o.CanBeHit) continue;
+            float d = BattleManager.Dist(o.X, o.Y, e.X, e.Y);
+            if (d < bd) { bd = d; best = o; }
+        }
+        if (best == null) return;
+        Burn(best, e.BurnDps, e.BurnT);
+        _c.Fb.Line(FxKind.Beam, e.X, e.Y, best.X, best.Y, false, Tint.Burn);
     }
 
     // Damage over time: taken quietly, shown as one number every 0.5 s.
@@ -101,7 +149,7 @@ public class DamageSystem : UnityEngine.MonoBehaviour
         if (e.Hp <= 0) Kill(e);
     }
 
-    // holy: the killing hit was a Holy item's, so a foe that would rise again stays down.
+    // holy: the killing hit was a Healer's, so a foe that would rise again stays down.
     public void Kill(Enemy e, bool holy = false)
     {
         var d = e.Def;
@@ -114,7 +162,7 @@ public class DamageSystem : UnityEngine.MonoBehaviour
             e.Revived = true;
             e.Hp = JsMath.Round(e.MaxHp * d.Revive);
             e.ReviveT = d.Boss ? _c.T.ReviveLieBoss : _c.T.ReviveLie;
-            e.BleedT = e.SlowT = e.StunT = 0f;
+            e.ClearStatus();
             if (e.State != EnemyState.Flee) e.State = EnemyState.Walk;
             fb.Burst(e.X, e.Y, Tint.ReviveBurst, 10);
             fb.Float(d.Boss ? FloatKind.ReviveBoss : FloatKind.Revive, e.X, e.Y - d.R - 20f, 0f, Tint.ReviveText, d.Boss);
@@ -126,6 +174,7 @@ public class DamageSystem : UnityEngine.MonoBehaviour
             fb.Sound(Sfx.Hex, 0.1f);
             return;
         }
+        SpreadBurn(e);
         e.Dead = true;
         e.Hp = 0f;
         run.Stats.Kills++;
@@ -167,7 +216,7 @@ public class DamageSystem : UnityEngine.MonoBehaviour
     private void SapperChain(Enemy e)
     {
         var d = e.Def;
-        float k = _c.Run.IsTower ? _c.Run.FloorDmg : _c.R.Scale.Dmg(_c.Run.Wave);
+        float k = _c.R.Scale.Dmg(_c.Run.Wave);
         _c.Fb.Fx(FxKind.Blast, e.X, e.Y, d.SapperR, Tint.Gold);
         _c.Fb.Float(FloatKind.Boom, e.X, e.Y - 30f, 0f, Tint.Gold, true);
         var opt = HitOpts.Pierce(Tint.Gold);
@@ -188,19 +237,21 @@ public class DamageSystem : UnityEngine.MonoBehaviour
         var L = _c.L;
         var fb = _c.Fb;
         float fx = src != null ? src.X : L.W / 2f;
-        var tal = run.Talents;
-        if (tal.Dodge > 0 && _c.Rng.Chance(tal.Dodge))
+        // The Dodge skill: the hit misses altogether (rolled only with some, so a run without it draws the same numbers).
+        if (run.Skills.Dodge > 0 && _c.Rng.Chance(run.Skills.Dodge))
         {
             fb.Float(FloatKind.Dodged, fx, L.LidTop + 10f, 0f, Tint.Block);
             return;
         }
-        float d = Math.Max(1f, (dmg - run.Bag.Armor()) * (1f - tal.Defense));
+        // The belly's armor first, then the Guard runes and the Defense skill take their share off (at most 90%).
+        float d = Math.Max(1f, (dmg - run.Bag.Armor()) * (1f - Math.Min(0.9f, run.Runes.Armor + run.Skills.Defense)));
         if (run.Shield > 0)
         {
             float s = Math.Min(run.Shield, d);
             run.Shield -= s;
             d -= s;
             fb.Float(FloatKind.Blocked, fx, L.LidTop + 10f, 0f, Tint.Block);
+            if (run.Shield <= 0f) ShieldBurst();
         }
         if (d <= 0) return;
         d = JsMath.Round(d);
@@ -212,6 +263,7 @@ public class DamageSystem : UnityEngine.MonoBehaviour
         fb.Sound(Sfx.Hurt, 0.08f);
         if (src != null && !src.Dead && src.Def.Lifesteal > 0) Drain(src, d);
         bool meleeAlive = src != null && src.Def.Atk.Kind == AttackKind.Melee && !src.Dead;
+        if (meleeAlive) Scorch(src);
         int thorns = run.Mut(MutationId.Thorns);
         if (meleeAlive && thorns > 0) Hit(src, thorns * _c.R.MutVal.Thorns, HitOpts.Pierce(Tint.Toxic));
         if (src != null && src.Def.Atk.Kind == AttackKind.Melee && !src.Dead)
@@ -222,6 +274,44 @@ public class DamageSystem : UnityEngine.MonoBehaviour
         }
         if (run.Hp <= 0 && !run.PhoenixUsed) TryPhoenix();
         if (run.Hp <= 0) run.Fall();
+    }
+
+    // The Lava Shell: a melee attacker catches fire (the strongest Scorch in the belly, ItemDef.Scorch).
+    private void Scorch(Enemy src)
+    {
+        float dps = 0f;
+        var items = _c.Run.Bag.ItemList;
+        for (int i = 0; i < items.Count; i++)
+        {
+            var it = items[i];
+            if (it.Stun > 0 || it.Def.Scorch <= 0) continue;
+            dps = Math.Max(dps, it.Def.At(ItemStat.Scorch, it.Star, _c.R));
+        }
+        if (dps > 0) Burn(src, dps, _c.T.ScorchDur);
+    }
+
+    // The Quartz Shell's shield breaks with a burst: every foe within ShieldBurstReach of the feet takes the item's
+    // ShieldBurst x its shield size, with its evolution's on-hit (a crack at star 5).
+    private void ShieldBurst()
+    {
+        var items = _c.Run.Bag.ItemList;
+        ItemInstance src = null;
+        for (int i = 0; i < items.Count; i++)
+            if (items[i].Stun <= 0 && items[i].Fx.ShieldBurst > 0) { src = items[i]; break; }
+        if (src == null) return;
+        float dmg = src.Def.At(ItemStat.Amount, src.Star, _c.R) * src.Fx.ShieldBurst;
+        var opt = HitOpts.Pierce(Tint.ArmorPierce);
+        opt.Item = true;
+        opt.Blast = true;
+        opt.From = src.Def;
+        opt.SetOnHit(src.Fx.OnHit);
+        float reachY = _c.L.MouthY - _c.T.ShieldBurstReach;
+        var es = _c.EnemyList;
+        for (int i = 0; i < es.Count; i++)
+            if (!es[i].Dead && es[i].Y > reachY) Hit(es[i], dmg, opt);
+        _c.Fb.Fx(FxKind.Blast, _c.L.W / 2f, _c.L.MouthY, _c.T.ShieldBurstReach, Tint.ArmorPierce);
+        _c.Fb.ItemFx(FxKind.Sparkle, src);
+        _c.Fb.Sound(Sfx.Boom, 0.1f);
     }
 
     // A vampire's bite (EnemyDef.Lifesteal): it heals that share of the damage it just dealt, in whole points, never
@@ -245,44 +335,57 @@ public class DamageSystem : UnityEngine.MonoBehaviour
         run.Hp = JsMath.Round(run.MaxHp * ph.Fx.Phoenix);
         _c.Fb.ItemFx(FxKind.Evolve, ph);
         _c.Fb.Banner(BannerKind.Phoenix, ph);
-        MouthBlast();
+        MouthBlast(ph);
     }
 
-    // The Phoenix Tear's rise and the ad revive both scorch everything near the mouth.
-    internal void MouthBlast()
+    // The Phoenix Tear's rise scorches everything near the mouth.
+    private void MouthBlast(ItemInstance ph)
     {
         var run = _c.Run;
         run.Shake = 14f;
         _c.Fb.Sound(Sfx.Evolve);
         var opt = HitOpts.Pierce(Tint.Burp);
+        opt.From = ph.Def;
         float reachY = _c.L.MouthY - _c.T.PhoenixBlastReach;
         var es = _c.EnemyList;
         for (int i = 0; i < es.Count; i++)
             if (!es[i].Dead && es[i].Y > reachY) Hit(es[i], _c.T.PhoenixBlastDmg, opt);
     }
 
-    // Only items' blasts land here (fireball, bomb, spat item, a thief's stolen bomb). holy: a Holy item's.
-    public void Aoe(float x, float y, float r, float dmg, bool pierce, bool holy = false)
+    // Only items' blasts land here (fireball, bomb, spat item, a thief's stolen bomb): opt is the item's hit (its
+    // statuses, a Healer's holy, ...), always through armor and never dodged. knock: foes it pushes back.
+    public void Aoe(float x, float y, float r, float dmg, HitOpts opt, float knock = 0f)
     {
-        var opt = new HitOpts { PierceArmor = pierce, Item = true, Blast = true, Holy = holy };
+        opt.PierceArmor = true;
+        opt.Item = true;
+        opt.Blast = true;
         float k = _c.T.AoeBodyK;
         var es = _c.EnemyList;
         for (int i = 0; i < es.Count; i++)
         {
             var e = es[i];
-            if (!e.Dead && BattleManager.Dist(e.X, e.Y, x, y) < r + e.Def.R * k) Hit(e, dmg, opt);
+            if (e.Dead || BattleManager.Dist(e.X, e.Y, x, y) >= r + e.Def.R * k) continue;
+            Hit(e, dmg, opt);
+            if (knock > 0) Knock(e, knock);
         }
     }
 
-    // look: the item that blew up (null = a thief's stolen bomb). holy: a Holy item's blast.
-    public void Explode(float x, float y, float dmg, float r, ItemDef look, bool holy = false)
+    // Pushes a live foe back up the corridor (never past the gate), and out of its attack.
+    public void Knock(Enemy e, float by)
+    {
+        if (by <= 0 || e.Dead || e.State == EnemyState.Flee) return;
+        e.Y = Math.Max(_c.L.GateY + _c.T.KnockMinY, e.Y - by);
+        if (e.State == EnemyState.Act) e.State = EnemyState.Walk;
+    }
+
+    // look: the item that blew up (null = a thief's stolen bomb); big: the Goo Bomb's own blast (gold, a big shake).
+    public void Explode(float x, float y, float dmg, float r, ItemDef look, in HitOpts opt, bool big, float knock = 0f)
     {
         var run = _c.Run;
-        bool bomb = look != null && look.Id == "bomb";
-        Aoe(x, y, r, dmg, true, holy);
-        _c.Fb.Fx(FxKind.Blast, x, y, r, bomb ? Tint.Gold : Tint.SpitBlast);
+        Aoe(x, y, r, dmg, opt, knock);
+        _c.Fb.Fx(FxKind.Blast, x, y, r, big ? Tint.Gold : Tint.SpitBlast);
         _c.Fb.Burst(x, y, Tint.SpitBurst, 14);
-        run.Shake = Math.Max(run.Shake, bomb ? 14f : 7f);
-        _c.Fb.Sound(look != null && !bomb ? Sfx.Hit : Sfx.Boom);
+        run.Shake = Math.Max(run.Shake, big ? 14f : 7f);
+        _c.Fb.Sound(look != null && !big ? Sfx.Hit : Sfx.Boom);
     }
 }

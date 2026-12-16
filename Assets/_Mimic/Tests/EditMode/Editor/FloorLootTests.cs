@@ -29,28 +29,27 @@ namespace Mimic.Tests
             _run.NewRun(0, false);
         }
 
-        // A wave cleared with a full tray of fangs and `n` coins still lying about the field.
+        // A wave cleared with `n` coins still lying about the field (the kit's loose items were sold with the FIGHT press).
         private void ClearWaveWithLeftovers(int n)
         {
             _run.StartWave();
-            MimicTestData.FillTray(_run, "fang");
-            for (int i = 0; i < n; i++) _run.Combat.Loot.Drop(_run.MakeItem("coin", 1), 100f + i * 120f, 250f + i * 40f);
+            for (int i = 0; i < n; i++) _run.Combat.Loot.Drop(_run.MakeItem("clover", 1), 100f + i * 120f, 250f + i * 40f);
             typeof(RunManager).GetMethod("WaveClear", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(_run, null);
             Assert.AreEqual(RunPhase.Reward, _run.Phase);
         }
 
-        // Into the prep phase through a mutation card that leaves the tray alone.
+        // Into the prep phase through a mutation card, which puts nothing on the shelf (an item card's item lies there).
         private void TakeAMutation()
         {
             for (int i = 0; i < _run.Rewards.Count; i++)
             {
                 var c = _run.Rewards[i];
-                if (c.Kind != RewardKind.Mutation || c.Id == "tongue") continue;
+                if (c.Kind != RewardKind.Mutation) continue;
                 _run.PickReward(i);
                 Assert.AreEqual(RunPhase.Prep, _run.Phase);
                 return;
             }
-            Assert.Fail("no mutation card besides Second Stomach on offer");
+            Assert.Fail("no mutation card on offer");
         }
 
         private void Tick(float seconds)
@@ -58,56 +57,55 @@ namespace Mimic.Tests
             for (float t = 0f; t < seconds; t += Dt) _run.Tick(Dt);
         }
 
-        // The tongue takes nothing in a fight (though the tray has room), and when the wave ends the loot is all on the
-        // shelf, none of it in the tray.
+        // Nothing takes loot in a fight (though the belly has room), and when the wave ends the loot is all on the shelf,
+        // none of it in the belly.
         [Test]
         public void LootWaitsForWaveEndShelvesEverything()
         {
             _run.StartWave();
-            MimicTestData.EmptyTray(_run);
-            var coin = _run.MakeItem("coin", 1);
+            int belly = _run.Bag.Items.Count;
+            var coin = _run.MakeItem("clover", 1);
             _run.Combat.Loot.Drop(coin, 360f, 250f);
             var f = _run.Combat.Floor[_run.Combat.Floor.Count - 1];
             for (float t = 0f; t < 5f && _run.Phase == RunPhase.Fight; t += Dt) _run.Tick(Dt);
             Assert.AreEqual(RunPhase.Fight, _run.Phase);
-            Assert.AreEqual(FloorState.Floor, f.State, "the tongue reached for it");
-            Assert.AreEqual(0, _run.Tray.Items.Count);
+            Assert.AreEqual(FloorState.Floor, f.State, "something reached for it");
+            Assert.IsFalse(coin.InBag);
 
             typeof(RunManager).GetMethod("WaveClear", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(_run, null);
-            Assert.AreEqual(0, _run.Tray.Items.Count, "the wave's end put loot in the tray");
+            Assert.IsFalse(coin.InBag, "the wave's end put loot in the belly");
+            Assert.AreEqual(belly, _run.Bag.Items.Count, "the wave's end put loot in the belly");
             bool shelved = false;
             for (int i = 0; i < _run.Combat.Floor.Count; i++) shelved |= _run.Combat.Floor[i].Item == coin;
             Assert.IsTrue(shelved, "the drop is not on the shelf");
         }
 
-        // The "Pick up dropped items" quest's counter (Stats.Eaten): a dropped item a finger takes off the shelf counts (loot
-        // waits for the wave's end and the finger takes it all, so the quest stood still); a belly item the finger put down
-        // on the shelf and took back is no pick-up.
+        // Stats.Eaten: a dropped item a finger takes off the shelf counts (loot waits for the wave's end and the finger
+        // takes it all); a belly item the finger put down on the shelf and took back is no pick-up.
         [Test]
         public void ADroppedItemTheFingerTakesCountsAsEaten()
         {
             var loot = _run.Combat.Loot;
             _run.StartWave();
-            loot.Drop(_run.MakeItem("coin", 1), 360f, 250f);
+            loot.Drop(_run.MakeItem("clover", 1), 360f, 250f);
             var dropped = _run.Combat.Floor[_run.Combat.Floor.Count - 1];
             Assert.IsTrue(loot.Hold(dropped));
             loot.Take(dropped);
             Assert.AreEqual(1, _run.Stats.Eaten, "a dropped item taken by a finger");
 
-            loot.Shelve(_run.MakeItem("coin", 1), default(ShelfPlace));
+            loot.Shelve(_run.MakeItem("clover", 1), default(ShelfPlace));
             var own = _run.Combat.Floor[_run.Combat.Floor.Count - 1];
             Assert.IsTrue(loot.Hold(own));
             loot.Take(own);
             Assert.AreEqual(1, _run.Stats.Eaten, "the player's own item taken back is no pick-up");
         }
 
-        // In a fight an item the tongue has no room for stays on the floor (the demo lost it after 9 s).
+        // In a fight a dropped item stays on the floor (the demo lost what its tongue had no room for after 9 s).
         [Test]
         public void FloorLootNeverExpiresInAFight()
         {
             _run.StartWave();
-            MimicTestData.FillTray(_run, "fang");
-            var coin = _run.MakeItem("coin", 1);
+            var coin = _run.MakeItem("clover", 1);
             _run.Combat.Loot.Drop(coin, 360f, 250f);
             var f = _run.Combat.Floor[_run.Combat.Floor.Count - 1];
             for (float t = 0f; t < 20f && _run.Phase == RunPhase.Fight; t += Dt) _run.Tick(Dt);
@@ -121,7 +119,7 @@ namespace Mimic.Tests
         public void ADroppedItemLosesStoneAndPlague()
         {
             _run.StartWave();
-            var fang = _run.MakeItem("fang", 1);
+            var fang = _run.MakeItem("snowball", 1);
             fang.Stun = 6f;
             fang.Sick = 4f;
             _run.Combat.Loot.Drop(fang, 360f, 250f);
@@ -164,18 +162,17 @@ namespace Mimic.Tests
         {
             ClearWaveWithLeftovers(2);
             TakeAMutation();
-            int x = _run.Tray.FirstOpen;
-            _run.Tray.Remove(_run.Tray.At(x, 0));
+            int belly = _run.Bag.Items.Count;
             Tick(1f);
             Assert.AreEqual(2, _run.Combat.Floor.Count, "a leftover left the shelf by itself");
-            Assert.IsNull(_run.Tray.At(x, 0));
+            Assert.AreEqual(belly, _run.Bag.Items.Count, "a leftover went into the belly by itself");
             int price = _data.Rules.Loot.ShelfPrice(1);
             Assert.Greater(price, 0, "a star-1 leftover sells for nothing");
             int wallet = _meta.Coins.Coins, earned = _run.Earned.Coins;
             _run.Feedback.Enabled = true;
             _run.StartWave();
             Assert.AreEqual(0, _run.Combat.Floor.Count, "leftovers outlived the FIGHT press");
-            Assert.IsNull(_run.Tray.At(x, 0), "a leftover went into the tray at the FIGHT press");
+            Assert.AreEqual(belly, _run.Bag.Items.Count, "a leftover went into the belly at the FIGHT press");
             Assert.AreEqual(wallet + 2 * price, _meta.Coins.Coins, "the wallet did not get the leftovers' coins");
             Assert.AreEqual(earned + 2 * price, _run.Earned.Coins, "the run did not earn the leftovers' coins");
             Assert.AreEqual(0, _meta.Save.File.Run.Floor.Count, "the prep save still holds the sold leftovers");
@@ -189,18 +186,19 @@ namespace Mimic.Tests
             Assert.AreEqual(2, sold, "a sold leftover told the HUD nothing");
         }
 
-        // ShelfView's "NEW" tag: a kind never in the Encyclopedia with no copy in the belly or the tray. The starter kit
-        // is in the belly, so it is not new; a copy in the tray, or the Encyclopedia having the kind, ends it.
+        // ShelfView's "NEW" tag: a kind never in the Encyclopedia with no copy in the belly. A copy on the shelf (a
+        // leftover, the kit's loose items) does not end it; one in the belly, or the Encyclopedia having the kind, does.
         [Test]
         public void OnlyANeverOwnedKindIsNew()
         {
-            Assert.IsFalse(_run.IsNewItem("dagger"), "a starter item in the belly reads as new");
             Assert.AreEqual(0, _meta.Collection.ItemBest("potion"), "the fresh save already has a potion");
             Assert.IsTrue(_run.IsNewItem("potion"));
+            Assert.IsTrue(_run.CheatGive(_run.MakeItem("potion", 1)));
+            Assert.IsTrue(_run.IsNewItem("potion"), "a kind on the shelf alone reads as had");
             var potion = _run.MakeItem("potion", 1);
-            Assert.IsTrue(_run.Tray.Add(potion));
-            Assert.IsFalse(_run.IsNewItem("potion"), "a kind in the tray reads as new");
-            _run.Tray.Remove(potion);
+            Assert.IsTrue(_run.AutoPlace(potion), "no room in the belly for a potion");
+            Assert.IsFalse(_run.IsNewItem("potion"), "a kind in the belly reads as new");
+            _run.Bag.Remove(potion);
             Assert.IsTrue(_run.IsNewItem("potion"));
             _meta.Collection.NoteItem("potion", 1);
             Assert.IsFalse(_run.IsNewItem("potion"), "a kind the Encyclopedia has reads as new");
@@ -219,23 +217,19 @@ namespace Mimic.Tests
             copy.Feedback.Enabled = false;
             Assert.IsTrue(copy.ResumeRun());
             Assert.AreEqual(2, copy.Combat.Floor.Count, "the resumed run lost its leftovers");
-            for (int i = 0; i < 2; i++) Assert.AreEqual("coin", copy.Combat.Floor[i].Item.Id);
+            for (int i = 0; i < 2; i++) Assert.AreEqual("clover", copy.Combat.Floor[i].Item.Id);
         }
 
-        // The run's last wave drops no item (the user's call, 2026-12-09: the run ends with it): every foe falls and the
-        // floor stays bare. As its field empties, the win's Equipment items come out on the field instead (a first,
-        // perfect win: its first-win and perfect items among them), stay in view past the usual clear delay, and the win
-        // gives exactly those, not before.
+        // The run's last wave drops no item (the user's call, 2026-12-09: the run ends with it): every foe falls, the
+        // floor stays bare, and the run is won once its field has cleared.
         [Test]
-        public void TheLastWaveDropsTheWinsEquipmentInsteadOfItems()
+        public void TheLastWaveDropsNoItem()
         {
             _run.CheatJumpToWave(_run.WaveCount - 1);
             Assert.IsTrue(_run.LastWave);
             _run.StartWave();
-            var service = _meta.Equipment.Service;
-            int bag = service.Bag.Count;
             var alive = new List<Enemy>();
-            for (float t = 0f; t < 300f && _run.Phase == RunPhase.Fight && _run.Combat.Gear.Count == 0; t += Dt)
+            for (float t = 0f; t < 300f && _run.Phase == RunPhase.Fight; t += Dt)
             {
                 _run.Tick(Dt);
                 alive.Clear();
@@ -244,33 +238,19 @@ namespace Mimic.Tests
                 foreach (var e in alive) _run.Combat.Damage.Kill(e);
                 Assert.AreEqual(0, _run.Combat.Floor.Count, "an item dropped on the last wave");
             }
-            Assert.AreEqual(RunPhase.Fight, _run.Phase, "the win came before its Equipment showed");
-            var gear = _run.Combat.Gear.Select(g => g.Gear).ToList();
-            Assert.That(gear.Count, Is.InRange(3, 4), "1-2 win items, the first-win item, the perfect item");
-            Assert.AreEqual(1, gear.Count(g => g.Kind == EquipmentGainKind.FirstWin));
-            Assert.AreEqual(1, gear.Count(g => g.Kind == EquipmentGainKind.PerfectWin));
-            Assert.AreEqual(bag, service.Bag.Count, "given before the win");
-
-            Tick(_data.Rules.Combat.ClearDelay + 0.1f);
-            Assert.AreEqual(RunPhase.Fight, _run.Phase, "the last wave's field cleared as fast as any other's");
-            Tick(_data.Rules.Combat.WinClearDelay - _data.Rules.Combat.ClearDelay);
             Assert.AreEqual(RunPhase.Over, _run.Phase);
             Assert.IsTrue(_run.Win);
-            CollectionAssert.AreEqual(gear.Select(g => g.Id).ToList(), _run.Earned.Equipment.Select(g => g.Id).ToList(),
-                "the win gave other items than the field showed");
-            Assert.AreEqual(bag + gear.Count, service.Bag.Count);
         }
 
         // What a foe stole falls where it is killed, except on the last wave: there it flies straight back into the
-        // Mimic (a free belly spot, else the tray) and nothing lies on the floor.
+        // slime (a free belly spot) and nothing lies on the floor.
         [TestCase(false)]
         [TestCase(true)]
         public void AStolenItemComesBackOnTheLastWaveWithoutDropping(bool last)
         {
             if (last) _run.CheatJumpToWave(_run.WaveCount - 1);
             _run.StartWave();
-            var it = _run.Tray.Items[0];
-            _run.Tray.Remove(it);
+            var it = _run.MakeItem("bow", 1);
             var thief = _run.Combat.Foes.Spawn("thief", 360f, 420f);
             thief.Carry.Add(it);
             _run.Combat.Damage.Kill(thief);
@@ -280,7 +260,7 @@ namespace Mimic.Tests
                 return;
             }
             Assert.AreEqual(0, _run.Combat.Floor.Count, "an item dropped on the last wave");
-            Assert.IsTrue(it.InBag || _run.Tray.Items.Contains(it), "the stolen item was lost");
+            Assert.IsTrue(it.InBag, "the stolen item was lost");
             Assert.Greater(it.Fly, 0f, "it came back without flying in");
         }
     }

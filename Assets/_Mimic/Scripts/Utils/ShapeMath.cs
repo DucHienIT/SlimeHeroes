@@ -9,8 +9,8 @@ public static class ShapeMath
         new Cell(1, 0), new Cell(0, 1), new Cell(-2, 0), new Cell(0, -2),
     };
 
-    // Where a turn in place may put the turned shape's corner, from the item's own corner, in the order to try (Bag and
-    // TrayGrid.TryRotate): the demo's nudges, then every other spot where the turned shape still covers one of the
+    // Where a turn in place may put the turned shape's corner, from the item's own corner, in the order to try
+    // (Bag.TryRotate; the loot tray's too until it went): the demo's nudges, then every other spot where the turned shape still covers one of the
     // item's own cells, nearest its middle first. The demo's eight alone missed some: a bow standing at the tray's right
     // edge with a potion left of its top could not lie down on the free cell left of its bottom (bug 26, 2026-11-13).
     public static void TurnNudges(List<Cell> cells, List<Cell> turned, List<Cell> into)

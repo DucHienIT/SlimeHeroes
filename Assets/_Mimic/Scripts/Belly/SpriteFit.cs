@@ -20,20 +20,12 @@ public static class SpriteFit
     // A horizontally sliced sprite centred on its pivot (ribbons): only the width changes.
     public static void Width(SpriteRenderer sr, float w) => sr.size = new Vector2(LogicalFrame.Units(w), sr.size.y);
 
-    // Mimic/tray.png's frame as baked (jobs_mimic.js): the shelf and the loot tray are that sprite 9-sliced to their
-    // frames.
-    public const float BoardFrameWidth = 680f;
-    public const float BoardFrameHeight = 154f;
-
-    // The sliced board grown (or shrunk) to a w x h frame, centred on x, the frame's top on `top`. It keeps the baked
-    // margins round its frame, so it grows by what the frame adds. Its pivot (the baked frame's top centre) stays at
-    // the same share of the height, so the grown frame's top sits higher above it: the board moves down as much.
+    // Slime/tray_panel.png is its own frame (no margin round it), pivoted on its top centre: the shelf, the loot tray
+    // and the stats strip are that sprite 9-sliced to their frames. The sliced board is sized to a w x h frame,
+    // centred on x, its top on `top`.
     public static void Board(SpriteRenderer sr, float x, float top, float w, float h)
     {
-        var s = sr.sprite;
-        var grow = new Vector2(LogicalFrame.Units(w - BoardFrameWidth), LogicalFrame.Units(h - BoardFrameHeight));
-        sr.size = s.rect.size / s.pixelsPerUnit + grow;
-        float rise = (1f - s.pivot.y / s.rect.height) * grow.y;
-        sr.transform.localPosition = LogicalFrame.ToWorld(x, top) - new Vector3(0f, rise, 0f);
+        sr.size = new Vector2(LogicalFrame.Units(w), LogicalFrame.Units(h));
+        sr.transform.localPosition = LogicalFrame.ToWorld(x, top);
     }
 }

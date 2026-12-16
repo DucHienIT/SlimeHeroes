@@ -36,7 +36,7 @@ MonoBehaviour:
   - Options:
     - Stuff that bow in my belly!
   - Options:
-    - Grrr! Who dares open me?
+    - Grrr! Who goes there?
     - So hungry...
     - More snacks incoming!
   - Options:
@@ -63,12 +63,3 @@ MonoBehaviour:
   _fight: FIGHT!
   _fightSub: wave {n}
   _recycleFight: Recycle & Fight
-  _hasteTag: RAPID FIRE
-  _hasteTitle: RAPID FIRE!
-  _hasteLine: All weapons reload {x}x faster
-  _hasteSeconds: '{0}s'
-  _hasteNoAd: No video right now, try again
-  _slotAd: FREE {n} SLOTS
-  _slotAdOne: FREE 1 SLOT
-  _speedMinutes: '{0}m'
-  _speedSeconds: '{0}s'

@@ -3,9 +3,9 @@ using UnityEngine;
 // A swap's two items move to their new places instead of jumping there (the user's call, 2026-11-11; not in the demo).
 // BellyGestures.DropSwap starts each one's flight (ItemInstance.StartFly): the held item settles in from where its ghost
 // was, the other hops over from its old cells on a bow, swelling a little at the top and turning from its old turn to
-// its new one. The views that draw items where they lie (BellyView, TrayView, ShelfView) move the pose back along it,
-// and draw a flying item in its own band (ItemView.SetFlying), over the belly, the tray and the shelf and under the
-// drag: a tray item flying up into the belly would pass under the tray board.
+// its new one. The views that draw items where they lie (BellyView, ShelfView) move the pose back along it, and draw a
+// flying item in its own band (ItemView.SetFlying), over the belly and the shelf and under the drag: a shelf item
+// flying up into the belly would pass under the shelf board.
 // An evolution flies too (ItemInstance.StartFromBanner, the user's calls 2026-11-12): hidden where it lies while the
 // evolve banner (star 4) or the top star's showcase shows it, then down from the picture there into its place (Arrive).
 // So does a reward card's item (ItemInstance.StartFromCard, the user's call 2026-12-09): out of the card's picture,

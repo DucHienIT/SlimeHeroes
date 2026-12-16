@@ -1,10 +1,11 @@
 using System;
 
-// The GD's item types (the tag sheet, 2026-11-06), in the sheet's order: the info card shows them as tags, and the
-// first one is the item's type colour (MimicPalette.ItemType). The demo's beast and blade are both Melee, guard is
-// Defense, gold Boost, boom Explosion. Boost (the sheet's Resource until 2026-11-09, the user's call: the War Crown and
-// the Golden Pocket Watch boost every item next to them, they are no resource) keeps its bit. Resource is the items that
-// make coins after each wave (the Coin Pouch, the GD's sheet 2026-11-19; ItemDef.Coins).
-// Serialized as int in assets (Items.asset: Tags, Passive.ToTag): append only, or remap those ints.
+// An item's type: its role, as in a fantasy party (the item set of 2026-12-15, the user's calls: familiar fantasy gear in
+// six roles, in place of the old Melee / Ranged / Magic / Defense / Boost / Explosion / Heal / Holy / Resource tags).
+// Every item has exactly one; it picks the colour it is drawn in (MimicPalette.ItemType, the belly block) and which
+// touching items resonate with it (Bag.Recompute: an item of the same role next to it). A Healer's hits are holy, a
+// Treasure passive grows with Super Boost. The status an item leaves (burn, chill, ...) is its act's own on-hit.
+// Flags, so a passive can still be limited to several roles (PassiveDef.ToTag). Serialized as int in assets
+// (Items.asset: Tags, Passive.ToTag): append only, or remap those ints.
 [Flags]
-public enum ItemTags { None = 0, Melee = 1, Ranged = 2, Magic = 4, Defense = 8, Boost = 16, Explosion = 32, Heal = 64, Holy = 128, Resource = 256 }
+public enum ItemTags { None = 0, Warrior = 1, Ranger = 2, Mage = 4, Guardian = 8, Healer = 16, Treasure = 32 }

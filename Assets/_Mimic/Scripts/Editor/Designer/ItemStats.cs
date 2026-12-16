@@ -3,7 +3,7 @@ using System.Globalization;
 using System.Text;
 
 // What an item does at each star, as the sim computes it (ItemFiring, Bag.Recompute / Armor, ProjectileManager.Spit,
-// EnemyManager booby trap), before talents, mutations and adjacency buffs. One place, so the Design and Balance tabs
+// EnemyManager booby trap), before mutations and adjacency buffs. One place, so the Design and Balance tabs
 // can not disagree.
 public struct StarStats
 {
@@ -55,7 +55,7 @@ public static class ItemStats
         if (!act.IsActive) { s.Notes = Effects(fx); return s; }
 
         s.Dmg = act.HitsFoes ? d.At(ItemStat.Dmg, star, r) : 0f;
-        int shots = fx != null ? System.Math.Max(1, fx.Shots) : 1;
+        int shots = System.Math.Max(1, System.Math.Max(act.Shots, fx != null ? fx.Shots : 0));
         switch (act.Type)
         {
             case ActType.Bite:

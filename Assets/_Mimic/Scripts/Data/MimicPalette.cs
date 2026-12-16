@@ -18,21 +18,24 @@ public class MimicPalette : ScriptableObject
     [SerializeField] private Color[] _tints;
     // Indexed by ToastKind.
     [SerializeField] private Color[] _toasts;
-    // In ItemTags order (None, Melee, Ranged, ... Holy, Resource): a tag's colour (the GD's tag sheet, softened). The first tag's is the item's
-    // type colour (ItemDef.Type), the colour its belly block is baked in (tools/mimic/bake/item_art.js TILE). The info
-    // card is drawn in it, and shows each tag in its own.
+    // In ItemTags order (None, Warrior, Ranger, Mage, Guardian, Healer, Treasure): a role's colour (MimicCatalogBuilder.TypeHex),
+    // the colour of its belly blocks (Art/Items/block_<type>_*, tools/mimic/items_art/blocks.py). The info card is drawn
+    // in the item's, and shows its type pill in it.
     [SerializeField] private Color[] _itemTypes;
+    // In the same order: the type's colour for an item's damage numbers over the field (Tint.ItemType; the user's call,
+    // 2026-12-16), lighter than its blocks so it reads over the floor and the foes (Treasure's brown turns gold).
+    [SerializeField] private Color[] _itemTypeTexts;
     [SerializeField] private List<IdColor> _enemyBodies = new List<IdColor>();
     [SerializeField] private List<IdColor> _enemyTrims = new List<IdColor>();
     [SerializeField] private List<IdColor> _hexes = new List<IdColor>();
-    // Indexed by TalentGrade: the talent card frames.
-    [SerializeField] private Color[] _talentGrades;
+    // A rune tier's glow, Tier 1 first: the glyph's tint on its stone (RuneIcon) and the tier's name in the rune popup.
+    [SerializeField] private Color[] _runeTiers;
 
     private Dictionary<string, Color> _bodyMap;
     private Dictionary<string, Color> _trimMap;
     private Dictionary<string, Color> _hexMap;
 
-    // A tag pill's name is dark on a pill lighter than this (relative luminance: Ranged, Boost, Holy), else light.
+    // A tag pill's name is dark on a pill lighter than this (relative luminance: Ranger), else light.
     public const float DarkTextAbove = 0.35f;
 
     // Relative luminance (sRGB colour, linear weights).
@@ -51,15 +54,22 @@ public class MimicPalette : ScriptableObject
         int i = TypeIndex(type);
         return i < _itemTypes.Length ? _itemTypes[i] : Color.white;
     }
+    public Color ItemTypeText(ItemTags type)
+    {
+        int i = TypeIndex(type);
+        return _itemTypeTexts != null && i < _itemTypeTexts.Length ? _itemTypeTexts[i] : Color.white;
+    }
     public Color EnemyBody(string id) => Lookup(ref _bodyMap, _enemyBodies, id);
     public Color EnemyTrim(string id) => Lookup(ref _trimMap, _enemyTrims, id);
     public Color Hex(string id) => Lookup(ref _hexMap, _hexes, id);
-    public Color Grade(TalentGrade g) => (int)g < _talentGrades.Length ? _talentGrades[(int)g] : Color.white;
+    public Color RuneTier(int tier) =>
+        _runeTiers != null && _runeTiers.Length > 0 ? _runeTiers[Mathf.Clamp(tier, 0, _runeTiers.Length - 1)] : Color.white;
 
-    // The colour an FxEvent asks for: Tint.EnemyBody / Tint.Tele resolve through the event's subject.
+    // The colour an FxEvent asks for: Tint.EnemyBody / Tint.Tele / Tint.ItemType resolve through the event's subject.
     public Color Resolve(in FxEvent e, IReadOnlyList<TeleDef> tele)
     {
         if (e.Tint == global::Tint.EnemyBody && e.EnemyDef != null) return EnemyBody(e.EnemyDef.Id);
+        if (e.Tint == global::Tint.ItemType && e.ItemDef != null) return ItemTypeText(e.ItemDef.Type);
         if (e.Tint == global::Tint.Tele && e.TintIndex >= 0 && e.TintIndex < tele.Count) return Hex(tele[e.TintIndex].Id);
         return Tint(e.Tint);
     }
@@ -92,11 +102,11 @@ public class MimicPalette : ScriptableObject
     public IReadOnlyList<IdColor> EnemyTrimRows => _enemyTrims;
     public IReadOnlyList<IdColor> HexRows => _hexes;
 
-    public void Fill(Color[] tints, Color[] toasts, Color[] itemTypes, List<IdColor> bodies, List<IdColor> trims, List<IdColor> hexes,
-        Color[] talentGrades)
+    public void Fill(Color[] tints, Color[] toasts, Color[] itemTypes, Color[] itemTypeTexts, List<IdColor> bodies, List<IdColor> trims,
+        List<IdColor> hexes)
     {
-        _tints = tints; _toasts = toasts; _itemTypes = itemTypes; _enemyBodies = bodies; _enemyTrims = trims; _hexes = hexes;
-        _talentGrades = talentGrades;
+        _tints = tints; _toasts = toasts; _itemTypes = itemTypes; _itemTypeTexts = itemTypeTexts;
+        _enemyBodies = bodies; _enemyTrims = trims; _hexes = hexes;
         _bodyMap = _trimMap = _hexMap = null;
     }
 #endif

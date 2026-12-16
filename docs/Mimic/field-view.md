@@ -1,22 +1,102 @@
-# The field view (first person, above the jaws)
+# The field view (third person, the slime at the corridor's near end)
 
-Everything between the HUD bar and the lower jaw: the corridor, foes, shots, fire pools, floor loot and the
-tongue, field effects, the jaws themselves, and floating texts. It ports `render.js` draw()'s field half
-(drawCorridor, drawEnemiesFP, drawProjsFP, drawFxFP, drawZonesFP, drawFloorLootFP, drawJaws, drawTexts)
-and `scenery.js`.
+Everything between the HUD's top bar and the stats strip: the corridor, foes, shots, fire pools, floor loot, field
+effects, the slime hero, and floating texts. It ports `render.js` draw()'s field half (drawCorridor, drawEnemiesFP,
+drawProjsFP, drawFxFP, drawZonesFP, drawFloorLootFP, drawTexts) and `scenery.js`.
+
+**Third person since 2026-12-15** (the user's call, with the move from the Mimic to a slime hero; concept
+`GPTImage/ui_concept/img_sl2_fight.png`). The demo was first person, the corridor seen through the Mimic's teeth; the
+projection, the corridor pictures, the foes and the sim are unchanged, the camera simply stands behind the slime: the
+jaws that framed the view (`JawsView`: vignette, upper and lower jaw, lid wood, big tongue, blood streaks) are gone and
+the slime stands on the view's bottom edge in their place (see "The slime" below). The tongue that reached for floor
+loot (`TongueView`, `LootLayer`'s tongues) went with it; it had taken no loot since 2026-12-14.
 
 | | |
 |---|---|
 | Prefab | `Prefabs/Battle/FieldView.prefab`, instanced under the shaken `World` root in `Gameplay.unity` |
 | Code | `Scripts/Battle/` (root `FieldView`, one LateUpdate drives every layer, `[DefaultExecutionOrder(100)]`) |
-| Parts | `Prefabs/Battle/Parts/`. **Entities** (logic + view on one prefab, pooled by the battle managers): FoeView (`Enemy`, EnemyManager), ShotView (`Projectile`, BattleManager), ZoneView (`Zone`, BattleManager), LootView (`FloorLoot`, LootManager). **View-only**, pooled by their layer: TongueView, FloatText, Spark, ChompView, BlastView, Slash, Bolt, Beam |
+| Parts | `Prefabs/Battle/Parts/`. **Entities** (logic + view on one prefab, pooled by the battle managers): FoeView (`Enemy`, EnemyManager), ShotView (`Projectile`, BattleManager), ZoneView (`Zone`, BattleManager), LootView (`FloorLoot`, LootManager). **View-only**, pooled by their layer: FloatText, Spark, ChompView, BlastView, Slash, Bolt, Beam. The slime is the prefab's own `Slime` child (`SlimeView`), not a part |
 | Data | `Prefabs/Battle/Data/`: FoeArt (67 foe types: sprites, glow colours; the crocs' `Burrow` frames are a water ripple, the Zombie's and the Ghoul King's the miner's mound; the Pixie, the Grave Crow, the Vampire Bat and the Gargoyle hover like the Dragon Rider; the Vampire Bat flaps its own wings like the rider, faster and wider (`FoeArt.WingFreq` / `WingFlap`, 0 = FoeView's `_wingFreq` / `_wingFlap`, 2026-12-10); the Zombie lies in its grave and the Vampire Lord in his coffin before they rise, `Bones`), CorridorTheme_{dungeon,mine,tomb,lair,glacier,swamp,forest,graveyard,castle} (animated corridor bits from `tools/mimic/bake/out/tables/`; glacier, swamp, forest, graveyard and castle are dungeon's copied, each with its own picture, flames and colours, 2026-12-08 to 2026-12-10; graveyard has no flames since 2026-12-11), FieldLabels (the text of every `FloatKind`, English), CorridorMesh |
 | Shaders | `Assets/_Mimic/Shaders/`: FieldSprite (clips to the view rect), CorridorPan (per-vertex pan; the walk's zoom, mirror and soft edge), SpriteAdditive (shared) |
 | Editing | The prefabs and data assets are edited by hand (the field builder and its `FieldSnapshot` preview were retired on 2026-10-29). A new foe type needs its `FoeArt` entry added to `FoeArtTable` |
 
+## The slime
+
+`FieldView/Slime` (`SlimeView`, ticked by `FieldView` where the jaws were, in `SortingBand.Hero` 1000-1002: shadow,
+body, fire belch; under the items floating over it and what leaves them, `ItemShots` 1050-1099, 2026-12-16) is the hero seen from behind: `Art/Slime/slime_back.png` (the menu's `hero_slime_back.png`, cut
+from the concept, split by `tools/mimic/slime/build_slime.py` into the body, pivoted on its feet, and its floor shadow
+`slime_shadow.png`). It stands with its feet on (360, `Fpv.ViewBot` 616), `_size` 0.48 (about 162 x 95 px), over the
+foes: a foe at the mouth line (its feet at y 562) stands just behind it. It draws with the field's `FieldSprite`
+material, so it is clipped by the view like the rest (its shadow's lower half is under the stats strip). Every motion
+is a squash about its feet (`Slime/Pivot`), the jelly keeping its volume (`_widthGive` 0.6 of a stretch goes into its
+width the other way); all the numbers are on the prefab:
+
+- **Breathing** on the sim clock (`_breathe` 3% at `_breatheFreq` 2.4 rad/s), so a pause stops it.
+- **A shot or a swallow** (`run.MouthOpen`, which used to open the jaws): it pops up, `_popStretch` 0.12 a unit, at
+  most `_popMax`. The shots still leave from under the view's bottom (the sim's `MouthGapY`), so they rise out of it.
+- **A hit** (`run.HurtFlash`, 0.25 s): it squashes flat (`_hitSquash` 0.18) and flushes red (`_hurt`); the belly's
+  board flushes with it (`ChestView`). **A bite** of an item (`FieldFx.Bite`, the demo's `jawClose`): `_biteSquash`.
+- **Hops** on the walk to the next tunnel and on a run's arrival (the walk's share `walk` and `FieldView._walkHops`
+  3): its feet rise up to `_hopHeight` 40 px, it stretches in the air and lands squashed (`_landSquash`), its shadow
+  shrinking to `_airShadow` 0.6 at the top. The view's own dip at each hop (`_walkDip`) is kept.
+- **Fire belch** (the Fire Burp mutation, `FxKind.Burp`): the demo's `burp` sprite over its top (`_burpRise` 60 px),
+  fading over `_burpLife` 0.5 s.
+- **Down the screen for the fight** (the user's call, 2026-12-16: "our main character here", a circle drawn round the
+  items under it): as the items fly out at FIGHT it comes down `BellyFrame.FightDrop` 390 px (`BellyFrame.HeroDrop`, the
+  fight's eased share of it, `FieldFrame.Drop`), its feet at about 1006 on a 9:16 screen, in a hop (`jump`, the sine of
+  that share, rising like a walk's hop), growing to `BellyFrame.HeroGrow` 1.6 x its size (about 260 x 152 px: "bigger",
+  the same day; nearer the camera; `HeroScale`, SlimeView's `grow`: body, shadow, hop and belch), and goes back up as
+  they fly home. It takes the sim's `DeployTime` 0.5 s, before the walk to the next tunnel ([sim.md](sim.md)). A foe
+  biting it stands behind its body now. The items float in a half ring over it
+  ([belly-and-input.md](belly-and-input.md), the top section). **The floor is drawn longer with it**, so the foes walk on
+  down to it: `FpvProjection.Project` adds the drop to a floor point's screen y, none at the gate, all of it at the
+  mouth line and past it, eased in between by its depth's share of the way to the power `Rules.Fpv.DropCurve` 1.5 (the
+  far floor kept nearer the picture, the near end stretched most). View only, and nothing else of the projection
+  moves (x, the sprite scale K): the sim's floor, distances and speeds are the same, so a foe crosses the longer way
+  in the same time (on the screen about 2.4x quicker on average, about 3x over the last stretch to the slime) at the
+  size it had at the mouth before. Every
+  layer projects through `FieldFrame` / `FpvEye.Drop` (foes, shots, zones, floor loot, fx, the texts' mouth band,
+  `BellyView`'s dashes and tele lines). An item's shot starts straight from the item up to where the sim will have it
+  (`ShotView.FromItem`), not down to the sim's start under the slime.
+
+The HUD's speech bubble points at it and goes down with it (`HudSpeech`, [hud-and-scene.md](hud-and-scene.md)), and
+the item info card keeps clear of it (`ItemInfoCard.OverHero` 100 px over `ViewBot`; prep only).
+
+## The near floor and the items behind the slime (2026-12-15)
+
+The user's call, after a reference video: at FIGHT the belly's board and the loot go and the items fly out to float
+behind the slime and fight from there ([belly-and-input.md](belly-and-input.md), the top section). Behind the slime, in
+this camera, is the floor nearer the camera: the corridor goes on down the whole screen for it (the user's choice over a
+dark ground).
+
+- **The clip** reaches the screen's bottom now (`FieldView.Clip`: `BellyFrame.Bottom`; `Fpv.ViewBot` before), in every
+  phase. Between waves the belly's board and the shelf cover the floor under the field; the slime's shadow shows whole.
+- **The near floor** (`CorridorTheme._near`, `Art/Corridor/Near/near_{theme}.png`, one per theme): the picture's floor
+  painted on downward with gpt-image from each corridor (the subagent's run, 2026-12-15: inputs the corridor's band
+  300..624 pasted in place on a 1024 x 1536 canvas, `cx/gpt-6.1-terra-image`, the whole corridor as a reference; the
+  middle kept plain floor, the carpet and the rails carried on), 1200 x 1650 = 1.5 px a logical px over logical x
+  -40..760, y 600..1700, feathered over its top 20 px onto the picture's bottom, darkening toward the bottom. Its .meta is
+  written by hand (PPU 150, pivot on the top edge's middle; `MimicArtPostprocessor.NearRoot`). `CorridorView` draws it
+  (`Corridor/Near`, and `Corridor/NearNext` for the next tunnel on a walk) at `_nearTop` 600 in its tunnel's pose: zoomed
+  about the gate with the picture, mirrored with it, panned as the picture's bottom row (`_nearPan` 2.318, the
+  CorridorMesh's uv1 there, so the seam holds), faded and darkened with it (the run's walk out of the dark too). It
+  shows as painted in every phase: it was dimmed to `_nearDim` between waves under the belly until 2026-12-16 (the
+  user's call: "the background need not darken when the bag is up"). The picture and the near floor have 40 px
+  to spare on each side at the seam (the picture's uv 0..1 spans 800 px there), so the eye pan at that row (x
+  `_nearPan` 2.318) must stay under about 17 px: `FieldView._glanceClamp` is 30 since that day (60 before, which showed
+  the dark past their edges at the screen's sides). Castle's corridor picture draws the carpet's gold end border at y ~600..614, which shows as a line
+  at the seam (under the slime); retouching the picture's bottom would remove it.
+- **The items** float in a half ring over the slime (under its feet until 2026-12-16; see "The slime"), over the near
+  floor (the belly's bands draw over the field's). Their shots leave from them (`ShotView.FromItem`, `Projectile.From`), a
+  chain's first bolt too (`FieldFx`, `Live.From`), and a thrown or striking item flies out to the foe and back itself
+  (see belly-and-input.md). The shots' pictures are drawn in the field's band, under the floating items.
+- **Spat items** (below, "Spat items fly the arc") are gone: nothing is spat since 2026-12-15 (`ProjKind.Spit`,
+  `ShotView.FlySpitCurve`, `SpitMouth` / `SpitControl` removed).
+
 ## How it works
 
-- **Placement:** `FpvProjection.Project(rules, x, y, eye.CamX, eye.Bob)` → `LogicalFrame.ToWorld`. Sprite scale
+- **Placement:** `FpvProjection.Project(rules, x, y, eye.CamX, eye.Bob, eye.Drop)` → `LogicalFrame.ToWorld` (the drop:
+  the fight's longer floor, "The slime" above; `Unproject` went with the spit aim). Sprite scale
   is the projection's `K` (× `Layout.EnemyDraw` for foes). Inside `SortingBand.Field` the depth decides the order.
 - **Foes are drawn ×2.25** (the user's calls: ×1.5 on 2026-11-05, ×1.5 again on 2026-11-12, still small on a
   phone): `FoeView._size` on the FoeView prefab scales the whole
@@ -42,8 +122,13 @@ and `scenery.js`.
   the spell leaves for the belly; `FoeView.CastPoint` (the body centre, screen px) is where the belly's tele line and
   orb start. The whole sequence: [belly-and-input.md](belly-and-input.md) "Hexes". Order inside the foe: shadow 300,
   aura ring 301, slow ring 302, boss / enrage glow 303, cast glow 304, cast rune 305, aura arc 306, wings 307-308,
-  body 309, then bleed, stun stars, carried item, flee mark and HP bar (310-318). The slow ring lies on the floor
+  body 309, then burn and poison, stun stars, carried item, flee mark and HP bar (310-318). The slow (chill) ring lies on the floor
   under the body (not over it as in the demo, where its back arc cut across the boots and its fill tinted them).
+- **The item set's statuses on a foe** (2026-12-15, [belly-and-input.md](belly-and-input.md) "The item set"): a small
+  flame (`Fx/zone_flame_0`) rises up one side while it burns (`_burn`, the old bleed drop's slot), a green dot
+  (`Fx/dot` in `_poisonColor`) up the other while poisoned (`_poison`), its body is tinted `_frozenTint` while frozen and
+  flickers to `_shockTint` at `_shockFreq` while shocked (`FoeView.BodyTint`). A freeze floats "frozen!"
+  (`FloatKind.Frozen`); a burn that spreads from a dying foe draws a beam to the next one (`Tint.Burn`).
 - **A foe's HP bar is always red** (`_hpFillColor`; the user's call, 2026-12-10). The demo filled it light blue for a
   foe with armor, which players read as a shield layer to break before the HP. Armor still takes its points off every
   hit (`DamageSystem.Hit`); only the colour is gone.
@@ -54,14 +139,8 @@ and `scenery.js`.
 - **Floor loot is drawn ×2** (the user's call, 2026-11-10: a dropped item read too small): `LootView._size` on the
   LootView prefab scales glow, rays, picture, stars, lift and bob about the floor point the same way. View only: the
   tongue's reach and the floor pick radius keep their numbers.
-- **The win's Equipment on the field** (2026-12-09, the user's call; the sim: [sim.md](sim.md) "The run's last wave
-  drops no item"). `LootLayer` draws `BattleManager.Gear` after the floor items, each with the same LootView
-  (`ShowGear`): the module's icon (`EquipmentService.LoadIcon`, cached by id), `_gearIconSize` 46 px wide, over the
-  gold rays and a `RarityGlow` child (`glow_linear`, x0.8, tinted by the module's rarity colour,
-  `EquipmentManager.Look`) in place of the gold glow, with the sub-tier stars (Epic1 = 1, ...). Each is thrown from
-  where the last foe fell to its place in the row, `_gearThrowTime` 0.45 s over a `_gearThrowArc` 70 px arc, the next
-  `_gearThrowStep` 0.2 s later; the rays and glow fade in on the way, then it bobs as loot does. No sound of its own.
-- **The eye:** camX follows the nearest live foe (demo `camFollow`, ±60, lerped) with an idle sway, plus a
+- **The eye:** camX follows the nearest live foe (demo `camFollow`; ±30 since 2026-12-16, the demo's ±60 slid the near
+  floor past its edges, see "The near floor"; lerped) with an idle sway, plus a
   head bob. Both are written to the shared `FpvEye` every frame; the belly's spit aim reads them, and the hex lines
   when the caster has no view to read.
 - **The corridor** is a mesh of the demo's own floor / wall / ceiling quads, with each vertex's depth factor
@@ -77,30 +156,40 @@ and `scenery.js`.
   pictures use the same painted corridor and flames, so the menu matches the fight.
 - **Walk to the next tunnel** (2026-11-03, the user's call: the Mimic moves through different tunnels, one per
   wave). At the FIGHT press of every wave after the first, the sim holds the wave for `WalkTime` 1.8 s
-  (`RunManager.WalkT`, [sim.md](sim.md)); `FieldView` turns it into `walk` 0..1. The tunnel the Mimic stands in is
+  (`RunManager.WalkT`, [sim.md](sim.md)); `FieldView` turns it into `walk` 0..1. Since 2026-12-16 it starts only once
+  the slime's way into the fight is done (`RunManager.DeployT`, 0.5 s: the slime coming down the screen, its items
+  flying out; "The slime"); until then the tunnel left stands whole (`walk` 0) and the slime takes no walk hop. The
+  whole screen zooms now, the near floors with their pictures: the corridor material's `_ClipRect` reaches past any
+  screen's bottom (it stopped at `ViewBot` 616, so a zoomed picture's lower part was cut off and the dark showed
+  between it and its near floor). The tunnel the Mimic stands in is
   derived from the run (`FieldView.Tunnel`: the wave being fought, or after a won wave the one it was fought in), so
   resume needs nothing saved. Every odd tunnel is the chapter's picture mirrored (`_Flip` in `CorridorPan` flips the
   uv; the mesh is symmetric, flames and twinkles take x → 720 − x and `flipX`). The walk itself:
-  - The picture zooms into its gate, `CorridorTheme._gate` (the middle of the dark archway, measured by hand per
-    theme), exponentially to `_walkZoom` 8 with smoothstep easing. The next tunnel is a second mesh, `Corridor/Next`
-    (sorting 102, over Picture and Lava, under every sprite), zoomed by `zoom / _walkZoom` about the same point: it
-    starts small inside the gate and lands at scale 1 exactly when the walk ends, so the switch has no seam.
-    At ×1/8 it fits inside every archway (the narrowest is ~110 px wide), so it reads as a lit room through the door.
-  - The next tunnel fades in over the first `_walkFadeIn` 0.25 of the walk, with soft edges (`_Edge` in uv,
-    `_walkEdge` 0.12 × 0.15) sharpened away between `_walkSharpen` 0.55 and 0.95. While it is still smaller
-    than the view its rim shows the old archway's dark inside (mostly a band under the lower teeth).
-  - Torches: flames 0..n-1 go with the tunnel being left, n..2n-1 with the next one (the prefab has 4 for 2
-    torches), same flicker phases, so they hand over without a jump. Twinkles and embers fade out with
-    the old tunnel by halfway and back in with the new one.
+  - **A zoom cross-fade** since 2026-12-16 (the user's call: "the change between backgrounds looks cut and
+    overlapping"). Until then the next tunnel grew out of the gate as a small framed room (zoomed by 1/8 up to 1,
+    soft-edged) while the picture zoomed x8 into it; once the whole screen was corridor its hard-edged near floor and
+    the old archway's dark rims round it read as cut. Now the tunnel left pushes in toward its gate,
+    `CorridorTheme._gate` (the middle of the dark archway, measured by hand per theme), exponentially to `_walkZoom`
+    1.8 with smoothstep easing; the next tunnel (a second mesh, `Corridor/Next`, sorting 103, and its near floor
+    `Corridor/NearNext`, 104, over the tunnel left and its near floor) fades in over it between `_walkCross` 0.4 and
+    0.6 of the walk (about 0.35 s) at `_walkFrom` 0.94 of its size and goes on pushing in about its own gate to its
+    own size by the walk's end, so the way only ever goes forward (for a few hours it came in at 1.6 x and settled
+    down: the room drew away and the user saw the slime walking backward). At 0.94 the pictures and the near floors
+    still have about 16 px to spare round the view (40 at their own size; the gates stand within 10 px of the middle),
+    so no edge shows; only the short fade shows both.
+  - Torches: flames 0..n-1 go with the tunnel being left (fading out with the fade), n..2n-1 with the next one
+    (fading in), same flicker phases. Twinkles and embers fade out with the old tunnel by halfway and back in with the
+    new one.
   - The eyes look straight ahead (camX → 0) and the view dips `_walkDip` 12 px at each of `_walkHops` 3 hops
-    (`FieldView._walkHops`, strongest halfway). The zoom is applied before the pan and bob in the shader and in
-    `CorridorView.Place`, so neither is magnified.
+    (`FieldView._walkHops`, strongest halfway), the slime hopping with them (see "The slime"). The zoom is applied
+    before the pan and bob in the shader and in `CorridorView.Place`, so neither is magnified.
   - **A run starts with the same walk out of the dark** (2026-11-03, the other half of the PLAY dive, see
     [ui.md](ui.md)). When the phase goes to Prep from Menu or Over (PLAY, the resume popup's Continue; the game-over screen has no Play again since 2026-11-05), `FieldView.Arrive`
     plays a view-only walk over `_arriveTime` 1.1 s from tunnel −1: the tunnel left is drawn black (`_Shade` 0 in
-    `CorridorPan`), so the run's tunnel grows out of the dark; its flames come with it. The jaws start shut
-    (as at the top of a bite) and are open by `_arriveJawOpen` 0.45 of it. Leaving Prep before it ends (a quick
-    FIGHT) cuts it short. The hops and the straight look are the walk's. Meanwhile `MimicGameManager.Arriving` is
+    `CorridorPan`), so the run's tunnel fades in out of the dark (with the cross-fade above); its flames come with it,
+    and the slime hops in with
+    the walk's hops (until 2026-12-15 the jaws started shut here and opened by 0.45 of it). Leaving Prep before it
+    ends (a quick FIGHT) cuts it short. The hops and the straight look are the walk's. Meanwhile `MimicGameManager.Arriving` is
     true, and the HUD's wave preview and FIGHT wait for it ([hud-and-scene.md](hud-and-scene.md)).
   - **Forest, glacier and swamp have no torches** (2026-12-09, the user's call): ChatGPT pictures drawn over
     dungeon's layout so the opening sits on the same `_gate`; forest is outdoors (a stone path into a hollow of giant
@@ -139,14 +228,14 @@ and `scenery.js`.
 - **Spat items fly the arc they were aimed along** (the user's call, 2026-11-09; the demo flew them straight along the
   floor, 40 px up). The sim is unchanged: the shot still runs straight over the floor from `(W/2, MouthGapY)` (kept in
   `Projectile.StartX / StartY`) to its landing point. `ShotView.FlySpitCurve` turns the share of that way into a point on
-  the aim's screen curve, a quadratic from the middle of the jaws (`ViewBot`) pulled up `SpitArcLift` 120 px over the
-  landing point (`SpitMouth` / `SpitControl`, which `DragView` draws while aiming). So the item leaves the jaws at once,
+  the aim's screen curve, a quadratic from the slime's feet (`ViewBot`, so it rises out of the slime) pulled up `SpitArcLift` 120 px over the
+  landing point (`SpitMouth` / `SpitControl`, which `DragView` draws while aiming). So the item leaves the slime at once,
   rises, and drops into the middle of the landing ellipse (`DragView` keeps it on the floor until then, see
   [belly-and-input.md](belly-and-input.md) "Touch"). Its size is its floor spot's `K` (held at the mouth line's while
-  it is still under the jaws): about 80 px leaving the mouth, 30-40 px landing. The trail turns with the curve.
-- **The field keeps the demo's size on every screen** (the user's call, 2026-11-03): the view ends at `Fpv.ViewBot`
-  616. Only the belly below it moves and scales with the screen ([belly-and-input.md](belly-and-input.md) "Size"),
-  so the wood rim under the lower jaw is the chest's now (`BellyView`'s `Chest/Rim`), not a child of `Jaws`.
+  it is still under the slime): about 80 px leaving it, 30-40 px landing. The trail turns with the curve.
+- **The field keeps the demo's size on every screen** (the user's call, 2026-11-03): the corridor's picture ends at
+  `Fpv.ViewBot` 616; under it, the near floor (above) goes on to the screen's bottom. Only the belly below it moves and
+  scales with the screen ([belly-and-input.md](belly-and-input.md) "Size").
 - **Floats:** `FpvProjection.TextPos` puts a point past the mouth line in the mouth band (146 px over `ViewBot`, the
   demo's 470). The demo also read a point past its view bottom as a belly point; the belly is not at the demo's place
   any more, so belly floats say so instead (`Feedback.BellyFloat`, `FxEvent.OnBelly`) and are drawn where they are.
@@ -154,6 +243,16 @@ and `scenery.js`.
   `Hidden` ticked is never drawn: EXECUTE!, -armor, rising..., NOT DEAD YET!, BOOM!, BOOM!!, surfaced!, ENRAGED!,
   spell broken, ARROW RAIN!. Numbers stay, and so do blocked / dodge! (mouth band) and stoned! / stuck! (belly).
   Damage numbers are bigger than the demo's: Damage 32 (42 big), DotDamage 27, Crit 36 / 46.
+- **An item's damage number is in its type's colour** (2026-12-16, the user's call, after a reference where each
+  source's numbers had their own colour): every hit an item deals carries the item (`HitOpts.From`, set by
+  `ItemFiring.HitOptsOf` and so by every shot, chain, bite, ring and blast of it, the Shield Burst's and the Phoenix
+  Tear's too), and `DamageSystem.Hit` floats its number with `Tint.ItemType` and the item (`Feedback.Float(.., item)`,
+  `FxEvent.ItemDef`), which `MimicPalette.Resolve` turns into `ItemTypeText(type)`: `_itemTypeTexts`, one per type in
+  `ItemTags` order, lighter than the type's block colour so it reads over the floor and the foes (Warrior red
+  `#ff6b5e`, Ranger green `#7dea4f`, Mage purple `#c08cff`, Guardian blue `#5cc2ff`, Healer pink `#ff74c4`, Treasure
+  gold `#ffc04a`; `MimicCatalogBuilder.TypeTextHex`). A crit is in its item's colour too, only bigger (Crit 36 / 46;
+  gold before). Numbers no item dealt (thorns, a reflect, the fire belch, a sapper's blast) and the burn and poison
+  ticks (`DotDamage`, in their status's colour) are as before.
 - **No float under 20 px** (2026-12-03, [ui.md](ui.md) "Nothing under 20 px"): a float over a foe is drawn at
   x0.75-1.25 of its `Size` (`TextPos`), so every field row is at least 27 (DotDamage, EnemyHeal and the hidden
   ones); the mouth band and belly rows draw at x1 and are at least 20 (blocked 20).
@@ -163,11 +262,12 @@ and `scenery.js`.
 All four themes (dungeon, mine, tomb, lair) with their decorations, torches, lava cracks and dragon skull
 (the torch halos and crystal glows seen then were removed on 2026-10-30, the gate mist on 2026-12-11). Foes with walk frames, hit flash and HP bars. Boss glow (Crystal Golem). Burrowed miners. Bone
 piles with mist (skeleton revive). Dragon rider wings, enrage glow, bard aura ring. Enemy arrows,
-fireball blast ring, thrown picks, damage and hurt floats. The jaws.
+fireball blast ring, thrown picks, damage and hurt floats. The jaws (replaced by the slime on 2026-12-15; the slime
+was checked in offline renders, `Tools ▸ Mimic ▸ Fight Snapshot`, not yet in Play mode).
 
 ## Known gaps
 
-- Not yet seen on screen: fire pools, the tongue tube, burp, the hurt blood streaks, phased ghost alpha,
+- Not yet seen on screen: fire pools, the slime's burp, phased ghost alpha,
   the coin icon on the coins float. (The carried item and its "!!" were reworked on 2026-11-13 without a check on
   screen: it shows once the item's flight up from the belly lands, pops in, and its glow throbs while held;
   `FoeView.CarryPoint` / `CarryBox` are where that flight ends. See [belly-and-input.md](belly-and-input.md)

@@ -3,29 +3,27 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// One reward card (demo ui.js renderReward), drawn as the pack's skill flag (Play_Choice_Skill): a tag, the
-// name, the icon, what it does, then an item's stars or a mutation's level gems (no shape cells: the
-// user's call, they read as noise). Coloured by kind (the user's call, 2026-11-11): item green, mutation blue,
-// a copy of an item you own orange (MERGE). A tap takes it.
+// One reward card (demo ui.js renderReward), a wide row since 2026-12-16 (the user's call: new UI, new UX; it was the
+// pack's skill flag, three side by side): the icon on a jelly slot at the left with an item's stars or a mutation's
+// level gems on the slot's foot, the name and what it does on the dark face at the right, the kind's pill on the
+// top edge (no shape cells: the user's call, they read as noise). Coloured by kind (the user's call, 2026-11-11): item
+// green, mutation blue, a copy of an item you own orange (MERGE): the card's rim, the slot and the pill. A tap takes it.
 public class RewardCardView : MonoBehaviour
 {
     [Serializable]
     private class Look
     {
-        public Sprite Flag;
-        public Color Deco;
-        public Color TagBg;
-        public Color TagInner;
-        public Color Desc;
+        public Sprite Card;
+        public Sprite Slot;
+        public Sprite Tag;
     }
 
     [SerializeField] private Button _button;
     // Everything drawn (the root keeps the slot and the tap): it pops in when the card is dealt.
     [SerializeField] private RectTransform _body;
-    [SerializeField] private Image _flag;
-    [SerializeField] private Image _deco;
+    [SerializeField] private Image _card;
+    [SerializeField] private Image _slot;
     [SerializeField] private Image _tagBg;
-    [SerializeField] private Image _tagInner;
     [SerializeField] private TMP_Text _tag;
     [SerializeField] private TMP_Text _name;
     [SerializeField] private Image _icon;
@@ -94,11 +92,9 @@ public class RewardCardView : MonoBehaviour
 
     private void Apply(Look look, string tag)
     {
-        _flag.sprite = look.Flag;
-        _deco.color = look.Deco;
-        _tagBg.color = look.TagBg;
-        _tagInner.color = look.TagInner;
+        _card.sprite = look.Card;
+        _slot.sprite = look.Slot;
+        _tagBg.sprite = look.Tag;
         _tag.text = tag;
-        _desc.color = look.Desc;
     }
 }

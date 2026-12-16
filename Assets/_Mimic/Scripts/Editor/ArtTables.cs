@@ -11,7 +11,8 @@ using UnityEngine;
 // uses it.
 //   Refresh Belly Art: BellyArt.asset (per item: item_{id}_art, block_{tile}_{fp}, shape_{fp}[_ring|_glow|
 //                      _stone] and their turn; Fx/Tele/tele_{id}_*, Mimic/stage_bg_{theme}, Icons/)
-//   Refresh UiArt:     UiArt.asset (BellyArt for the items, chapter pictures menu_{chapter})
+//   Refresh UiArt:     UiArt.asset (BellyArt for the items, chapter pictures menu_{chapter}, Runes/ stones and glyphs,
+//                      Skills/ icons)
 public static class ArtTables
 {
     private const string Art = "Assets/_Mimic/Art/";
@@ -171,10 +172,17 @@ public static class ArtTables
             var st = stage.Match(file);
             if (st.Success) entries.Add(new UiArt.Entry { Key = "stage_" + st.Groups[1].Value, Sprite = AssetDatabase.LoadAssetAtPath<Sprite>(path) });
         }
+        // The rune stones (runestone_{tier}, 1-based) and glyphs (rune_{id}), and the skill tree's icons (skill_{id}),
+        // under their own names.
+        foreach (string guid in AssetDatabase.FindAssets("t:Sprite", new[] { Art + "Runes", Art + "Skills" }))
+        {
+            string path = AssetDatabase.GUIDToAssetPath(guid);
+            entries.Add(new UiArt.Entry { Key = Path.GetFileNameWithoutExtension(path), Sprite = AssetDatabase.LoadAssetAtPath<Sprite>(path) });
+        }
         entries.Sort((a, b) => string.CompareOrdinal(a.Key, b.Key));
         art.Fill(items, entries);
         EditorUtility.SetDirty(art);
         AssetDatabase.SaveAssets();
-        Debug.Log("[ArtTables] UiArt: items from " + BellyArtPath + ", " + entries.Count + " chapter pictures");
+        Debug.Log("[ArtTables] UiArt: items from " + BellyArtPath + ", " + entries.Count + " chapter pictures, rune and skill sprites");
     }
 }

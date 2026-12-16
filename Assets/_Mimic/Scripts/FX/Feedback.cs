@@ -47,8 +47,9 @@ public class Feedback
         _events[_count++] = e;
     }
 
-    public void Float(FloatKind kind, float x, float y, float value, Tint tint, bool big = false) =>
-        Push(new FxEvent { Kind = FxKind.Float, Code = (int)kind, X = x, Y = y, Value = value, Tint = tint, Big = big });
+    // item: the item the number is about (an item's damage: Tint.ItemType colours it by the item's type).
+    public void Float(FloatKind kind, float x, float y, float value, Tint tint, bool big = false, ItemDef item = null) =>
+        Push(new FxEvent { Kind = FxKind.Float, Code = (int)kind, X = x, Y = y, Value = value, Tint = tint, Big = big, ItemDef = item });
 
     // A float over the belly: (x, y) is a screen point, not a point of the field.
     public void BellyFloat(FloatKind kind, float x, float y, Tint tint) =>
@@ -86,8 +87,9 @@ public class Feedback
     public void Boost(ItemInstance it, bool merged) =>
         Push(new FxEvent { Kind = FxKind.Boost, Item = it, ItemDef = it.Def, Code = merged ? 1 : 0 });
 
-    public void Line(FxKind kind, float x, float y, float x2, float y2, bool evo = false, Tint tint = Tint.Plain) =>
-        Push(new FxEvent { Kind = kind, X = x, Y = y, X2 = x2, Y2 = y2, Evo = evo, Tint = tint });
+    // from: the belly item it leaves from (a chain's first jump), drawn from where that item floats behind the slime.
+    public void Line(FxKind kind, float x, float y, float x2, float y2, bool evo = false, Tint tint = Tint.Plain, ItemInstance from = null) =>
+        Push(new FxEvent { Kind = kind, X = x, Y = y, X2 = x2, Y2 = y2, Evo = evo, Tint = tint, Item = from, ItemDef = from?.Def });
 
     public void Banner(BannerKind kind, ItemInstance it) =>
         Push(new FxEvent { Kind = FxKind.Banner, Code = (int)kind, Item = it, ItemDef = it.Def, Value = it.Star });

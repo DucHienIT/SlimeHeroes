@@ -24,14 +24,17 @@ public class ItemDef
     public float Coins;
     public float Spit;
     public float SpitR;
+    // Burn per second a melee attacker takes when it hits you while this lies in the belly (the Lava Shell), at
+    // star 1; x star power. 0 = none.
+    public float Scorch;
     public List<EvoDef> Evos = new List<EvoDef>();
     // Numbers typed per star, one row a stat (the Designer's Per star section). A stat with no row follows Formula.
     public List<StarValuesDef> PerStar = new List<StarValuesDef>();
 
     public bool HasTag(ItemTags t) => (Tags & t) != 0;
 
-    // Its type, the colour it is drawn in (MimicPalette.ItemType): its first tag, as the demo's tags[0]. The flags keep no
-    // order; the lowest bit is the first tag of every item (Heal before Holy).
+    // Its type (ItemTags): the colour it is drawn in (MimicPalette.ItemType). Every item has one; with more than one tag
+    // the lowest bit counts.
     public ItemTags Type => (ItemTags)((int)Tags & -(int)Tags);
 
     // A shape that is the same after a quarter turn (1x1, 2x2) never turns: it always lies at rotation 0, and a tap on
@@ -70,7 +73,7 @@ public class ItemDef
         return false;
     }
 
-    // A number at a star, before talents, mutations and the buffs of touching items: the one typed for that star, else
+    // A number at a star, before mutations and the buffs of touching items: the one typed for that star, else
     // the formula. Readers ask only for what that star's act reads (no Dmg of a heal, no Amount of a throw).
     public float At(ItemStat stat, int star, Rules r) => ByHand(stat, star, out float v) ? v : Formula(stat, star, r);
 
@@ -95,8 +98,12 @@ public class ItemDef
             case ItemStat.SlowPct: return a.OnHit.SlowPct;
             case ItemStat.SlowDur: return a.OnHit.SlowDur;
             case ItemStat.Stun: return a.OnHit.Stun;
-            case ItemStat.BleedDps: return a.OnHit.BleedDps;
-            case ItemStat.BleedDur: return a.OnHit.BleedDur;
+            case ItemStat.BurnDps: return a.OnHit.BurnDps;
+            case ItemStat.BurnDur: return a.OnHit.BurnDur;
+            case ItemStat.PoisonDps: return a.OnHit.PoisonDps;
+            case ItemStat.PoisonDur: return a.OnHit.PoisonDur;
+            case ItemStat.Shock: return a.OnHit.Shock;
+            case ItemStat.Scorch: return Scorch * Table(r.Star.Power, star);
             case ItemStat.Shred: return a.OnHit.Shred;
             case ItemStat.Buff: return Passive.Val * Table(r.Star.Buff, star);
             case ItemStat.Armor: return Armor * star;
@@ -116,8 +123,11 @@ public class ItemDef
         if (ByHand(ItemStat.SlowPct, star, out float v)) o.SlowPct = v;
         if (ByHand(ItemStat.SlowDur, star, out v)) o.SlowDur = v;
         if (ByHand(ItemStat.Stun, star, out v)) o.Stun = v;
-        if (ByHand(ItemStat.BleedDps, star, out v)) o.BleedDps = v;
-        if (ByHand(ItemStat.BleedDur, star, out v)) o.BleedDur = v;
+        if (ByHand(ItemStat.BurnDps, star, out v)) o.BurnDps = v;
+        if (ByHand(ItemStat.BurnDur, star, out v)) o.BurnDur = v;
+        if (ByHand(ItemStat.PoisonDps, star, out v)) o.PoisonDps = v;
+        if (ByHand(ItemStat.PoisonDur, star, out v)) o.PoisonDur = v;
+        if (ByHand(ItemStat.Shock, star, out v)) o.Shock = v;
         if (ByHand(ItemStat.Shred, star, out v)) o.Shred = v;
     }
 

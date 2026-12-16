@@ -22,12 +22,4 @@ public static class UiFormat
     public static string Evo(string s) => "<style=evo>" + s + "</style>";
 
     public static string ChapterLabel(int index) => "Chapter " + (index + 1);
-
-    // A talent's description at a level: "{v}" = Per x level, with "%" for Pct talents (demo Meta.talentVal);
-    // "{s}" = "s" unless the value is 1 ("1 free item", "2 free items").
-    public static string Talent(TalentDef d, int level)
-    {
-        string v = Num(TalentManager.ValueAt(d, level));
-        return d.Desc.Replace("{v}", v + (d.Pct ? "%" : "")).Replace("{s}", v == "1" ? "" : "s");
-    }
 }

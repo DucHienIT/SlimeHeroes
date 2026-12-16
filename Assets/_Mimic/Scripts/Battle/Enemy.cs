@@ -44,17 +44,33 @@ public class Enemy : MonoBehaviour
     public float ReviveT;
     public bool Revived;
     public bool Enraged;
+    // Chill (the slow) and the chills in a row that freeze it (OnHitDef: Ice).
     public float SlowP;
     public float SlowT;
+    public int ChillN;
     public float StunT;
-    public float BleedDps;
-    public float BleedT;
+    // Seconds left of a freeze (a stun from chills): drawn icy.
+    public float FrozenT;
+    public float BurnDps;
+    public float BurnT;
+    // Poison stacks, each PoisonDps a second while PoisonT runs.
+    public int PoisonN;
+    public float PoisonDps;
+    public float PoisonT;
+    // Takes Combat.ShockMul more from every hit while it runs.
+    public float ShockT;
     public float DotAcc;
     public float DotTxt;
     // Cleared once a thief finds the belly empty: from then on it just fights.
     public bool IsThief;
 
     public FoeView View => _view;
+
+    public void ClearStatus()
+    {
+        SlowP = SlowT = StunT = FrozenT = BurnDps = BurnT = PoisonDps = PoisonT = ShockT = 0f;
+        ChillN = PoisonN = 0;
+    }
     public bool CanBeHit => !Dead && !Under && !Phased && !(ReviveT > 0);
 
     public void Prepare(EnemyDef def)
@@ -74,7 +90,8 @@ public class Enemy : MonoBehaviour
         ReviveT = 0f;
         Revived = false;
         Enraged = false;
-        SlowP = SlowT = StunT = BleedDps = BleedT = DotAcc = DotTxt = 0f;
+        ClearStatus();
+        DotAcc = DotTxt = 0f;
         IsThief = def.Thief;
     }
 }

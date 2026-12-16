@@ -31,12 +31,6 @@ MonoBehaviour:
     Max: 99
     NeedHurt: 0.75
     Chapter: 0
-  - Id: acid
-    Name: Acid Spit
-    Desc: Thrown items deal +50% damage.
-    Max: 3
-    NeedHurt: 0
-    Chapter: 1
   - Id: gut
     Name: Hiccups
     Desc: All items charge 10% faster.
@@ -45,19 +39,13 @@ MonoBehaviour:
     Chapter: 0
   - Id: greed
     Name: Super Boost
-    Desc: Boost items buff 50% more.
+    Desc: Treasure items buff 50% more.
     Max: 3
     NeedHurt: 0
     Chapter: 0
-  - Id: tongue
-    Name: Second Stomach
-    Desc: Your loot tray gets 2 more slots.
-    Max: 2
-    NeedHurt: 0
-    Chapter: 0
   - Id: shark
-    Name: Long Fangs
-    Desc: Fang gets +60% damage and +40 reach.
+    Name: Mighty Swing
+    Desc: War Hammer gets +60% damage and +40 reach.
     Max: 3
     NeedHurt: 0
     Chapter: 0
@@ -79,12 +67,6 @@ MonoBehaviour:
     Max: 3
     NeedHurt: 0
     Chapter: 0
-  - Id: chew
-    Name: Leftovers
-    Desc: Thrown items have a 35% chance to return.
-    Max: 2
-    NeedHurt: 0
-    Chapter: 1
   - Id: magnet
     Name: Good Taste
     Desc: 15% chance for +1 star loot.

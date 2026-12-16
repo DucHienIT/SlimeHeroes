@@ -15,6 +15,7 @@ MonoBehaviour:
   _id: lair
   _corridor: {fileID: 2800000, guid: c27582f74d402ea4699e6ea8ae88fb00, type: 3}
   _lava: {fileID: 0}
+  _near: {fileID: 21300000, guid: 5dcaed3ea603a38db74cadf20108b286, type: 3}
   _flames:
   - {fileID: 21300000, guid: 1393083065d32ed439f3ac666713cf9c, type: 3}
   - {fileID: 21300000, guid: c5854cd3f6101b240bdb7fa1145c0ad7, type: 3}

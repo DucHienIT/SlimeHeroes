@@ -27,6 +27,12 @@ public class EvoFxDef
     public float Magnet;
     public OnHitDef GrantOnHit = new OnHitDef();
     public bool GrantPierce;
+    // Its hits deal this much more to a dazed or frozen foe (1 = double: Shatter).
+    public float Shatter;
+    // Its shield bursts when an enemy breaks it: every foe near you takes this x the shield's size (Quartz Shell).
+    public float ShieldBurst;
+    // Healing past your max HP becomes shield (Sun Potion).
+    public bool Overheal;
 
     public bool HasZone => ZoneDur > 0;
     public bool Grants => GrantOnHit.Any || GrantPierce;

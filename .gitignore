@@ -127,3 +127,7 @@ Captures/
 
 # Python bytecode from tools/
 __pycache__/
+
+# ElevenLabs drafts (imba-audio) and the per-project key
+AudioDraft/
+.claude/elevenlabs/.env

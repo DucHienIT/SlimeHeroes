@@ -48,10 +48,10 @@ namespace Mimic.Tests
             var data = MimicTestData.Load();
             var run = Fighting(data);
             var e = run.Combat.Foes.Spawn(Foe, 360f, 420f);
-            run.Combat.Damage.Aoe(e.X, e.Y, 40f, 9999f, true, true);
-            Assert.IsTrue(e.Dead, "a Holy blast let it rise");
+            run.Combat.Damage.Aoe(e.X, e.Y, 40f, 9999f, new HitOpts { Holy = true });
+            Assert.IsTrue(e.Dead, "a Healer blast let it rise");
             var f = run.Combat.Foes.Spawn(Foe, 360f, 420f);
-            run.Combat.Damage.Aoe(f.X, f.Y, 40f, 9999f, true);
+            run.Combat.Damage.Aoe(f.X, f.Y, 40f, 9999f, default);
             Assert.IsFalse(f.Dead, "a plain blast kept it down");
         }
 
@@ -61,7 +61,7 @@ namespace Mimic.Tests
             var data = MimicTestData.Load();
             var lines = new System.Collections.Generic.List<string>();
             FoeNotes.Traits(data, data.Enemy(Foe), lines);
-            Assert.Contains("Gets back up once with 50% HP, unless a Holy item finishes it", lines);
+            Assert.Contains("Gets back up once with 50% HP, unless a Healer item finishes it", lines);
         }
     }
 }

@@ -8863,7 +8863,7 @@
    ]
   },
   {
-   "file": "Icons/item_axe.png",
+   "file": "Icons/item_scythe.png",
    "pivot": [
     0.5,
     0.5
@@ -8933,7 +8933,7 @@
    ]
   },
   {
-   "file": "Icons/item_coin.png",
+   "file": "Icons/item_clover.png",
    "pivot": [
     0.5,
     0.5
@@ -9003,7 +9003,7 @@
    ]
   },
   {
-   "file": "Icons/item_dagger.png",
+   "file": "Icons/item_froststar.png",
    "pivot": [
     0.5,
     0.5
@@ -9045,7 +9045,7 @@
    ]
   },
   {
-   "file": "Icons/item_fang.png",
+   "file": "Icons/item_hammer.png",
    "pivot": [
     0.5,
     0.5
@@ -9143,7 +9143,7 @@
    ]
   },
   {
-   "file": "Icons/item_orb.png",
+   "file": "Icons/item_thunderring.png",
    "pivot": [
     0.5,
     0.5
@@ -9157,7 +9157,7 @@
    ]
   },
   {
-   "file": "Icons/item_pick.png",
+   "file": "Icons/item_boomerang.png",
    "pivot": [
     0.5,
     0.5
@@ -9227,7 +9227,7 @@
    ]
   },
   {
-   "file": "Icons/item_shovel_max.png",
+   "file": "Icons/item_mace_max.png",
    "pivot": [
     0.5,
     0.5
@@ -9241,7 +9241,7 @@
    ]
   },
   {
-   "file": "Icons/item_shovel.png",
+   "file": "Icons/item_mace.png",
    "pivot": [
     0.5,
     0.5
@@ -10697,7 +10697,7 @@
    ]
   },
   {
-   "file": "Items/block_boost_1x1_1.png",
+   "file": "Items/block_crystal_1x2_11.png",
    "pivot": [
     0.5,
     0.5
@@ -10711,35 +10711,7 @@
    ]
   },
   {
-   "file": "Items/block_boost_1x2_11.png",
-   "pivot": [
-    0.5,
-    0.5
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Items/block_defense_1x2_11.png",
-   "pivot": [
-    0.5,
-    0.5
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Items/block_defense_2x2_1111.png",
+   "file": "Items/block_crystal_2x2_1111.png",
    "pivot": [
     0.5,
     0.5
@@ -10767,7 +10739,7 @@
    ]
   },
   {
-   "file": "Items/block_explosion_1x2_11.png",
+   "file": "Items/block_fire_1x2_11.png",
    "pivot": [
     0.5,
     0.5
@@ -10781,7 +10753,7 @@
    ]
   },
   {
-   "file": "Items/block_heal_1x1_1.png",
+   "file": "Items/block_light_2x3_011101.png",
    "pivot": [
     0.5,
     0.5
@@ -10795,7 +10767,7 @@
    ]
   },
   {
-   "file": "Items/block_heal_1x2_11.png",
+   "file": "Items/block_ice_1x1_1.png",
    "pivot": [
     0.5,
     0.5
@@ -10809,77 +10781,7 @@
    ]
   },
   {
-   "file": "Items/block_holy_2x3_011101.png",
-   "pivot": [
-    0.5,
-    0.5
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Items/block_magic_1x1_1.png",
-   "pivot": [
-    0.5,
-    0.5
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Items/block_magic_1x3_111.png",
-   "pivot": [
-    0.5,
-    0.5
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Items/block_melee_1x1_1.png",
-   "pivot": [
-    0.5,
-    0.5
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Items/block_melee_1x2_11.png",
-   "pivot": [
-    0.5,
-    0.5
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Items/block_melee_1x3_111.png",
+   "file": "Items/block_ice_1x3_111.png",
    "pivot": [
     0.5,
     0.5
@@ -10907,77 +10809,7 @@
    ]
   },
   {
-   "file": "Items/block_ranged_1x1_1.png",
-   "pivot": [
-    0.5,
-    0.5
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Items/block_ranged_1x2_11.png",
-   "pivot": [
-    0.5,
-    0.5
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Items/block_ranged_1x3_111.png",
-   "pivot": [
-    0.5,
-    0.5
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
    "file": "Items/block_ranged_2x2_1111.png",
-   "pivot": [
-    0.5,
-    0.5
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Items/block_ranged_2x3_011101.png",
-   "pivot": [
-    0.5,
-    0.5
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Items/block_resource_1x1_1.png",
    "pivot": [
     0.5,
     0.5
@@ -11019,7 +10851,7 @@
    ]
   },
   {
-   "file": "Items/item_axe_art.png",
+   "file": "Items/item_scythe_art.png",
    "pivot": [
     0.5,
     0.5
@@ -11089,7 +10921,7 @@
    ]
   },
   {
-   "file": "Items/item_coin_art.png",
+   "file": "Items/item_clover_art.png",
    "pivot": [
     0.5,
     0.5
@@ -11131,7 +10963,7 @@
    ]
   },
   {
-   "file": "Items/item_dagger_art.png",
+   "file": "Items/item_froststar_art.png",
    "pivot": [
     0.5,
     0.5
@@ -11159,7 +10991,7 @@
    ]
   },
   {
-   "file": "Items/item_fang_art.png",
+   "file": "Items/item_hammer_art.png",
    "pivot": [
     0.5,
     0.5
@@ -11229,7 +11061,7 @@
    ]
   },
   {
-   "file": "Items/item_orb_art.png",
+   "file": "Items/item_thunderring_art.png",
    "pivot": [
     0.5,
     0.5
@@ -11243,7 +11075,7 @@
    ]
   },
   {
-   "file": "Items/item_pick_art.png",
+   "file": "Items/item_boomerang_art.png",
    "pivot": [
     0.5,
     0.5
@@ -11313,7 +11145,7 @@
    ]
   },
   {
-   "file": "Items/item_shovel_art.png",
+   "file": "Items/item_mace_art.png",
    "pivot": [
     0.5,
     0.5
@@ -11551,7 +11383,7 @@
    ]
   },
   {
-   "file": "Items/Max/item_shovel_max_art.png",
+   "file": "Items/Max/item_mace_max_art.png",
    "pivot": [
     0.5,
     0.5
@@ -13484,6 +13316,384 @@
   },
   {
    "file": "Icons/enemy_bloat.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/block_crystal_2x2_0111.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/block_crystal_2x3_011101.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/block_fire_1x3_111.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/block_goo_1x3_111.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/block_light_1x1_1.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/block_light_1x2_11.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/block_guardian_1x2_11.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/block_guardian_2x2_1111.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/block_guardian_2x3_011101.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/block_healer_1x1_1.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/block_healer_1x2_11.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/block_mage_1x1_1.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/block_mage_1x2_11.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/block_mage_1x3_111.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/block_mage_2x3_011101.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/block_ranger_1x1_1.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/block_ranger_1x2_11.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/block_ranger_1x3_111.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/block_ranger_2x2_0111.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/block_ranger_2x3_011101.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/block_treasure_1x1_1.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/block_warrior_1x1_1.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/block_warrior_1x2_11.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/block_warrior_1x3_111.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/block_warrior_2x2_0111.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/block_healer_2x3_011101.png",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Items/block_warrior_2x2_1111.png",
    "pivot": [
     0.5,
     0.5

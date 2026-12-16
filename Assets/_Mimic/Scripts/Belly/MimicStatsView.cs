@@ -2,20 +2,18 @@ using DG.Tweening;
 using TMPro;
 using UnityEngine;
 
-// What the Mimic has on top of its own, on a wooden bar under the lower jaw (not in the demo): damage per shot
-// (ItemFiring.BellyDamage), DEF (Bag.Armor; the Mimic has none of its own), the damage every item hit gets from the
-// Equipment (RunManager.BonusAtk, a sword with a plus) and the HP the belly's healers give back each time they go off
-// (ItemFiring.BellyHeal: items only, 0 with none; the user's call, 2026-11-10: max HP from the Equipment, talents and
-// mutations is not counted here). The Mimic's total HP is on the bar under it (MimicHpView). The bar
+// What the slime has on top of its own, on a teal strip right under the corridor (not in the demo): damage per shot
+// (ItemFiring.BellyDamage), DEF (Bag.Armor; the slime has none of its own) and the HP the belly's healers give back each
+// time they go off (ItemFiring.BellyHeal: items only, 0 with none; the user's call, 2026-11-10: max HP from mutations is
+// not counted here). The slime's total HP is on the HUD's top bar (HudHp). The bar
 // is laid out in the prefab; it sits on BellyFrame.StatsY, and a number pops when it goes up.
 // While an item is dragged the bar reads what the belly will have if it is let go now (the user's call, 2026-11-04):
-// only a drop that lands in the belly counts (BellyGestures.BellyLanding, RunManager.BellyStatsIf), so a tray or shelf
+// only a drop that lands in the belly counts (BellyGestures.BellyLanding, RunManager.BellyStatsIf), so a shelf
 // item adds once it is over the belly, and a belly item stops counting once it leaves it. A number above the one shown
 // before the item was taken up is drawn _rise with an up arrow, one below _fall with a down arrow; after the drop they
 // stay so HoldTime, then fade back to _plain.
-// Two boards (the user's call, 2026-11-10): _main holds the belly's three (attack, DEF, +HP), _bonus the Equipment's
-// +Attack. _bonus shows only while +Attack is above 0; then the pair is centred (_main at _pairMainX, _bonus at
-// _pairBonusX), else _main alone is (x 0). The move slides over _slideTime, except on the first tick.
+// One board, _main: the belly's three (attack, DEF, +HP). (The Equipment's +Attack had a second board beside it until
+// 2026-12-15.)
 // A tap on a number shows what it is (the GD's mock-up, 2026-11-20): the pack's bubble (BubbleFrame_01) over the bar,
 // its tail on the number's icon, its title and one line from _tips. BellyInput hands over a press no item took
 // (Press); the next press anywhere, a drag, a phase change or a pause (CloseTip), or TipLife seconds close it.
@@ -53,7 +51,7 @@ public class MimicStatsView : MonoBehaviour
     // A press this far left of the DEF or heal icon still counts for the number before it.
     private const float HitGap = 8f;
 
-    // A tooltip's text, one per number in _stats' order: attack, DEF, heal, +Attack.
+    // A tooltip's text, one per number in _stats' order: attack, DEF, heal.
     [System.Serializable]
     private struct TipText
     {
@@ -64,30 +62,21 @@ public class MimicStatsView : MonoBehaviour
     [SerializeField] private TMP_Text _attack;
     [SerializeField] private TMP_Text _armor;
     [SerializeField] private TMP_Text _hp;
-    [SerializeField] private TMP_Text _bonusAttack;
     // One arrow per number, a child of it: the white Ui/stat_arrow, tinted _rise pointing up or _fall turned over.
     [SerializeField] private SpriteRenderer _attackArrow;
     [SerializeField] private SpriteRenderer _armorArrow;
     [SerializeField] private SpriteRenderer _hpArrow;
-    [SerializeField] private SpriteRenderer _bonusAttackArrow;
-    [SerializeField] private Transform _main;
-    [SerializeField] private Transform _bonus;
-    [SerializeField] private float _pairMainX;
-    [SerializeField] private float _pairBonusX;
-    [SerializeField] private float _slideTime;
     [SerializeField] private Color _plain;
     [SerializeField] private Color _rise;
     [SerializeField] private Color _fall;
 
     [Header("Tooltip")]
-    // Where a press counts: the two boards (their sprites' boxes), _main split at the DEF and heal icons. The tail
-    // points at the number's icon.
+    // Where a press counts: the board (its sprite's box), split at the DEF and heal icons. The tail points at the
+    // number's icon.
     [SerializeField] private SpriteRenderer _mainBar;
-    [SerializeField] private SpriteRenderer _bonusBar;
     [SerializeField] private SpriteRenderer _attackIcon;
     [SerializeField] private SpriteRenderer _armorIcon;
     [SerializeField] private SpriteRenderer _hpIcon;
-    [SerializeField] private SpriteRenderer _bonusAttackIcon;
     // A world-space canvas (1 unit = 1 logical px) whose pivot is the tail's tip; off while no tooltip shows. _tipBox
     // (pivot bottom centre) holds the bubble, the title and the line; the tail is drawn under it at the pivot.
     [SerializeField] private RectTransform _tip;
@@ -113,13 +102,11 @@ public class MimicStatsView : MonoBehaviour
         public float Fade = -1f;
     }
 
-    private readonly Stat[] _stats = { new Stat(), new Stat { Tenths = true }, new Stat(), new Stat() };
+    private readonly Stat[] _stats = { new Stat(), new Stat { Tenths = true }, new Stat() };
     private int _laidOut = -1;
     private bool _dragging;
     // Seconds the change after a drop still shows.
     private float _hold;
-    // -1 before the first tick, else whether _bonus shows.
-    private int _paired = -1;
     // The number whose tooltip is up (-1: none), the seconds it has left, and the frame of the press that opened it
     // (which must not close it again).
     private int _tipStat = -1;
@@ -129,7 +116,9 @@ public class MimicStatsView : MonoBehaviour
     private Vector3 _tipScale;
     private TweenCallback _hideTip;
 
-    public void Tick(RunManager run, BellyFrame fr, BellyGestures g)
+    // size: how much of the strip shows (1 in prep; at FIGHT it shrinks away about its middle with the board,
+    // BellyView, and grows back when the fight ends).
+    public void Tick(RunManager run, BellyFrame fr, BellyGestures g, float size)
     {
         if (_stats[0].Text == null) Bind();
         if (fr.Version != _laidOut)
@@ -137,6 +126,14 @@ public class MimicStatsView : MonoBehaviour
             _laidOut = fr.Version;
             transform.localPosition = LogicalFrame.ToWorld(LogicalFrame.Width / 2f, fr.StatsY);
         }
+        bool on = size > 0f;
+        if (gameObject.activeSelf != on)
+        {
+            if (!on) CloseTip();
+            gameObject.SetActive(on);
+        }
+        if (!on) return;
+        if (transform.localScale.x != size) transform.localScale = new Vector3(size, size, 1f);
         bool dragging = g != null && g.Dragging;
         float attack, armor, heal;
         if (!dragging || !g.BellyLanding(out var drop) || !run.BellyStatsIf(g.Item, drop, out attack, out armor, out heal))
@@ -144,7 +141,6 @@ public class MimicStatsView : MonoBehaviour
         _stats[0].Value = JsMath.Round(attack);
         _stats[1].Value = JsMath.Round(armor * 10f);
         _stats[2].Value = JsMath.Round(heal);
-        _stats[3].Value = JsMath.Round(run.BonusAtk);
 
         // Taken up: what the bar showed until now is what a change is measured from. Let go: the change shows a while.
         if (dragging && !_dragging) { for (int i = 0; i < _stats.Length; i++) _stats[i].Rest = _stats[i].Shown; _hold = 0f; }
@@ -162,7 +158,6 @@ public class MimicStatsView : MonoBehaviour
             int trend = s.Value > s.Rest ? 1 : s.Value < s.Rest ? -1 : 0;
             Mark(s, trend, fade);
         }
-        Place(_stats[3].Value > 0);
         TickTip(dragging);
     }
 
@@ -213,11 +208,10 @@ public class MimicStatsView : MonoBehaviour
         if (_tipLeft <= 0f || dragging || (Time.frameCount != _tipFrame && AnyPress())) CloseTip();
     }
 
-    // The number under a world point, or -1: the +Attack board while it shows, else the main board's strip
-    // (BellyFrame.StatsH tall) split just left of the DEF and heal icons.
+    // The number under a world point, or -1: the board's strip (BellyFrame.StatsH tall) split just left of the DEF and
+    // heal icons.
     private int StatAt(Vector3 p)
     {
-        if (_bonus.gameObject.activeSelf && Inside(_bonusBar.bounds, p)) return 3;
         if (!Inside(_mainBar.bounds, p)) return -1;
         float gap = LogicalFrame.Units(HitGap);
         if (p.x < _armorIcon.bounds.min.x - gap) return 0;
@@ -275,25 +269,6 @@ public class MimicStatsView : MonoBehaviour
         return false;
     }
 
-    // _bonus on or off, and the boards centred for it.
-    private void Place(bool paired)
-    {
-        int p = paired ? 1 : 0;
-        if (p == _paired) return;
-        bool first = _paired < 0;
-        _paired = p;
-        _bonus.gameObject.SetActive(paired);
-        float x = paired ? _pairMainX : 0f;
-        _main.DOKill();
-        if (first) _main.localPosition = new Vector3(x, _main.localPosition.y, 0f);
-        else _main.DOLocalMoveX(x, _slideTime).SetEase(Ease.OutQuad).SetLink(gameObject);
-        _bonus.localPosition = new Vector3(_pairBonusX, _bonus.localPosition.y, 0f);
-        if (!paired || first) return;
-        _bonus.DOKill();
-        _bonus.localScale = Vector3.zero;
-        _bonus.DOScale(1f, _slideTime).SetEase(Ease.OutBack).SetLink(gameObject);
-    }
-
     private void Bind()
     {
         _stats[0].Text = _attack;
@@ -302,12 +277,9 @@ public class MimicStatsView : MonoBehaviour
         _stats[1].Arrow = _armorArrow;
         _stats[2].Text = _hp;
         _stats[2].Arrow = _hpArrow;
-        _stats[3].Text = _bonusAttack;
-        _stats[3].Arrow = _bonusAttackArrow;
         _stats[0].Icon = _attackIcon;
         _stats[1].Icon = _armorIcon;
         _stats[2].Icon = _hpIcon;
-        _stats[3].Icon = _bonusAttackIcon;
         _tipScale = _tip.localScale;
         _hideTip = () => _tip.gameObject.SetActive(false);
     }

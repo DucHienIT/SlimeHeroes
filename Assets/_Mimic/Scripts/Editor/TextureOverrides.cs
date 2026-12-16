@@ -92,12 +92,15 @@ public static class TextureOverrides
         roundUp = false;
         if (rel.StartsWith("Intro/")) return 0f;   // cut from a picture, not baked: PPU says nothing
         if (rel.StartsWith("Ui/Skin/")) return 0f; // the UI skin: drawn at 2x the pack's density for crisp 9-slice edges
+        if (rel.StartsWith("Slime/")) return 0f;   // the slime fight's sprites (build_slime.py): 2x, as drawn
         if (rel.StartsWith("Menu/stage_")) return 0f; // the Play page's full-screen stages: 1080 wide, as drawn
+        if (rel.StartsWith("Menu/hero_")) return 0f;  // the Play page's hero: drawn at 2x its size on the page
+        if (rel.StartsWith("Runes/")) return 0f;      // rune stones and glyphs (gpt-image): 256, up to ~150 on the page
+        if (rel.StartsWith("Skills/")) return 0f;     // skill tree icons (gpt-image + skin icons): 256, ~80 on the page
         if (rel.StartsWith("Icons/"))
         {
-            // Item, foe, mutation and talent icons fill 126-200 canvas units; the rest at most 100.
-            if (rel.StartsWith("Icons/item_") || rel.StartsWith("Icons/enemy_") || rel.StartsWith("Icons/mut_")
-                || rel.StartsWith("Icons/talent_")) return 0f;
+            // Item, foe and mutation icons fill 126-200 canvas units; the rest at most 100.
+            if (rel.StartsWith("Icons/item_") || rel.StartsWith("Icons/enemy_") || rel.StartsWith("Icons/mut_")) return 0f;
             return 1f;
         }
         if (baked > 3.5f) return 2f;

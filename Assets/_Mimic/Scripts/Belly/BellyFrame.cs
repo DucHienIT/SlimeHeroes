@@ -1,57 +1,96 @@
 using System;
 
-// The belly and the loot tray as drawn on this screen, for the belly's views and its touches. The logic keeps the
-// demo's belly (Rules.Layout: 88-px cells from 640, whose edge sets the foes' lanes); the screen's is this one. The
-// field above keeps its size down to Fpv.ViewBot; the Mimic's stats bar, its HP bar, the chest and the tray fill the
-// height under it, the cells as big as it allows, up to Layout.CellMax: about 81 px on a 9:16 screen, the most from
-// about 9:17.6 on. On a taller screen they stay right under the jaws and the height left over goes under the tray.
-// Logical px, y down.
+// The belly and the shelf as drawn on this screen, for the belly's views and its touches. The logic keeps the demo's
+// belly (Rules.Layout: 88-px cells from 640, whose edge sets the foes' lanes); the screen's is this one. The field above
+// keeps its size down to Fpv.ViewBot; the stats strip, the slime's jelly board and the shelf (the loot the last wave
+// left, between waves; the loot tray's place until 2026-12-15) fill the height under it, the cells as big as it allows,
+// up to Layout.CellMax: about 86 px on a 9:16 screen. On a taller screen they stay right under the field and the height
+// left over goes under the shelf. Logical px, y down.
+//
+// The fight (2026-12-15, the user's call, after a reference video; laid out again on 2026-12-16): at FIGHT the board, the
+// stats strip and the shelf go, the slime comes down the screen FightDrop px (the floor drawn longer with it, the foes
+// walking on down to it: FpvProjection.Project) and the belly's items fly out to float in a half ring over it, where they
+// fight from (BellyView lays the ring). The cells go with their items (Spot*), so everything drawn on a cell (a hex's
+// warning, a stone, a burst) follows its item out there; an empty cell shrinks away with the board.
 public class BellyFrame
 {
-    // The tray board's dark well round its grid (Mimic/tray.png 9-sliced, its frame's top on TrayY; inset 14 / 18 /
-    // 14 / 14, as on the shelf), with TrayPad round the cells.
-    public const float TrayWellSide = 14f;
-    public const float TrayWellTop = 18f;
-    public const float TrayWellBottom = 14f;
-    public const float TrayPad = 2f;
-    // The chest's wood above and below its grid and the gap down to the tray's frame, at a baked cell (chest_body);
-    // the margin under the tray.
-    private const float ChestAbove = 24f;
-    private const float ChestBelow = 27f;
-    private const float TrayGap = 3f;
+    // The shelf's board (Slime/tray_panel.png 9-sliced, ShelfWidth wide): its dark well inset ShelfWell on every side,
+    // the items lying in the well less ShelfPad, which is ShelfRows cells tall.
+    public const float ShelfWidth = 704f;
+    public const float ShelfWell = 14f;
+    public const float ShelfPad = 6f;
+    public const float ShelfRows = 2.1f;
+    // The jelly board's rim round its grid, at a baked cell (ChestView sizes the board to the grid plus this on every
+    // side); the gap down to the shelf's frame; the margin under the shelf.
+    public const float BoardRim = 16f;
+    private const float ShelfGap = 6f;
     private const float BottomMargin = 4f;
-    // The stats bar's strip under the jaws (MimicStatsView, centred in it), and the HP bar's under it, right over the
-    // chest (MimicHpView); not scaled with the cells.
+    // The stats strip under the field (MimicStatsView, centred in it), right over the board; not scaled with the cells.
     public const float StatsH = 54f;
-    // A shade under the HP frame's height (40), so the frame comes within about 3 px of the stats bar.
-    public const float HpH = 36f;
+    // The room between the strip and the board's top edge.
+    private const float StatsGap = 2f;
+    // How far the slime comes down the screen for the fight, from the field's bottom (Fpv.ViewBot 616): its feet at about
+    // 1006, in the middle of the circle the user drew on a 9:16 screen (2026-12-16). The same on every screen: a taller
+    // one's spare height stays under it.
+    public const float FightDrop = 390f;
+    // And it grows this much on the way (nearer the camera; the user's call, 2026-12-16: bigger), to about 260 x 152 px.
+    public const float HeroGrow = 1.6f;
+    // The slime's middle, this far over its feet at its prep size (SlimeView: about 95 px tall): the items' ring goes
+    // round it.
+    public const float HeroRise = 48f;
 
     private readonly LayoutRules _l;
     private readonly float _viewBot;
-    private readonly int _trayRows;
+    // Where each cell is drawn (Spot*), x + y * Cols.
+    private readonly float[] _spotX, _spotY, _spotCell;
+    private readonly bool[] _spotOn;
+    private bool _spotsMoved;
 
     public BellyFrame(Rules r)
     {
         _l = r.Layout;
         _viewBot = r.Fpv.ViewBot;
-        _trayRows = r.Mimic.TrayRows;
+        int n = _l.Cols * _l.Rows;
+        _spotX = new float[n];
+        _spotY = new float[n];
+        _spotCell = new float[n];
+        _spotOn = new bool[n];
         Fit(_l.H);
     }
 
     // The screen's bottom it was fitted to, and a count that goes up whenever it changed (views re-lay on it).
     public float Bottom { get; private set; }
     public int Version { get; private set; }
+    // A count that goes up whenever a cell's spot moved (a re-fit; every frame of a fight, the items bobbing).
+    public int SpotsVersion { get; private set; }
+
+    // The belly's grid: its cell, top-left corner, and the scale cell art is drawn at (cell glows, hex tiles, item
+    // blocks, the board: baked for an ItemView.BakedCell cell).
     public float Cell { get; private set; }
-    // The belly grid's top-left corner, and the tray board's frame top.
     public float X0 { get; private set; }
     public float Top { get; private set; }
-    public float TrayY { get; private set; }
-    // The stats bar's centre, and the HP bar's under it, HpH / 2 above the chest's wood. The two strips run from
-    // StatsY - StatsH / 2 down to the wood.
-    public float StatsY { get; private set; }
-    public float HpY { get; private set; }
-    // Cell art (sockets, cell glows, hex tiles, item blocks) is baked for an ItemView.BakedCell cell.
     public float ArtScale => Cell / ItemView.BakedCell;
+    // How far the fight has come in, 0 (the board) .. 1 (the items over the slime), eased (BellyView drives it).
+    public float Fight { get; private set; }
+    // How far under the field's bottom the slime stands now, its feet, its size (x its prep size), its middle, and how
+    // far its top has come down (the HUD's speech bubble over it).
+    public float HeroDrop => FightDrop * Fight;
+    public float HeroY => _viewBot + HeroDrop;
+    public float HeroX => _l.W / 2f;
+    public float HeroScale => 1f + (HeroGrow - 1f) * Fight;
+    public float HeroMidY => HeroY - HeroRise * HeroScale;
+    public float HeroTopDrop => HeroDrop - 2f * HeroRise * (HeroScale - 1f);
+
+    // The shelf board's frame: its top, and its height (ShelfWidth wide, centred).
+    public float ShelfY { get; private set; }
+    public float ShelfH { get; private set; }
+    // The well's room the shelf's items lie in.
+    public float ShelfLeft => (_l.W - ShelfWidth) / 2f + ShelfWell + ShelfPad;
+    public float ShelfTop => ShelfY + ShelfWell + ShelfPad;
+    public float ShelfAreaWidth => ShelfWidth - 2f * (ShelfWell + ShelfPad);
+    public float ShelfAreaHeight => ShelfH - 2f * (ShelfWell + ShelfPad);
+    // The stats strip's centre, StatsH / 2 + StatsGap over the board's top edge.
+    public float StatsY { get; private set; }
 
     // bottom: the screen's bottom in logical y (1280 on 9:16, more on a taller screen).
     public void Fit(float bottom)
@@ -59,52 +98,109 @@ public class BellyFrame
         if (Version > 0 && bottom == Bottom) return;
         Bottom = bottom;
         Version++;
-        float trayFrame = TrayWellTop + TrayWellBottom + 2f * TrayPad;
-        float perCell = _l.Rows + _trayRows + (ChestAbove + ChestBelow + TrayGap) / ItemView.BakedCell;
-        float fixedH = StatsH + HpH + trayFrame + BottomMargin;
+        float shelfFrame = 2f * (ShelfWell + ShelfPad);
+        float perCell = _l.Rows + ShelfRows + (2f * BoardRim + ShelfGap) / ItemView.BakedCell;
+        float fixedH = StatsH + StatsGap + shelfFrame + BottomMargin;
         Cell = Math.Min(_l.CellMax, (bottom - _viewBot - fixedH) / perCell);
-        // Once the cells are at their most, the stack stays under the jaws (no wall between them and the stats bar:
-        // the user's call, 2026-11-05) and the rest of a tall screen is left under the tray.
+        // Once the cells are at their most, the stack stays under the field (no wall between them and the stats strip:
+        // the user's call, 2026-11-05) and the rest of a tall screen is left under the shelf.
         float stackBottom = Math.Min(bottom, _viewBot + fixedH + perCell * Cell);
         float k = ArtScale;
-        TrayY = stackBottom - BottomMargin - trayFrame - _trayRows * Cell;
-        Top = TrayY - (TrayGap + ChestBelow) * k - _l.Rows * Cell;
+        ShelfH = ShelfRows * Cell + shelfFrame;
+        ShelfY = stackBottom - BottomMargin - ShelfH;
+        Top = ShelfY - (ShelfGap + BoardRim) * k - _l.Rows * Cell;
         X0 = (_l.W - _l.Cols * Cell) / 2f;
-        HpY = Top - ChestAbove * k - HpH / 2f;
-        StatsY = HpY - HpH / 2f - StatsH / 2f;
+        StatsY = Top - BoardRim * k - StatsGap - StatsH / 2f;
+        ClearSpots(1f);
+        EndSpots();
     }
+
+    // How far the fight has come in (0..1, eased).
+    public void SetFight(float fight) => Fight = fight;
 
     public float CellX(int x) => X0 + x * Cell;
     public float CellY(int y) => Top + y * Cell;
+    // The cell under a point (the touches: prep only).
     public int CellAtX(float px) => (int)Math.Floor((px - X0) / Cell);
     public int CellAtY(float py) => (int)Math.Floor((py - Top) / Cell);
 
-    // The middle of a belly item's cells.
+    // Where cell (x, y) is drawn now: its top-left corner, its size, and whether it shows at all (an empty cell once the
+    // board is gone). The grid between waves.
+    public float SpotX(int x, int y) => _spotX[x + y * _l.Cols];
+    public float SpotY(int x, int y) => _spotY[x + y * _l.Cols];
+    public float SpotCell(int x, int y) => _spotCell[x + y * _l.Cols];
+    public bool SpotOn(int x, int y) => _spotOn[x + y * _l.Cols];
+    public bool InGrid(int x, int y) => x >= 0 && y >= 0 && x < _l.Cols && y < _l.Rows;
+    // The grid's middle, which the board shrinks away about in a fight (ClearSpots, ChestView).
+    public float BoardMidX => X0 + _l.Cols * Cell / 2f;
+    public float BoardMidY => Top + _l.Rows * Cell / 2f;
+
+    // A frame's spots (BellyView): every cell on the board, shrunk to `board` of its size about the board's middle (as
+    // ChestView draws it), then each drawn item's cells where it is (LaySpots), then EndSpots.
+    public void ClearSpots(float board)
+    {
+        float mx = BoardMidX, my = BoardMidY;
+        for (int y = 0; y < _l.Rows; y++)
+            for (int x = 0; x < _l.Cols; x++)
+                SetSpot(x + y * _l.Cols, mx + (CellX(x) - mx) * board, my + (CellY(y) - my) * board, Cell * board, board > 0f);
+    }
+
+    // A belly item's cells, drawn with its top-left corner at (left, top), `cell` px a cell.
+    public void LaySpots(ItemInstance it, float left, float top, float cell)
+    {
+        var cells = it.Cells;
+        for (int i = 0; i < cells.Count; i++)
+        {
+            int x = it.Gx + cells[i].X, y = it.Gy + cells[i].Y;
+            if (InGrid(x, y)) SetSpot(x + y * _l.Cols, left + cells[i].X * cell, top + cells[i].Y * cell, cell, true);
+        }
+    }
+
+    public void EndSpots()
+    {
+        if (!_spotsMoved) return;
+        _spotsMoved = false;
+        SpotsVersion++;
+    }
+
+    private void SetSpot(int i, float x, float y, float cell, bool on)
+    {
+        if (_spotX[i] == x && _spotY[i] == y && _spotCell[i] == cell && _spotOn[i] == on) return;
+        _spotX[i] = x;
+        _spotY[i] = y;
+        _spotCell[i] = cell;
+        _spotOn[i] = on;
+        _spotsMoved = true;
+    }
+
+    // The middle of a belly item's cells, where they are drawn now (out over the slime in a fight).
     public void ItemCenter(ItemInstance it, out float x, out float y)
     {
         var cells = it.Cells;
         float sx = 0f, sy = 0f;
-        for (int i = 0; i < cells.Count; i++) { sx += cells[i].X + 0.5f; sy += cells[i].Y + 0.5f; }
-        x = X0 + (it.Gx + sx / cells.Count) * Cell;
-        y = Top + (it.Gy + sy / cells.Count) * Cell;
+        int n = 0;
+        for (int i = 0; i < cells.Count; i++)
+        {
+            int cx = it.Gx + cells[i].X, cy = it.Gy + cells[i].Y;
+            if (!InGrid(cx, cy)) continue;
+            float c = SpotCell(cx, cy);
+            sx += SpotX(cx, cy) + c / 2f;
+            sy += SpotY(cx, cy) + c / 2f;
+            n++;
+        }
+        x = n > 0 ? sx / n : CellX(it.Gx);
+        y = n > 0 ? sy / n : CellY(it.Gy);
     }
 
-    // Where an item lies on the screen: the middle of its cells in the belly or the tray, or its centre on the shelf
-    // as last laid (FloorLoot.ShelfX / ShelfY; `shelf`: the floor list in prep, else null). False when it is none of
-    // these (held, spat, on the floor past the shelf).
-    public bool Locate(ItemInstance it, TrayGrid tray, System.Collections.Generic.IReadOnlyList<FloorLoot> shelf, out float x, out float y)
+    // Where an item lies on the screen: the middle of its cells in the belly, or its centre on the shelf as last laid
+    // (FloorLoot.ShelfX / ShelfY; `shelf`: the floor list in prep, else null). False when it is neither (held, on the
+    // floor past the shelf).
+    public bool Locate(ItemInstance it, System.Collections.Generic.IReadOnlyList<FloorLoot> shelf, out float x, out float y)
     {
         x = y = 0f;
         if (it.InBag)
         {
             ItemCenter(it, out x, out y);
-            return true;
-        }
-        if (it.InTray)
-        {
-            ShapeMath.Bounds(it.Cells, out int bw, out int bh);
-            x = TrayX0(tray) + (it.Tx + bw / 2f) * Cell;
-            y = TrayTop + (it.Ty + bh / 2f) * Cell;
             return true;
         }
         if (shelf == null) return false;
@@ -118,18 +214,5 @@ public class BellyFrame
             return true;
         }
         return false;
-    }
-
-    // The loot tray: the TrayGrid's cells, centred, under the belly's columns.
-    public float TrayX0(TrayGrid t) => (_l.W - t.Cols * Cell) / 2f;
-    public float TrayTop => TrayY + TrayWellTop + TrayPad;
-    public int TrayCellAtX(TrayGrid t, float px) => (int)Math.Floor((px - TrayX0(t)) / Cell);
-    public int TrayCellAtY(float py) => (int)Math.Floor((py - TrayTop) / Cell);
-
-    // The board's frame round the tray's grid.
-    public void TrayFrame(TrayGrid t, out float w, out float h)
-    {
-        w = t.Cols * Cell + 2f * (TrayPad + TrayWellSide);
-        h = t.Rows * Cell + 2f * TrayPad + TrayWellTop + TrayWellBottom;
     }
 }

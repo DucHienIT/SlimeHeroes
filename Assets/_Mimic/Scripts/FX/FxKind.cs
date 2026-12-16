@@ -6,8 +6,6 @@ public enum FxKind
     Sold,
     // A belly item that landed (a drop, a swap), or a booster a merge raised (Code 1): BoostView flies its boosts.
     Boost,
-    // Tray columns that opened (the Second Stomach mutation): their cells, in tray coordinates (CellStart / CellCount). TrayView unlocks them.
-    TrayOpen,
     // A hex whose caster died before it landed: its belly cells (CellStart / CellCount). BellyFxView flashes them out.
     HexBroken,
     // A belly item a foe took (a thief, a boss's rob): Item, X / Y its grid place (Gx, Gy) before it was taken, and the

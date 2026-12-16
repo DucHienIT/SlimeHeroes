@@ -19,8 +19,4 @@ public class Rules
     public RewardRules Reward = new RewardRules();
     public MetaRules Meta = new MetaRules();
     public CombatTuning Combat = new CombatTuning();
-    public HasteRules Haste = new HasteRules();
-    public SlotAdRules SlotAd = new SlotAdRules();
-    public AfkRules Afk = new AfkRules();
-    public TowerRules Tower = new TowerRules();
 }

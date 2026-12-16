@@ -11,7 +11,7 @@ recorded ColorTD sounds in `Sound/ColorTD/` (see "Audio: the ColorTD clips" belo
 
 ```
 node tools/mimic/bake/bake.js [group]       # fx icons items enemies mimic corridor menu ui; ~7 s for all
-                                            # (a substring: `icons` = all icons, `icons-talent` / `icons-mutation` = one set)
+                                            # (a substring: `icons` = all icons, `icons-mutation` / `icons-drawn` = one set)
 node tools/mimic/bake/manifest_md.js        # regenerate MANIFEST.md
 python tools/mimic/bake/contact_sheet.py    # tools/mimic/bake/out/contact_sheet.png + sheet_<Folder>.png
 ```
@@ -53,7 +53,8 @@ changes, re-copy those functions.
   evolve ring, tele countdown, panel frames), the sprite is baked white. The colour is in
   `tools/mimic/config.json` (`visual`), in `bake/out/tables/corridor_*.json`, or in the manifest note.
 
-**Item pictures are vector cartoons** (`item_art.js`, 2026-10-30), not emoji: one drawing per item in its
+**Until 2026-12-15 the item pictures were vector cartoons** (since then: "Art: the item set" below; do not run the
+`items` bake job any more, it would write the old items' pictures over the new ones) (`item_art.js`, 2026-10-30), not emoji: one drawing per item in its
 rotation-0 cell box, baked once over the item's rotation-0 tile block (`Items/item_{id}_art`) and fitted to
 the icon square (`Icons/item_{id}`, used by the menu, reward cards, floor loot and thrown items). The tile
 colour is the item's type, its first tag (`TILE`: the demo's tags on the GD's types; `TILE_COLOR`: the GD's tag
@@ -104,8 +105,7 @@ the effect (all adjacent items +damage / +speed, adjacent blades +damage). The i
 
 ⚠️ **Some baked sprites were replaced by hand afterwards**: `Items/item_fang_art` + `Icons/item_fang` (34c6b21e),
 `Icons/ui_spit` (1076dc4c). The `items`, `icons` and `icons-drawn` jobs overwrite them: after a bake, `git checkout` those files (and `art_pivots.json` /
-`out/manifest.json` if only those entries changed). (The crit / defense / dodge / lifesteal talent icons were hand
-replaced too, 964eb5d9; since 2026-11-09 every talent icon is baked, see below.) Today: 22 pictures, 16 blocks,
+`out/manifest.json` if only those entries changed). Today: 22 pictures, 16 blocks,
 6 shapes x 4 layers, 2 evo badges (64 files, 530 before 2026-11-02), and 6 shapes x 3 coats (job `coats`). A block colour has a name
 (`TILE_COLOR`): its type (`block_melee_1x1_1`, ...; until 2026-11-06 a colour, `block_blue_*`).
 
@@ -177,71 +177,37 @@ and re-bake `enemies` and `icons`; to add one, also give it a `SOLDIER_TALL` ent
 it. The bake writes there (`jobs_enemies.js`); the `Field` atlas packs `Art/Enemies` with its subfolders, and
 `FoeArt.asset` holds the sprites by GUID, so a move keeps them. The bestiary portraits stay in `Icons/enemy_{type}`.
 
-**Talent icons are pictures in the GUI Pro-FantasyHero pack's icon style** (`talent_art.js`, job `icons-talent`).
-They were cartoon pictures in the item style from 2026-11-09 (the emoji did not fit the concept), and were redrawn
-the same day in the pack's style (the user's call: they must not look like the roguelike's mutation icons, which
-are item-style pictures with a badge, and should follow the pack's icons, `Icon_ItemIcons/ItemIcon_*`). The
-painter is its own (`pkPart()`, `PK` colours), on the item painter's layers and mask builders:
+**Drawn icons are in the GUI Pro-FantasyHero pack's icon style** (the painter `pkPart()`, `PK` colours, in
+`talent_art.js`, on the item painter's layers and mask builders). It was written for the talent icons (2026-11-09,
+the user's call: follow the pack's icons, `Icon_ItemIcons/ItemIcon_*`); the drawn `ui_*` icons use it now:
 
 - **One object, no badge**, filling the square, fitted like a 1x1 item's icon (106 px).
 - **Flat bright colours cut into two-tone facets**: the lit half up and to the left, the shaded half down and to the
   right (`leftOf`, `upLeftOf`, `side`), a shaded band of thickness along the bottom-right edge, a small white spot.
 - **The pack's thick navy ink** (`PK_INK` #151428) round the whole picture, navy only where one part must stand off
-  another (`PK_LINE`). The painted talents and every mutation get the same navy ink round them (see below).
+  another (`PK_LINE`). Every mutation gets the same navy ink round it (see below).
 - **The pack's own symbol for a stat** where it has one (sword = damage, as the stats bar's `ItemIcon_Gear_Sword`;
   sword and red slash = crit; red burst = crit damage; steel-and-blue shield = defense), otherwise a thing of the
   game's world. ⚠️ Keep them simple (one object, two only when the second is the point) and check them at ~72-100 px.
 
-⚠️ **Talent and mutation icons show only things of the game's world** (the user's call, 2026-11-09: "why is there a
-shark?"): the Mimic and its parts, the game's items, loot, foes, and the UI's own symbols (the pack's, the REROLL's
-die, an item's stars). No outside objects or animals, even when a name is a metaphor: the demo's Shark Jaw and Treasure
-Magnet brought a shark and a magnet (now Long Fangs and Good Taste), a stove stood for Furnace Gut (now Attack Speed) and a drumstick for
-Hiccups before they were redrawn. The hourglass (Attack Speed) is a generic UI symbol, not the game's.
+⚠️ **Drawn and mutation icons show only things of the game's world** (the user's call, 2026-11-09: "why is there a
+shark?"): the Mimic and its parts, the game's items, loot, foes, and the UI's own symbols (the pack's, an item's
+stars). No outside objects or animals, even when a name is a metaphor: the demo's Shark Jaw and Treasure
+Magnet brought a shark and a magnet (now Long Fangs and Good Taste), and a drumstick stood for Hiccups before they
+were redrawn.
 
-**Six talents are painted, not drawn** (2026-11-10, the user's call: the drawn ones did not show the Mimic doing
-the thing): Belly Slot, Extra Star, Max Health, Dodge Chance, Lifesteal and Tray Column. ChatGPT drew them in this style
-from a sheet of the set (asked for simple: no sparkles, no splash drops), on white. Each was cut off the white ground,
-**stripped of its own outer ink**, and kept in `tools/mimic/bake/source/talents/{id}.png` (512 px square, the picture
-touching its edges). `talent_art.js` (`TALENT_PAINTED`, `pkPainted`) draws it in the 1 x 1 box like a drawn one, and
-the bake puts the same navy outline (`PK_EDGE`) round every talent, so the set's outlines match. ⚠️ A new painted
-source must lose its outer ink the same way (find the ink's width from the outside in, rings while most pixels are
-dark, plus one ring for the blend), or it gets a double outline. Thin dark parts that stand alone (a speed line) go
-with it. To redo one, replace its source picture and bake `icons-talent`.
-
-| Talent | Picture |
-|---|---|
-| `cells` Belly Slot | painted: the open chest, its belly of tan cells with a new green column, two green arrows out |
-| `magnet` Extra Star | painted: the open chest, a wavy scent line up to a gold star |
-| `dmg` Damage Boost | the sword (`ItemIcon_Skill_Attack`) |
-| `reroll` Extra Reroll | the REROLL's die in three-quarter view, a red heart for its top pip |
-| `defense` Defense | a steel shield with a blue face (`ItemIcon_Skill_Defense`) |
-| `spd` Attack Speed | an hourglass, the sand running (items charge faster) |
-| `hp` Max Health | painted: the shut chest armoured in riveted iron plates, a red heart, a green up arrow |
-| `dodge` Dodge Chance | painted: the open chest's tongue bending out of the way of an arrow flying past |
-| `purse` Gold Rush | a leather coin pouch, a gold coin on top |
-| `critrate` Critical Chance | the sword before a red slash (`ItemIcon_Skill_Critical`) |
-| `critdmg` Critical Damage | a red burst, orange inside, a yellow core (`ItemIcon_Skill_Damage`) |
-| `lifesteal` Lifesteal | painted: the open chest from the front, its fangs biting a red heart |
-| `tray` Tray Column | painted: the loot tray alone (no chest, so not Belly Slot), loot in 2 x 2 tan slots, a new column of green slots, a green plus |
-| `gift` Start Items | a yellow gift box, red ribbon and bow (`ItemIcon_Gift_Yellow`) |
-
-The talents were renamed on 2026-11-10 (the user's call, from the sheet's Talents tab; ids, numbers and descriptions
-are unchanged): Born Big > Belly Slot, Treasure Nose > Extra Star, Steel Teeth > Damage Boost, Change of Heart > Extra
-Reroll, Stout Lid > Defense, Furnace Gut > Attack Speed, Ironwood Shell > Max Health, Slippery Tongue > Dodge Chance,
-Greedy Purse > Gold Rush, Keen Teeth > Critical Chance, Savage Bite > Critical Damage, Hungry Maw > Lifesteal, Stretchy
-Tongue > Tray Column, Dowry > Start Items.
-
-A talent added to `Talents.asset` needs a picture there (the job fails for a demo talent that has none; Tools ▸ Mimic ▸
-Designer's Check warns for a missing `talent_` icon).
+The talent and quest icons went with those features on 2026-12-15 (`Icons/talent_*`, `Icons/quest_*` deleted, and
+their jobs out of `jobs_icons.js`). `talent_art.js` and `source/talents/` stay: the mutation pictures and `UI_DRAWN`
+take its navy ink and `pkPart`.
 
 **A `ui_*` icon that neither the pack nor a fitting emoji covers is drawn in the same style** (`jobs_icons.js`
-`UI_DRAWN`, job `icons-drawn`, fitted and outlined like a talent). Two so far:
+`UI_DRAWN`, job `icons-drawn`, fitted in a 1 x 1 box and outlined in the pack's navy ink). Two so far:
 - **spit** (`ui_spit`, the item card's spit chip and the game-over Spits line) is a green curved arrow thrown up and
   over and down to the right, a thin swoosh under its tail (2026-11-13, the user's call and shape: the vomiting face 🤮
   went). The file in the repo is a hand-made redraw (1076dc4c): `git checkout` it after the job.
 - **xp** (`ui_xp`, the game-over XP tile) is the word **EXP** in the UI font's black weight (Nunito Black), yellow like
   the pack's gold coin, its top half lit, the shade band and navy ink round it (2026-11-25, the user's call: the
-  sparkles ✨ did not read as XP). The word is 1.06 boxes wide (`XP_WIDTH`), wider than a talent's picture, so it
+  sparkles ✨ did not read as XP). The word is 1.06 boxes wide (`XP_WIDTH`), wider than the 1 x 1 box, so it
   still reads in the 84-unit tile.
 
 **Mutation icons are painted** (`mutation_art.js`, job `icons-mutation`). They were drawn on the item painter on
@@ -251,11 +217,13 @@ Designer's Check warns for a missing `talent_` icon).
 outside thing; ids, numbers and the effect half of each description are unchanged.
 
 **A mutation icon is a small scene of the Mimic doing what the card gives**, or the item that gets stronger with a
-green up arrow. Green arrow up = more / stronger, green plus = added. ChatGPT drew them in the painted talents' style, from a sheet
-of those and of the items they name (War Crown, Golden Pocket Watch, Fang, Bomb), in two images (3x3 and 2x2) on
-white. They went through the same steps as the painted talents: cut, stripped of their outer ink, kept in
-`tools/mimic/bake/source/mutations/{id}.png`, and given the talents' navy outline (`PK_EDGE`, `PK_INK`) by the bake.
-So talents and mutations share one outline. No numbers on the art: the values are retuned in `Rules > MutVal`.
+green up arrow. Green arrow up = more / stronger, green plus = added. ChatGPT drew them in the style of the painted
+talent icons of then, from a sheet of those and of the items they name (War Crown, Golden Pocket Watch, Fang, Bomb),
+in two images (3x3 and 2x2) on white. Each was cut off the white ground, **stripped of its own outer ink**, and kept
+in `tools/mimic/bake/source/mutations/{id}.png`; the bake puts the pack-style navy outline (`PK_EDGE`, `PK_INK`)
+round it. ⚠️ A new painted source must lose its outer ink the same way (find the ink's width from the outside in,
+rings while most pixels are dark, plus one ring for the blend), or it gets a double outline. Thin dark parts that
+stand alone (a speed line) go with it. No numbers on the art: the values are retuned in `Rules > MutVal`.
 
 | Mutation | Was | Picture |
 |---|---|---|
@@ -286,7 +254,7 @@ The new names and descriptions are in `Mutations.asset` (the source of truth), i
 `RunDesignInfo`'s `Suggest` lines (the Designer's Check offers those). `config.json` was left as it was: it had
 drifted from `strings_en.json` before, and nothing reads its tables any more (Import Config was removed on 2026-12-08).
 
-The other emoji icons (quests, chapters, tele, UI) stay bare Noto glyphs (until 2026-11-09 the mutation and talent
+The other emoji icons (chapters, tele, UI) stay bare Noto glyphs (until 2026-11-09 the mutation and talent
 emoji had one ink outline round them).
 
 ⚠️ **Emoji are Noto Color Emoji (OFL 1.1)**, loaded from `tools/mimic/bake/vendor/Noto-COLRv1.ttf`.
@@ -302,7 +270,45 @@ new outline of an item shape must cut the interior out with the shape inset (see
 the harness alpha-crops the result. A pivot is a logical point, converted after the crop, so it can
 sit outside 0..1 (for example, the tele fills whose pivot is the cell corner).
 
-## Art: the top star's pictures (generated, 2026-12-03)
+## Art: the item set (gpt-image, 2026-12-15)
+
+The 33 items of [belly-and-input.md](belly-and-input.md) "The item set" (26 old Mimic items back, seven new ones) all
+have new pictures in this style (the user's calls, 2026-12-15: the old items drawn again like the new ones). Every picture is drawn with
+the gpt-image skill, preset `items_v11` (`.claude/gpt-image/presets/items_v11.json`: the style the user picked, glossy
+stickers with a dark navy outline and a thick white die-cut border; refs in `.claude/gpt-image/refs/items_v11/`), and
+fitted by `tools/mimic/items_art/items_v11.py`:
+
+```
+python tools/mimic/items_art/items_v11.py gen1 [id ...]    # star 1 drafts -> GPTImage/items_v11/it_<id>.png
+python tools/mimic/items_art/items_v11.py gen5 [id ...]    # the top star: an edit of the star 1 draft, same silhouette
+python tools/mimic/items_art/items_v11.py install [id ...] # overwrite the game's files (sizes, .meta, GUIDs kept)
+python tools/mimic/items_art/items_v11.py sheet            # GPTImage/items_v11/_sheet.png: each item on its block
+python tools/mimic/items_art/blocks.py                     # the type blocks, and item_sprites.json
+```
+
+`ITEMS` in the script says what each item is (footprint word, star 1, top star); `FIT` words each footprint (an L or
+a T keeps its empty cells clear). **Star 1 is plain gear, only the evolved top star is grand** (the user's call,
+2026-12-15): `gen1` adds `PLAIN` (mostly iron, steel and wood, leather, rope, cloth or glass where needed, muted, no gold,
+no gems, no ornaments); `gen5` turns the star 1 draft into a grand, legendary version (polished gold, silver, jewels,
+engraving), same object and silhouette, still no glow, sparkles, halo or rays. Stars 1-4 show the star 1 picture, the
+top star (`Star.Max`) its own. A draft that exists is kept (the tool saves a second one as `_2`: delete the old one
+first). `install` writes `Art/Items/item_<id>_art.png` (the belly picture, 18 px inside the rotation-0 cell box),
+`Items/Max/item_<id>_max_art.png`, and the 256 px `Icons/item_<id>.png` / `item_<id>_max.png`. Slender 1x3 items come out
+thin: their prompts ask for a CHUNKY, THICK item as wide as the picture. Keep faces off plants (a flower once came out
+like a famous game's fire flower).
+
+**Blocks**: `block_<role>_<footprint>` in the role's colour (`MimicCatalogBuilder.TypeHex`). The roles took colours
+blocks already had, so `blocks.py` renamed the blocks of that colour (GUID kept) and recoloured another colour's block
+of the same footprint for the ones it lacked (hue moved, shading kept; a `.meta` copied with a new GUID;
+`art_pivots.json` rows added). Blocks no item uses are still in `Art/Items/` (`block_crystal_*`, `block_fire_*`,
+`block_goo_1x3_111`, `block_ice_*`, `block_light_*`, `block_explosion_1x1_1`, `block_melee_2x2_0111`, `block_ranged_2x2_1111`).
+
+**Shots**: a thrown item flies as its icon, or as `Icons/shot_<id>.png` when there is one (`FieldIcons.Shot`; the Bee
+Hive's bee was one while it was an item). Arrows, fireballs and bolts keep their old sprites.
+
+After a change: **Tools ▸ Mimic ▸ Build Catalogs** (icons) and **Art Tables ▸ Refresh Belly Art**.
+
+## Art: the top star's pictures (generated, 2026-12-03; replaced 2026-12-15 by the item set above)
 
 The generator (`tools/mimic/max_art/`: `import_max_art.py`, `cut_bg.py`, `sheet.py`, the `src/`, `base/` and `style/`
 pictures) lives on the art machine only, not in the repo (the user's rule, 2026-12-07: generator tools stay local; an
@@ -395,6 +401,68 @@ in the script, re-run, and re-place the bits under `Intro/.../Panels` in UIRoot.
 the folder's defaults (no json entry: PPU 200, centred pivot); they are UI Images sized by hand, so neither
 matters. They are in no atlas (one panel at a time, a cutscene).
 
+## Art: the runes (gpt-image, 2026-12-15)
+
+`Art/Runes/` holds the rune stones (`runestone_1..6`, one per tier) and glyphs (`rune_{id}`, white, tinted per tier in
+the game), drawn with the gpt-image skill, preset `rune`. How they were made and laid together: [runes.md](runes.md)
+"Art". No json entry (PPU 200, centred pivot: UI Images sized by hand), in no atlas; `TextureOverrides` ships them as
+drawn (256 px).
+
+## Art: the skill tree's icons (2026-12-15)
+
+`Art/Skills/skill_{id}.png`, one per skill of the tree: six copied from the slime skin's icons, seven drawn with the
+gpt-image skill (preset `ui_slime`). Which is which: [skill-tree.md](skill-tree.md) "Art". No json entry (PPU 200,
+centred pivot), in no atlas; `TextureOverrides` ships them as drawn (256 px).
+
+## Art: the slime fight's sprites (gpt-image, 2026-12-15)
+
+`Art/Slime/` holds the third-person fight's own pieces (the hero is a slime since 2026-12-15:
+[field-view.md](field-view.md) "The slime", [belly-and-input.md](belly-and-input.md) "Look"). They are painted with the
+gpt-image skill, preset `fight_slime` (`.claude/gpt-image/presets/fight_slime.json`, refs: crops of the approved concept
+`GPTImage/ui_concept/img_sl2_fight.png` in `.claude/gpt-image/refs/fight_slime/`), drafts in `GPTImage/fight_slime/`,
+and cut into sprites by
+
+```
+python tools/mimic/slime/build_slime.py [--preview]
+```
+
+| Sprite | From | Use |
+|---|---|---|
+| `slime_back`, `slime_shadow` | `Art/Menu/hero_slime_back.png` (the menu's hero, cut from the concept), split at alpha 150 below row 355 | the slime's body (pivot on its feet) and floor shadow (black, tinted in the prefab) |
+| `board` | draft `fs_belly_panel` x0.3, 9-sliced 72 | the jelly board round the belly's grid |
+| `cell_open`, `cell_closed`, `cell_locked` | drafts `fs_cell_open`, `fs_cell_closed`, the padlock `fs_lock` | the belly's and the tray's slots: a 160-px tile on a 176-px cell (88 logical at 2x), pivot top-left as the bake's sockets |
+| `lock_shackle`, `lock_body` | `fs_lock` cut where its body's top row starts | `CellUnlockFx`'s two lock parts; the script prints their `_hingeAt` / `_bodyAt` |
+| `tray_panel` | draft `fs_tray_panel_2` x0.42, 9-sliced 60 | the tray, the shelf and the stats strip: the frame the whole sprite, pivot top centre (`SpriteFit.Board`), a 28-px (14 logical) teal frame round a dark well |
+| `ground` | white 8 x 8 | the flat ground behind the belly (tinted `#241D3A` on `Stage` / `StageBelow`) |
+
+The model paints the jelly half see-through, so a board's or a slot's middle is rebuilt: the draft is kept down to a
+rim depth from the outer edge (a distance transform of its shape) and everything deeper is one flat colour, all
+opaque (a 9-slice's middle must be flat or it smears when stretched). Every sprite is 2x its logical size (PPU 200)
+and gets its `.meta` from the script (GUID from its name, so a rebuild keeps every reference; pivot; border):
+`MimicArtPostprocessor` leaves `Art/Slime/` alone (`SlimeRoot`, as `Ui/Skin/`) and `TextureOverrides` ships it as drawn.
+The slots and the lock are listed in the `Belly` atlas; the 9-sliced board and tray panel are left out on purpose: a
+sliced sprite drawn from the packed atlas lost its slicing in the editor (it drew at a fraction of its size).
+
+⚠️ **A SpriteRenderer switched from Simple to Sliced by script keeps its old look by changing its transform's scale**
+(the board's became 0.39 x 0.29): set the scale back to 1 after setting `drawMode` and `size`.
+
+## Art: the corridors' near floors (gpt-image, 2026-12-15)
+
+The fight's floor goes on under the slime down to the screen's bottom ([field-view.md](field-view.md) "The near floor"):
+`Art/Corridor/Near/near_{theme}.png`, one per theme, 1200 x 1650 (1.5 px a logical px; logical x -40..760, y
+600..1700). Painted by a subagent with the gpt-image skill: a 1024 x 1536 canvas mapping logical x -106.7..826.7 and y
+300..1700, the corridor picture's band y 300..624 pasted in place and the rest flat grey, an edit with no mask
+(`cx/gpt-6.1-terra-image`, quality high, the whole corridor as `--ref`) asked to paint the grey as the same floor going on
+toward the viewer (units growing toward the bottom), the middle plain floor, small props only at the far sides, then one
+line per theme (the castle's carpet and the mine's rails carried on). Variants whose pasted band drifted over 1 px were
+dropped (2-3 generations a theme, 20 in all). Then cropped and Lanczos-resized (the skill's AI upscaler answered 503),
+a light unsharp mask, the corridor's own pixels blended into its top 24 logical px, a vignette (about 42% darker at
+the bottom, 14% at the sides) and an alpha feather over its top 20 logical px. Drafts, previews and the scripts' outputs
+are in `GPTImage/near_floor/` (`preview_all.png`: each theme under its corridor). The .meta files are written by hand
+(PPU 150, pivot (0.5, 1), GUID = md5 of `Art/Corridor/Near/near_{theme}`; `MimicArtPostprocessor.NearRoot` leaves them
+alone). Known: the castle's corridor picture ends its carpet with a gold border at y ~600..614, a line at the seam;
+the swamp's floor is busy and its perspective reads weakly.
+
 ## Sprite atlases and batching
 
 Sprites are packed into four Sprite Atlas V2 assets in `Assets/_Mimic/Atlases/` (Editor Settings: Sprite
@@ -405,8 +473,8 @@ no mips, bilinear, max page 2048, Android / WebGL rows from *Texture compression
 
 | Atlas | Packs | Pages |
 |---|---|---|
-| `Field` | folders `Art/Enemies`, `Art/Fx` (Tele included); listed: `Corridor/torch_flame_*`, `Mimic/` jaw_lower, jaw_upper, jaw_upper_wood, rim, tongue_big, view_vignette | 2 × 2048² + 1 × 2048×1024 (it needs ~8.6 MP, just over two pages; the foes are 46 % of it). Each page boundary breaks the field's batch |
-| `Belly` | folders `Art/Items`, `Art/Ui`; listed: `Mimic/` cell_locked, socket, corner, tray_slot, tray_slot_hot | 1 × 2048² |
+| `Field` | folders `Art/Enemies`, `Art/Fx` (Tele included); listed: `Corridor/torch_flame_*` (and the Mimic's jaws, rim, tongue and vignette until the slime, 2026-12-15) | 2 × 2048² + 1 × 2048×1024 (it needs ~8.6 MP, just over two pages; the foes are 46 % of it). Each page boundary breaks the field's batch |
+| `Belly` | folders `Art/Items`, `Art/Ui`; listed: `Slime/` cell_open, cell_closed, cell_locked, lock_shackle, lock_body (the Mimic's cell_locked, socket, corner, tray_slot, tray_slot_hot until 2026-12-15) | 1 × 2048² |
 | `Icons` | folder `Art/Icons` (the field, the reward cards and the menu all draw them) | 1 × 2048² + 1 × 512² |
 | `UI` | listed: the GUI Pro-FantasyHero sprites that `Prefabs/UI` and `Data` use (the pack's art is not edited; 32 more added 2026-11-04 that had been left loose: buttons Main_l/s, PictoIcons, `Title_LineTopBottom_03_*`, Switch_01, ...) | 1 × 1024×2048 |
 
@@ -488,11 +556,13 @@ px per logical px. So the baked art ships smaller than it is baked, through the 
 | `Enemies/` | 1.5 | up: a foe at the mouth is drawn 2x its logical size (perspective 1.43 × `enemyDraw` 1.4) |
 | `Mimic/` | 1.25 | up |
 | `Fx/Tele/` (flat soft cell fills) | 1.0 | nearest |
-| `Icons/item_*`, `enemy_*`, `mut_*`, `talent_*` (drawn at 126-200 canvas units) | as baked (256 px) | - |
-| Other `Icons/` (`ui_`, `chapter_`, `quest_`, `tele_`: at most 100 units) | 1.0 (128 px) | nearest |
+| `Icons/item_*`, `enemy_*`, `mut_*` (drawn at 126-200 canvas units) | as baked (256 px) | - |
+| Other `Icons/` (`ui_`, `chapter_`, `tele_`: at most 100 units) | 1.0 (128 px) | nearest |
 | Anything else baked at 2 | 1.25 | nearest |
 | Anything baked at 4 | 2.0 | nearest |
 | Baked at 1.5 or less (menu pictures, stage backgrounds, carpets, burp, banner rays, vignettes) | as baked | - |
+| `Runes/` (gpt-image, not baked: up to 164 canvas units) | as drawn (256 px) | - |
+| `Skills/` (gpt-image and skin icons: ~82 canvas units on a node) | as drawn (256 px) | - |
 
 A max size can only be a power of two, so the target is rounded to the nearest one (in log scale) or up, and the
 density a texture really gets varies: foes 1.5-2.0, items 0.9-1.7, Fx 0.5-2.6, the corridor pictures 1.28.
@@ -607,17 +677,16 @@ sim's `Sfx`, played by `FeedbackRouter`. `UiSfx` names each UI clip by what it m
 |---|---|---|
 | `Tap` | `ui_tap` | any button that does what it says: the button that opens a popup and the popup's X or a tap outside, a card or tile, the switches, a filter, Normal, PLAY, Pause, Speed, Resume, Home, Skip |
 | `Tab` | `ui_switch_tab` | the tab bar, the Encyclopedia's sub-tabs, a chapter slid in |
-| `Popup` | `ui_popup` | `UiDialogs.Open` (the first popup of a chain) and `UiOverlay.SetVisible(true)` (the pause, the revive offer), together with the tap that opened it |
-| `Denied` | `ui_cancel` | a locked tab, chapter or Nightmare, not enough coins (the toast says why) |
-| `Coins` | `ui_collect_coin` | a chest (chapter or daily), a collection star or Collect All, the doubled run coins; the sold shelf landing on the HUD (`HudCoinFly._landSfx`) |
-| `Upgrade` | `ui_upgrade` | a run's reward card taken, a revive, a daily quest claimed; also a feature reveal landing (`FeatureReveal._landSfx`) and a belly cell unlocking (`CellUnlockFx._clickSfx`) |
-| `Deal` | `card_shuffle` | the reward cards dealt (`RewardOverlay.Refresh`), and dealt again on a reroll |
+| `Popup` | `ui_popup` | `UiDialogs.Open` (the first popup of a chain) and `UiOverlay.SetVisible(true)` (the pause), together with the tap that opened it |
+| `Denied` | `ui_cancel` | a locked tab, Encyclopedia sub-tab, chapter or Nightmare (the toast says why) |
+| `Coins` | `ui_collect_coin` | a chapter chest, a collection star or Collect All, the doubled run coins; the sold shelf landing on the HUD (`HudCoinFly._landSfx`) |
+| `Upgrade` | `ui_upgrade` | a run's reward card taken; also a feature reveal landing (`FeatureReveal._landSfx`) and a belly cell unlocking (`CellUnlockFx._clickSfx`) |
+| `Deal` | `card_shuffle` | the reward cards dealt (`RewardOverlay.Refresh`) |
 
 Nightmare plays `hex`, the dive `chomp`. Where the moment already has a sound, its overlay plays none of its own
 (`OpenSfx` null): the game over (the run's `win` or `lose`) and the reward (the deal). The sequences name their sounds in the
-Inspector: `TalentReveal` (`card_flip` per card back, then `card_shuffle`, `card_revealed`, `talent_card_merge`),
-`FeatureReveal` (`reward_appear`, `ui_upgrade`), `HudShowcase` and the intro's panels. Equipment is its own module and
-keeps `place`, `merge` and `evolve`.
+Inspector: `FeatureReveal` (`reward_appear`, `ui_upgrade`), `HudShowcase`, `HudNewItem` (`card_revealed`, ...) and
+the intro's panels. Nothing plays `card_flip` or `talent_card_merge` since the talents' reveal went (2026-12-15).
 
 `SoundTests` checks that every `Sfx`, every `UiSfx` and every `...Sfx` string field in the prefabs names a clip on
 the AudioManager, and that every clip has a row in the mix.

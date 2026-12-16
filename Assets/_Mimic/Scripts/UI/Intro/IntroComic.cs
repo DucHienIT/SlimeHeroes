@@ -6,13 +6,13 @@ using UnityEngine.UI;
 // The first-launch intro: the comic of the sleeping Mimic woken by adventurers and charging them, told beat by beat.
 // On each beat the camera frames that panel's shot, the panel comes in, lands (sound, flash, shake), its bits pop and
 // its lights come up while the camera creeps in or pans over its hold. Then the camera takes its last look (the
-// layout's End) and the Mimic bites into its first run: the Play page's bite (DiveCurtain), chapter 1.
-// A tap cuts the current hold short; SKIP goes straight to the bite.
+// layout's End) and the hero goes into its first run: the Play page's dive (DiveCurtain), chapter 1.
+// A tap cuts the current hold short; SKIP goes straight to the dive.
 // The six panels are shared by three layouts (IntroLayout under Content); Tools > Mimic > Intro picks one.
 // On UIRoot under the Dive and the popups, so both play over it. Scaled time: it runs on the menu (never paused),
 // and its first beat starts on the game's first frames, when an unscaled tick can be seconds long.
 // Music: the comic has its own track, played on the game's music source (AudioManager's looping AudioSource, so the
-// Music switch still mutes it); it fades out under the bite and the game's track starts over as the run does.
+// Music switch still mutes it); it fades out under the dive and the game's track starts over as the run does.
 public class IntroComic : MonoBehaviour
 {
     public enum Layout { Page, Webtoon, OnePanel }
@@ -63,7 +63,7 @@ public class IntroComic : MonoBehaviour
     [SerializeField] private float _outTime;
     [Header("Music")]
     [SerializeField] private AudioClip _music;
-    // Fades out over the bite in this time (Play Now: over _outTime).
+    // Fades out over the dive in this time (Play Now: over _outTime).
     [SerializeField] private float _musicOut;
 
     private UiContext _ctx;
@@ -227,7 +227,7 @@ public class IntroComic : MonoBehaviour
         Finish();
     }
 
-    // The comic stays up until the bite covers it, and the run starts in the dark.
+    // The comic stays up until the dive covers it, and the run starts in the dark.
     private void Finish()
     {
         _skip.gameObject.SetActive(false);
@@ -239,7 +239,7 @@ public class IntroComic : MonoBehaviour
         }
         FadeMusic(_musicOut);
         var first = _ctx.Data.Chapters[0];
-        _dive.Play(_ctx.Art.Scene(first.Id), () =>
+        _dive.Play(_ctx.Art.Stage(first.Id), () =>
         {
             Hide();
             _ctx.Game.StartRun(0, false);

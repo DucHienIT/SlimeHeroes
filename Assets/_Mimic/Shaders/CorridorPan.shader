@@ -1,7 +1,8 @@
 // The baked corridor re-projected for the eye pan (demo: drawCorridor runs R.proj with camX every frame).
 // The mesh is the demo's own floor / wall / ceiling quads at camX = 0; TEXCOORD1.x holds each vertex's
 // perspective factor s, so shifting x by _Pan * s gives exactly the quads the demo draws at that camX.
-// _Bob is the head bob, _ClipRect the view through the teeth (object space: xMin, yMin, xMax, yMax).
+// _Bob is the head bob, _ClipRect the view (object space: xMin, yMin, xMax, yMax): from under the HUD down past any
+// screen's bottom since 2026-12-16, so a picture zoomed on the walk to the next tunnel goes on down over its near floor.
 // The walk to the next tunnel (CorridorView) zooms the picture about the gate (_Zoom: scale, then the point),
 // mirrors it (_Flip, the mesh is symmetric) and softens its edges (_Edge: width in uv, x and y; 0 = hard).
 // _Shade darkens it (0 = black: the dark outside the dungeon a run's arrival walks in from).

@@ -3,11 +3,14 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Yes / no question (demo Menu.confirm): Cancel closes, the other button closes then acts.
+// Yes / no question (demo Menu.confirm): Cancel closes, the other button closes then acts. The answer the game
+// hopes for sits on the right (the popups' rule, 2026-12-15): a danger OK (Quit) goes left of Cancel, a plain OK right.
 public class ConfirmDialog : UiDialog
 {
     [SerializeField] private TMP_Text _title;
     [SerializeField] private TMP_Text _text;
+    // The slime under the title: worried for a danger question, happy otherwise.
+    [SerializeField] private Image _picture;
     [SerializeField] private Button _cancel;
     [SerializeField] private Button _ok;
     [SerializeField] private Image _okBg;
@@ -15,6 +18,8 @@ public class ConfirmDialog : UiDialog
     [Header("Look")]
     [SerializeField] private Sprite _okSprite;
     [SerializeField] private Sprite _dangerSprite;
+    [SerializeField] private Sprite _okPicture;
+    [SerializeField] private Sprite _dangerPicture;
     [SerializeField] private Color _okLabelColor;
     [SerializeField] private Color _dangerLabelColor;
 
@@ -39,6 +44,8 @@ public class ConfirmDialog : UiDialog
         _okLabel.text = ok;
         _okBg.sprite = danger ? _dangerSprite : _okSprite;
         _okLabel.color = danger ? _dangerLabelColor : _okLabelColor;
+        _picture.sprite = danger ? _dangerPicture : _okPicture;
+        _ok.transform.SetSiblingIndex(danger ? 0 : _ok.transform.parent.childCount - 1);
         _onOk = onOk;
         Ctx.Dialogs.Open(this);
     }

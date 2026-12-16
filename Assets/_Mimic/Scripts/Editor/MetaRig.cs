@@ -7,10 +7,8 @@ using UnityEngine.SceneManagement;
 public static class MetaRig
 {
     public const string DatabasePath = "Assets/_Mimic/Data/MimicDatabase.asset";
-    public const string EquipmentPath = "Assets/Modules/Equipment/Configs/EquipmentDatabase.asset";
-    public const string EquipmentRewardsPath = "Assets/_Mimic/Data/EquipmentRewards.asset";
-    public const string DailyLoginPath = "Assets/_Mimic/Data/DailyLogin.asset";
-    public const string DailyQuestsPath = "Assets/_Mimic/Data/DailyQuests.asset";
+    public const string RunesPath = "Assets/_Mimic/Data/Runes.asset";
+    public const string SkillTreePath = "Assets/_Mimic/Data/SkillTree.asset";
 
     public static UIManager Build(Scene scene, SaveFile save)
     {
@@ -23,33 +21,20 @@ public static class MetaRig
         Wire(coins, "_save", file);
         var account = go.AddComponent<AccountManager>();
         Wire(account, "_database", db, "_save", file, "_coins", coins);
-        var talents = go.AddComponent<TalentManager>();
-        Wire(talents, "_database", db, "_save", file, "_coins", coins);
         var chapters = go.AddComponent<ChapterManager>();
         Wire(chapters, "_database", db, "_save", file);
         var collection = go.AddComponent<CollectionManager>();
         Wire(collection, "_database", db, "_save", file, "_coins", coins);
         var chests = go.AddComponent<ChestManager>();
         Wire(chests, "_database", db, "_save", file, "_coins", coins, "_chapters", chapters);
-        var equipment = go.AddComponent<EquipmentManager>();
-        Wire(equipment, "_equipment", AssetDatabase.LoadAssetAtPath<Imba.Equipment.EquipmentDatabase>(EquipmentPath),
-            "_database", db, "_save", file, "_coins", coins, "_talents", talents,
-            "_rewards", AssetDatabase.LoadAssetAtPath<EquipmentRewardsAsset>(EquipmentRewardsPath));
-        var quests = go.AddComponent<QuestManager>();
-        Wire(quests, "_save", file, "_coins", coins, "_account", account, "_collection", collection,
-            "_equipment", equipment, "_daily", AssetDatabase.LoadAssetAtPath<DailyQuestTable>(DailyQuestsPath));
-        var dailyLogin = go.AddComponent<DailyLoginManager>();
-        Wire(dailyLogin, "_save", file, "_coins", coins, "_equipment", equipment,
-            "_table", AssetDatabase.LoadAssetAtPath<DailyLoginTable>(DailyLoginPath));
-        var afk = go.AddComponent<AfkManager>();
-        Wire(afk, "_database", db, "_save", file, "_coins", coins, "_account", account, "_chapters", chapters,
-            "_equipment", equipment);
-        var tower = go.AddComponent<TowerManager>();
-        Wire(tower, "_database", db, "_save", file, "_chapters", chapters);
+        var runes = go.AddComponent<RuneManager>();
+        Wire(runes, "_table", AssetDatabase.LoadAssetAtPath<RuneTableAsset>(RunesPath), "_database", db, "_save", file,
+            "_coins", coins, "_account", account, "_chapters", chapters);
+        var skills = go.AddComponent<SkillTreeManager>();
+        Wire(skills, "_table", AssetDatabase.LoadAssetAtPath<SkillTreeAsset>(SkillTreePath), "_save", file, "_coins", coins);
         var ui = go.AddComponent<UIManager>();
-        Wire(ui, "_save", file, "_coins", coins, "_account", account, "_talents", talents, "_chapters", chapters,
-            "_chests", chests, "_quests", quests, "_collection", collection, "_equipment", equipment,
-            "_dailyLogin", dailyLogin, "_afk", afk, "_tower", tower);
+        Wire(ui, "_save", file, "_coins", coins, "_account", account, "_chapters", chapters,
+            "_chests", chests, "_collection", collection, "_runes", runes, "_skills", skills);
         return ui;
     }
 

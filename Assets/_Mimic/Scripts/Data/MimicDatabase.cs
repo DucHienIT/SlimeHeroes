@@ -10,8 +10,6 @@ public class MimicDatabase : ScriptableObject
     [SerializeField] private EnemyTableAsset _enemies;
     [SerializeField] private TeleTableAsset _tele;
     [SerializeField] private MutationTableAsset _mutations;
-    [SerializeField] private TalentTableAsset _talents;
-    [SerializeField] private QuestTableAsset _quests;
     [SerializeField] private List<ChapterAsset> _chapters = new List<ChapterAsset>();
 
     // Built once and shared by MimicGame and every meta manager. Rebuilt after an Inspector edit, and on
@@ -33,9 +31,6 @@ public class MimicDatabase : ScriptableObject
             Enemies = _enemies.Enemies,
             Tele = _tele.Tele,
             Mutations = _mutations.Mutations,
-            Talents = _talents.Talents,
-            TalentPath = _talents.DrawPath,
-            Quests = _quests.Quests,
             Chapters = new List<ChapterDef>(_chapters.Count),
         };
         foreach (var c in _chapters) data.Chapters.Add(FirstRound(c.Chapter));

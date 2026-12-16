@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-// The Check tab's rules for the roguelike layer (mutations, reward and loot rules, the starting kit) and the talents.
+// The Check tab's rules for the roguelike layer (mutations, reward and loot rules, the starting kit).
 // Errors break the game (an id the code does not know throws or does nothing, a starter item on a closed cell);
 // warnings are design smells.
 public static class RunChecks
@@ -14,8 +14,6 @@ public static class RunChecks
         Mutations(data, list, edit);
         Rewards(data, list);
         StartKit(data, list);
-        Talents(data, list);
-        DrawPath(data, list, edit);
     }
 
     private static void Mutations(DesignData data, List<CheckIssue> list, Action<UnityEngine.Object, string, Action> edit)
@@ -50,10 +48,6 @@ public static class RunChecks
             if (info.Id == MutationId.Grow && r.MutVal.GrowCells > 0 && m.Max * r.MutVal.GrowCells > r.Mimic.GrowOrder.Count)
                 Add(list, CheckArea.Mutations, CheckLevel.Warning, i, who + ": " + m.Max + " picks x " + r.MutVal.GrowCells + " cells is more than the " + r.Mimic.GrowOrder.Count
                     + " closed cells (fewer with growth per wave): the last levels are never offered.");
-            if (info.Id == MutationId.Tongue && m.Max > r.Mimic.TrayMax - r.Mimic.TrayCap)
-                Add(list, CheckArea.Mutations, CheckLevel.Warning, i, who + ": Max " + m.Max + " but only " + (r.Mimic.TrayMax - r.Mimic.TrayCap) + " tray columns are closed at the start.");
-            if (info.Id == MutationId.Chew && m.Max * r.MutVal.Chew > 1f)
-                Add(list, CheckArea.Mutations, CheckLevel.Warning, i, who + ": reaches over 100% at level " + m.Max + ".");
         }
         foreach (var info in MutationInfos.All)
             if (!seen.Contains(info.Key))
@@ -102,7 +96,6 @@ public static class RunChecks
         int cols = r.Layout.Cols, rows = r.Layout.Rows;
         if (m.Hp <= 0f) Add(list, CheckArea.StartKit, CheckLevel.Error, -1, "The Mimic starts with " + m.Hp + " HP.");
         if (m.StartCells.Count == 0) Add(list, CheckArea.StartKit, CheckLevel.Error, -1, "No belly cell is open at the start.");
-        if (m.TrayCap > m.TrayMax) Add(list, CheckArea.StartKit, CheckLevel.Error, -1, "Tray: more open columns (" + m.TrayCap + ") than columns (" + m.TrayMax + ").");
         var seen = new HashSet<int>();
         foreach (var c in m.StartCells) CellCheck(list, c, cols, rows, seen, "open at the start");
         foreach (var c in m.GrowOrder) CellCheck(list, c, cols, rows, seen, "in the growth order");
@@ -131,7 +124,7 @@ public static class RunChecks
     }
 
     // A start kit (the rules', or a chapter's own, ChapterDef.OwnKit; `where` says which): its items are known, lie on
-    // cells open at the start without overlapping, and the tray ones fit the open tray.
+    // cells open at the start without overlapping, and the loose ones (on the shelf at the start) are known.
     private static void Kit(DesignData data, List<CheckIssue> list, string where, List<StarterItem> belly, List<string> tray)
     {
         var r = data.Rules;
@@ -152,15 +145,8 @@ public static class RunChecks
                 else if (!taken.Add(key)) Add(list, CheckArea.StartKit, CheckLevel.Error, -1, where + s.Id + " at " + s.X + "," + s.Y + " overlaps another starting item at " + x + "," + y + ".");
             }
         }
-        int trayCells = 0;
         foreach (var id in tray)
-        {
-            int k = data.IndexOf(id);
-            if (k < 0) Add(list, CheckArea.StartKit, CheckLevel.Error, -1, where + "The starting tray holds unknown item '" + id + "'.");
-            else trayCells += data.Items[k].Shape.Count;
-        }
-        if (trayCells > m.TrayCap * m.TrayRows)
-            Add(list, CheckArea.StartKit, CheckLevel.Warning, -1, where + "The starting tray items take " + trayCells + " cells; the open tray has " + m.TrayCap * m.TrayRows + ".");
+            if (data.IndexOf(id) < 0) Add(list, CheckArea.StartKit, CheckLevel.Error, -1, where + "The starting shelf holds unknown item '" + id + "'.");
     }
 
     private static void CellCheck(List<CheckIssue> list, Cell c, int cols, int rows, HashSet<int> seen, string where)
@@ -171,105 +157,6 @@ public static class RunChecks
             return;
         }
         if (!seen.Add(c.Y * cols + c.X)) Add(list, CheckArea.StartKit, CheckLevel.Error, -1, "Belly cell " + c.X + "," + c.Y + " is listed twice (" + where + ").");
-    }
-
-    private static void Talents(DesignData data, List<CheckIssue> list)
-    {
-        var rows = data.Talents;
-        var m = data.Rules.Mimic;
-        var seen = new HashSet<string>();
-        for (int i = 0; i < rows.Count; i++)
-        {
-            var t = rows[i];
-            string who = string.IsNullOrEmpty(t.Id) ? "talent #" + (i + 1) : t.Id;
-            var info = TalentInfos.Of(t.Id);
-            if (info == null) Add(list, CheckArea.Talents, CheckLevel.Error, i, who + ": no code reads this id (TalentEffects.Set): it does nothing.");
-            if (!string.IsNullOrEmpty(t.Id) && !seen.Add(t.Id)) Add(list, CheckArea.Talents, CheckLevel.Error, i, who + ": listed twice.");
-            Text(list, CheckArea.Talents, i, who, t.Name, t.Desc);
-            if (!string.IsNullOrEmpty(t.Desc) && !t.Desc.Contains("{v}")) Add(list, CheckArea.Talents, CheckLevel.Warning, i, who + ": the description has no {v} for the value.");
-            if (t.Per <= 0f) Add(list, CheckArea.Talents, CheckLevel.Error, i, who + ": value per level " + t.Per + ".");
-            if (t.Max < 1) Add(list, CheckArea.Talents, CheckLevel.Error, i, who + ": Max levels " + t.Max + ".");
-            if (data.IconOf("talent", t.Id) == null) Add(list, CheckArea.Talents, CheckLevel.Warning, i, who + ": no icon talent_" + t.Id + ".");
-            if (info == null) continue;
-            if (info.Share != t.Pct)
-                Add(list, CheckArea.Talents, CheckLevel.Warning, i, who + (info.Share ? ": the code reads a share (0.03 = 3%): turn Percent on." : ": the code reads a count: turn Percent off."));
-            float top = t.Per * t.Max;
-            if (info.Whole && Math.Abs(t.Per - Math.Round(t.Per)) > 0.001f) Add(list, CheckArea.Talents, CheckLevel.Warning, i, who + ": the code rounds it to a whole number each level.");
-            if (t.Id == "tray" && top > m.TrayMax - m.TrayCap)
-                Add(list, CheckArea.Talents, CheckLevel.Warning, i, who + ": max " + top + " columns but only " + (m.TrayMax - m.TrayCap) + " are closed at the start.");
-            if (t.Id == "cells" && top > m.GrowOrder.Count)
-                Add(list, CheckArea.Talents, CheckLevel.Warning, i, who + ": max " + top + " cells but only " + m.GrowOrder.Count + " can open.");
-            if ((t.Id == "dodge" || t.Id == "defense" || t.Id == "critrate" || t.Id == "lifesteal") && top >= 1f)
-                Add(list, CheckArea.Talents, CheckLevel.Warning, i, who + ": reaches " + Fmt.Value(top, true) + " at max level.");
-        }
-        foreach (var info in TalentInfos.All)
-            if (!seen.Contains(info.Id))
-                Add(list, CheckArea.Talents, CheckLevel.Warning, -1, "Talent '" + info.Id + "' has code but no row: nobody can draw it.");
-    }
-
-    private static void DrawPath(DesignData data, List<CheckIssue> list, Action<UnityEngine.Object, string, Action> edit)
-    {
-        var path = data.DrawPath;
-        var counts = new Dictionary<string, int>();
-        for (int i = 0; i < path.Count; i++)
-        {
-            string id = path[i] ?? "";
-            if (data.TalentIndex(id) < 0) Add(list, CheckArea.DrawPath, CheckLevel.Error, i, "Draw step " + (i + 1) + " names unknown talent '" + id + "' (it is skipped).");
-            counts.TryGetValue(id, out int n);
-            counts[id] = n + 1;
-        }
-        bool off = false;
-        foreach (var t in data.Talents)
-        {
-            counts.TryGetValue(t.Id, out int n);
-            if (n < t.Max) { off = true; Add(list, CheckArea.DrawPath, CheckLevel.Error, -1, t.Id + " is on the draw path " + n + " times but has " + t.Max + " levels: it can never be maxed."); }
-            else if (n > t.Max) { off = true; Add(list, CheckArea.DrawPath, CheckLevel.Warning, -1, t.Id + " is on the draw path " + n + " times for " + t.Max + " levels: the extra steps are skipped."); }
-        }
-        if (off && list.Count > 0)
-        {
-            var last = list[list.Count - 1];
-            last.FixLabel = "Fix counts";
-            last.Fix = () => edit(data.TalentTable, "Fix draw path", () => FixCounts(data));
-        }
-    }
-
-    // Each talent exactly Max times: extra steps go (latest first), missing ones are added at the end.
-    public static void FixCounts(DesignData data)
-    {
-        var path = data.DrawPath;
-        var max = new Dictionary<string, int>();
-        foreach (var t in data.Talents) max[t.Id] = t.Max;
-        var seen = new Dictionary<string, int>();
-        var kept = new List<string>();
-        foreach (var id in path)
-        {
-            if (id == null || !max.ContainsKey(id)) continue;
-            seen.TryGetValue(id, out int n);
-            if (n >= max[id]) continue;
-            seen[id] = n + 1;
-            kept.Add(id);
-        }
-        foreach (var t in data.Talents)
-        {
-            seen.TryGetValue(t.Id, out int n);
-            for (; n < t.Max; n++) kept.Add(t.Id);
-        }
-        path.Clear();
-        path.AddRange(kept);
-    }
-
-    // Level 1 of every talent in table order, then level 2, and so on (TalentTableAsset's Reset Draw Path).
-    public static void LevelByLevel(DesignData data)
-    {
-        var path = data.DrawPath;
-        path.Clear();
-        for (int level = 1; ; level++)
-        {
-            int added = 0;
-            foreach (var t in data.Talents)
-                if (level <= t.Max) { path.Add(t.Id); added++; }
-            if (added == 0) break;
-        }
     }
 
     private static void Text(List<CheckIssue> list, CheckArea area, int i, string who, string name, string desc)

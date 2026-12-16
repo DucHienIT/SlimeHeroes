@@ -4,6 +4,12 @@ The whole game logic, ported from the demo's `config/util/bag/combat/game/meta.j
 Since the 2026-10-29 restructure it lives in Assembly-CSharp with no namespace (`Core/`, `Battle/`, `Belly/`,
 `Draft/`, `Meta/`, `Save/`, `FX/`, `Data/`, `Utils/`) and is being turned into MonoBehaviours.
 
+**Item names in this doc are the old set's**: on 2026-12-15 seven slots got new items ([belly-and-input.md](belly-and-input.md)
+"The item set": the Fang is the War Hammer, now 2x2, the Dagger the Frost Star, the Axe the Reaper Scythe, the Lightning
+Orb the Thunder Ring, the War Crown the Lucky Clover, the Pickaxe the Boomerang, the Grave Shovel the Mace), the rest
+came back, and the tags became six roles (Holy items are Healers). The win rates below were
+measured with the old set; the new one is not measured yet (the user's call: balance does not matter for now).
+
 ## Where the demo's code went
 
 | Demo | C# | Notes |
@@ -19,51 +25,24 @@ Since the 2026-10-29 restructure it lives in Assembly-CSharp with no namespace (
 Update order inside a fight step is the demo's: spawns → recompute buffs → foes → items → shots →
 hexes → floor loot → burp → fire pools → drop the dead → wave-clear check.
 
-## Where it leaves the demo: talents are drawn, not bought
+## Where it leaves the demo: no talents
 
-The demo buys any talent at any time. Since 2026-10-29 the menu draws them like the old ColorTD menu
-(the user's call; UI in [ui.md](ui.md)): `GameData.TalentPath` (`Talents.asset ▸ _drawPath`) lists one
-talent id per step, each talent exactly `Max` times. `TalentManager.NextDraw` walks it and returns
-the first step the saved levels have not reached, so **the save is still the per-talent levels** (no
-new field, and any old save resumes at its first gap). `TryDraw` pays, applies and saves that step.
-
-Since 2026-11-04 the table and path follow the design sheets `Stats - Talents` and `Stats - Talent_DrawPath`
-(no longer the demo's): 13 talents (bonus = `Per` x level, most to level 10) on a 111-step path. A step's
-price grows with its place on the path, not with the level it gives: `MetaRules.TalentCost(step)` =
-`TalentCostBase` (10) + `TalentCostStep` (10) x step, so step 1 costs 10, step 111 costs 1,110, the whole
-path 62,160.
-
-The sheet struck `reroll` (Extra Reroll) off on 2026-11-11: it is out of the table and the path, so a run
-starts with 0 free rerolls (REROLL is paid with a rewarded video since 2026-12-03, `RunManager.AdReroll`, see
-ui.md "Reward"). The code behind it (`TalentEffects.Reroll`,
-`RunManager.Reroll`) is left in place. `gift` (Start Items, Epic, 1 free item per level, max 3) left with it
-that day and came back on 2026-11-13, on its three old path steps (18, 57, 94 counting from 1).
-
-Five talents are not the demo's; each hooks into `DamageSystem` and only rolls the RNG when its level is
-above 0, so a run without them plays exactly as before:
-
-| Talent | Effect | Hook |
-|---|---|---|
-| `defense` Defense | foe hits x (1 - Defense), after armor, min 1 | `HurtMimic` |
-| `dodge` Dodge Chance | a foe hit misses completely ("dodge!" float) | `HurtMimic`, before shield |
-| `critrate` Critical Chance | an item hit crits: x `RunManager.CritMul` (`CombatTuning.CritBase` 2 + CritDmg) | `Hit`, when `HitOpts.Item` |
-| `critdmg` Critical Damage | adds to the crit multiplier | 〃 |
-| `lifesteal` Lifesteal | heals that share of item damage dealt, in whole points | `Hit` → `Leech` |
+The demo buys talents with coins between runs. The port drew them on a fixed path from 2026-10-29 (the Talents tab);
+they went on 2026-12-15 (the user's call), with the Equipment, the Daily Quests, the Daily Login, the AFK Patrol and
+the Tower. **A run carries no meta effect**: max HP is `Rules.Mimic.Hp`, and nothing from outside the run adds damage,
+charge speed, range, shot speed, defence, dodge, lifesteal, coins, rerolls, belly cells, tray columns or start items. Coins are still earned (waves, wins, chapter chests,
+the Encyclopedia, the Coin Pouch, the shelf's sales) and have nothing to buy for now.
 
 `HitOpts.Item` marks an item's hit: every shot `ItemFiring` makes (bite, throw, arrow, pierce, chain, bell toll) and
 every `Aoe` (fireball, bomb, spat item, stolen bomb). Fire pools, bleed, Fire Breath, thorns, reflect and the
-Phoenix blast are not item hits. A crit floats `FloatKind.Crit` (big, gold) in place of the damage number.
+Phoenix blast are not item hits. An item hit can crit, and a foe with `Dodge` (the elves) may dodge it. A crit
+floats `FloatKind.Crit` (big, gold) in place of the damage number.
 
 **Crit for every weapon** (2026-12-07, the GD's sheet, rows 89-90): an item hit has no crit chance of its own (0 %), and
-a crit deals x2 (`CritBase` 2, was 1.5). `RunManager.CritChance` = the critrate talent + the Equipment's crit chance +
-Lucky Hits (`critrate` mutation, `MutVal.CritRate` 5 % a pick, Max 4); `RunManager.CritMul` = `CritBase` + the critdmg
-talent + the Equipment's crit damage + Brutal Crits (`critdmg` mutation, `MutVal.CritDmg` +50 % a pick, Max 3, so x2.5,
-x3, x3.5). Both mutations are offered from chapter 1; Brutal Crits only once the run has some crit chance (it would do
+a crit deals x2 (`CritBase` 2, was 1.5). `RunManager.CritChance` = Lucky Hits (`critrate` mutation, `MutVal.CritRate`
+5 % a pick, Max 4) alone; `RunManager.CritMul` = `CritBase` + Brutal Crits (`critdmg` mutation, `MutVal.CritDmg` +50 % a
+pick, Max 3, so x2.5, x3, x3.5). Both mutations are offered from chapter 1; Brutal Crits only once the run has some crit chance (it would do
 nothing). The roll still happens only with a chance above 0, so a run without any draws the same numbers as before.
-
-- Reorder the path in the Inspector; `OnValidate` warns when a talent's count is not its `Max`
-  (**Talents ▸ Reset Draw Path** rebuilds it level by level, which loses the sheet's order).
-- `TalentDef.Grade` (Common / Rare / Epic) only colours the card; it is the sheet's Rarity.
 
 ## Where it leaves the demo: the Holy Bell tolls, it does not heal
 
@@ -73,7 +52,7 @@ mouth, fliers too (8 dmg x star power, `ArmorBreak`, 0.5 s stun; a boss takes `B
 the items next to it as a heal does (`ItemFiring.Cleanse`, shared with `Heal`). It holds its charge while no foe
 is in reach and nothing needs curing. Feedback: a gold `Blast` ring at the mouth, `Sfx.Bell`. Its star 4 / 5 keep
 the demo's CleanseAll / Ward and stun 0.7 / 1 s. It no longer heals, so its tags are Holy only. Its hits are item
-hits (crit, lifesteal).
+hits (they can crit).
 
 The same day `coin`, `gem` and `whet` kept their numbers but became the War Crown, the Golden Pocket Watch and the Anvil (names, text,
 pictures; see [art-and-audio.md](art-and-audio.md)), and every item description was rewritten: what it does in
@@ -85,6 +64,30 @@ The demo leaves rarity-0 items (the starter Fang) out of the "owned" copies, the
 (`RunManager.RollReward`) and the owned floor drop (`LootManager.Roll`, off while `DropOwned` is 0). Since
 2026-10-30 they count like any owned item (the user's call): with only the two ★1 Fangs a run starts with,
 their ★4/★5 evolutions could never be reached. They still never enter the random item pool.
+
+## No loot tray, no spit, nothing touched in a fight (2026-12-15, the user's call)
+
+At FIGHT the belly's items fly out to fight from behind the slime and nothing is arranged in a fight any more, so the
+loot tray (`TrayGrid`) and the spit went ([belly-and-input.md](belly-and-input.md), the top section). In the sim:
+
+- `RunManager` has no tray: what went into it goes **onto the shelf** (`LootManager.Leave(it, own: true)`: a floor item,
+  the first `BellyLayout.ShelfCapacity` shown on the shelf, the rest past it in the corridor): a reward card's item
+  (`PickReward`, flying in from its card), the kit's loose items (`ChapterDef.KitTray`: `Rules.Mimic.StarterTray`, the
+  bow; chapter 1's own kit, the bow, the Frost Star and the Lucky Clover) and the Start Items skill's at `Setup`, an old
+  save's tray items (`RunSave.Tray`, read only) at `LoadRun`. `own` (`FloorLoot.Own`): taking it back is no pick-up
+  (`RunStats.Eaten`). Like any shelf item they are **sold at FIGHT** if left there (the FIGHT button's "Recycle &
+  Fight" flip warns first). A chapter's gift and `CheatTopStar` go into the belly (`AutoPlace`), else the shelf; a thief's
+  loot given back on the last wave only into the belly. `CheatGive` (cheats, the Designer): prep the shelf, else the
+  belly. `Detach` takes an item out of the belly only.
+- **No spit**: `RunManager.Spit`, `ProjectileManager.Spit`, `ProjKind.Spit`, `Projectile.SpatItem` and the chew-backs
+  went. The mutations Acid Spit, Second Stomach and Leftovers left `Mutations.asset` (`MutationId` keeps Acid, Tongue,
+  Chew so old saves parse); `MutationValues.Acid` / `Chew` and `ItemStat.Spit` stay in the data (the spit radius still
+  sizes a stolen bomb's booby trap). `RunStats.Spits` stays 0.
+- **The items' shots know their item** (`Projectile.From`, `Away`; `ItemInstance.Thrown`, `Dash*`): presentation only,
+  the sim's way of a shot is the same (from under the slime, `MouthGapY`).
+- **The greedy bot** (`GreedyBot`): `ManageBag` is `TakeShelf` (between waves: merge into a belly twin, else the first
+  belly spot; what finds no room is sold at FIGHT); in a fight it does nothing. Its mutation list lost acid, tongue, chew.
+  Balance was not measured again (the user's call: not now).
 
 ## Where it leaves the demo: floor loot never expires, waits between waves, drops per wave
 
@@ -119,25 +122,19 @@ Since 2026-11-02 (the user's call):
   than the rest could still make up one each, so the last of them spends the budget. Summoned foes join as they
   come. What foes that blew up at the mouth or fled leave unspent drops at the wave's end from the last normal foe
   killed (`SweepFloor`, before the sweep), so a cleared wave always has its `Min`. Nothing adds to the band:
-  Magnet (mutation, talent, gear, items) is a chance per drop of one star more, up to `Loot.MagnetMaxStar` 3
+  Magnet (the mutation) is a chance per drop of one star more, up to `Loot.MagnetMaxStar` 3
   (`LootManager.Roll`; since 2026-11-09, the user's call: as the demo's per-kill chance on top of the budget it gave
   10+ items a wave late with the mutation at 2, wave 8 has 28 foes). Only stolen items a killed thief drops come on top.
   `config.json` has no bands: a re-import empties them (only bosses drop, and the Designer's Check flags it).
-- **The run's last wave drops no item; the win's Equipment comes out instead** (2026-12-09, the user's call: the run
-  ends with that wave, so a drop could only be lost). `LootManager.BeginWave` sees `RunManager.LastWave` and spends no
+- **The run's last wave drops no item** (2026-12-09, the user's call: the run ends with that wave, so a drop could
+  only be lost). `LootManager.BeginWave` sees `RunManager.LastWave` and spends no
   budget at all (no band, no `BossDrops`, no guided-run loot), and `RollDrops` only notes where each foe fell. What a
   killed thief or robbing boss carried does not fall either (`LootManager.DropCarried`, same day: the user still saw
   a robbed item drop): it flies straight back in through the mouth (`ItemInstance.StartFly` from `(W/2, MouthGapY)`,
   a gulp) onto a free belly spot (`AutoPlace`, it fights again) or else into the tray; only with no room anywhere does
-  it fall. `FloorLootTests.AStolenItemComesBackOnTheLastWaveWithoutDropping`. When the last wave's field is empty (`BattleManager.Tick`, the same
-  test as the clear delay), `RunManager.DropWinGear` rolls the win's Equipment items once
-  (`EquipmentManager.RollWin`: the win's 1-2, FIRST, PERFECT, as ui.md "Where items come from"; perfect is read
-  then) and `LootManager.DropGear` lays them out where the last foe fell, in one row (80 px apart, inside the 560 px
-  the leftovers use, at most `MouthY - FloorMouthGap`), on `BattleManager.GearList` (`FloorLoot.Gear`, from the
-  loot pool; never picked up, never in the floor list, cleared with the floor). That wave's clear delay is
-  `Combat.WinClearDelay` 2.4 s (others `ClearDelay` 1.1 s), so the end panel comes after them. `GameOver(true)`
-  then gives exactly those (`EquipmentManager.GiveWin`; it rolls them itself when nothing did, a test or a cheat
-  ending the wave). A Mimic that falls in that delay loses them with the run. `FloorLootTests.TheLastWaveDropsTheWinsEquipmentInsteadOfItems`.
+  it fall. `FloorLootTests.AStolenItemComesBackOnTheLastWaveWithoutDropping`. The wave clears after the usual
+  `ClearDelay` (1.1 s). Until 2026-12-15 the win's Equipment came out on the field there instead, with a longer clear
+  delay. `FloorLootTests.TheLastWaveDropsNoItem`.
 - **Later foes grow faster** (since 2026-11-06, the user's call). `Rules.asset ▸ Scale`: on top of the demo's
   `HpPerWave` 0.19 / `DmgPerWave` 0.07, from the wave after `LateFrom` 2 (so from wave 4) a foe gets
   `HpLatePerWave` 0.1 / `DmgLatePerWave` 0.05 more per wave (`ScaleRules.Hp / Dmg`, read by `EnemyManager.ScaleOf`
@@ -176,7 +173,7 @@ Since 2026-11-12 (the user's calls, from the GD's skill sheet):
   such field: a re-import puts every mutation back in chapter 1.
 - **No booster with nothing to boost** (`RunManager.BoostsNothing`): an item whose passive buffs one type only
   (`Passive.ToTag`, not `ToAll`: the Spellbook Magic, the Bullseye Ranged, the Anvil Melee) is left out of new-item
-  cards, foe drops and the Gift talent while the belly and the tray hold no active item it buffs (`Bag.PassesTo`).
+  cards and foe drops while the belly and the tray hold no active item it buffs (`Bag.PassesTo`).
   Owned copies never ask. With today's kit only the Spellbook waits (the fangs and the bow start the run), or the
   Bullseye / the Anvil once the last Ranged / Melee item is spat away or stolen. A foe whose whole table is such
   boosters drops one of the chapter's other items instead (`RunManager.Droppable`; none does today).
@@ -194,12 +191,20 @@ wave clock `WaveT` waits, and belly pops settle as in prep. The ×2 speed and th
 The field view draws the walk from it ([field-view.md](field-view.md) "Walk to the next tunnel"). Nothing about it
 is saved: the run is saved in prep only.
 
+**The way into the fight comes first** (2026-12-16, the user's call: the board going, the slime coming down the screen
+and the walk all at once read as a glitch). Every FIGHT press, the first wave's too, first holds the wave for
+`RunManager.DeployT` = `Rules.asset ▸ Combat ▸ DeployTime` (0.5 s) while the board shrinks away, the slime hops down and
+its items fly out round it (`RunManager.Deployed` 0..1, which `BellyView` draws; [belly-and-input.md](belly-and-input.md),
+the top section); only then does `WalkT` start to run down. `Tick` holds the battle while either runs. A wave so starts
+0.5 s later than before; nothing else moves (the spawn times count from the end of the hold, as they did from the end
+of the walk).
+
 ## Where it leaves the demo: a 6 x 4 belly
 
 Since 2026-11-03 (the user's call) the belly is 6 x 4, not the demo's 6 x 5: `Rules.asset ▸ Layout ▸ Rows` 4, and
 `Mimic ▸ GrowOrder` without the fifth row's six cells (12 cells to grow, not 18). `GrowPerWave` is 1 since 2026-12-03 (the user's
-call: 2 opened it too fast), so the waves alone open 10 of the 12 cells in a 10-wave chapter; Big Belly, the
-Belly Slot talent and the free slots for an ad ("Free belly slots for an ad", below) open the rest. The start cells and the starter items were all above it. A column hex (`CastShape.Col`) is 4
+call: 2 opened it too fast), so the waves alone open 10 of the 12 cells in a 10-wave chapter; Big Belly opens the
+rest (until 2026-12-15 the free slots for an ad could too). The start cells and the starter items were all above it. A column hex (`CastShape.Col`) is 4
 cells tall. `export_config.js` writes it (`ROWS`), so a re-import keeps it. A prep save from the 6 x 5 belly resumes
 on the smaller one: `Bag.LoadOpen` drops the fifth row and takes the grow index back to the first cell of `GrowOrder`
 still closed, and `RunManager.ResumeRun` puts an item that no longer fits in the tray (or on the floor)
@@ -208,8 +213,8 @@ still closed, and `RunManager.ResumeRun` puts an item that no longer fits in the
 The room the row left holds the Mimic's stats bar ([belly-and-input.md](belly-and-input.md) "The stats bar"). Its
 attack is `ItemFiring.BellyDamage`: the sum of `ItemDamage` (what each item's info card shows by its sword) over the belly's
 firing items, petrified ones left out, as `Bag.Armor` leaves them out. Its HP is `ItemFiring.BellyHeal`: the `Amount` of
-every unstunned `Heal` item in the belly (items only, since 2026-11-10; max HP from talents, Equipment and mutations is
-on the HP bar, not here). While an item is dragged,
+every unstunned `Heal` item in the belly (items only, since 2026-11-10; max HP from mutations is on the HP bar, not
+here). While an item is dragged,
 `RunManager.BellyStatsIf` reads attack, DEF and heal as the drop would leave them (a `BellyDrop`: a place, a merge, or a swap
 with another item, which may move too). It makes the drop on the bag, recomputes,
 reads, then undoes it, so a view can call it and the bag comes back unchanged (`BellyGesturesTests`, "the stats bar while
@@ -228,8 +233,7 @@ grow with the icon, and `_pierceTrailTime` 0.135 (0.09) keeps the pierce streak 
 ## Where it leaves the demo: shot items have a reach
 
 Since 2026-11-10 (the user's call: the shooting items reach 10% less far) the shot acts (Throw, Cleave, Snipe, Pierce,
-Fireball, Bomb) read `Act.Range` as how far up from the mouth they aim (`ItemFiring.ShotMinY`, with the Equipment's
-range bonus). In the demo they aim at any foe past the gate (`FillLive`: `GateY` + `LiveMargin`, 402 px from the
+Fireball, Bomb) read `Act.Range` as how far up from the mouth they aim (`ItemFiring.ShotMinY`). In the demo they aim at any foe past the gate (`FillLive`: `GateY` + `LiveMargin`, 402 px from the
 mouth), which is still what Range 0 means. Every shot item has 362 (90%), its ★4/★5 acts too where they replace the act
 (sword, bomb): dagger, sword, axe, bow, trident, flame, bomb, pick, tnt, skull. A shot item holds its charge while no foe
 is in reach; a fireball or bomb aims at the thickest crowd within reach, the crowd round it counted in full. The
@@ -238,6 +242,11 @@ past it gets away (before: past 118). Bite, Chain and Ring keep their Range. `ex
 shot act (`SHOT_REACH`), so a re-import keeps it.
 
 ## Where it leaves the demo: chapter 1 at half HP, one item card again
+
+⚠️ **The win rates here and in the chapter sections below were measured with the talents of then**: "talents 0" is a
+new player, "N talent steps" the first N steps of the talent DRAW path owned (the Bot Lab's `Talent Steps`). The
+talents went on 2026-12-15, so every run now plays as "talents 0", and a chapter tuned at N talent steps reads lower
+today. Not re-measured since.
 
 Since 2026-11-09 (the user's call: a first run died at wave 4; the target is the demo's SPEC.md row, greedy bot
 ~70% on chapter 1 with no talents). The same day's smaller early drop bands (waves 1-4: 1-3 items, not 3-4), the
@@ -358,7 +367,7 @@ too (dead at wave 2). Now:
 | chapter 8 (`lair_2`, loop 1, x1.1), talents 0 | - | 16% | 160 |
 
 Where the no-talent losses are now (247): wave 10 (Dragonslayer) 73, wave 5 (Huntress) 69, wave 3 (35), wave 7 (20),
-wave 9 (19). Wins end at about 58% HP. The bot turns the revive down; a player can watch the ad once a run.
+wave 9 (19). Wins end at about 58% HP. The bot turned the revive down (the revive offer went with the ads on 2026-12-15).
 
 What the probes showed (talents 0, 160 runs each, or 320 where four seed sets were played):
 
@@ -548,8 +557,8 @@ chapter 4).
   keep their opened chests (the keys are by index).
 - **Loops** (`Rules ▸ Loop`, `LoopRules`): after the four authored chapters, `MimicDatabase` appends `Count` (10)
   loops, each every authored chapter again in order, **all ten waves** (chapter 5 is the crypt with its Legendary
-  Hero). A loop chapter is a plain `ChapterDef` copy, so the menu, the bests, the chests, Nightmare, the saves and the
-  analytics need nothing new: id `crypt_2` (`{id}_{loop + 1}`), name "Ancient Dungeon II", `Loop` k, `Source` the
+  Hero). A loop chapter is a plain `ChapterDef` copy, so the menu, the bests, the chests, Nightmare and the saves
+  need nothing new: id `crypt_2` (`{id}_{loop + 1}`), name "Ancient Dungeon II", `Loop` k, `Source` the
   authored id (`ArtId`: the menu picture and the dive show the replayed chapter's, the corridor its `Theme`).
   Its `HpMul`, `DmgMul` and `Reward` are the replayed chapter's x `Hp`^k, `Dmg`^k, `Reward`^k (1.1 each since
   2026-11-16, the user's call: every loop is the round before it +10%, compounding, so chapter 5 is the crypt x1.1
@@ -573,25 +582,23 @@ chapter 4).
 
 Since 2026-11-16 (the user's call: a run paid too much) the coins a run pays are a third of the demo's:
 `Rules.asset ▸ Meta` `WaveCoinsBase` 2 (was 6), `WaveCoinsPer` 1 (3), `BossCoins` 12 (35), `WinCoins` 40 (120).
-The formulas (`ChapterManager.WaveReward / WinReward`), the chapter `Reward`, `HardMul` and Gold Rush are unchanged,
-and so are the XP, the level-up coins, the chests, the shelf sale and the Encyclopedia stars.
-Chapter 1's first round (5 waves, Normal, no Gold Rush) now pays 77 coins (was 230), a full chapter 1 139 (415),
-chapter 4 446 (1,328). The talent DRAW path (62,160) takes three times as many clears (the Designer's "Draw path &
-economy" reads the rules). The coins column of "Parity with the demo" below is from before. `MetaEconomyTests` holds
+The formulas (`ChapterManager.WaveReward / WinReward`), the chapter `Reward` and `HardMul` are unchanged (the Gold
+Rush talent multiplied them too until 2026-12-15), and so are the XP, the level-up coins, the chests, the shelf sale
+and the Encyclopedia stars. Chapter 1's first round (5 waves, Normal) now pays 77 coins (was 230), a full chapter 1 139
+(415), chapter 4 446 (1,328). The coins column of "Parity with the demo" below is from before. `MetaEconomyTests` holds
 the new numbers.
 
 ## Resource items: coins after each wave (not in the demo)
 
 Since 2026-11-19 (the GD's sheet: "Coin Pouch, 1 Gold Coin a wave, doubled each upgrade") an item can make coins:
 `ItemDef.Coins` at star 1, doubled each star (`ItemStat.Coins`, typed per star in the Designer if need be). The one
-such item is the **Coin Pouch** (`pouch`, tag `Resource`, 1x1, common, a basic item: chapter 1 on (`Chapter` 0;
+such item is the **Coin Pouch** (`pouch`, tag `Resource`; since 2026-12-15 a Treasure item; 1x1, common, a basic item: chapter 1 on (`Chapter` 0;
 2026-11-20, the user's call: it was chapter 2's, one of its new items); the guided first run alone keeps it off its
 cards and drops (`RunManager.Offered`, `TutorialRuntime.KeepsItemOff`, tutorial.md), so that run plays as measured):
 1 / 2 / 4 / 8 / 16 coins at star 1-5, evolving into the Treasure
 Sack and the Bottomless Purse (names only). It never attacks; spat, it is a weak bomb (spit 20).
 
-`RunManager.PayResources` pays every belly item's coins (the tray's make none) to the wallet and `Earned` (so the
-game-over x2 doubles them), and pushes `FxKind.Paid` per item: `HudView` turns its cell point into the screen through
+`RunManager.PayResources` pays every belly item's coins (the tray's make none) to the wallet and `Earned` , and pushes `FxKind.Paid` per item: `HudView` turns its cell point into the screen through
 `MimicGameManager.BellyFrame` (BellyView sets it) and `HudCoinFly` flies the coins up from the pouch, as the shelf
 sale's. It runs **as the draft is taken** (`PickReward`, before the card's item comes in, so that item makes none for
 a wave it missed): the reward overlay is over the HUD while the draft is up, so the coins fly as it goes and the belly
@@ -620,7 +627,7 @@ Mine II) introduces the Dynamite. Chapter 1's own round never gives one, whateve
 the tutorial); its loops do if their list names one. GDs set the lists in **Designer ▸ Roguelike ▸ Start kit ▸
 Chapter gifts** (a rename or a delete of an item follows them; Check flags an unknown id).
 
-- **Where it goes**: the belly's first free spot (`AutoPlace`), else the tray, else the floor, at once, so the prep
+- **Where it goes**: the belly's first free spot (`AutoPlace`), else the shelf (the tray until 2026-12-15), at once, so the prep
   save holds it; and into the Encyclopedia (`CollectionManager.NoteItem`). A run continued from the save has it in
   place, with no showcase.
 - **Introduced once per item**: the first time an item is given this way it is introduced, and
@@ -640,96 +647,21 @@ Chapter gifts** (a rename or a delete of an item follows them; Check flags an un
   opens the loops ten at a time to reach them.
 - Tests: `ChapterGiftTests`.
 
-## The Rapid Fire booster (not in the demo)
+## No rewarded ads, no revive (2026-12-15)
 
-Since 2026-11-26 (the user's call): in a fight of a run of **chapter 2 or later**, either mode, a rewarded ad makes
-**every belly item charge twice as fast for a minute of fighting**, **once a run**. The numbers are
-`Rules.Haste` (`HasteRules`, in `Rules.asset`): `FromChapter` 2 (1-based), `CdMul` 0.5, `Time` 60.
+The ads went on 2026-12-15 (the user's call: no ads, no analytics, no SDK, "just the game"), and with them every
+feature a rewarded ad paid for: the revive offer, the Rapid Fire booster (`Rules.Haste`), the free belly slots beside
+FIGHT (`Rules.SlotAd`, `Bag.OpenRandom`), the draft's REROLL and GET ALL (`Rules.Reward.AdRerolls`, `AdTakeAll*`), the
+game over's x2 coins (`Rules.Meta.DoubleFromChapter`) and the x2 speed lock (`Rules.Meta.SpeedAdMinutes`,
+`MetaSave.SpeedUntil`). What is left:
 
-- **Offered** (`RunManager.HasteOffered`): not taken yet this run (`HasteUsed`), the phase is Fight (the walk to the
-  tunnel counts), no revive offer is up, and the chapter is `FromChapter` or later. The HUD shows the button then
-  ([hud-and-scene.md](hud-and-scene.md), `HudHaste`).
-- **Taken** (`RunManager.StartHaste`, through `MimicGameManager.StartHaste` once the ad was watched to its reward):
-  `HasteUsed`, `HasteLeft` = `Time`. Written into the prep save at once (as the shelf's sale is), so a run continued
-  after leaving mid-fight replays the wave with the booster on and its whole time left, and offers no second one.
-- **What it does**: `ItemFiring.Tick` multiplies each item's cooldown by `HasteCdMul` (`CdMul` while it lasts, in a
-  fight; else 1), on top of the item's own number, its neighbours' buff, Gut and the speed talent. Every item that charges: weapons, healers, the Bell. `ItemFiring.ItemCooldown` (the
-  info card) counts it in a fight only, so a card in prep shows the item's own cooldown.
-- **Its clock** runs in `RunManager.Tick` only while the items charge (fighting: not during the walk to the next
-  tunnel, the revive offer, prep or the draft), at the fight's speed (x2 eats it twice as fast: it buys a minute of
-  fighting, not of the wall clock). What is left waits for the next fight, and the prep save keeps it
-  (`RunSave.HasteUsed`, `HasteLeft`).
-- **The hold**: while its ad is up and its burst plays the run stands still (`MimicGameManager.Hold`, `Held` in
-  `Frozen`), and `Pause` does nothing then (the ad sends the app to the background, as the revive's does).
-- **Bot Lab**: the bots never take it.
-- **Cheat**: **Rapid Fire: Offer Again** (`RunManager.CheatHasteAgain`) drops what is left and offers it again.
-- Tests: `HasteTests`.
-
-## Free belly slots for an ad (not in the demo)
-
-Since 2026-12-08 (the GD's sheet): in the prep of **wave 3 or wave 7** of a run of **chapter 2 or later**, either
-mode, a button beside FIGHT may offer **2 belly cells for a rewarded ad**, at a **30%** chance; the first time a run of
-**chapter 2** gets to its **wave 3**, it is **always** offered. Waves 3 and 7 so the belly still has closed cells (it
-grows one a wave). The numbers are `Rules.SlotAd` (`SlotAdRules`, in `Rules.asset`): `FromChapter` 2, `Waves` [3, 7]
-(1-based, as the top bar counts), `Chance` 0.3, `Cells` 2, `SureChapter` 2, `SureWave` 3.
-
-- **Offered** (`RunManager.SlotAdOffered`): decided once, as the prep begins (`RollSlotAd`: `NewRun`, `PickReward`,
-  `CheatJumpToWave`), and never with no closed cell left (`Bag.ClosedCount`). **The first time** is read as the run
-  starts (`Setup`, `_slotAdSure`): the chapter's Normal best (`ChapterManager.Best`) has not cleared `SureWave - 1`
-  waves yet, so a first run of chapter 2 that falls before wave 3 leaves the sure offer for the next one. The chance
-  rolls on the run's own `_adDice`, not its `Rng`, so a seeded run (the Bot Lab, the tests) draws what it drew before.
-  The prep save keeps the offer (`RunSave.SlotAd`): a run continued there shows the same. FIGHT ends it.
-- **Taken** (`RunManager.TakeSlotAd`, through `MimicGameManager.TakeSlotAd` once the ad was watched to its reward):
-  `SlotAdCells` (`Cells`, fewer if fewer are closed) closed cells open, one at a time **at random among the closed cells
-  of `GrowOrder` next to an open cell** (`Bag.OpenRandom`), so the belly stays one piece. They unlock as a wave's grown
-  cells do (`FxKind.Grow`, `ChestView`'s `CellUnlockFx`), and the prep save is written with them at once. Once a prep.
-- **With `GrowOrder`**: `Grow` skips a cell already open (it always did), so the waves open the rest in order;
-  `OpenRandom` moves `GrowIdx` past the open cells it reaches, and `Bag.Full` is "no closed cell left"
-  (`ClosedCount`), no longer `GrowIdx` at the end, so Big Belly is not offered on a belly the ad filled.
-- **Bot Lab**: the bots never take it.
-- **Cheat**: **Prep: Offer Free Slots** (`RunManager.CheatSlotAd`) offers it in this prep, any chapter and wave.
-- The button: [hud-and-scene.md](hud-and-scene.md), `HudWavePreview`. Tests: `SlotAdTests`.
-
-## GET ALL for an ad (not in the demo)
-
-Since 2026-12-11 (the user's call): beside REROLL, **GET ALL** takes **every card of the set for a rewarded ad**.
-Since 2026-12-14 (the GD's sheet, "Reroll: 3 a chapter / a play of a Game Mode, Get All: 1"), both are counted **a
-run**, a chapter run (Normal or Nightmare) or a Tower climb, and spent in any of its drafts: **GET ALL once a run**
-(it was on every draft), the **ad REROLL 3 times a run** (it was once a draft). The numbers are `Rules.Reward`
-(`RewardRules`, in `Rules.asset`): `AdTakeAllFrom` 1, the first chapter (1-based) whose drafts offer GET ALL (1 = every
-chapter, either mode; 0 = never); `AdTakeAlls` 1, GET ALLs a run; `AdRerolls` 3, ad rerolls a run (0 = none of either).
-
-- **Counted** (`RunManager.TakeAllsUsed`, `AdRerollsUsed`): 0 as a run starts (`Setup`: `NewRun`, `NewTowerRun`), one
-  more for each ad watched to its reward, and **kept in the run save** (`RunSave.TakeAllsUsed`, `AdRerollsUsed`, written
-  with each prep and a climb's floor result), so leaving and continuing gives none back. A save from before has 0 used.
-  A Tower climb drafts only at its start (`Tower.Picks` sets), so its 3 rerolls are for those picks.
-  `RunManager.AdRerolls` is the ad rerolls left (`AdRerolls - AdRerollsUsed`), which REROLL's label counts.
-- **Offered** (`RunManager.TakeAllOffered`): the phase is Reward, the set has two cards or more, the run's chapter is
-  `AdTakeAllFrom` or later, the run has a GET ALL left (`TakeAllsUsed < AdTakeAlls`), and a Tower draft only with
-  `Tower.TakeAll` (false, as the Tower's other ads). The ad REROLL (`AdRerollOffered`): the phase is Reward, the free
-  rerolls are spent, and the run has one left.
-- **Taken** (`RunManager.AdTakeAll`, through `MimicGameManager.AdTakeAll` once the ad was watched to its reward): the
-  belly's Resource coins are paid once (as a pick pays them), then **the mutation cards first** (so Big Belly or Second
-  Stomach makes room), then every item card, each as a tapped card's (`TakeCard`: the tray, else the belly
-  (`AutoPlace`), else the floor), its item flying in from its own card's picture. It counts as one pick (`EndPick`):
-  the prep comes (a Tower climb's opening draft deals its next set), the `picks` quest counts every card.
-- **Bot Lab**: the bots never take it.
-- The button: [ui.md](ui.md), "Reward". Tests: `RewardedBoostTests`.
-
-## x2 speed for an ad (not in the demo)
-
-Since 2026-12-11 (the user's call): x2 is no longer free. The speed button is shut until a **rewarded ad** is watched;
-then **x2 is open for 60 minutes of real time**, in and out of runs and across launches, and turns on at once. The
-number is `Rules.Meta.SpeedAdMinutes` (60); 0 makes x2 free again, with no ad.
-
-- **State** (`MimicGameManager`): `MetaSave.SpeedUntil`, the UTC ticks it is open until (0 = never watched).
-  `SpeedLocked` = minutes set and no time left; `SpeedLeft` = the real time left. `Clock` (UTC now) is swapped in tests.
-- **Watched** (`UnlockSpeed`): `SpeedUntil` = now + the minutes (the save is written at once), and `Speed` = 2.
-- **While open**, `ToggleSpeed` cycles x1 / x2 (x4 / x8 too in the Editor) as before; while shut it does nothing.
-- **Running out**: `Update` drops `Speed` to 1 the moment it is shut again, mid-fight too; the button asks for the ad
-  again. A new ad while open starts the 60 minutes again from now (no stacking).
-- **Cheat**: **x2 Speed: Shut Again** sets `SpeedUntil` to 0.
-- The button: [hud-and-scene.md](hud-and-scene.md), `HudTopBar`. Tests: `RewardedBoostTests`.
+- **A fall ends the run** (`RunManager.Fall`): HP at 0 with no Phoenix Tear left to rise is `GameOver(false)` at once;
+  nothing waits on the player. Tests: `FallTests`.
+- **x2 speed is a plain toggle** (`MimicGameManager.ToggleSpeed`: x1 / x2, and x4 / x8 in the Editor).
+- **A draft is one pick** from the set it deals (`PickReward`).
+- **Old saves load**: `JsonUtility` / Newtonsoft skip the fields the saves no longer have (`RunSave.AdRerollsUsed`,
+  `ReviveUsed`, `HasteUsed`, `SlotAd`...), and a belly whose free slots opened cells out of `GrowOrder` still loads:
+  `Bag.Grow` skips open cells and `Bag.Full` is "no closed cell left" (`ClosedCount`).
 
 ## A foe that splits (not in the demo)
 
@@ -757,7 +689,7 @@ of item hits (blasts always hit)". At chapter 7's numbers the dodge is worth abo
 
 Since 2026-12-10, for chapter 9's vampires ([CHAPTER8_9_PLAN.md](CHAPTER8_9_PLAN.md)): `EnemyDef.Lifesteal`, the share of
 the damage a foe deals the Mimic that it heals back (Vampire Bat, Fledgling Vampire, the Vampire Lord: 0.5).
-`DamageSystem.HurtMimic` does it after the hit lands (after the dodge talent, the belly's armour, the defence talent and
+`DamageSystem.HurtMimic` does it after the hit lands (after the belly's armour and
 the shield), for any hit with a living source (a bite, an arrow, a bolt), in whole points, never over the foe's max HP,
 and floats the heal like the Cleric's (`FloatKind.EnemyHeal`). The Encyclopedia says "Drinks your blood: heals 50% of the
 damage it deals you". At chapter 9's numbers it is worth about 3 points of win rate (35% without it).
@@ -767,8 +699,8 @@ damage it deals you". At chapter 9's numbers it is worth about 3 points of win r
 
 Since 2026-12-09, for chapter 8's Zombies ([CHAPTER8_9_PLAN.md](CHAPTER8_9_PLAN.md), the user's call: one rule for every
 foe that gets back up): a foe with `EnemyDef.Revive` (Skeleton, Death Knight, Zombie) stays down when the hit that kills it
-is a Holy item's (`HitOpts.Holy`, set by `ItemFiring` from the firing item's `ItemTags.Holy`, and by
-`DamageSystem.Aoe` / `Explode` for a Holy item's blast: the Holy Water's flask, a spat Holy Bell or Holy Candle).
+is a Holy item's (`HitOpts.Holy`, set by `ItemFiring` from the firing item's type, `ItemTags.Healer` since 2026-12-15,
+and passed to `DamageSystem.Aoe` / `Explode` with a Healer's blast: the Holy Water, a spat Healer).
 `DamageSystem.Kill(e, holy)` then skips the revive and floats "purified!" (`FloatKind.Purified`). Bleed, burn and fire pool
 ticks are never Holy. Holy items: the Holy Bell (its ring hurts foes at the mouth), the Holy Candle (heals only, so only
 when spat), chapter 8's Holy Water. The Encyclopedia's revive line ends "unless a Holy item finishes it". It reaches the
@@ -797,22 +729,21 @@ throwaway editor code). Open the scene, press Play: `GreedyBot` plays `Runs` who
 `BotLab` object, with no view, and the Game view shows per chapter the win rate, the average waves cleared, the HP
 left on a win, the average wave a lost run ended on, and how many lost runs ended on each wave. The finished report
 also goes to the Console.
-- **What the bot has**: talents from `Talent Steps` (through `TalentManager.Effects`, as a real run). **No
-  equipment bonus**: the in-memory save gets the starter items into the gear bag, and won items go there too, but
-  nothing is worn, so `EquipmentManager.Apply` adds 0. In the run it takes reward cards (an owned copy first, then an
-  item card, then mutations in `GreedyBot.MutPref` order) and never rerolls; it merges and places tray items, spits
-  what does not fit, and takes the whole shelf in prep.
+- **What the bot has**: what a real run has, no meta effect (the talents and the Equipment, which the bot could be
+  given until 2026-12-15, went). In the run it takes reward cards (an owned copy first, then an
+  item card, then mutations in `GreedyBot.MutPref` order) and never rerolls; between waves it takes the whole shelf
+  (merges, places; until 2026-12-15 it also placed the tray's items and spat what did not fit).
 
 - **Settings** (the `BotLab` object): `Chapters` (chapter assets, in the order played), `Runs` per chapter, `Seed`
-  (run *i* plays on seed *i* × 7919 + Seed; same seed and data, same result), `Nightmare`, `Talent Steps` (the
-  first N steps of the talent DRAW path owned; 0 = a new player), `Run On Play`, `Frame Budget Ms`.
+  (run *i* plays on seed *i* × 7919 + Seed; same seed and data, same result), `Nightmare`, `Run On Play`,
+  `Frame Budget Ms`.
 - **Retune loop**: stay in Play mode, edit a chapter, `Enemies.asset` or `Rules.asset` in the Inspector, press
   **RUN**. Table edits stay after Play (they are ScriptableObjects) and every batch rebuilds `GameData`, so it
   reads them. Changes on the `BotLab` component itself are lost when Play stops, as with any component.
 - **One run** = what the EditMode suite and Auto Play do: prep (tidy, take the shelf, tidy, FIGHT), a tidy every
   `GreedyBot.BagEvery` steps, the reward pick, ticks of `GreedyBot.Step` until Over (400000 steps at most).
 - **The scene**: `Meta` holds the meta managers wired as on the UI root, on an in-memory save (`BotLab.Awake`, at
-  execution order -100, before `EquipmentManager.Awake` reads it; nothing reaches PlayerPrefs). Its `UIManager`
+  execution order -100, before any meta manager reads it; nothing reaches PlayerPrefs). Its `UIManager`
   is disabled: it only hands the managers to the run. `Game` is the run as in Gameplay.unity (`RunManager`, `Battle`
   with its systems, `Belly`, pool layers) with no view; one `RunManager` plays every run (`Init` with the run's
   seed, then `NewRun`). The camera draws nothing; the overlay canvas is the picture. Not in Build Settings.

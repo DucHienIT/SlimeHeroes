@@ -1,0 +1,10 @@
+{
+  "description": "Mimic Gobble short music sting (win, lose). 3-5 s.",
+  "kind": "music",
+  "style_prompt": "Short instrumental jingle for a cute fantasy mobile game starring a bouncy jelly slime: marimba, pizzicato strings, glockenspiel, light hand percussion, clear start and clean ending",
+  "length": 4,
+  "force_instrumental": true,
+  "out_dir": "slime/jingle",
+  "prefix": "sfx",
+  "to": "wav"
+}

@@ -15,6 +15,7 @@ MonoBehaviour:
   _id: swamp
   _corridor: {fileID: 2800000, guid: dc32b3786b56c044c88abd7ee5d5da23, type: 3}
   _lava: {fileID: 0}
+  _near: {fileID: 21300000, guid: 7e03d67f554a144b68806caa82ef82b7, type: 3}
   _flames: []
   _gate: {x: 355, y: 198}
   _ember: {r: 1, g: 0.78431374, b: 0.47058824, a: 1}

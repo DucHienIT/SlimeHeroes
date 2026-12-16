@@ -4,7 +4,7 @@ using UnityEditor;
 using UnityEngine;
 
 // Tools > Mimic > Cheats: every cheat on one window (MimicCheats does the work), for testing the game. Tabs Run, Meta,
-// Features, Tutorial, Save; the search box finds a cheat across them. A button greys out where its cheat does nothing
+// Tutorial, Save; the search box finds a cheat across them. A button greys out where its cheat does nothing
 // (its tooltip says where it works). The header shows the game as it stands, live in Play mode; each cheat's result
 // shows as a notification and in the Console. The Tutorial tab shows the first-run guide's ladder: any step can be
 // jumped to, back or forth, in or out of Play mode (TutorialManager.CheatJump, TutorialProgress.JumpTo).
@@ -25,46 +25,40 @@ public class MimicCheatsWindow : EditorWindow
         public Func<string> Block;
     }
 
-    private static readonly string[] Tabs = { "Run", "Meta", "Features", "Tutorial", "Save" };
+    private static readonly string[] Tabs = { "Run", "Meta", "Tutorial", "Save" };
     private const string TutorialTab = "Tutorial";
 
     // What each step waits for, and the tooltip's longer word (index = the step's number; 0 = the guide done).
     private static readonly string[] StepHints =
     {
         "Every lesson taken",
-        "First prep: kit from the tray into the belly",
-        "Kit in: the loot tray lit, a tap goes on",
+        "First prep: kit from the shelf into the belly",
+        "Kit in: passes at once (the loot tray went)",
         "Hand on FIGHT",
         "Wave 1's draft (scripted cards)",
         "Prep of wave 2: a shelf bow onto its twin",
         "Every bow pair; wave 3's prep: the gift box",
         "A fight with an enemy in reach: throw",
         "Play the first run out (no hand)",
-        "Menu: Equipment tab reveal, then the tab",
-        "Equipment page: Auto Equip",
         "Back on the Play tab: PLAY",
         "Play the second run out (no hand)",
-        "Menu: Encyclopedia + Talents reveals, the tab",
-        "Talents page: DRAW",
+        "Menu: Encyclopedia tab reveal",
     };
 
     private static readonly string[] StepTips =
     {
         "The guide is done: no lesson, every tab open, normal loot.",
-        "The guided run's first prep (chapter 1, Normal): the hand drags the start kit from the tray into the belly, one item after another. Jumping here is a reset.",
-        "Once the kit is in: the loot tray is lit with its words, no hand. A tap moves on after a moment, or it goes on by itself.",
+        "The guided run's first prep (chapter 1, Normal): the hand drags the start kit from the shelf into the belly, one item after another. Jumping here is a reset.",
+        "Passed as soon as the kit is in: the loot tray it lit went on 2026-12-15.",
         "The hand on FIGHT; passed when the wave starts.",
         "The first reward draft after wave 1: Iron Skin, Hiccups, then new items. Pick one.",
         "Waits for wave index 1's prep of the guided run (from the menu: PLAY chapter 1; wave 1 drops the scripted bows).",
         "Walks every bow pair; in wave 3's prep with no pair left, the gift box (a copy of the best bow) for the last merge.",
         "Waits for a fight with an enemy in reach: the fight freezes, a dagger arrives in the tray, the hand throws it.",
         "No hand: passed when the run ends (won, lost or left for the menu).",
-        "On the menu: the Equipment tab's unlock reveal, then the hand on it. Needs gear in the bag that beats what is worn, else the Equipment steps are passed at once.",
-        "On the Equipment page: the hand on Auto Equip, passed once nothing in the bag beats what is worn.",
-        "Nothing until the player is back on the Play tab; then the dim and the hand on PLAY. Passed when a run starts.",
+        "Nothing until the player is on the Play tab; then the dim and the hand on PLAY. Passed when a run starts.",
         "No hand: passed when the second run ends.",
-        "On the menu: the Encyclopedia's then the Talents' unlock reveals, then the hand on the Talents tab.",
-        "On the Talents page: the hand on DRAW (the wallet is topped up once). The last step.",
+        "On the menu: the Encyclopedia tab's unlock reveal, passed as its icon lands. The last step.",
     };
 
     [SerializeField] private int _tab;
@@ -78,11 +72,6 @@ public class MimicCheatsWindow : EditorWindow
     [SerializeField] private int _star = 3;
     [SerializeField] private int _coins = 1000;
     [SerializeField] private int _unlockCount = 10;
-    [SerializeField] private int _winGear = 12;
-    [SerializeField] private int _blueprints = 50;
-    [SerializeField] private int _afkHours = 1;
-    [SerializeField] private int _towerFloor = 1;
-    [SerializeField] private int _towerHours = 8;
 
     private List<Cheat> _cheats;
     private readonly List<Cheat> _shown = new List<Cheat>();
@@ -136,11 +125,8 @@ public class MimicCheatsWindow : EditorWindow
             MimicCheats.ContinueRun).Block = () => MimicCheats.Game.HasSavedRun ? null : "No saved run.";
         Add(tab, group, "Quit To Menu", Need.Result, "Back to the menu; the run is dropped.", MimicCheats.QuitToMenu);
         Add(tab, group, "Heal Mimic", Need.Run, "Back to full HP.", MimicCheats.Heal);
-        Add(tab, group, "Win Now", Need.Run, "The run is won at once, as its last wave's end wins it (the waves left pay nothing), with this many " +
-            "Equipment items more than a win drops (12: the result panel's tiles scroll past two rows). Not in the Tower. Writes the save.",
-            () => MimicCheats.WinNow(_winGear), () => _winGear = Count("+ Equipment", _winGear, 0, 60));
-        Add(tab, group, "Rapid Fire: Offer Again", Need.Run, "The run's Rapid Fire booster is offered again (it shows in the next fight, chapter 2 on).",
-            MimicCheats.RapidFireAgain);
+        Add(tab, group, "Win Now", Need.Run, "The run is won at once, as its last wave's end wins it (the waves left pay nothing). Writes the save.",
+            MimicCheats.WinNow);
 
         group = "Prep";
         Add(tab, group, "Jump To Wave", Need.Prep, "The prep jumps forward to this wave, opening the cells the skipped waves would have grown.",
@@ -148,16 +134,14 @@ public class MimicCheatsWindow : EditorWindow
         Add(tab, group, "Jump To Boss Wave 5", Need.Prep, "The prep jumps to wave 5 (a boss).", () => MimicCheats.JumpToWave(5));
         Add(tab, group, "Jump To Final Boss Wave 10", Need.Prep, "The prep jumps to wave 10 (the final boss).", () => MimicCheats.JumpToWave(10));
         Add(tab, group, "Grow The Belly", Need.Prep, "The belly grows as a wave's end grows it (its unlock plays).", MimicCheats.GrowBelly);
-        Add(tab, group, "Open A Tray Column", Need.Prep, "One more loot tray column, as Second Stomach opens it (its unlock plays).", MimicCheats.OpenTrayColumn);
-        Add(tab, group, "Offer Free Slots", Need.Prep, "The FREE SLOTS button beside FIGHT, whatever the chapter and wave.", MimicCheats.OfferFreeSlots);
         Add(tab, group, "Show A Chapter Gift", Need.Prep, "This round's chapter gift (else any item) given now and introduced (NEW ITEM!).", MimicCheats.ShowChapterGift);
         Add(tab, group, "Give A Random Star-5 Item", Need.Prep, "Any item at random taken to the top star through its evolution " +
             "(the showcase, the flight down, the stomp). Counts as a merge.", MimicCheats.RandomTopStar);
 
         group = "Items";
-        Add(tab, group, "Give Item", Need.Run, "This item at this star into the loot tray (prep, fight or reward).",
+        Add(tab, group, "Give Item", Need.Run, "This item at this star: onto the shelf in prep, else into the belly.",
             () => MimicCheats.GiveItem(_itemId, _star), DrawItemField);
-        Add(tab, group, "Give Evolution Pair (Bow, Sword)", Need.Run, "Two bows and two swords at star 3 into the tray: merge a pair to see the star-4 evolution.",
+        Add(tab, group, "Give Evolution Pair (Bow, Sword)", Need.Run, "Two Bows and two Swords at star 3: merge a pair to see the star-4 evolution.",
             MimicCheats.GiveEvolutionPair);
 
         tab = "Meta";
@@ -166,61 +150,16 @@ public class MimicCheatsWindow : EditorWindow
             () => MimicCheats.AddCoins(_coins), () => _coins = Count("coins", _coins, 1, 10000000));
         Add(tab, group, "+1 Account Level", Need.Play, "The XP the next level needs (its coins paid, as a level-up pays them).", MimicCheats.AddLevel);
 
+        group = "Skill Tree";
+        Add(tab, group, "Skill Tree: Unlock All", Need.Play, "Every node of the skill tree unlocked, nothing paid (a run started after has every skill).",
+            () => MimicCheats.SkillTreeAll(true));
+        Add(tab, group, "Skill Tree: Reset", Need.Play, "No node unlocked, nothing refunded.", () => MimicCheats.SkillTreeAll(false));
+
         group = "Chapters";
         Add(tab, group, "Unlock All Chapters + Nightmare", Need.Play, "Every chapter won on Normal: all open, Nightmare too.", MimicCheats.UnlockAllChapters);
         Add(tab, group, "Unlock Next Chapters", Need.Play, "The next locked chapters open (the loops' too; Normal only, no win, so no Nightmare).",
             () => MimicCheats.UnlockNextChapters(_unlockCount), () => _unlockCount = Count("chapters", _unlockCount, 1, 90));
         Add(tab, group, "Chapter Gifts: Introduce Again", Need.Play, "Every chapter gift is introduced again the next time it is given.", MimicCheats.ChapterGiftsAgain);
-
-        group = "Talents";
-        Add(tab, group, "Talents: Max All", Need.Play, "Every talent at max. Talents reach a run when it starts: set them on the menu.", () => MimicCheats.Talents(true));
-        Add(tab, group, "Talents: Reset All", Need.Play, "Every talent at 0, from the next run.", () => MimicCheats.Talents(false));
-        Add(tab, group, "x2 Speed: Shut Again", Need.Play, "x2 speed's 60 minutes over: the speed button asks for its ad again.", MimicCheats.ShutSpeed);
-
-        group = "Equipment";
-        Add(tab, group, "Give One Of Each Item", Need.Play, "One common of every Equipment item into the gear bag.", MimicCheats.GiveEachEquipment);
-        Add(tab, group, "Give 3 Copies (Merge)", Need.Play, "Three of one common item: the Merge button lights up.", MimicCheats.GiveEquipmentTriple);
-        Add(tab, group, "Wear Max Rarity Set", Need.Play, "The highest rarity of the first item of every slot, worn: every bonus line is active.", MimicCheats.WearMaxEquipment);
-        Add(tab, group, "Clear Bag And Slots", Need.Play, "The gear bag and the Mimic's slots emptied.", MimicCheats.ClearEquipment);
-        Add(tab, group, "Log Bonuses", Need.Play, "What the worn set adds to the next run (and what this run has), in the Console.", MimicCheats.EquipmentBonuses);
-        Add(tab, group, "Add Blueprints Each", Need.Play, "Blueprints, the level-up material, of every slot's type.",
-            () => MimicCheats.GiveBlueprints(_blueprints), () => _blueprints = Count("each", _blueprints, 1, 10000));
-
-        tab = "Features";
-        group = "Daily Login";
-        Add(tab, group, "Daily Login: Next Day", Need.Play, "The next day can be claimed now (the latest claim moves back a day).", MimicCheats.DailyLoginNextDay);
-        Add(tab, group, "Daily Login: Reset Week", Need.Play, "The week starts over, unclaimed.", MimicCheats.DailyLoginReset);
-        Add(tab, group, "Daily Login: Open Now", Need.Play, "Open now, as on the second app launch.", MimicCheats.DailyLoginOpen);
-
-        group = "Daily Quests";
-        Add(tab, group, "Daily Quests: Complete All", Need.Play, "Every quest of the day done and ready to claim (CLAIM then fills the track).", MimicCheats.QuestsCompleteAll);
-        Add(tab, group, "Daily Quests: Reset Today", Need.Play, "Today starts over: the same quests at no progress, nothing claimed, every chest shut.", MimicCheats.QuestsResetDay);
-
-        group = "AFK";
-        Add(tab, group, "AFK: +1 Hour", Need.Play, "The pile's start moves back an hour (open after its chapter is beaten).", () => MimicCheats.AfkAddMinutes(60));
-        Add(tab, group, "AFK: Fill To The Cap", Need.Play, "The pile's start moves back 24 hours.", () => MimicCheats.AfkAddMinutes(24 * 60));
-        Add(tab, group, "AFK: Greet Again", Need.Play, "The menu offers the pile again on its next opening.", MimicCheats.AfkGreetAgain);
-        Add(tab, group, "AFK: Refill Quick Patrol", Need.Play, "Today's Quick Patrols come back.", MimicCheats.AfkQuickRefill);
-        Add(tab, group, "AFK: Show Unlock Again", Need.Play, "The unlock reveal is queued again; it plays as the Play tab comes up next.", MimicCheats.AfkRevealAgain);
-        Add(tab, group, "AFK: Add Hours", Need.Play, "The pile's start moves back this many hours.",
-            () => MimicCheats.AfkAddMinutes(_afkHours * 60), () => _afkHours = Count("hours", _afkHours, 1, 240));
-
-        group = "Tower";
-        Add(tab, group, "Tower: Open Now", Need.Play, "The gate chapters won on Normal: the Tower opens.", MimicCheats.TowerOpen);
-        Add(tab, group, "Tower: Show Modes Unlock Again", Need.Play, "The Modes button's unlock reveal is queued again; it plays as the Play tab comes up next.", MimicCheats.TowerRevealAgain);
-        Add(tab, group, "Tower: Reset Ticket Videos", Need.Play, "The day's Free Ticket videos are all there again.", MimicCheats.TowerResetAds);
-        Add(tab, group, "Tower: Fill Tickets", Need.Play, "A full set of tickets.", MimicCheats.TowerFillTickets);
-        Add(tab, group, "Tower: Start Climb", Need.Menu, "A climb from the floor the save stands on (a ticket paid).", MimicCheats.TowerStartClimb);
-        Add(tab, group, "Tower: Proceed To Next Floor", Need.Result, "On a won floor's result: on to the next floor.", MimicCheats.TowerProceed);
-        Add(tab, group, "Tower: Next Floor +1", Need.Play, "The next climb starts one floor higher.", () => MimicCheats.TowerSetFloor(MimicCheats.Game.UI.Tower.Floor + 1));
-        Add(tab, group, "Tower: Next Floor +10", Need.Play, "The next climb starts ten floors higher.", () => MimicCheats.TowerSetFloor(MimicCheats.Game.UI.Tower.Floor + 10));
-        Add(tab, group, "Tower: Back To Floor 1", Need.Play, "The next climb starts on floor 1.", () => MimicCheats.TowerSetFloor(1));
-        Add(tab, group, "Tower: Forget Climb", Need.Play, "The living climb is forgotten, so a new one can start.", MimicCheats.TowerForgetClimb);
-        Add(tab, group, "Tower: Log State", Need.Play, "Open or not, the next floor, the tickets and the wait (and the climb's state), in the Console.", MimicCheats.TowerState);
-        Add(tab, group, "Tower: Set Next Floor", Need.Play, "The floor the next climb starts on.",
-            () => MimicCheats.TowerSetFloor(_towerFloor), () => _towerFloor = Count("floor", _towerFloor, 1, 9999));
-        Add(tab, group, "Tower: Add Hours To Ticket Clock", Need.Play, "The running ticket clock moves back this many hours (nothing while the store is full).",
-            () => MimicCheats.TowerAddHours(_towerHours), () => _towerHours = Count("hours", _towerHours, 1, 240));
 
         tab = TutorialTab;
         group = "Tutorial";
@@ -231,10 +170,10 @@ public class MimicCheatsWindow : EditorWindow
         Add(tab, group, "Tutorial: Skip All", Need.Anytime, "Every lesson taken: no hand, every tab open, normal loot.", () => MimicCheats.TutorialJump(TutorialStepId.None));
         Add(tab, group, "Tutorial: Reset", Need.Anytime, "A fresh guide: it starts again on the next run's first prep (the tabs shut again).",
             () => MimicCheats.TutorialJump(TutorialStepId.DragItem));
-        Add(tab, group, "Skip The First Run", Need.Anytime, "The guided run's lessons taken: the Equipment lesson is next, on the menu.",
-            () => MimicCheats.TutorialJump(TutorialStepId.EquipmentMenu));
-        Add(tab, group, "Skip To The Talents Lesson", Need.Anytime, "Everything before the Talents lesson taken: its reveals and DRAW are next, on the menu.",
-            () => MimicCheats.TutorialJump(TutorialStepId.TalentMenu));
+        Add(tab, group, "Skip The First Run", Need.Anytime, "The guided run's lessons taken: PLAY for the second run is next, on the menu.",
+            () => MimicCheats.TutorialJump(TutorialStepId.NextMatch));
+        Add(tab, group, "Skip To The Encyclopedia Reveal", Need.Anytime, "Everything before the Encyclopedia's reveal taken: it is next, on the menu.",
+            () => MimicCheats.TutorialJump(TutorialStepId.EncyclopediaMenu));
 
         tab = "Save";
         group = "Save";
@@ -314,7 +253,7 @@ public class MimicCheatsWindow : EditorWindow
             GUILayout.Label(Where(g, run), EditorStyles.boldLabel);
             string stats = "Coins " + ui.Coins.Coins + "   Lv " + ui.Account.Level;
             if (g.Phase != RunPhase.Menu) stats += "   HP " + Mathf.CeilToInt(run.Hp) + " / " + Mathf.RoundToInt(run.MaxHp);
-            stats += "   x" + g.Speed + (g.SpeedLocked ? " (x2 shut)" : "") + (g.IsPaused ? "   PAUSED" : "");
+            stats += "   x" + g.Speed + (g.IsPaused ? "   PAUSED" : "");
             GUILayout.Label(stats, EditorStyles.label);
             var step = Current();
             GUILayout.Label("Tutorial: " + (step == TutorialStepId.None ? "done" : (int)step + " " + step + " (" + StepHints[(int)step] + ")"), _wrapMini);
@@ -325,7 +264,6 @@ public class MimicCheatsWindow : EditorWindow
     {
         if (g.Phase == RunPhase.Menu) return "Menu" + (g.HasSavedRun ? "   (a saved run waits)" : "");
         string phase = g.Phase == RunPhase.Over ? (run.Win ? "Won" : "Lost") : g.Phase.ToString();
-        if (run.IsTower) return phase + "   Tower floor " + run.Floor;
         return phase + "   " + MimicCheats.ChapterLabel(run.ChapterIndex, run.Hard) + "   Wave " + Mathf.Min(run.Wave + 1, run.WaveCount) + " / " + run.WaveCount;
     }
 
@@ -569,15 +507,15 @@ public class MimicCheatsWindow : EditorWindow
         GUILayout.Space(4f);
         using (new EditorGUILayout.VerticalScope(EditorStyles.helpBox))
         {
-            GUILayout.Label("Steps (Jump: the guide is put there, back or forth; no analytics)", EditorStyles.boldLabel);
+            GUILayout.Label("Steps (Jump: the guide is put there, back or forth)", EditorStyles.boldLabel);
             Section("First run (guided, chapter 1 Normal)");
             for (int s = (int)TutorialStepId.DragItem; s <= (int)TutorialStepId.FinishRun; s++) StepRow((TutorialStepId)s, current, passed);
             Section("Menu");
-            for (int s = (int)TutorialStepId.EquipmentMenu; s <= (int)TutorialStepId.NextMatch; s++) StepRow((TutorialStepId)s, current, passed);
+            StepRow(TutorialStepId.NextMatch, current, passed);
             Section("Second run");
             StepRow(TutorialStepId.FinishSecondRun, current, passed);
             Section("Menu");
-            for (int s = (int)TutorialStepId.TalentMenu; s <= (int)TutorialStepId.TalentLearn; s++) StepRow((TutorialStepId)s, current, passed);
+            StepRow(TutorialStepId.EncyclopediaMenu, current, passed);
             Section("");
             StepRow(TutorialStepId.None, current, passed);
         }
@@ -637,11 +575,6 @@ public class MimicCheatsWindow : EditorWindow
         else if (guided && g.Run.ChapterIndex != 0)
         {
             Hint("The guided run is chapter 1 (Normal): its start kit and enemy tuning are chapter 1's.", MessageType.Info, null, null);
-        }
-        if ((step == TutorialStepId.EquipmentMenu || step == TutorialStepId.AutoEquip) && !MimicCheats.GearToPutOn())
-        {
-            Hint("Nothing in the gear bag beats what is worn: the guide passes the Equipment steps at once.", MessageType.Warning,
-                "Give One Of Each Item", MimicCheats.GiveEachEquipment);
         }
     }
 

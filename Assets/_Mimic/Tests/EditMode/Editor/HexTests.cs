@@ -94,7 +94,7 @@ namespace Mimic.Tests
         {
             var run = Fighting();
             var h = Cast(run, out _);
-            var it = run.MakeItem("fang", 1);
+            var it = run.MakeItem("snowball", 1);
             bool placed = false;
             for (int y = 0; y < 4 && !placed; y++)
                 for (int x = 0; x < 6 && !placed; x++)
@@ -137,7 +137,8 @@ namespace Mimic.Tests
         public void AThiefsTheftTellsTheBellyWhatLeftAndFromWhere()
         {
             var run = Fighting();
-            // Chapter 1's start kit waits in the tray; a sword (three cells) goes in, so there is something to take.
+            // Chapter 1's start kit waits on the shelf (sold at FIGHT); a sword (three cells) goes in, so there is
+            // something to take.
             Assert.IsTrue(run.AutoPlace(run.MakeItem("sword", 1)), "no room in the belly for a sword");
             var gx = new int[run.Bag.Items.Count];
             var gy = new int[run.Bag.Items.Count];

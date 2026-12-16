@@ -37,10 +37,10 @@ namespace Mimic.Tests
             Assert.That(p.Current, Is.EqualTo(TutorialStepId.StartFight));
             Assert.That(p.MarkCompleted(TutorialStepId.DragItem), Is.False, "a replayed step takes nothing back");
             Assert.That(p.MarkCompleted(TutorialStepId.FinishRun), Is.True);
-            Assert.That(p.Current, Is.EqualTo(TutorialStepId.EquipmentMenu), "a later step banks the ones before it");
+            Assert.That(p.Current, Is.EqualTo(TutorialStepId.NextMatch), "a later step banks the ones before it");
             Assert.That(p.Passed(TutorialStepId.MergeMaxItem), Is.True);
             Assert.That(p.MarkCompleted(TutorialStepId.MergeItem), Is.False);
-            Assert.That(p.MarkCompleted(TutorialStepId.TalentLearn), Is.True);
+            Assert.That(p.MarkCompleted(TutorialStepId.EncyclopediaMenu), Is.True);
             Assert.That(p.IsComplete, Is.True);
             Assert.That(p.Current, Is.EqualTo(TutorialStepId.None));
         }
@@ -56,79 +56,38 @@ namespace Mimic.Tests
             p.Forget(TutorialProgress.GiftKey);
             Assert.That(p.Seen(TutorialProgress.GiftKey), Is.False);
 
-            p.MarkSeen(TutorialProgress.BeganKey);
+            p.MarkSeen(TutorialProgress.GiftKey);
             p.SkipAll();
             Assert.That(p.IsComplete, Is.True);
             p.Reset();
             Assert.That(p.Current, Is.EqualTo(TutorialStepId.DragItem));
-            Assert.That(p.Seen(TutorialProgress.BeganKey), Is.False);
+            Assert.That(p.Seen(TutorialProgress.GiftKey), Is.False);
         }
 
-        // The Talents tab is shut until the guide reveals it before its lesson; a save past the lesson has it open.
+        // The Encyclopedia tab opens after the second run (the unlock table, 2026-12-04): shut until EncyclopediaMenu
+        // reveals it; a save past the step has it open.
         [Test]
-        public void TalentsTabOpensWithItsReveal()
-        {
-            var p = Progress();
-            Assert.That(p.TalentsShut, Is.True, "a fresh save");
-            p.MarkCompleted(TutorialStepId.FinishSecondRun);
-            Assert.That(p.TalentsShut, Is.True, "on the lesson, before the reveal");
-            p.MarkSeen(TutorialProgress.TalentsKey);
-            Assert.That(p.TalentsShut, Is.False, "revealed");
-
-            p.Reset();
-            p.MarkCompleted(TutorialStepId.TalentMenu);
-            Assert.That(p.TalentsShut, Is.False, "a save already past the lesson");
-            p.Reset();
-            p.SkipAll();
-            Assert.That(p.TalentsShut, Is.False, "skipped");
-        }
-
-        // The Equipment tab the same way, until its own lesson (the guide reveals it instead of the Enemies' news).
-        [Test]
-        public void EquipmentTabOpensWithItsReveal()
-        {
-            var p = Progress();
-            Assert.That(p.EquipmentShut, Is.True, "a fresh save");
-            p.MarkCompleted(TutorialStepId.FinishRun);
-            Assert.That(p.EquipmentShut, Is.True, "on the lesson, before the reveal");
-            p.MarkSeen(TutorialProgress.EquipmentKey);
-            Assert.That(p.EquipmentShut, Is.False, "revealed");
-            Assert.That(p.TalentsShut, Is.True, "the Talents wait for theirs");
-
-            p.Reset();
-            p.MarkCompleted(TutorialStepId.EquipmentMenu);
-            Assert.That(p.EquipmentShut, Is.False, "a save already past the lesson");
-            p.Reset();
-            p.SkipAll();
-            Assert.That(p.EquipmentShut, Is.False, "skipped");
-        }
-
-        // The Encyclopedia tab opens with the Talents (the unlock table, 2026-12-04): shut until TalentMenu reveals it,
-        // its own key, just before the Talents' reveal.
-        [Test]
-        public void EncyclopediaTabOpensWithTheTalents()
+        public void EncyclopediaTabOpensWithItsReveal()
         {
             var p = Progress();
             Assert.That(p.EncyclopediaShut, Is.True, "a fresh save");
-            p.MarkCompleted(TutorialStepId.EquipmentMenu);
-            p.MarkSeen(TutorialProgress.EquipmentKey);
-            Assert.That(p.EncyclopediaShut, Is.True, "the Equipment's reveal does not open it");
+            p.MarkCompleted(TutorialStepId.FinishRun);
+            Assert.That(p.EncyclopediaShut, Is.True, "after the first run");
             p.MarkCompleted(TutorialStepId.FinishSecondRun);
-            Assert.That(p.EncyclopediaShut, Is.True, "on the Talents' lesson, before the reveal");
+            Assert.That(p.EncyclopediaShut, Is.True, "on its step, before the reveal");
             p.MarkSeen(TutorialProgress.EncyclopediaKey);
             Assert.That(p.EncyclopediaShut, Is.False, "revealed");
-            Assert.That(p.TalentsShut, Is.True, "the Talents' reveal comes after it");
 
             p.Reset();
-            p.MarkCompleted(TutorialStepId.TalentMenu);
-            Assert.That(p.EncyclopediaShut, Is.False, "a save already past the lesson");
+            p.MarkCompleted(TutorialStepId.EncyclopediaMenu);
+            Assert.That(p.EncyclopediaShut, Is.False, "a save already past the step");
             p.Reset();
             p.SkipAll();
             Assert.That(p.EncyclopediaShut, Is.False, "skipped");
         }
 
-        // A Nightmare's reveal is held until the second run is played, then plays before the Talents' reveal and lesson
-        // (the user's call, 2026-11-14), not after the whole guide.
+        // A Nightmare's reveal is held until the second run is played, then plays before the Encyclopedia's reveal (the
+        // user's call, 2026-11-14), not after the whole guide.
         [Test]
         public void NightmareRevealWaitsForTheSecondRun()
         {
@@ -138,50 +97,43 @@ namespace Mimic.Tests
             Assert.That(p.NightmareHeld, Is.True, "in the second run");
             p.MarkCompleted(TutorialStepId.FinishSecondRun);
             Assert.That(p.NightmareHeld, Is.False, "back on the menu after the second run");
-            Assert.That(p.TalentsShut, Is.True, "the Talents' reveal comes after it");
+            Assert.That(p.EncyclopediaShut, Is.True, "the Encyclopedia's reveal comes after it");
             p.Reset();
             p.SkipAll();
             Assert.That(p.NightmareHeld, Is.False, "skipped");
         }
 
         // The cheat's jump (Tools > Mimic > Cheats > Tutorial) puts the guide on any step, back or forth, with the keys a
-        // save that got there has: a tab's reveal plays again on its lesson and the tab shuts again before it.
+        // save that got there has: the Encyclopedia's reveal plays again on its step and the tab shuts again before it.
         [Test]
         public void JumpGoesBothWaysWithItsKeys()
         {
             var p = Progress();
-            p.JumpTo(TutorialStepId.TalentMenu);
-            Assert.That(p.Current, Is.EqualTo(TutorialStepId.TalentMenu));
-            Assert.That(p.EquipmentShut, Is.False, "past the Equipment lesson");
-            Assert.That(p.Seen(TutorialProgress.EquipmentKey), Is.True);
-            Assert.That(p.TalentsShut, Is.True, "on the Talents' lesson: its reveal plays");
-            Assert.That(p.EncyclopediaShut, Is.True);
+            p.JumpTo(TutorialStepId.EncyclopediaMenu);
+            Assert.That(p.Current, Is.EqualTo(TutorialStepId.EncyclopediaMenu));
+            Assert.That(p.EncyclopediaShut, Is.True, "on its step: its reveal plays");
 
             p.JumpTo(TutorialStepId.None);
             Assert.That(p.IsComplete, Is.True);
-            Assert.That(p.TalentsShut || p.EncyclopediaShut || p.EquipmentShut, Is.False, "every tab open");
+            Assert.That(p.EncyclopediaShut, Is.False, "every tab open");
 
-            p.JumpTo(TutorialStepId.EquipmentMenu);
-            Assert.That(p.Current, Is.EqualTo(TutorialStepId.EquipmentMenu), "back from the end");
-            Assert.That(p.EquipmentShut, Is.True, "on the Equipment lesson: its reveal plays again");
-            Assert.That(p.TalentsShut, Is.True, "shut again");
+            p.JumpTo(TutorialStepId.NextMatch);
+            Assert.That(p.Current, Is.EqualTo(TutorialStepId.NextMatch), "back from the end");
             Assert.That(p.EncyclopediaShut, Is.True, "shut again");
 
             p.MarkSeen(TutorialProgress.GiftKey);
             p.JumpTo(TutorialStepId.MergeMaxItem);
             Assert.That(p.Seen(TutorialProgress.GiftKey), Is.False, "the gift box comes again");
-            Assert.That(p.Seen(TutorialProgress.BeganKey), Is.True);
 
             p.JumpTo(TutorialStepId.DragItem);
             Assert.That(p.Completed, Is.EqualTo(0), "a jump to the first step is a reset");
-            Assert.That(p.Seen(TutorialProgress.BeganKey), Is.False, "tutorial_begin goes again");
         }
 
         // The enum values are the save: the ladder is 1..StepCount without a gap, in docs/Tutorial.png's order.
         [Test]
         public void LadderEndsOnItsLastStep()
         {
-            Assert.That(TutorialProgress.StepCount, Is.EqualTo((int)TutorialStepId.TalentLearn));
+            Assert.That(TutorialProgress.StepCount, Is.EqualTo((int)TutorialStepId.EncyclopediaMenu));
             for (int v = 1; v <= TutorialProgress.StepCount; v++)
                 Assert.That(System.Enum.IsDefined(typeof(TutorialStepId), v), "no step " + v);
             Assert.That(System.Enum.GetValues(typeof(TutorialStepId)).Length, Is.EqualTo(TutorialProgress.StepCount + 1), "a value past the ladder");
@@ -209,11 +161,13 @@ namespace Mimic.Tests
             Assert.That(p.Migrate(), Is.True);
             Assert.That(p.IsComplete, Is.True);
             Assert.That(p.Seen("spit"), Is.False, "its one-shot keys are dropped");
-            Assert.That(p.TalentsShut, Is.False);
+            Assert.That(p.Seen("talents"), Is.False, "the Talents' key is dropped");
+            Assert.That(p.EncyclopediaShut, Is.False);
         }
 
         // A save on this ladder before LootTray went in (version 2, 2026-11-13 to 11-20): every step from StartFight on is
-        // one number up now. One past DragItem moves up with it (LootTray banked), one on LootTray's place meets it.
+        // one number up, then goes through the later ladders' moves. One past DragItem moves up with it (LootTray banked),
+        // one on LootTray's place meets it.
         [Test]
         public void SecondLadderSaveMovesPastTheLootTray()
         {
@@ -222,16 +176,18 @@ namespace Mimic.Tests
             Assert.That(on.Current, Is.EqualTo(TutorialStepId.LootTray), "DragItem passed: the loot tray's words next");
             Object.DestroyImmediate(_go);
 
-            // Version 2's 7 was FinishRun (passed): the player is on the Equipment lesson, keys kept.
+            // Version 2's 7 was FinishRun (passed): the player is on NextMatch (the Equipment lesson is gone), the
+            // Equipment's key dropped.
             var past = Progress(Newtonsoft.Json.JsonConvert.DeserializeObject<SaveFile>("{\"Meta\":{\"Tutorial\":7,\"TutorialVersion\":2,\"TutorialSeen\":[\"begin\",\"equipment\"]}}"));
             Assert.That(past.Migrate(), Is.True);
             Assert.That(past.Passed(TutorialStepId.FinishRun), Is.True);
-            Assert.That(past.Current, Is.EqualTo(TutorialStepId.EquipmentMenu));
-            Assert.That(past.Seen(TutorialProgress.EquipmentKey), Is.True, "the keys stay");
+            Assert.That(past.Current, Is.EqualTo(TutorialStepId.NextMatch));
+            Assert.That(past.Seen("begin"), Is.True, "the keys stay");
+            Assert.That(past.Seen("equipment"), Is.False, "the Equipment's key is dropped");
             Assert.That(past.Migrate(), Is.False, "once");
             Object.DestroyImmediate(_go);
 
-            // Version 2's 10 was EquipItem (passed): through version 3's numbers (11), AutoEquip is passed.
+            // Version 2's 10 was EquipItem (passed): on NextMatch.
             var equipped = Progress(Newtonsoft.Json.JsonConvert.DeserializeObject<SaveFile>("{\"Meta\":{\"Tutorial\":10,\"TutorialVersion\":2}}"));
             Assert.That(equipped.Migrate(), Is.True);
             Assert.That(equipped.Current, Is.EqualTo(TutorialStepId.NextMatch));
@@ -244,34 +200,24 @@ namespace Mimic.Tests
         }
 
         // A save on the ladder with two Equipment steps (version 3, 2026-11-20 to 12-03: SelectEquipment 10, EquipItem
-        // 11) where AutoEquip (10) is now: every step from EquipItem on is one number down.
+        // 11): every step from EquipItem on one number down, then version 4's moves.
         [Test]
-        public void ThirdLadderSaveMeetsAutoEquip()
+        public void ThirdLadderSaveMovesAsTheFourth()
         {
-            // Version 3's 9: EquipmentMenu passed, no change.
-            var tab = Progress(Newtonsoft.Json.JsonConvert.DeserializeObject<SaveFile>("{\"Meta\":{\"Tutorial\":9,\"TutorialVersion\":3}}"));
-            Assert.That(tab.Migrate(), Is.True);
-            Assert.That(tab.Current, Is.EqualTo(TutorialStepId.AutoEquip));
-            Assert.That(tab.Migrate(), Is.False, "once");
-            Object.DestroyImmediate(_go);
+            // Version 3's 9, 10, 11: somewhere in the Equipment lesson, or past it: on NextMatch.
+            foreach (int passed in new[] { 9, 10, 11 })
+            {
+                var p = Progress(Newtonsoft.Json.JsonConvert.DeserializeObject<SaveFile>("{\"Meta\":{\"Tutorial\":" + passed + ",\"TutorialVersion\":3}}"));
+                Assert.That(p.Migrate(), Is.True);
+                Assert.That(p.Current, Is.EqualTo(TutorialStepId.NextMatch), "version 3's " + passed);
+                Assert.That(p.Migrate(), Is.False, "once");
+                Object.DestroyImmediate(_go);
+            }
 
-            // Version 3's 10: a gear card was opened, Equip not pressed: on AutoEquip.
-            var card = Progress(Newtonsoft.Json.JsonConvert.DeserializeObject<SaveFile>("{\"Meta\":{\"Tutorial\":10,\"TutorialVersion\":3}}"));
-            Assert.That(card.Migrate(), Is.True);
-            Assert.That(card.Current, Is.EqualTo(TutorialStepId.AutoEquip));
-            Object.DestroyImmediate(_go);
-
-            // Version 3's 11: Equip pressed: AutoEquip passed, the hand on PLAY next.
-            var equipped = Progress(Newtonsoft.Json.JsonConvert.DeserializeObject<SaveFile>("{\"Meta\":{\"Tutorial\":11,\"TutorialVersion\":3,\"TutorialSeen\":[\"begin\",\"equipment\"]}}"));
-            Assert.That(equipped.Migrate(), Is.True);
-            Assert.That(equipped.Current, Is.EqualTo(TutorialStepId.NextMatch));
-            Assert.That(equipped.Seen(TutorialProgress.EquipmentKey), Is.True, "the keys stay");
-            Object.DestroyImmediate(_go);
-
-            // Version 3's 13 (FinishSecondRun passed): on TalentMenu.
+            // Version 3's 13 (FinishSecondRun passed): on EncyclopediaMenu.
             var talents = Progress(Newtonsoft.Json.JsonConvert.DeserializeObject<SaveFile>("{\"Meta\":{\"Tutorial\":13,\"TutorialVersion\":3}}"));
             Assert.That(talents.Migrate(), Is.True);
-            Assert.That(talents.Current, Is.EqualTo(TutorialStepId.TalentMenu));
+            Assert.That(talents.Current, Is.EqualTo(TutorialStepId.EncyclopediaMenu));
             Object.DestroyImmediate(_go);
 
             // Version 3's last step (15, TalentLearn): done.
@@ -280,19 +226,39 @@ namespace Mimic.Tests
             Assert.That(done.IsComplete, Is.True);
         }
 
+        // A save on the ladder with the Equipment and Talents lessons (version 4, 2026-12-03 to 12-15: EquipmentMenu 9,
+        // AutoEquip 10, NextMatch 11, FinishSecondRun 12, TalentMenu 13, TalentLearn 14): on or past the Equipment steps
+        // it meets NextMatch, past them it moves two numbers down, on or past TalentMenu the guide is done.
+        [TestCase(8, TutorialStepId.NextMatch)]
+        [TestCase(9, TutorialStepId.NextMatch)]
+        [TestCase(10, TutorialStepId.NextMatch)]
+        [TestCase(11, TutorialStepId.FinishSecondRun)]
+        [TestCase(12, TutorialStepId.EncyclopediaMenu)]
+        [TestCase(13, TutorialStepId.None)]
+        [TestCase(14, TutorialStepId.None)]
+        public void FourthLadderSaveDropsTheEquipmentAndTalents(int passed, TutorialStepId next)
+        {
+            var p = Progress(Newtonsoft.Json.JsonConvert.DeserializeObject<SaveFile>(
+                "{\"Meta\":{\"Tutorial\":" + passed + ",\"TutorialVersion\":4,\"TutorialSeen\":[\"begin\",\"equipment\",\"talents\",\"encyclopedia\"]}}"));
+            Assert.That(p.Migrate(), Is.True);
+            Assert.That(p.Current, Is.EqualTo(next));
+            Assert.That(p.Seen(TutorialProgress.EncyclopediaKey), Is.True, "the Encyclopedia's key stays");
+            Assert.That(p.Seen("equipment") || p.Seen("talents"), Is.False, "the gone lessons' keys are dropped");
+            Assert.That(p.Migrate(), Is.False, "once");
+        }
+
         // No manager bound (tests, previews, bots): nothing is gated or laid out.
         [Test]
         public void NothingIsGatedWithoutAManager()
         {
-            Assert.That(TutorialRuntime.IsHolding, Is.False);
             Assert.That(TutorialRuntime.AllowsFight, Is.True);
             Assert.That(TutorialRuntime.AllowsShelf, Is.True);
-            Assert.That(TutorialRuntime.AllowsSpit, Is.True);
             Assert.That(TutorialRuntime.AllowsPick(null), Is.True);
-            Assert.That(TutorialRuntime.AllowsDrop(null, DropZone.Tray, 0, 0, null, null, false), Is.True);
+            Assert.That(TutorialRuntime.AllowsDrop(null, DropZone.Shelf, 0, 0, null, null, false), Is.True);
+            Assert.That(TutorialRuntime.AllowsDrop(null, DropZone.Bag, 0, 0, null, null, true), Is.True);
             Assert.That(TutorialRuntime.AllowsMerge(null, null), Is.True);
             Assert.That(TutorialRuntime.AllowsTurn, Is.True);
-            Assert.That(TutorialRuntime.EquipmentShut || TutorialRuntime.TalentsShut || TutorialRuntime.EncyclopediaShut, Is.False);
+            Assert.That(TutorialRuntime.EncyclopediaShut, Is.False);
             Assert.That(TutorialRuntime.LocksRunButtons, Is.False);
             Assert.That(TutorialRuntime.HoldsNightmare, Is.False);
             Assert.That(TutorialRuntime.WaveTuning(null, out float hp, out float dmg, out float pace), Is.False);
@@ -319,8 +285,7 @@ namespace Mimic.Tests
             Assert.That(tm, Is.Not.Null, "UIRoot has no TutorialManager");
             var problems = new List<string>();
             var so = new SerializedObject(tm);
-            foreach (var name in new[] { "_overlay", "_ui", "_menu", "_playPage", "_talentPage", "_reveal", "_dialogs", "_intro", "_dive",
-                         "_reward", "_equipmentPage", "_autoEquip" })
+            foreach (var name in new[] { "_overlay", "_ui", "_menu", "_playPage", "_dialogs", "_intro", "_dive", "_reward" })
                 if (so.FindProperty(name).objectReferenceValue == null) problems.Add("TutorialManager." + name + " is empty");
 
             var overlay = (TutorialOverlay)so.FindProperty("_overlay").objectReferenceValue;
@@ -353,22 +318,11 @@ namespace Mimic.Tests
             }
 
             // Every step that shows words has one presentation with an ASCII caption (FinishSecondRun shows none: a run
-            // step on the menu has FinishRun's), and the reported ones carry docs/Tutorial.png's analytics names.
-            var names = new Dictionary<TutorialStepId, string>
-            {
-                { TutorialStepId.DragItem, "drag_item" }, { TutorialStepId.LootTray, "loot_tray" },
-                { TutorialStepId.StartFight, "start_fight" },
-                { TutorialStepId.RoguelikeSkill, "roguelike_skill" }, { TutorialStepId.MergeItem, "merge_item" },
-                { TutorialStepId.MergeMaxItem, "merge_max_item" }, { TutorialStepId.ThrowItem, "throw_item" },
-                { TutorialStepId.FinishRun, "" }, { TutorialStepId.EquipmentMenu, "equipment_menu" },
-                { TutorialStepId.AutoEquip, "auto_equip" },
-                { TutorialStepId.NextMatch, "next_match" }, { TutorialStepId.TalentMenu, "talent_menu" },
-                { TutorialStepId.TalentLearn, "talent_learn" },
-            };
+            // step on the menu has FinishRun's; nor does EncyclopediaMenu, a reveal with no hand).
             var steps = so.FindProperty("_steps");
             foreach (TutorialStepId id in System.Enum.GetValues(typeof(TutorialStepId)))
             {
-                if (id == TutorialStepId.None || id == TutorialStepId.FinishSecondRun) continue;
+                if (id == TutorialStepId.None || id == TutorialStepId.FinishSecondRun || id == TutorialStepId.EncyclopediaMenu) continue;
                 int found = 0;
                 for (int i = 0; i < steps.arraySize; i++)
                 {
@@ -379,21 +333,15 @@ namespace Mimic.Tests
                     if (string.IsNullOrEmpty(caption)) problems.Add(id + " has no caption");
                     foreach (char c in caption ?? "")
                         if (c > 126) { problems.Add(id + "'s caption is not ASCII"); break; }
-                    string name = e.FindPropertyRelative("analyticsName").stringValue ?? "";
-                    if (names.TryGetValue(id, out var want) && name != want) problems.Add(id + " reports '" + name + "', the spec says '" + want + "'");
                 }
                 if (found != 1) problems.Add(id + " has " + found + " presentations");
             }
 
             // The guided run's script names real items and mutations.
             var data = AssetDatabase.LoadAssetAtPath<MimicDatabase>("Assets/_Mimic/Data/MimicDatabase.asset").Data;
-            foreach (var name in new[] { "_giftItem", "_throwItem" })
-                if (!data.HasItem(so.FindProperty(name).stringValue)) problems.Add("TutorialManager." + name + " is no item");
-            // The loot tray's words can be read before a tap passes them, and pass by themselves later.
-            float read = so.FindProperty("_lootRead").floatValue, time = so.FindProperty("_lootTime").floatValue;
-            if (read <= 0f || time <= read) problems.Add("TutorialManager._lootTime (" + time + ") must be above _lootRead (" + read + "), above 0");
-            // The throw's weapon arriving, and the crown walked next to the bow, have their own words.
-            foreach (var name in new[] { "_throwCaption", "_buffCaption" })
+            if (!data.HasItem(so.FindProperty("_giftItem").stringValue)) problems.Add("TutorialManager._giftItem is no item");
+            // The crown walked next to the bow has its own words.
+            foreach (var name in new[] { "_buffCaption" })
             {
                 string words = so.FindProperty(name).stringValue;
                 if (string.IsNullOrEmpty(words)) problems.Add("TutorialManager." + name + " is empty");
@@ -492,10 +440,10 @@ namespace Mimic.Tests
                         int[] stars = w == 0 ? new[] { 1, 1, 1 } : w == 1 ? new[] { 3, 1, 1 } : w == 2 ? new[] { 5, 1, 1 } : null;
                         if (stars != null)
                         {
+                            // The belly's go (the shelf's, the kit's loose items at first, is sold with the FIGHT press).
                             var had = new List<ItemInstance>(run.Bag.Items);
-                            had.AddRange(run.Tray.Items);
                             foreach (var it in had) run.Detach(it);
-                            string[] ids = { "bow", "dagger", "coin" };
+                            string[] ids = { "bow", "froststar", "clover" };
                             for (int i = 0; i < ids.Length; i++) Assert.IsTrue(run.AutoPlace(run.MakeItem(ids[i], stars[i])));
                         }
                         else
@@ -505,10 +453,7 @@ namespace Mimic.Tests
                         }
                         run.StartWave();
                         for (int steps = 0; run.Phase == RunPhase.Fight && steps < 30 * 600; steps++)
-                        {
                             run.Tick(GreedyBot.Step);
-                            if (run.ReviveOpen) run.DeclineRevive();
-                        }
                         if (run.Phase == RunPhase.Reward) bot.PickReward();
                     }
                     if (!(run.Phase == RunPhase.Over && run.Win)) lost.Add("seed " + s + ": " + run.Phase + " at wave " + (run.Wave + 1));
@@ -540,7 +485,7 @@ namespace Mimic.Tests
                 var from = typeof(TutorialManager).GetField("_pairFrom", Inst);
                 run.NewRun(0, false);
                 // Chapter 1's kit (a bow, a dagger, a crown, all star 1) and a second crown: a pair, not the bow's.
-                Assert.IsTrue(run.AutoPlace(run.MakeItem("coin", 1)));
+                Assert.IsTrue(run.AutoPlace(run.MakeItem("clover", 1)));
                 pick.Invoke(guide, new object[] { run });
                 Assert.IsNull(from.GetValue(guide), "the crown pair was walked");
                 Assert.IsTrue(run.AutoPlace(run.MakeItem("bow", 1)));

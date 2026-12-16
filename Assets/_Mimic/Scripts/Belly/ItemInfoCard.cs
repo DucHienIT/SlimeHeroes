@@ -7,7 +7,7 @@ using UnityEngine;
 // R.drawInfo text lines): the item in a slot on the left; on its right the name and stars, the numbers as icon chips
 // (attack, heal or shield, cooldown, armor, coins a wave, spit; only those the item has; a number a buff from its
 // neighbours changes in green, the buff after it) and what it does. Under them, on a darker band, what a booster gives its neighbours. It sits
-// just over the lower teeth, near the belly the finger is on, and goes down over the belly while a dragged item reaches
+// just over the slime, near the belly the finger is on, and goes down over the belly while a dragged item reaches
 // up to it. Let go, it fades out where it was. The card itself keeps one look for every item (a neutral frame on the
 // dark panel; the GD's feedback, 2026-11-10: a card tinted whole by type read badly); only the slot with the item, its
 // picture alone, takes the item's type colour (ItemDef.Type, the colour of its block in the belly). Its tags
@@ -19,8 +19,8 @@ public class ItemInfoCard : MonoBehaviour
     private const float FadeTime = 0.25f;
     private const float Left = 28f;
     private const float Width = 664f;
-    // Its bottom this far over Fpv.ViewBot (the lower jaw's line; its tallest teeth reach about 80 px over it).
-    private const float OverJaw = 86f;
+    // Its bottom this far over Fpv.ViewBot, clear of the slime standing on that line (about 95 px tall, SlimeView).
+    private const float OverHero = 100f;
     private const float TopLow = 924f;
     private const float ShadowDrop = 8f;
     // The top part: the slot on the left; the name, the chips and the description on the right. It is as tall as the
@@ -91,7 +91,6 @@ public class ItemInfoCard : MonoBehaviour
     [SerializeField] private Sprite _armorIcon;
     // The coins a Resource item makes after each wave.
     [SerializeField] private Sprite _coinIcon;
-    [SerializeField] private Sprite _spitIcon;
     // The crit chance of an item's hits (the Lucky Hits icon).
     [SerializeField] private Sprite _critIcon;
 
@@ -187,7 +186,7 @@ public class ItemInfoCard : MonoBehaviour
             _top = -1f;
         }
         float height = _head + (_bandLines > 0 ? _bandLines * BandLine + 2f * BandPadY + BandInset : 0f);
-        float top = run.Data.Rules.Fpv.ViewBot - OverJaw - height;
+        float top = run.Data.Rules.Fpv.ViewBot - OverHero - height;
         if (_heldTop >= 0f && _heldTop < top + height + ShadowDrop) top = TopLow;
         if (top != _top || height != _height) Layout(top, height);
 
@@ -402,13 +401,11 @@ public class ItemInfoCard : MonoBehaviour
             hits = dmg > 0f;
             if (hits)
             {
-                // The item's own damage with its buff, then the Equipment's +Attack it gets on every hit.
+                // The item's own damage with its buff.
                 int pct = JsMath.Round((_dmgMul - 1f) * 100f);
-                int atk = JsMath.Round(run.BonusAtk);
                 _sb.Clear();
                 if (pct > 0) Buffed(JsMath.Round(dmg).ToString(CultureInfo.InvariantCulture), '+', pct, gain);
                 else _sb.Append(JsMath.Round(dmg));
-                if (atk > 0) _sb.Append(' ').Append(gain).Append('+').Append(atk).Append("</color>");
                 SetChip(n++, _attackIcon, _sb.ToString());
             }
             float amount = a.HitsFoes ? 0f : it.Def.At(ItemStat.Amount, it.Star, r);
@@ -426,10 +423,9 @@ public class ItemInfoCard : MonoBehaviour
         // As RunManager.PayResources pays it after each wave.
         int coins = JsMath.Round(it.Def.At(ItemStat.Coins, it.Star, r));
         if (coins > 0) SetChip(n++, _coinIcon, "+" + coins.ToString(CultureInfo.InvariantCulture));
-        SetChip(n++, _spitIcon, JsMath.Round(it.Def.At(ItemStat.Spit, it.Star, r)).ToString(CultureInfo.InvariantCulture));
-        // RunManager.CritChance, as DamageSystem.Hit rolls it on every item hit (the talent, the Equipment, Lucky Hits):
-        // the same for every item, 0% too; "4.5%" for three talent levels.
-        if (hits) SetChip(n++, _critIcon, (run.CritChance * 100f).ToString("0.#", CultureInfo.InvariantCulture) + "%");
+        // RunManager.CritChance, as DamageSystem.Hit rolls it on every item hit (Lucky Hits), plus a Lucky Clover's next to
+        // it: 0% too.
+        if (hits) SetChip(n++, _critIcon, ((run.CritChance + it.CritAdd) * 100f).ToString("0.#", CultureInfo.InvariantCulture) + "%");
         for (int i = n; i < _chipIcons.Length; i++)
         {
             _chipIcons[i].enabled = false;
@@ -454,8 +450,9 @@ public class ItemInfoCard : MonoBehaviour
         _chipValues[i].text = value;
     }
 
-    // What a passive gives its neighbours ("Adjacent +27% Damage", "Adjacent Magic +63% Damage"). The buff an item gets
-    // from its own is on its chips (FillChips).
+    // What a passive gives its neighbours: a buff ("Adjacent +27% Damage", "Adjacent +10% Crit", the Golden Seed's
+    // "Adjacent +2% Damage a wave"), or a core's status ("Adjacent hits Burn"). The buff an item gets from its own is on
+    // its chips (FillChips).
     private void FillBand(Rules r, ItemInstance it)
     {
         _sb.Clear();
@@ -470,14 +467,40 @@ public class ItemInfoCard : MonoBehaviour
                     var tag = (ItemTags)(bits & -bits);
                     _sb.Append(TagColorOpen(tag)).Append(tag.ToString()).Append("</color> ");
                 }
-            _sb.Append("<color=#").Append(ColorUtility.ToHtmlStringRGBA(_gainColor)).Append(">+")
-                .Append(JsMath.Round(it.Def.At(ItemStat.Buff, it.Star, r) * 100f)).Append("%</color> ").Append(StatName(pv.Stat));
+            string gain = "<color=#" + ColorUtility.ToHtmlStringRGBA(_gainColor) + ">";
+            if (pv.Val > 0f)
+            {
+                _sb.Append(gain).Append("+").Append(JsMath.Round(it.Def.At(ItemStat.Buff, it.Star, r) * 100f)).Append("%</color> ")
+                    .Append(StatName(pv.Stat));
+                if (pv.PerWave) _sb.Append(" a wave");
+            }
+            else if (pv.Infuse.Any) _sb.Append("hits ").Append(gain).Append(StatusName(pv.Infuse)).Append("</color>");
             _bandLines++;
         }
         _bandText.text = _sb.ToString();
     }
 
-    private static string StatName(StatKind stat) => stat == StatKind.Dmg ? "Damage" : "Speed";
+    private static string StatName(StatKind stat)
+    {
+        switch (stat)
+        {
+            case StatKind.Spd: return "Speed";
+            case StatKind.Crit: return "Crit";
+            case StatKind.CritDmg: return "Crit Damage";
+            default: return "Damage";
+        }
+    }
+
+    // A core's status by its type's word (OnHitDef).
+    private static string StatusName(OnHitDef o)
+    {
+        if (o.BurnDur > 0) return "Burn";
+        if (o.SlowDur > 0) return "Chill";
+        if (o.Shock > 0) return "Shock";
+        if (o.PoisonDur > 0) return "Poison";
+        if (o.Stun > 0) return "Daze";
+        return "Crack";
+    }
 
     // A buff item's text names the tags it buffs (PassiveDef.ToTag) in their own colour, the colour of their pill and of
     // those items' blocks: "Melee items next to it hit harder." with Melee in the Melee blue (the user's call, 2026-11-11).

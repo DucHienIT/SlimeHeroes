@@ -22,7 +22,7 @@ public static class GameRig
         SetInt(foes, "_prewarm", 72);
         var loot = battleGo.AddComponent<LootManager>();
         Wire(loot, "_prefab", Part<FloorLoot>("LootView"), "_root", Layer<LootLayer>(field, game, "Loot"));
-        SetInt(loot, "_prewarm", 16);
+        SetInt(loot, "_prewarm", 24);
         var battle = battleGo.AddComponent<BattleManager>();
         Wire(battle,
             "_foes", foes,

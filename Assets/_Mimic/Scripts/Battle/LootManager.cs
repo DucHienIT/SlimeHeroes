@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 
 // What dead foes drop (demo: combat.js kill drops / rollLoot / dropLoot / updateFloor). Unlike the demo, no tongue
-// carries it into the tray and it never expires: it lies on the floor until the wave ends, then waits through the prep
+// carries it anywhere and it never expires: it lies on the floor until the wave ends, then waits through the prep
 // phase on the shelf (ShelfView) for the finger (BellyGestures). What is still there when FIGHT is pressed is given up
 // (RunManager.StartWave).
 public class LootManager : UnityEngine.MonoBehaviour
@@ -28,9 +28,7 @@ public class LootManager : UnityEngine.MonoBehaviour
     private int _dropsLeft;
     private EnemyDef _lastKill;
     private float _lastX, _lastY;
-    // Where the wave's last foe fell, boss or not (in front of the mouth while none has): the win's Equipment items
-    // come out there (DropGear). The run's last wave drops no item at all (_noDrops).
-    private float _killX, _killY;
+    // The run's last wave drops no item at all.
     private bool _noDrops;
     // The guided run's loot for this wave (TutorialRuntime.WaveLoot), in the order normal foes drop it, and how much
     // of it has dropped. Empty for a wave that rolls its own.
@@ -53,18 +51,16 @@ public class LootManager : UnityEngine.MonoBehaviour
     // (Rules.Loot.WaveDrops). A boss's own BossDrops come out of it; normal foes share the rest. In the guided run the
     // first-run guide may lay the wave's loot out instead (TutorialRuntime.WaveLoot): normal foes share exactly that.
     // The run's last wave drops nothing (the user's call, 2026-12-09: the run ends with it, so an item could only be
-    // lost); the win's Equipment items come out instead as it is won (DropGear).
+    // lost).
     internal void BeginWave()
     {
         var run = _c.Run;
         var loot = _c.R.Loot;
         _scriptNext = 0;
         _lastKill = null;
-        _killX = _c.L.W / 2f;
-        _killY = _c.L.MouthY - _c.T.FloorMouthGap;
         _noDrops = run.LastWave;
-        // No budget to spend: the run's last wave drops nothing, and a Tower floor's foes drop coins, not items (TowerRules.DropItems).
-        if (_noDrops || run.IsTower && !_c.R.Tower.DropItems)
+        // No budget to spend: the run's last wave drops nothing.
+        if (_noDrops)
         {
             _scriptIds.Clear();
             _scriptStars.Clear();
@@ -89,14 +85,7 @@ public class LootManager : UnityEngine.MonoBehaviour
     internal void RollDrops(Enemy e)
     {
         var d = e.Def;
-        _killX = e.X;
-        _killY = e.Y;
         if (_noDrops) return;
-        if (_c.Run.IsTower && !_c.R.Tower.DropItems)
-        {
-            _c.Run.TowerFoeCoins(e);
-            return;
-        }
         int n;
         if (d.Boss) n = _c.R.Loot.BossDrops;
         else
@@ -196,18 +185,18 @@ public class LootManager : UnityEngine.MonoBehaviour
         return run.MakeItem(id, star);
     }
 
-    // Magnet's chance: the mutation, the talents (gear included) and the belly's items.
+    // Magnet's chance: the mutation, the Extra Star skill and the belly's items.
     private float Magnet()
     {
         var run = _c.Run;
-        float m = run.Mut(MutationId.Magnet) * _c.R.MutVal.Magnet + run.Talents.Magnet;
+        float m = run.Mut(MutationId.Magnet) * _c.R.MutVal.Magnet + run.Skills.ExtraStar;
         foreach (var it in run.Bag.ItemList) m += it.Fx.Magnet;
         return m;
     }
 
     public FloorLoot Drop(ItemInstance it, float x, float y)
     {
-        // Out of the belly, stone and plague are gone (as in the tray): a thief's stoned item would otherwise lie on the
+        // Out of the belly, stone and plague are gone (as it always was in the tray): a thief's stoned item would otherwise lie on the
         // shelf stoned, its clock stopped (it only runs in the belly) and no finger able to lift it.
         it.Stun = 0f;
         it.Sick = 0f;
@@ -230,8 +219,7 @@ public class LootManager : UnityEngine.MonoBehaviour
 
     // A killed foe lets go of what it carried (a thief's loot, a boss's robbery; DamageSystem.Kill): it drops. On the
     // run's last wave nothing lies on the floor (BeginWave; the user's call, 2026-12-09): the item goes straight back
-    // into the Mimic through the mouth, onto a free belly spot (it fights again) or else into the tray. Only with no
-    // room anywhere does it fall.
+    // into the slime, onto a free belly spot (it fights again). Only with no room there does it fall.
     internal void DropCarried(ItemInstance it, float x, float y)
     {
         if (!_noDrops || !GiveBack(it)) Drop(it, x, y);
@@ -241,7 +229,7 @@ public class LootManager : UnityEngine.MonoBehaviour
     {
         var run = _c.Run;
         it.StopFly();
-        if (!run.AutoPlace(it) && !run.AddToTray(it)) return false;
+        if (!run.AutoPlace(it)) return false;
         it.Stun = 0f;
         it.Sick = 0f;
         it.StartFly(_c.L.W / 2f, _c.L.MouthGapY, ItemInstance.SwapFlyTime, ItemInstance.SwapFlyArc, 0f);
@@ -249,35 +237,6 @@ public class LootManager : UnityEngine.MonoBehaviour
         _c.Fb.Sound(Sfx.Gulp, 0.08f);
         run.MouthOpen = 1f;
         return true;
-    }
-
-    // The last wave won (RunManager.DropWinGear): the win's Equipment items come out where its last foe fell, each
-    // thrown to its place in a row there (LootView.ShowGear), and lie there until the run's end panel. They are only
-    // shown: nothing picks them up, and the win gives them.
-    internal void DropGear(List<EquipmentGain> gear)
-    {
-        int n = gear.Count;
-        if (n == 0) return;
-        var L = _c.L;
-        float y = Math.Min(_killY, L.MouthY - _c.T.FloorMouthGap);
-        float gap = n > 1 ? Math.Min(RowGap, RowWidth / (n - 1)) : 0f;
-        float half = (n - 1) * gap / 2f;
-        float x = BattleManager.Clamp(_killX, (L.W - RowWidth) / 2f + half, (L.W + RowWidth) / 2f - half);
-        for (int i = 0; i < n; i++)
-        {
-            var f = _pool.Get();
-            f.Item = null;
-            f.Gear = gear[i];
-            f.Sx = _killX;
-            f.Sy = y;
-            f.X = x + (i - (n - 1) / 2f) * gap;
-            f.Y = y;
-            f.Age = 0f;
-            f.Bounce = 0f;
-            f.State = FloorState.Floor;
-            f.P = 0f;
-            _c.GearList.Add(f);
-        }
     }
 
     // In a fight the tongue takes no loot (not in the demo, whose tongue pulled each drop into the tray): it lies where
@@ -290,11 +249,9 @@ public class LootManager : UnityEngine.MonoBehaviour
             list[i].Age += dt;
             list[i].Bounce += dt;
         }
-        var gear = _c.GearList;
-        for (int i = 0; i < gear.Count; i++) gear[i].Age += dt;
     }
 
-    // End of a wave: everything dropped goes on the shelf (none into the tray), lined up on the floor, and the shelf
+    // End of a wave: everything dropped goes on the shelf, lined up on the floor, and the shelf
     // shows it through the prep phase for the finger to place. Budget left over (foes that blew up at the mouth or got
     // away) drops first, from the last normal foe killed. The guided run's loot all drops, in front of the mouth if no
     // normal foe was killed.
@@ -308,14 +265,16 @@ public class LootManager : UnityEngine.MonoBehaviour
         LineUp();
     }
 
-    // Between waves, an item with no room anywhere (a reward, a resumed save) joins the leftovers on the floor.
-    internal void Leave(ItemInstance it)
+    // Between waves, an item that waits for the finger joins the leftovers on the floor (the shelf shows the first
+    // ShelfCapacity): a reward's item, the kit's loose items, a resumed save's. own: the player's already (a reward, the
+    // kit), so taking it counts as no pick-up (FloorLoot.Own).
+    internal void Leave(ItemInstance it, bool own = false)
     {
-        Drop(it, _c.L.W / 2f, _c.L.MouthY);
+        Drop(it, _c.L.W / 2f, _c.L.MouthY).Own = own;
         LineUp();
     }
 
-    // A belly or tray item a finger let go on the shelf between waves (BellyGestures): it lies on top of the pile, at
+    // A belly item a finger let go on the shelf between waves (BellyGestures): it lies on top of the pile, at
     // `place` (BellyLayout.ShelfDropAt: where it was let go), until a finger takes it again or FIGHT gives it up.
     public void Shelve(ItemInstance it, ShelfPlace place)
     {
@@ -338,7 +297,7 @@ public class LootManager : UnityEngine.MonoBehaviour
     }
 
     // A finger lifts a waiting item off the shelf (BellyGestures); it keeps its place until the drop. False if it
-    // is gone or on its way to the tray.
+    // is gone.
     public bool Hold(FloorLoot f)
     {
         if (f.State != FloorState.Floor || !_c.FloorList.Contains(f)) return false;
@@ -346,7 +305,7 @@ public class LootManager : UnityEngine.MonoBehaviour
         return true;
     }
 
-    // The held place takes an item back: the one lifted off it, let go with no place for it, or a tray item a shelf
+    // The held place takes an item back: the one lifted off it, let go with no place for it, or a belly item a shelf
     // item traded with.
     public void PutBack(FloorLoot f, ItemInstance it)
     {
@@ -354,9 +313,9 @@ public class LootManager : UnityEngine.MonoBehaviour
         f.State = FloorState.Floor;
     }
 
-    // The held item went into the belly, the tray or a merge: its place goes. A dropped item a finger takes counts as
-    // eaten (2026-12-12: loot waits for the wave's end and the finger takes it all, so the "Pick up dropped items"
-    // quest stood still); the player's own item put down on the shelf and taken back is no pick-up (FloorLoot.Own).
+    // The held item went into the belly or a merge: its place goes. A dropped item a finger takes counts as
+    // eaten (RunStats.Eaten, 2026-12-12: loot waits for the wave's end and the finger takes it all); the player's own
+    // item put down on the shelf and taken back is no pick-up (FloorLoot.Own).
     public void Take(FloorLoot f)
     {
         if (!_c.FloorList.Remove(f)) return;
@@ -389,15 +348,12 @@ public class LootManager : UnityEngine.MonoBehaviour
         _noDrops = false;
         foreach (var f in _c.FloorList) Release(f);
         _c.FloorList.Clear();
-        foreach (var f in _c.GearList) Release(f);
-        _c.GearList.Clear();
     }
 
     private void Release(FloorLoot f)
     {
         Gone?.Invoke(f);
         f.Item = null;
-        f.Gear = null;
         _pool.Release(f);
     }
 }

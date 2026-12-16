@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 
-public enum DragSource { Bag, Tray, Floor }
+public enum DragSource { Bag, Floor }
 
-public enum DropZone { None, Bag, Tray, Spit, Shelf }
+public enum DropZone { None, Bag, Shelf }
 
 // What a drop leaves in the belly, for the stats bar (BellyGestures.BellyLanding, RunManager.BellyStatsIf).
 public struct BellyDrop
@@ -21,23 +21,24 @@ public struct BellyDrop
     public int OtherGx, OtherGy, OtherRot;
 }
 
-// Every touch on the belly and the tray, as the demo's ui.js handles it: tap = rotate (not a 1x1 / 2x2), hold = item info,
-// drag = place / move / merge / store in the tray / spit on the field. Logical points in (720x1280, y down; the belly
-// and the tray where BellyFrame draws them), Run calls out; the views read the drag state back. Pause, phase and UI gating stay with the caller.
-// Not in the demo: in the prep phase the loot the last wave left (on the shelf, ShelfView) can be held and
-// dragged too, and a belly or tray item let go over the field goes onto the shelf instead of being refused as a spit
-// (or merges there into a shelf twin); an item let go on another item it cannot merge with trades places with it
-// where both fit (Swap).
+// Every touch on the belly and the shelf, as the demo's ui.js handles it: tap = rotate (not a 1x1 / 2x2), hold = item
+// info, drag = place / move / merge. Logical points in (720x1280, y down; the belly and the shelf where BellyFrame draws
+// them), Run calls out; the views read the drag state back. Pause, phase and UI gating stay with the caller.
+// Between waves only (2026-12-15, the user's call: in a fight the items are out behind the slime, and nothing is
+// arranged or spat any more; the loot tray went with it). Not in the demo: the loot the last wave left (on the shelf
+// under the belly, ShelfView) can be held and dragged too, and a belly item let go over the shelf goes onto it (or
+// merges there into a shelf twin); an item let go on another item it cannot merge with trades places with it where
+// both fit (Swap).
 public class BellyGestures
 {
     // A press becomes a drag past 12 px and shows the info card after 380 ms (ui.js move / frame).
     public const float DragThreshold = 12f;
     public const float HoldSeconds = 0.38f;
-    // The tray zone starts this far above TrayY (ui.js evalDrop).
-    private const float TrayZoneLead = 6f;
-    // Over the tray, at the bottom of the screen, the item is lifted only this far above the finger (DragLift over the
-    // belly), so its bottom row can be reached.
-    public const float TrayDragLift = 36f;
+    // The shelf's zone starts where the held item's centre comes this far above its board (the tray's lead in ui.js
+    // evalDrop). A belly item stays lifted DragLift there (the tray lifted it less, which put the zone's edge under the
+    // belly's bottom row, where the finger then dropped onto the shelf); a drop low in the well lies as low as the well
+    // lets it (BellyLayout.ShelfDropAt).
+    public const float ShelfZoneLead = 6f;
     // "stoned!" / "stuck!" / "locked!" float this far above the finger.
     private const float TextRise = 30f;
     // restore()'s last resort drops the item on the floor this far before the mouth.
@@ -62,8 +63,8 @@ public class BellyGestures
     private readonly List<Cell> _fromCells = new List<Cell>(4);
     private readonly List<Cell> _swapCells = new List<Cell>(4);
     private int _fromGx, _fromGy, _fromRot;
-    // The held item's turn as the player left it (its own, or R): over the belly or the tray it may turn to fit, and
-    // it turns back to this wherever it does not.
+    // The held item's turn as the player left it (its own, or R): over the belly it may turn to fit, and it turns back
+    // to this wherever it does not.
     private int _dragRot;
     private float _startX, _startY, _startTime;
     // The floor item under the finger; once lifted it keeps its place (FloorState.Held) until the drop. _fromShelf: it
@@ -81,7 +82,7 @@ public class BellyGestures
         Frame = frame;
     }
 
-    // Where the belly and the tray are on the screen.
+    // Where the belly and the shelf are on the screen.
     public BellyFrame Frame { get; }
 
     // A finger is down on an item (demo: UI.drag != null).
@@ -96,26 +97,25 @@ public class BellyGestures
     public float X { get; private set; }
     public float Y { get; private set; }
     public DropZone Zone { get; private set; }
-    // Cell of the zone's grid (belly or tray) the item's origin would land on, and whether it fits there.
+    // Cell of the belly the item's origin would land on, and whether it fits there.
     public int Gx { get; private set; }
     public int Gy { get; private set; }
     public bool Valid { get; private set; }
     // Where the held item's centre shows: a shelf item stays where the finger took it, in every zone, so it never
-    // jumps off the finger; anything else is lifted DragLift above the finger (TrayDragLift over the tray). The drop
-    // is worked out from this point.
+    // jumps off the finger; anything else is lifted DragLift above the finger. The drop is worked out from this point.
     public float HeldX { get; private set; }
     public float HeldY { get; private set; }
-    // Over the shelf (prep): where the item would lie on it, its centre on HeldX / HeldY as far as the well allows
+    // Over the shelf: where the item would lie on it, its centre on HeldX / HeldY as far as the well allows
     // (BellyLayout.ShelfDropAt).
     public ShelfSpot ShelfDrop { get; private set; }
-    // The item the drop would merge into, in the bag, the tray or on the shelf.
+    // The item the drop would merge into, in the bag or on the shelf.
     public ItemInstance Merge { get; private set; }
     // Over the shelf: where that twin lies (X / Y: its grid's centre), for its ring and tag (DragView).
     public ShelfSpot MergeSpot { get; private set; }
-    // The belly or tray item the drop would trade places with (RunManager.CanSwap, FindSwap; any item since 2026-11-11,
-    // a copy of the held item before): the held item lies on (Gx, Gy) turned as it shows (Valid), over that item's
-    // cells, and that item goes where the held item came from: on (SwapGx, SwapGy) turned SwapRot (its cells there:
-    // SwapCells) in the belly or the tray it left, or to its floor place (From Floor: no SwapCells).
+    // The belly item the drop would trade places with (RunManager.CanSwap, FindSwap; any item since 2026-11-11, a copy
+    // of the held item before): the held item lies on (Gx, Gy) turned as it shows (Valid), over that item's cells, and
+    // that item goes where the held item came from: on (SwapGx, SwapGy) turned SwapRot (its cells there: SwapCells) in
+    // the belly, or to its floor place (From Floor: no SwapCells).
     public ItemInstance Swap { get; private set; }
     public int SwapGx { get; private set; }
     public int SwapGy { get; private set; }
@@ -124,12 +124,6 @@ public class BellyGestures
     // The item whose info card is up from a hold (demo: UI.info).
     public ItemInstance Info { get; private set; }
 
-    // A belly or tray item taken up out of the belly, over the field (above SpitLineY), in the prep phase: on its way
-    // to the shelf, which shows for it even empty (ShelfView). Moved about in the belly or the tray, it does not (the
-    // user's call, 2026-11-04).
-    public bool ShelfWanted => Dragging && From != DragSource.Floor && _run.Phase == RunPhase.Prep && Y < R.Layout.SpitLineY &&
-                               TutorialRuntime.AllowsShelf;
-
     private Rules R => _run.Data.Rules;
     private Feedback Fb => _run.Feedback;
 
@@ -137,7 +131,8 @@ public class BellyGestures
     public bool Down(float x, float y, float now, int pointerId, float camX = 0f, float bob = 0f)
     {
         if (Pressed) Cancel();
-        if (_run.Phase != RunPhase.Prep && _run.Phase != RunPhase.Fight) return false;
+        // In a fight the items are out behind the slime: nothing to take (2026-12-15).
+        if (_run.Phase != RunPhase.Prep) return false;
         if (!PickAt(x, y, camX, bob, out var it, out var from)) return false;
         // Up in the evolve banner it is not where it lies yet: nothing is there to take.
         if (it.InBanner) return false;
@@ -158,8 +153,8 @@ public class BellyGestures
         PointerId = pointerId;
         Item = it;
         From = from;
-        _fromGx = from == DragSource.Tray ? it.Tx : it.Gx;
-        _fromGy = from == DragSource.Tray ? it.Ty : it.Gy;
+        _fromGx = it.Gx;
+        _fromGy = it.Gy;
         _fromRot = it.Rot;
         _startX = X = x;
         _startY = Y = y;
@@ -185,8 +180,7 @@ public class BellyGestures
         if (!Dragging && Info == null && HeldFor > HoldSeconds) Info = Item;
     }
 
-    // camX / bob: where the eyes look this frame, for aiming a spit.
-    public void Up(int pointerId, bool cancel, float camX, float bob)
+    public void Up(int pointerId, bool cancel)
     {
         if (!Pressed || pointerId != PointerId) return;
         bool wasInfo = Info != null;
@@ -201,14 +195,14 @@ public class BellyGestures
         else
         {
             EvalDrop();
-            Drop(camX, bob);
+            Drop();
         }
-        // A floor item that was not put back went into the belly, the tray or a merge: its place goes.
+        // A floor item that was not put back went into the belly or a merge: its place goes.
         if (From == DragSource.Floor && _floor.State == FloorState.Held) _run.Combat.Loot.Take(_floor);
         Reset();
     }
 
-    // Drops whatever is held back where it came from (the wave ended, the game paused, a second press).
+    // Drops whatever is held back where it came from (the wave started, the game paused, a second press).
     public void Cancel()
     {
         if (Dragging) Restore();
@@ -225,13 +219,13 @@ public class BellyGestures
     }
 
     // What the belly gets if the held item is let go now (Drop), for the stats bar (RunManager.BellyStatsIf): the held
-    // item with its origin on (Gx, Gy), a belly twin a star up, or a swap (the held item on the other's place if that is
-    // in the belly, the other on the held item's if that was). A belly item let go where it cannot go is back on its own
-    // cells. False when the belly does not get it: a spit, the tray, the shelf, or a tray or shelf item going back.
+    // item with its origin on (Gx, Gy), a belly twin a star up, or a swap (the held item on the other's place, the other
+    // on the held item's if that was in the belly). A belly item let go where it cannot go is back on its own cells.
+    // False when the belly does not get it: the shelf, or a shelf item going back.
     public bool BellyLanding(out BellyDrop drop)
     {
         drop = default;
-        if (!Dragging || Zone == DropZone.Spit) return false;
+        if (!Dragging) return false;
         if (Merge != null)
         {
             if (!Merge.InBag) return false;
@@ -308,10 +302,6 @@ public class BellyGestures
         _floor = null;
         _fromShelf = false;
         if (it != null && y >= fr.Top) return true;
-        var tray = _run.Tray;
-        it = y >= fr.TrayTop ? tray.At(fr.TrayCellAtX(tray, x), fr.TrayCellAtY(y)) : null;
-        from = DragSource.Tray;
-        if (it != null || _run.Phase != RunPhase.Prep) return it != null;
         _floor = FloorAt(x, y, camX, bob);
         it = _floor != null ? _floor.Item : null;
         from = DragSource.Floor;
@@ -323,7 +313,7 @@ public class BellyGestures
     private FloorLoot FloorAt(float x, float y, float camX, float bob)
     {
         var floor = _run.Combat.Floor;
-        int shelved = BellyLayout.LayShelf(Frame.Cell, floor, _shelf);
+        int shelved = BellyLayout.LayShelf(Frame, floor, _shelf);
         int slot = BellyLayout.ShelfPickAt(_shelf, shelved, x, y);
         _fromShelf = slot >= 0;
         if (slot >= 0)
@@ -357,8 +347,6 @@ public class BellyGestures
         // Taken up again mid-flight (after a swap, or on its way down from the evolve banner): it is under the finger now.
         Item.StopFly();
         if (From == DragSource.Bag) _run.Bag.Remove(Item);
-        // Its cells stay the item's until the drop, or loot reaching the tray meanwhile would take them.
-        else if (From == DragSource.Tray) _run.Tray.Hold(Item);
         Fb.Sound(Sfx.Place);
     }
 
@@ -374,11 +362,9 @@ public class BellyGestures
             Fb.Sound(Sfx.Bad);
             return;
         }
-        bool turned = From == DragSource.Tray ? _run.Tray.TryRotate(Item) : _run.Bag.TryRotate(Item);
-        if (turned)
+        if (_run.Bag.TryRotate(Item))
         {
             Fb.Sound(Sfx.Place);
-            _run.NoteTurn();
             return;
         }
         Fb.Sound(Sfx.Bad);
@@ -409,26 +395,23 @@ public class BellyGestures
         Merge = null;
         Swap = null;
         Valid = false;
-        // Back to the player's turn; over the belly or the tray it may turn again to fit (TurnToFit).
+        Zone = DropZone.None;
+        // Back to the player's turn; over the belly it may turn again to fit (TurnToFit).
         it.SetRot(_dragRot);
         var fr = Frame;
-        bool overTray = Y > fr.TrayY - TrayZoneLead;
         HeldX = X - (_fromShelf ? _grabX : 0f);
-        HeldY = Y - (_fromShelf ? _grabY : overTray ? TrayDragLift : l.DragLift);
-        if (Y < l.SpitLineY) { EvalField(it); return; }
-        if (overTray)
-        {
-            Zone = DropZone.Tray;
-            EvalTray(it);
-            return;
-        }
+        HeldY = Y - (_fromShelf ? _grabY : l.DragLift);
+        // Over the shelf while its centre shows over the board.
+        if (HeldY >= fr.ShelfY - ShelfZoneLead) { EvalShelf(it); return; }
+        // Over the field there is nothing to drop on between waves: let go there, it goes back.
+        if (Y < l.SpitLineY) return;
         Zone = DropZone.Bag;
-        TurnTo(it, _dragRot, false);
+        TurnTo(it, _dragRot);
         var under = _run.Bag.At(fr.CellAtX(HeldX), fr.CellAtY(HeldY));
         if (_run.CanMerge(it, under)) { Merge = under; return; }
-        if (FindSwap(it, under, false)) return;
-        if (TurnToFit(it, false, out int shown)) { Valid = true; return; }
-        SwapWithBlocker(it, false, shown);
+        if (FindSwap(it, under)) return;
+        if (TurnToFit(it, out int shown)) { Valid = true; return; }
+        SwapWithBlocker(it, shown);
     }
 
     // Where no turn fits under the held point, the one item in the way (the user's call, 2026-11-11): at the first turn
@@ -438,36 +421,36 @@ public class BellyGestures
     // blocked. A twin in the way (same item, same star: CanMerge) takes a merge, never a swap (the user's call,
     // 2026-12-14): held in the gap of an L-shaped pickaxe, or just off a twin in a full belly, it showed SWAP. Else it
     // is left at `shown` (TurnToFit) and the drop goes on as before.
-    private bool SwapWithBlocker(ItemInstance it, bool tray, int shown)
+    private bool SwapWithBlocker(ItemInstance it, int shown)
     {
         int tries = it.Def.Turns ? RotPreference.Length : 1;
         for (int i = 0; i < tries; i++)
         {
-            if (!TurnTo(it, TurnToTry(i), tray)) continue;
-            var blocker = SoleBlocker(it, tray);
+            TurnTo(it, TurnToTry(i));
+            var blocker = SoleBlocker(it);
             if (blocker == null) continue;
             if (_run.CanMerge(it, blocker))
             {
                 Merge = blocker;
                 return true;
             }
-            if (FindSwap(it, blocker, tray)) return true;
+            if (FindSwap(it, blocker)) return true;
         }
-        TurnTo(it, shown, tray);
+        TurnTo(it, shown);
         return false;
     }
 
-    // The one item under the held item's cells on (Gx, Gy) in the belly or the tray, its other cells open and free;
-    // null when none, more than one, or a cell is shut.
-    private ItemInstance SoleBlocker(ItemInstance it, bool tray)
+    // The one item under the held item's cells on (Gx, Gy) in the belly, its other cells open and free; null when
+    // none, more than one, or a cell is shut.
+    private ItemInstance SoleBlocker(ItemInstance it)
     {
         ItemInstance blocker = null;
         var cells = it.Cells;
         for (int i = 0; i < cells.Count; i++)
         {
             int x = Gx + cells[i].X, y = Gy + cells[i].Y;
-            if (tray ? !_run.Tray.IsOpen(x, y) : !_run.Bag.IsOpen(x, y)) return null;
-            var on = tray ? _run.Tray.At(x, y) : _run.Bag.At(x, y);
+            if (!_run.Bag.IsOpen(x, y)) return null;
+            var on = _run.Bag.At(x, y);
             if (on == null || on == blocker) continue;
             if (blocker != null) return null;
             blocker = on;
@@ -491,27 +474,25 @@ public class BellyGestures
         return own;
     }
 
-    // Let go on another item it cannot merge with, in the belly or the tray (`tray`), the held item trades places with
-    // it where both fit (the user's call, 2026-11-11; from 2026-11-05 only a copy of the held item swapped, and took its
-    // cells): the held item lies over as many of the other's cells as it can, and the other over as many of the cells
-    // the held item left (its belly or tray cells; a shelf item's partner goes to its shelf place instead), each
-    // turned if it must, and never on each other. Ties go to the held item at the player's turn (TurnToTry), centred
-    // nearest the held point, and to the other at its own turn, centred nearest the middle of the cells it takes. So
-    // two items of one shape take each other's cells exactly. False when they cannot: the drop works out as over any
-    // item (it turns to fit, else goes back).
-    private bool FindSwap(ItemInstance it, ItemInstance other, bool tray)
+    // Let go on another item it cannot merge with, in the belly, the held item trades places with it where both fit
+    // (the user's call, 2026-11-11; from 2026-11-05 only a copy of the held item swapped, and took its cells): the held
+    // item lies over as many of the other's cells as it can, and the other over as many of the cells the held item left
+    // (a shelf item's partner goes to its shelf place instead), each turned if it must, and never on each other. Ties go
+    // to the held item at the player's turn (TurnToTry), centred nearest the held point, and to the other at its own
+    // turn, centred nearest the middle of the cells it takes. So two items of one shape take each other's cells
+    // exactly. False when they cannot: the drop works out as over any item (it turns to fit, else goes back).
+    private bool FindSwap(ItemInstance it, ItemInstance other)
     {
         if (!_run.CanSwap(it, other)) return false;
         var fr = Frame;
         float cs = fr.Cell;
-        // The held point in the zone grid's cells.
-        float px = (HeldX - (tray ? fr.TrayX0(_run.Tray) : fr.X0)) / cs;
-        float py = (HeldY - (tray ? fr.TrayTop : fr.Top)) / cs;
-        int ox = tray ? other.Tx : other.Gx, oy = tray ? other.Ty : other.Gy;
+        // The held point in the belly's cells.
+        float px = (HeldX - fr.X0) / cs;
+        float py = (HeldY - fr.Top) / cs;
+        int ox = other.Gx, oy = other.Gy;
         ShapeMath.Bounds(other.Cells, out int obw, out int obh);
-        bool home = From != DragSource.Floor;
-        // Whether the other goes back into the grid the held item lands in, where the two must not meet.
-        bool sameGrid = home && (From == DragSource.Tray) == tray;
+        // From the belly, the other goes back into the belly the held item lands in, where the two must not meet.
+        bool home = From == DragSource.Bag;
         if (home) ShapeMath.Rotate(it.Def.Shape, _fromRot, _fromCells);
         float best = float.MinValue;
         int bestRot = 0, bestX = 0, bestY = 0, homeX = 0, homeY = 0, homeRot = 0;
@@ -528,9 +509,9 @@ public class BellyGestures
                     if (overlap == 0) continue;
                     float dx = x + bw / 2f - px, dy = y + bh / 2f - py;
                     float score = overlap * 1000f - i * 100f - (dx * dx + dy * dy);
-                    if (score <= best || !Free(_tryHeld, x, y, tray, other, null, 0, 0)) continue;
+                    if (score <= best || !Free(_tryHeld, x, y, other, null, 0, 0)) continue;
                     int hx = 0, hy = 0, hr = 0;
-                    if (home && !FindHome(other, sameGrid ? _tryHeld : null, x, y, out hx, out hy, out hr)) continue;
+                    if (home && !FindHome(other, _tryHeld, x, y, out hx, out hy, out hr)) continue;
                     best = score;
                     bestRot = rot;
                     bestX = x;
@@ -554,12 +535,11 @@ public class BellyGestures
         return true;
     }
 
-    // Where the other item of a swap goes in the grid the held item left: over as many of the cells it left as it can
+    // Where the other item of a swap goes in the belly the held item left: over as many of the cells it left as it can
     // (_fromCells on the held item's old origin), its own turn first, centred nearest their middle, clear of `held`
-    // (the held item's cells on (hx, hy), when it lands in that grid too).
+    // (the held item's cells on (hx, hy)).
     private bool FindHome(ItemInstance other, List<Cell> held, int hx, int hy, out int gx, out int gy, out int rot)
     {
-        bool tray = From == DragSource.Tray;
         ShapeMath.Bounds(_fromCells, out int fw, out int fh);
         float mx = _fromGx + fw / 2f, my = _fromGy + fh / 2f;
         float best = float.MinValue;
@@ -577,7 +557,7 @@ public class BellyGestures
                     if (overlap == 0) continue;
                     float dx = x + bw / 2f - mx, dy = y + bh / 2f - my;
                     float score = overlap * 1000f - j * 100f - (dx * dx + dy * dy);
-                    if (score <= best || !Free(_tryOther, x, y, tray, other, held, hx, hy)) continue;
+                    if (score <= best || !Free(_tryOther, x, y, other, held, hx, hy)) continue;
                     best = score;
                     gx = x;
                     gy = y;
@@ -600,24 +580,15 @@ public class BellyGestures
         return n;
     }
 
-    // Whether cells on (x, y) are open in the belly or the tray with nothing on them but `other` (the swap's other
-    // item, leaving), and none of them on `held` on (hx, hy).
-    private bool Free(List<Cell> cells, int x, int y, bool tray, ItemInstance other, List<Cell> held, int hx, int hy)
+    // Whether cells on (x, y) are open in the belly with nothing on them but `other` (the swap's other item, leaving),
+    // and none of them on `held` on (hx, hy).
+    private bool Free(List<Cell> cells, int x, int y, ItemInstance other, List<Cell> held, int hx, int hy)
     {
         for (int i = 0; i < cells.Count; i++)
         {
             int cx = x + cells[i].X, cy = y + cells[i].Y;
-            ItemInstance on;
-            if (tray)
-            {
-                if (!_run.Tray.IsOpen(cx, cy)) return false;
-                on = _run.Tray.At(cx, cy);
-            }
-            else
-            {
-                if (!_run.Bag.IsOpen(cx, cy)) return false;
-                on = _run.Bag.At(cx, cy);
-            }
+            if (!_run.Bag.IsOpen(cx, cy)) return false;
+            var on = _run.Bag.At(cx, cy);
             if (on != null && on != other) return false;
             if (held == null) continue;
             for (int k = 0; k < held.Count; k++)
@@ -626,66 +597,48 @@ public class BellyGestures
         return true;
     }
 
-    // Turns the held item to fit under the held point, in the belly or the tray (the user's calls, 2026-11-09): the
-    // player's own turn first, then the others (TurnToTry), each centred on the held point; it keeps the first that
-    // fits, so the ghost and its cells show how it will lie. False when none fits: it is left at `shown`, the first
-    // of those turns the grid can hold (in the belly, the player's own), and so are Gx / Gy.
-    private bool TurnToFit(ItemInstance it, bool tray, out int shown)
+    // Turns the held item to fit under the held point (the user's calls, 2026-11-09): the player's own turn first, then
+    // the others (TurnToTry), each centred on the held point; it keeps the first that fits, so the ghost and its cells
+    // show how it will lie. False when none fits: it is left at the player's own turn, `shown`, and so are Gx / Gy.
+    private bool TurnToFit(ItemInstance it, out int shown)
     {
         int tries = it.Def.Turns ? RotPreference.Length : 1;
-        shown = -1;
+        shown = _dragRot;
         for (int i = 0; i < tries; i++)
         {
-            int rot = TurnToTry(i);
-            if (!TurnTo(it, rot, tray)) continue;
-            if (shown < 0) shown = rot;
-            if (tray ? _run.Tray.CanPlace(it, Gx, Gy) : _run.Bag.CanPlace(it, Gx, Gy)) return true;
+            TurnTo(it, TurnToTry(i));
+            if (_run.Bag.CanPlace(it, Gx, Gy)) return true;
         }
-        if (shown < 0) shown = _dragRot;
-        TurnTo(it, shown, tray);
+        TurnTo(it, shown);
         return false;
     }
 
-    // Turns the held item to `rot` and puts its origin (Gx, Gy) where its grid is centred on the held point: in the
-    // belly as the demo has it, in the tray kept inside the grid. False when the tray is too narrow or too short for
-    // that turn (the belly holds every turn).
-    private bool TurnTo(ItemInstance it, int rot, bool tray)
+    // Turns the held item to `rot` and puts its origin (Gx, Gy) where its grid is centred on the held point, as the demo
+    // has it.
+    private void TurnTo(ItemInstance it, int rot)
     {
         it.SetRot(rot);
         ShapeMath.Bounds(it.Cells, out int bw, out int bh);
         var fr = Frame;
         float cs = fr.Cell;
-        if (!tray)
-        {
-            Gx = JsMath.Round((HeldX - bw * cs / 2f - fr.X0) / cs);
-            Gy = JsMath.Round((HeldY - bh * cs / 2f - fr.Top) / cs);
-            return true;
-        }
-        var t = _run.Tray;
-        Gx = Math.Max(0, Math.Min(t.Cols - bw, JsMath.Round((HeldX - bw * cs / 2f - fr.TrayX0(t)) / cs)));
-        Gy = Math.Max(0, Math.Min(t.Rows - bh, JsMath.Round((HeldY - bh * cs / 2f - fr.TrayTop) / cs)));
-        return bw <= t.Cols && bh <= t.Rows;
+        Gx = JsMath.Round((HeldX - bw * cs / 2f - fr.X0) / cs);
+        Gy = JsMath.Round((HeldY - bh * cs / 2f - fr.Top) / cs);
     }
 
-    // Over the field: in a fight, a spit. In the prep phase it is the shelf (the user's calls, 2026-11-04; the demo
-    // refused the spit) while the item shows over its board: let go, it lies on top of the pile where it shows, a shelf
-    // item at its own turn, a belly or tray item square (while the shelf has room). Once its centre is under the board
-    // it is off the shelf, on its way down, and lands nowhere (let go, it goes back), so pulling an item off the shelf
-    // never drags it along the well's bottom. A leftover past the shelf (the shelf is full) lands nowhere there either.
-    // Over a shelf twin (same item, same star) it merges into it there instead (the user's call, 2026-11-06), even
-    // with the shelf full or for a leftover past it: a merge takes no place.
-    private void EvalField(ItemInstance it)
+    // Over the shelf (the user's calls, 2026-11-04; at the screen's bottom since 2026-12-15): let go, the item lies on
+    // top of the pile where it shows, a shelf item at its own turn, a belly item square (while the shelf has room). Over
+    // a shelf twin (same item, same star) it merges into it there instead (the user's call, 2026-11-06), even with the
+    // shelf full or for a leftover past it: a merge takes no place. A leftover past the shelf lands nowhere else there.
+    private void EvalShelf(ItemInstance it)
     {
-        // The guided run keeps its items until its throw lesson (TutorialRuntime.AllowsSpit): over the field it goes back.
-        if (_run.Phase == RunPhase.Fight) { Zone = TutorialRuntime.AllowsSpit ? DropZone.Spit : DropZone.None; return; }
         // A belly lesson walks this item into the belly: the shelf (sold at FIGHT) is shut meanwhile.
-        if (!TutorialRuntime.AllowsShelf || HeldY >= BellyLayout.ShelfBottom) { Zone = DropZone.None; return; }
+        if (!TutorialRuntime.AllowsShelf) return;
         if (ShelfTwin(it)) { Zone = DropZone.Shelf; return; }
-        if (From == DragSource.Floor && !_fromShelf) { Zone = DropZone.None; return; }
+        if (From == DragSource.Floor && !_fromShelf) return;
         Zone = DropZone.Shelf;
         ShapeMath.Bounds(it.Cells, out int bw, out int bh);
         Valid = _fromShelf || _run.Combat.Floor.Count < BellyLayout.ShelfCapacity;
-        ShelfDrop = BellyLayout.ShelfDropAt(Frame.Cell, bw, bh, _fromShelf ? _floor.Shelf.Turn : 0f, HeldX, HeldY);
+        ShelfDrop = BellyLayout.ShelfDropAt(Frame, bw, bh, _fromShelf ? _floor.Shelf.Turn : 0f, HeldX, HeldY);
     }
 
     // The topmost shelf item under the held item's centre it can merge with (Merge, MergeSpot), even one partly
@@ -693,7 +646,7 @@ public class BellyGestures
     private bool ShelfTwin(ItemInstance it)
     {
         var floor = _run.Combat.Floor;
-        int n = BellyLayout.LayShelf(Frame.Cell, floor, _shelf);
+        int n = BellyLayout.LayShelf(Frame, floor, _shelf);
         for (int i = n - 1; i >= 0; i--)
         {
             var f = floor[i];
@@ -705,40 +658,11 @@ public class BellyGestures
         return false;
     }
 
-    // Over the tray the item lands on the cells under it, kept inside the grid. Dropped on an identical item of the
-    // same star it merges there, and on another item it swaps with it where
-    // both fit (FindSwap). Else it turns to fit under the finger (TurnToFit), so a sword, three tall, lies down over
-    // the two-row tray and a bow lies flat where only a row is free. Where no turn fits, it swaps with the one tray
-    // item in its way where both fit (SwapWithBlocker; a shelf item's partner takes its shelf place), else goes to the
-    // first spot it fits, turned if it must; with none, it shows at the first turn the grid can hold, and goes back.
-    private void EvalTray(ItemInstance it)
-    {
-        var tray = _run.Tray;
-        var fr = Frame;
-        int ux = Math.Max(0, Math.Min(tray.Cols - 1, fr.TrayCellAtX(tray, HeldX)));
-        int uy = Math.Max(0, Math.Min(tray.Rows - 1, fr.TrayCellAtY(HeldY)));
-        var under = tray.At(ux, uy);
-        if (_run.CanMerge(it, under)) { Merge = under; return; }
-        if (FindSwap(it, under, true)) return;
-        if (TurnToFit(it, true, out int shown)) { Valid = true; return; }
-        if (SwapWithBlocker(it, true, shown)) return;
-        it.SetRot(_dragRot);
-        if (tray.FirstSpot(it, out int x, out int y, out int turn))
-        {
-            Valid = true;
-            it.SetRot(_dragRot + turn);
-            Gx = x;
-            Gy = y;
-            return;
-        }
-        TurnTo(it, shown, true);
-    }
-
-    private void Drop(float camX, float bob)
+    private void Drop()
     {
         var it = Item;
-        // Let go between the shelf and the belly (or a leftover past the shelf over the field): it just goes back. A drop
-        // a lesson refused goes back with the refusal.
+        // Let go over the field (or a leftover past the shelf over the shelf): it just goes back. A drop a lesson
+        // refused goes back with the refusal.
         if (Zone == DropZone.None)
         {
             if (_refused) Fb.Sound(Sfx.Bad);
@@ -746,13 +670,6 @@ public class BellyGestures
             return;
         }
         if (Zone == DropZone.Shelf) { DropOnShelf(it); return; }
-        // Only a fight aims a spit (EvalField).
-        if (Zone == DropZone.Spit)
-        {
-            FpvProjection.Unproject(R, HeldX, HeldY, camX, bob, out float wx, out float wy);
-            _run.Spit(it, wx, wy);
-            return;
-        }
         if (Merge != null)
         {
             if (!_run.TryMerge(it, Merge)) Restore();
@@ -764,52 +681,30 @@ public class BellyGestures
             else Restore();
             return;
         }
-        if (Zone == DropZone.Tray) { DropInTray(it); return; }
         if (Valid)
         {
             _run.Bag.Place(it, Gx, Gy);
             Fb.Sound(Sfx.Place);
             Fb.Boost(it, false);
             _run.MouthOpen = PlaceMouthOpen;
-            if (From != DragSource.Bag) _run.NoteStored();
             return;
         }
         Fb.Sound(Sfx.Bad);
         Restore();
     }
 
-    private void DropInTray(ItemInstance it)
-    {
-        if (!Valid)
-        {
-            Fb.Sound(Sfx.Bad);
-            Restore();
-            return;
-        }
-        // EvalTray left it turned the way it lies there.
-        _run.PlaceInTray(it, Gx, Gy);
-        Fb.Sound(Sfx.Place);
-    }
-
     // The held item and another item trade places (not in the demo; the user's calls, 2026-11-05 for a copy, 2026-11-11
     // for any item): the held item lies where FindSwap put it (Gx, Gy, turned), over the other's cells, and the other
-    // goes where the held item came from: on (SwapGx, SwapGy) turned SwapRot in the belly or the tray it left, or to its
-    // shelf place.
+    // goes where the held item came from: on (SwapGx, SwapGy) turned SwapRot in the belly, or to its shelf place.
     private void DropSwap(ItemInstance it, ItemInstance other)
     {
         // Where the other shows now and its turn, for its flight to its new place (ItemFlight).
         GridCentre(other, out float ox, out float oy);
         int otherRot = other.Rot;
         _run.Detach(other);
-        if (Zone == DropZone.Bag)
-        {
-            _run.Bag.Place(it, Gx, Gy);
-            _run.MouthOpen = PlaceMouthOpen;
-        }
-        else _run.PlaceInTray(it, Gx, Gy);
+        _run.Bag.Place(it, Gx, Gy);
+        _run.MouthOpen = PlaceMouthOpen;
         Fb.Sound(Sfx.Place);
-        // A held tray item's cells are kept for it alone: the other takes them now.
-        _run.Tray.Release();
         GoHome(other);
         // They move there (the user's call, 2026-11-11): the held item settles in from its ghost, the other hops over
         // from its old cells, turning from its old turn to its new one.
@@ -820,14 +715,13 @@ public class BellyGestures
         if (other.InBag) Fb.Boost(other, false);
     }
 
-    // The centre of an item's grid where it lies in the belly or the tray, logical px.
+    // The centre of a belly item's grid where it lies, logical px.
     private void GridCentre(ItemInstance it, out float x, out float y)
     {
         var fr = Frame;
         ShapeMath.Bounds(it.Cells, out int bw, out int bh);
-        bool tray = !it.InBag;
-        x = (tray ? fr.TrayX0(_run.Tray) + it.Tx * fr.Cell : fr.CellX(it.Gx)) + bw * fr.Cell / 2f;
-        y = (tray ? fr.TrayTop + it.Ty * fr.Cell : fr.CellY(it.Gy)) + bh * fr.Cell / 2f;
+        x = fr.X0 + (it.Gx + bw / 2f) * fr.Cell;
+        y = fr.Top + (it.Gy + bh / 2f) * fr.Cell;
     }
 
     // The swap's other item to the place FindSwap found for it where the held item was (its shelf place for a shelf
@@ -841,15 +735,14 @@ public class BellyGestures
         }
         int rot = other.Rot;
         other.SetRot(SwapRot);
-        if (From == DragSource.Bag && _run.Bag.CanPlace(other, SwapGx, SwapGy)) { _run.Bag.Place(other, SwapGx, SwapGy); return; }
-        if (From == DragSource.Tray && _run.Tray.CanPlace(other, SwapGx, SwapGy)) { _run.PlaceInTray(other, SwapGx, SwapGy); return; }
+        if (_run.Bag.CanPlace(other, SwapGx, SwapGy)) { _run.Bag.Place(other, SwapGx, SwapGy); return; }
         other.SetRot(rot);
         SendHome(other);
     }
 
     // On a shelf twin it merges into it there (the held item's own floor place goes in Up). Else on top of the pile
-    // where it shows: a shelf item moves there, a belly or tray item (both let it go when the drag began) joins the
-    // pile; a full shelf sends it back.
+    // where it shows: a shelf item moves there, a belly item (the belly let it go when the drag began) joins the pile; a
+    // full shelf sends it back.
     private void DropOnShelf(ItemInstance it)
     {
         if (Merge != null)
@@ -869,7 +762,7 @@ public class BellyGestures
     }
 
     // Back where it came from (a floor item to the place it kept, as it lay: the user's call, 2026-11-04); failing that
-    // the first spot in the tray, any spot in the belly, or the floor. Not at a turn the tray gave it.
+    // any spot in the belly, or the floor.
     private void Restore()
     {
         Item.SetRot(_dragRot);
@@ -886,10 +779,8 @@ public class BellyGestures
         }
         int rot = it.Rot;
         it.SetRot(_fromRot);
-        if (From == DragSource.Bag && _run.Bag.CanPlace(it, _fromGx, _fromGy)) { _run.Bag.Place(it, _fromGx, _fromGy); return; }
-        if (From == DragSource.Tray && _run.Tray.CanPlace(it, _fromGx, _fromGy)) { _run.PlaceInTray(it, _fromGx, _fromGy); return; }
+        if (_run.Bag.CanPlace(it, _fromGx, _fromGy)) { _run.Bag.Place(it, _fromGx, _fromGy); return; }
         it.SetRot(rot);
-        if (_run.AddToTray(it)) return;
         if (_run.AutoPlace(it)) return;
         var l = R.Layout;
         _run.Combat.Loot.Drop(it, l.W / 2f, l.MouthY - FloorDropRise);
@@ -897,7 +788,6 @@ public class BellyGestures
 
     private void Reset()
     {
-        _run.Tray.Release();
         Pressed = false;
         Dragging = false;
         HeldFor = 0f;

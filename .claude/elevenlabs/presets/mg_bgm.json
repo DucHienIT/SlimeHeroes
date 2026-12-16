@@ -1,0 +1,11 @@
+{
+  "description": "Mimic Gobble background music (menu + fight, intro comic). Instrumental.",
+  "kind": "music",
+  "style_prompt": "Instrumental background music for a cute fantasy dungeon mobile game starring a bouncy jelly slime: marimba, pizzicato strings, glockenspiel, plucky bass, light hand percussion and soft woodwinds, playful and a little mischievous",
+  "length": 90,
+  "force_instrumental": true,
+  "out_dir": "slime/music",
+  "prefix": "bgm",
+  "to": "ogg",
+  "loop": true
+}

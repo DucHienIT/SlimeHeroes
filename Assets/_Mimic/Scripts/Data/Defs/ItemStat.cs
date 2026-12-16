@@ -13,8 +13,8 @@ public enum ItemStat
     SlowPct,
     SlowDur,
     Stun,
-    BleedDps,
-    BleedDur,
+    BurnDps,
+    BurnDur,
     Shred,
     Buff,
     Armor,
@@ -23,4 +23,9 @@ public enum ItemStat
     Booby,
     // Coins made after each wave cleared (ItemDef.Coins).
     Coins,
+    PoisonDps,
+    PoisonDur,
+    Shock,
+    // Burn a melee attacker takes (ItemDef.Scorch, the Lava Shell).
+    Scorch,
 }

@@ -1,8 +1,9 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.Rendering;
+using UnityEngine.Serialization;
 
-// One adventurer seen through the teeth (demo: render.js drawEnemy + drawStatus, scenery.js mound / bonePile /
+// One adventurer walking up the corridor at the slime (demo: render.js drawEnemy + drawStatus, scenery.js mound / bonePile /
 // wings). The root stands on the projected feet point at sprite scale k (withProj); every part is placed in the
 // foe's own world px from there. On the foe prefab next to its Enemy (pooled by EnemyManager).
 // Not in the demo: while a hex it cast waits on the belly, its rune ring turns behind it in a glow of the hex's
@@ -31,7 +32,11 @@ public class FoeView : MonoBehaviour
     [SerializeField] private SpriteRenderer _wingRight;
     [SerializeField] private SpriteRenderer _body;
     [SerializeField] private SpriteRenderer _slowRing;
-    [SerializeField] private SpriteRenderer _bleed;
+    // Burn: a small flame bobbing up its side (Fire).
+    [FormerlySerializedAs("_bleed")]
+    [SerializeField] private SpriteRenderer _burn;
+    // Poison: a drop rising up its other side, in _poisonColor (Toxic).
+    [SerializeField] private SpriteRenderer _poison;
     [SerializeField] private SpriteRenderer[] _stunStars;
     [SerializeField] private SpriteRenderer _carryGlow;
     [SerializeField] private SpriteRenderer _carryIcon;
@@ -62,6 +67,10 @@ public class FoeView : MonoBehaviour
     [SerializeField] private Color _hpBackColor;
     [SerializeField] private Color _hpFillColor;
     [SerializeField] private Color _fleeColor;
+    // The body while frozen (Ice), and the flicker while shocked (Storm). The poison drop's colour.
+    [SerializeField] private Color _frozenTint;
+    [SerializeField] private Color _shockTint;
+    [SerializeField] private Color _poisonColor;
 
     [Header("Walk")]
     [SerializeField] private float _walkFreq;
@@ -88,9 +97,14 @@ public class FoeView : MonoBehaviour
     [SerializeField] private float _auraFreq;
 
     [Header("Status")]
-    [SerializeField] private float _bleedFreq;
-    [SerializeField] private float _bleedStagger;
-    [SerializeField] private float _bleedSide;
+    [FormerlySerializedAs("_bleedFreq")]
+    [SerializeField] private float _burnFreq;
+    [FormerlySerializedAs("_bleedStagger")]
+    [SerializeField] private float _burnStagger;
+    [FormerlySerializedAs("_bleedSide")]
+    [SerializeField] private float _burnSide;
+    // Flickers a second the body of a shocked foe makes.
+    [SerializeField] private float _shockFreq;
     [SerializeField] private float _stunFreq;
     [SerializeField] private float _stunSpacing;
     [SerializeField] private float _stunOrbitX;
@@ -274,7 +288,7 @@ public class FoeView : MonoBehaviour
         else if (walking && wave > _stepThreshold && frames.StepA != null) body = frames.StepA;
         else if (walking && wave < -_stepThreshold && frames.StepB != null) body = frames.StepB;
         float bodyDy = e.Lunge * _lungeDrop - bob - air + art.Hover + Mathf.Sin(t * _hoverFreq + e.Uid) * art.BodyWobble;
-        ShowBody(body, FieldSpace.Local(0f, bodyDy), alpha);
+        ShowBody(body, FieldSpace.Local(0f, bodyDy), alpha, BodyTint(e, t));
 
         ShowStatus(e, t, r, cy, ground, alpha);
         ShowCarry(e, t, r, cy, alpha);
@@ -331,12 +345,22 @@ public class FoeView : MonoBehaviour
         FieldSpace.Tint(w, _bakedTint, alpha);
     }
 
-    private void ShowBody(Sprite s, Vector3 at, float alpha)
+    private void ShowBody(Sprite s, Vector3 at, float alpha) => ShowBody(s, at, alpha, _bakedTint);
+
+    private void ShowBody(Sprite s, Vector3 at, float alpha, Color tint)
     {
         FieldSpace.Use(_body, s);
         FieldSpace.Show(_body, true);
         _body.transform.localPosition = at;
-        FieldSpace.Tint(_body, _bakedTint, alpha);
+        FieldSpace.Tint(_body, tint, alpha);
+    }
+
+    // Icy while frozen; flickering while shocked.
+    private Color BodyTint(Enemy e, float t)
+    {
+        if (e.FrozenT > 0f) return _frozenTint;
+        if (e.ShockT > 0f && Mathf.Repeat(t * _shockFreq + e.Uid * 0.37f, 1f) < 0.5f) return _shockTint;
+        return _bakedTint;
     }
 
     private void ShowStatus(Enemy e, float t, float r, float cy, float ground, float alpha)
@@ -350,13 +374,22 @@ public class FoeView : MonoBehaviour
             FieldSpace.Tint(_slowRing, _bakedTint, alpha);
         }
 
-        bool bleed = e.BleedT > 0f;
-        FieldSpace.Show(_bleed, bleed);
-        if (bleed)
+        bool burn = e.BurnT > 0f;
+        FieldSpace.Show(_burn, burn);
+        if (burn)
         {
-            float p = Mathf.Repeat(t * _bleedFreq + e.Uid * _bleedStagger, 1f);
-            _bleed.transform.localPosition = FieldSpace.Local(r * _bleedSide, cy + p * r);
-            FieldSpace.Tint(_bleed, _bakedTint, alpha);
+            float p = Mathf.Repeat(t * _burnFreq + e.Uid * _burnStagger, 1f);
+            _burn.transform.localPosition = FieldSpace.Local(r * _burnSide, cy - p * r);
+            FieldSpace.Tint(_burn, _bakedTint, alpha * (1f - p * 0.5f));
+        }
+
+        bool poison = e.PoisonT > 0f && e.PoisonN > 0;
+        FieldSpace.Show(_poison, poison);
+        if (poison)
+        {
+            float p = Mathf.Repeat(t * _burnFreq + e.Uid * _burnStagger + 0.5f, 1f);
+            _poison.transform.localPosition = FieldSpace.Local(-r * _burnSide, cy - p * r);
+            FieldSpace.Tint(_poison, _poisonColor, alpha * (1f - p * 0.5f));
         }
 
         bool stun = e.StunT > 0f;
@@ -448,7 +481,8 @@ public class FoeView : MonoBehaviour
         FieldSpace.Show(_wingLeft, false);
         FieldSpace.Show(_wingRight, false);
         FieldSpace.Show(_slowRing, false);
-        FieldSpace.Show(_bleed, false);
+        FieldSpace.Show(_burn, false);
+        FieldSpace.Show(_poison, false);
         foreach (var s in _stunStars) FieldSpace.Show(s, false);
         FieldSpace.Show(_carryGlow, false);
         FieldSpace.Show(_carryIcon, false);

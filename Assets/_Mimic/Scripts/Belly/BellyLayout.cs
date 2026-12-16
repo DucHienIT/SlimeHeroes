@@ -22,28 +22,16 @@ public struct ShelfSpot
 }
 
 // Shelf and item-icon geometry shared by the belly views and the input (demo: R.iconPos). The belly's cells and the
-// tray as drawn are BellyFrame's. Logical px, y down.
+// shelf's board as drawn are BellyFrame's. Logical px, y down.
 public static class BellyLayout
 {
     // Slack around a shelf item when picking (ui.js's slot slack).
     private const float PickSlack = 4f;
 
-    // The shelf (prep only, ShelfView): the loot the last wave left, on a second tray board in the field. No slots:
-    // its first ShelfCapacity floor items lie in a pile in the board's well. The board's frame fills the field from
-    // under the upper teeth (140) to 424, above the wave preview's FIGHT button, which is all the preview keeps while
-    // loot waits and moves down to 436 meanwhile (HudWavePreview._compactFightY), just over the lower teeth.
+    // The shelf (prep, ShelfView): the loot the last wave left, on a board under the belly (BellyFrame.ShelfY; in the
+    // field until 2026-12-15, when it took the loot tray's place). No slots: its first ShelfCapacity floor items lie in a
+    // pile in the board's well (BellyFrame.ShelfLeft / ShelfTop / ShelfAreaWidth / ShelfAreaHeight).
     public const int ShelfCapacity = 20;
-    public const float ShelfTop = 140f;
-    // The board's frame (Mimic/tray.png 9-sliced, centred). Its dark well is inset 14 / 18 / 14 / 14; the items lie in
-    // the well less a 6 px margin.
-    public const float ShelfWidth = 704f;
-    public const float ShelfHeight = 284f;
-    // The board's bottom edge: a held item whose centre is under it is off the shelf (BellyGestures).
-    public const float ShelfBottom = ShelfTop + ShelfHeight;
-    private const float ShelfAreaLeft = (LogicalFrame.Width - ShelfWidth) / 2f + 20f;
-    private const float ShelfAreaTop = ShelfTop + 24f;
-    private const float ShelfAreaWidth = ShelfWidth - 40f;
-    private const float ShelfAreaHeight = ShelfHeight - 44f;
     // The toss (the user's call, 2026-11-03: a messy pile). An item is turned up to ShelfMaxTilt degrees (as far as the
     // well allows) and tries a lattice of ShelfTossCols x ShelfTossRows places over the well, each jittered up to
     // ShelfJitter of a step. It takes the one where its share of overlap with the items lying there (as a share of the
@@ -61,7 +49,7 @@ public static class BellyLayout
     // Lays the first Shelved(floor.Count) floor items on the shelf (see the other LayShelf) and returns their count.
     // A toss is kept on the floor entry, so the first call after a drop tosses it, the same whoever
     // calls (ShelfView, BellyGestures).
-    public static int LayShelf(float cell, IReadOnlyList<FloorLoot> floor, ShelfSpot[] spots)
+    public static int LayShelf(BellyFrame fr, IReadOnlyList<FloorLoot> floor, ShelfSpot[] spots)
     {
         int n = Shelved(floor.Count);
         for (int i = 0; i < n; i++)
@@ -69,7 +57,7 @@ public static class BellyLayout
             ShapeMath.Bounds(floor[i].Item.Cells, out spots[i].Bw, out spots[i].Bh);
             spots[i].Place = floor[i].Shelf;
         }
-        LayShelf(cell, n, spots);
+        LayShelf(fr, n, spots);
         for (int i = 0; i < n; i++)
         {
             var f = floor[i];
@@ -80,14 +68,14 @@ public static class BellyLayout
         return n;
     }
 
-    // Lays n items (Bw / Bh and Place set) on the shelf at their true size: `cell`, the belly's and the tray's cell as
-    // drawn (BellyFrame.Cell). One taller than the well lies on its side, drawn turned 90 degrees on the shelf only.
+    // Lays n items (Bw / Bh and Place set) on the shelf at their true size: the belly's cell as drawn
+    // (BellyFrame.Cell). One taller than the well lies on its side, drawn turned 90 degrees on the shelf only.
     // One already tossed lies where it landed, whatever came and went since; the rest are tossed in order, each onto
     // the ones lying there (ShelfToss). ShelfView draws later items over earlier ones. None leaves the well.
-    public static void LayShelf(float cell, int n, ShelfSpot[] spots)
+    public static void LayShelf(BellyFrame fr, int n, ShelfSpot[] spots)
     {
-        for (int i = 0; i < n; i++) if (spots[i].Place.Tossed) ShelfLay(cell, ref spots[i]);
-        for (int i = 0; i < n; i++) if (!spots[i].Place.Tossed) ShelfToss(cell, spots, n, i);
+        for (int i = 0; i < n; i++) if (spots[i].Place.Tossed) ShelfLay(fr, ref spots[i]);
+        for (int i = 0; i < n; i++) if (!spots[i].Place.Tossed) ShelfToss(fr, spots, n, i);
     }
 
     // The topmost of the n laid shelf items whose grid, as drawn, holds (px, py), or -1.
@@ -113,16 +101,16 @@ public static class BellyLayout
         HalfBox(s.Bw * s.Cell, s.Bh * s.Cell, s.Tilt, out hw, out hh);
 
     // Where an item of bw x bh cells lies when a finger lets it go on the shelf (BellyGestures): at `turn` (a shelf
-    // item moved keeps its own, one from the belly or the tray lies square; on its side if it is taller than the well),
-    // its grid's centre as near (x, y) as the well allows. Its Place counts as tossed, so LayShelf keeps it there.
-    public static ShelfSpot ShelfDropAt(float cell, int bw, int bh, float turn, float x, float y)
+    // item moved keeps its own, one from the belly lies square; on its side if it is taller than the well), its grid's
+    // centre as near (x, y) as the well allows. Its Place counts as tossed, so LayShelf keeps it there.
+    public static ShelfSpot ShelfDropAt(BellyFrame fr, int bw, int bh, float turn, float x, float y)
     {
         var s = new ShelfSpot { Bw = bw, Bh = bh, Place = new ShelfPlace { Tossed = true, Turn = turn } };
-        ShelfLay(cell, ref s);
+        ShelfLay(fr, ref s);
         ShelfBox(s, out float hw, out float hh);
-        s.Place.U = RoomShare(x - ShelfAreaLeft - hw, ShelfAreaWidth - 2f * hw);
-        s.Place.V = RoomShare(y - ShelfAreaTop - hh, ShelfAreaHeight - 2f * hh);
-        ShelfLay(cell, ref s);
+        s.Place.U = RoomShare(x - fr.ShelfLeft - hw, fr.ShelfAreaWidth - 2f * hw);
+        s.Place.V = RoomShare(y - fr.ShelfTop - hh, fr.ShelfAreaHeight - 2f * hh);
+        ShelfLay(fr, ref s);
         return s;
     }
 
@@ -130,22 +118,23 @@ public static class BellyLayout
 
     // Lays an item from its place: its turn is a share of the most it may tilt in the well, and U / V spread its centre
     // over the room its tilted picture leaves there.
-    private static void ShelfLay(float cell, ref ShelfSpot s)
+    private static void ShelfLay(BellyFrame fr, ref ShelfSpot s)
     {
+        float cell = fr.Cell, areaW = fr.ShelfAreaWidth, areaH = fr.ShelfAreaHeight;
         float w = s.Bw * cell, h = s.Bh * cell;
-        bool side = h > ShelfAreaHeight && w < h;
+        bool side = h > areaH && w < h;
         if (side) { float t = w; w = h; h = t; }
-        float tilt = s.Place.Turn * Math.Min(ShelfMaxTilt, FitTilt(w, h, ShelfAreaWidth, ShelfAreaHeight));
+        float tilt = s.Place.Turn * Math.Min(ShelfMaxTilt, FitTilt(w, h, areaW, areaH));
         HalfBox(w, h, tilt, out float hw, out float hh);
         s.Cell = cell;
         s.Tilt = (side ? 90f : 0f) + tilt;
-        s.X = ShelfAreaLeft + hw + s.Place.U * Math.Max(0f, ShelfAreaWidth - 2f * hw);
-        s.Y = ShelfAreaTop + hh + s.Place.V * Math.Max(0f, ShelfAreaHeight - 2f * hh);
+        s.X = fr.ShelfLeft + hw + s.Place.U * Math.Max(0f, areaW - 2f * hw);
+        s.Y = fr.ShelfTop + hh + s.Place.V * Math.Max(0f, areaH - 2f * hh);
     }
 
     // Tosses item i onto the items tossed before it (see ShelfMess), by its own seed: the same every time for the same
     // pile.
-    private static void ShelfToss(float cell, ShelfSpot[] spots, int n, int i)
+    private static void ShelfToss(BellyFrame fr, ShelfSpot[] spots, int n, int i)
     {
         ref var s = ref spots[i];
         int seed = s.Place.Seed;
@@ -158,7 +147,7 @@ public static class BellyLayout
                 s.Place.U = Math.Max(0f, Math.Min(1f, (c + ShelfJitter * ShelfNoise(seed, 2 + salt)) / (ShelfTossCols - 1)));
                 s.Place.V = Math.Max(0f, Math.Min(1f, (r + ShelfJitter * ShelfNoise(seed, 3 + salt)) / (ShelfTossRows - 1)));
                 s.Place.Turn = turn;
-                ShelfLay(cell, ref s);
+                ShelfLay(fr, ref s);
                 float shared = 0f;
                 bool alone = true;
                 for (int k = 0; k < n; k++)
@@ -175,7 +164,7 @@ public static class BellyLayout
                 bestV = s.Place.V;
             }
         s.Place = new ShelfPlace { Seed = seed, Tossed = true, U = bestU, V = bestV, Turn = turn };
-        ShelfLay(cell, ref s);
+        ShelfLay(fr, ref s);
     }
 
     // How much of the smaller of two laid items the boxes round their tilted grids share, 0..1.

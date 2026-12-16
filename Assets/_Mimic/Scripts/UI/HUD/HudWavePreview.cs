@@ -8,22 +8,14 @@ using UnityEngine.UI;
 // The pack's wave title (Title_LineTopBottom_03; the user's call, 2026-11-04: the boxed panel under a ribbon read
 // heavy): a see-through strip between two thin lines, an emblem on top, the wave's name and its foes on the strip. The
 // wave number is the top bar's. A boss wave turns the emblem and the lines red.
-// While the last wave's loot waits on the shelf (ShelfView, in the strip's place) only FIGHT stays, moved down under
-// the shelf's board.
+// Since 2026-12-15 the shelf (the last wave's loot) is under the belly, so the preview always shows whole (it kept only
+// FIGHT, moved down, while the shelf took its place in the field).
 // A run's first prep waits for the field's walk out of the dark; each wave's preview fades in as it first shows.
-// A prep that offers free belly slots for an ad (RunManager.SlotAdOffered) puts FREE n SLOTS on FIGHT's left, FIGHT
-// moved right: a tap shows a rewarded ad (AdsManager, placement RV_FreeSlots), and watched to its reward the cells open
-// (RunManager.TakeSlotAd), the button goes and FIGHT slides back to the middle. An ad that did not show or was skipped
-// leaves it, with the toast.
 public class HudWavePreview : MonoBehaviour
 {
-    private const string SlotAdPlacement = "RV_FreeSlots";
-
     [SerializeField] private GameObject _root;
     [SerializeField] private CanvasGroup _group;
     [SerializeField] private float _fadeTime;
-    // Everything but the FIGHT button.
-    [SerializeField] private GameObject[] _details;
     [SerializeField] private Image _lines;
     [SerializeField] private Image _emblem;
     [SerializeField] private Image _emblemIcon;
@@ -44,8 +36,6 @@ public class HudWavePreview : MonoBehaviour
     [SerializeField] private Color _nameBoss;
     [SerializeField] private float _foeRowWidth;
     [SerializeField] private float _foeMaxGap;
-    // The FIGHT button's anchored y while loot waits: under the shelf's board (BellyLayout.ShelfTop + ShelfHeight).
-    [SerializeField] private float _compactFightY;
 
     [Header("Recycle & Fight")]
     // FIGHT pressed while loot lies on the shelf (sold with the press) flips over to "Recycle & Fight" first: one flip
@@ -53,35 +43,19 @@ public class HudWavePreview : MonoBehaviour
     [SerializeField] private float _flipTime;
     [SerializeField] private float _recycleHold;
 
-    [Header("Free slots for an ad")]
-    // Beside FIGHT, at its own authored x and FIGHT's y; FIGHT stands at _pairFightX while it shows, and slides back to its
-    // authored x over _slideTime once the ad is taken.
-    [SerializeField] private Button _slotAdButton;
-    [SerializeField] private TMP_Text _slotAdText;
-    [SerializeField] private float _pairFightX;
-    [SerializeField] private float _slideTime;
-
     private readonly List<string> _types = new List<string>(8);
     private readonly Dictionary<string, int> _counts = new Dictionary<string, int>();
     private MimicGameManager _game;
     private HudMessages _messages;
     private IconCatalog _icons;
     private WaveDef _shown;
-    private bool _compact;
     private RectTransform _fight;
-    private float _fightY;
     private Sequence _flip;
     // A flip is under way (a press does nothing); the recycle side is up and still (a press starts the wave).
     private bool _flipping;
     private bool _recycleUp;
     // Which words the label shows now.
     private bool _recycleText;
-    private RectTransform _slotAd;
-    private float _fightX;
-    private bool _slotShown;
-    private int _slotCells = -1;
-    // The free slots' ad is on screen: neither button takes a tap.
-    private bool _slotAsking;
 
     // For the first-run guide's hand: the FIGHT button, and whether it is on screen and faded in.
     public RectTransform Fight => _fight;
@@ -94,11 +68,6 @@ public class HudWavePreview : MonoBehaviour
         _icons = icons;
         _fightButton.onClick.AddListener(OnFight);
         _fight = (RectTransform)_fightButton.transform;
-        _fightY = _fight.anchoredPosition.y;
-        _fightX = _fight.anchoredPosition.x;
-        _slotAdButton.onClick.AddListener(OnSlotAd);
-        _slotAd = (RectTransform)_slotAdButton.transform;
-        _slotAd.gameObject.SetActive(false);
     }
 
     // Loot still on the shelf is sold with the FIGHT press (RunManager.SellFloor), so the first press only flips the
@@ -108,7 +77,7 @@ public class HudWavePreview : MonoBehaviour
     // does nothing, as before.
     private void OnFight()
     {
-        if (_flipping || _slotAsking) return;
+        if (_flipping) return;
         bool warn = !_recycleUp && _game.Run.Combat.Floor.Count > 0 && TutorialRuntime.AllowsFight;
         if (!warn)
         {
@@ -149,64 +118,6 @@ public class HudWavePreview : MonoBehaviour
         _fightText.text = recycle ? _messages.RecycleFight : _messages.Fight;
     }
 
-    // ---- the free slots for an ad
-    private void OnSlotAd()
-    {
-        if (_slotAsking || _flipping || _game == null || !_game.Run.SlotAdOffered) return;
-        UiSfx.Play(UiSfx.Tap);
-        var ads = AdsManager.Instance;
-        if (ads == null)
-        {
-            NoAd();
-            return;
-        }
-        _slotAsking = true;
-        _slotAdButton.interactable = false;
-        ads.ShowRewardedAd(OnSlotAdEarned, OnSlotAdRefused, SlotAdPlacement);
-    }
-
-    // Exactly one of the two comes back, maybe inside the call (AdsManager).
-    private void OnSlotAdEarned()
-    {
-        EndAsk();
-        _game.TakeSlotAd();
-    }
-
-    private void OnSlotAdRefused()
-    {
-        EndAsk();
-        NoAd();
-    }
-
-    private void EndAsk()
-    {
-        _slotAsking = false;
-        _slotAdButton.interactable = true;
-    }
-
-    private void NoAd() => _game.UI.Toast.Show(_messages.HasteNoAd, true);
-
-    // The button on FIGHT's left (FIGHT moved right) while the prep offers the slots; gone, FIGHT goes back to the
-    // middle, sliding if the preview is on screen (the ad was taken), at once if not.
-    private void ShowSlotAd(RunManager run, bool offer, bool slide)
-    {
-        if (offer != _slotShown)
-        {
-            _slotShown = offer;
-            _slotAd.gameObject.SetActive(offer);
-            _fight.DOKill();
-            float x = offer ? _pairFightX : _fightX;
-            if (slide && !offer) _fight.DOAnchorPosX(x, _slideTime).SetEase(Ease.OutCubic).SetLink(gameObject);
-            else _fight.anchoredPosition = new Vector2(x, _fight.anchoredPosition.y);
-        }
-        if (!offer) return;
-        _slotAd.anchoredPosition = new Vector2(_slotAd.anchoredPosition.x, _fight.anchoredPosition.y);
-        int n = run.SlotAdCells;
-        if (n == _slotCells) return;
-        _slotCells = n;
-        _slotAdText.text = _messages.SlotAd(n);
-    }
-
     // Back on the FIGHT side at once (the preview hid: the wave started, or an item was taken up).
     private void ResetFlip()
     {
@@ -230,17 +141,8 @@ public class HudWavePreview : MonoBehaviour
         if (!show)
         {
             _shown = null;
-            ShowSlotAd(run, false, false);
             return;
         }
-        bool compact = run.Combat.Floor.Count > 0;
-        if (compact != _compact)
-        {
-            _compact = compact;
-            foreach (var d in _details) d.SetActive(!compact);
-            _fight.anchoredPosition = new Vector2(_fight.anchoredPosition.x, compact ? _compactFightY : _fightY);
-        }
-        ShowSlotAd(run, run.SlotAdOffered && !TutorialRuntime.LocksRunButtons, visible);
         if (!visible || run.CurrentWave == _shown) return;
         _shown = run.CurrentWave;
         Rebuild(run, _shown);

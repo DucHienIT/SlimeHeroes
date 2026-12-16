@@ -3,7 +3,6 @@
  * mutation_art.js),
  * except the UI icons the GUI Pro-FantasyHero pack replaces (only the ones it has no match for stay),
  * except the UI icons drawn here in the pack's style (UI_DRAWN: the spit arrow, the word EXP),
- * plus the vector crown of one quest (the demo used a font glyph for it),
  * plus enemy portraits (the demo has no emoji for enemies; the bestiary draws them).
  *
  * Emoji icons: glyph at font size 108, ink-centred in a 128 x 128 logical square (256 px).
@@ -93,16 +92,6 @@ async function emojiIcon(name, ch, src) {
   (g) => drawEmojiIcon(g, ch, EMOJI_FONT));
 }
 
-// ---- the vector crown of the quest whose demo icon is the text glyph U+265B (white; tinted gold below)
-const GLYPHS = {
-  level: { note: 'Crown for the level badge (demo: text glyph U+265B, gold). White, tint gold.', draw: (g) => {
-    g.fillStyle = '#fff'; g.beginPath();
-    g.moveTo(14, 96); g.lineTo(8, 40); g.lineTo(38, 66); g.lineTo(64, 24); g.lineTo(90, 66); g.lineTo(120, 40); g.lineTo(114, 96); g.closePath(); g.fill();
-    g.fillRect(14, 102, 100, 14);
-    for (const x of [8, 64, 120]) { g.beginPath(); g.arc(x, x === 64 ? 20 : 36, 9, 0, 7); g.fill(); }
-  } },
-};
-
 // ---- item icons: the item's picture (item_art.js) fitted to the square, long ones laid diagonally.
 // The trident stays point-up: the pierce shot turns it by a quarter turn from up.
 const ICON_ART = 106;
@@ -126,13 +115,9 @@ async function pictureIcon(file, src, paint) {
   (g) => { g.translate(o, o); g.scale(ICON_ART, ICON_ART); paint(g); });
 }
 
-// their own groups, so `bake.js icons-talent` / `icons-mutation` / `icons-drawn` redo one set alone (`icons` bakes them
-// with the rest).
-// Ids are the Unity tables' (Talents.asset, Mutations.asset); the demo's CFG lists only check that none is missing.
-job('icons-talent', async () => {
-  for (const t of CFG.TALENTS) if (!TALENT_ART[t.id]) await fail(`talent ${t.id} has no picture in talent_art.js`);
-  for (const id of Object.keys(TALENT_ART)) await pictureIcon(`Icons/talent_${id}.png`, 'talent_art.js TALENT_ART', (g) => paintTalentArt(g, id));
-});
+// their own groups, so `bake.js icons-mutation` / `icons-drawn` redo one set alone (`icons` bakes them with the rest).
+// Ids are the Unity table's (Mutations.asset); the demo's CFG list only checks that none is missing. (The talent icons,
+// `icons-talent`, went with the Talents on 2026-12-15; talent_art.js stays for its ink and pkPart.)
 job('icons-mutation', async () => {
   for (const id of Object.keys(CFG.MUTATIONS)) if (!MUTATION_ART[id]) await fail(`mutation ${id} has no picture in mutation_art.js`);
   for (const id of Object.keys(MUTATION_ART)) await pictureIcon(`Icons/mut_${id}.png`, 'mutation_art.js MUTATION_ART', (g) => paintMutationArt(g, id));
@@ -143,12 +128,7 @@ job('icons-drawn', async () => {
 
 job('icons', async () => {
   for (const id of Object.keys(CFG.ITEMS)) await itemIcon(id);
-  for (const q of CFG.QUESTS) {
-    if (q.icon === '♛') {   // the one text glyph among quest icons: use the vector crown
-      await bake(`Icons/quest_${q.id}.png`, { box: [0, 0, ICON_BOX, ICON_BOX], pivot: [64, 64], crop: false, src: 'CFG.QUESTS icon', note: 'U+265B as the vector crown, gold.' },
-        (g) => { GLYPHS.level.draw(g); g.globalCompositeOperation = 'source-in'; g.fillStyle = PAL.gold; g.fillRect(0, 0, ICON_BOX, ICON_BOX); });
-    } else await emojiIcon(`quest_${q.id}`, q.icon, 'CFG.QUESTS icon');
-  }
+  // (the quest icons, quest_*, went with the quests on 2026-12-15)
   for (const c of CFG.CHAPTERS) await emojiIcon(`chapter_${c.id}`, c.icon, 'CFG.CHAPTERS icon');
   for (const [k, t] of Object.entries(CFG.TELE)) await emojiIcon(`tele_${k}`, t.icon, 'CFG.TELE icon');
   for (const [n, ch] of Object.entries(UI_EMOJI)) await emojiIcon(`ui_${n}`, ch, 'UI emoji (index.html / menu.js / ui.js / render.js)');

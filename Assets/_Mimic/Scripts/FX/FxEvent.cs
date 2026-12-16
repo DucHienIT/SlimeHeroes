@@ -27,7 +27,7 @@ public struct FxEvent
     public ChapterDef Chapter;
     // Authored text from the data (a skill message, a wave name).
     public string Text;
-    // StoneBurst / HexBroken / Grow / TrayOpen: cells [CellStart, CellStart + CellCount) of Feedback.Cells.
+    // StoneBurst / HexBroken / Grow / Stolen: cells [CellStart, CellStart + CellCount) of Feedback.Cells.
     public int CellStart;
     public int CellCount;
 }

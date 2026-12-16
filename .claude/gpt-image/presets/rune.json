@@ -1,0 +1,14 @@
+{
+  "description": "Mimic Rune art (2026-12-15): the rune stones (one per tier, blank face) and the glowing glyphs laid over them (one per rune kind, white, tinted per tier in the game). Same flat 'Slime jelly' look as the Rune tab icon (Art/Ui/Skin/icon_tab_rune.png).",
+  "size": "1024x1024",
+  "background": "transparent",
+  "fit": "trim",
+  "margin": 0.02,
+  "out_dir": "rune",
+  "prefix": "rune",
+  "refs": [
+    "Assets/_Mimic/Art/Ui/Skin/icon_tab_rune.png",
+    ".claude/gpt-image/refs/ui_slime/concept_bottom.png"
+  ],
+  "system_prompt": "A game icon piece for the rune collection of a casual mobile game, in the exact look of the reference Rune tab icon (a chunky carved stone slab, a thick very dark teal outline #12303A, flat colours, one soft lighter bevel along the top and a slightly darker bevel along the bottom, friendly rounded chunky forms) and the reference UI. Seen straight on, centred, filling the square. Flat shapes, little detail: no texture noise, no cracks, no moss, no sparkles, no tiny ornaments, no text, no letters, no numbers. Transparent background."
+}

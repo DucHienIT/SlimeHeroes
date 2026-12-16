@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-// One item in the belly or the tray (demo: makeItem / itemEvo / itemFx / itemAct / itemName).
+// One item in the belly or on the shelf (demo: makeItem / itemEvo / itemFx / itemAct / itemName).
 public class ItemInstance
 {
     private static readonly EvoFxDef NoFx = new EvoFxDef();
@@ -19,9 +19,6 @@ public class ItemInstance
     // Belly cell of the shape origin; -1 = not in the belly.
     public int Gx = -1;
     public int Gy = -1;
-    // Tray cell of the shape origin (TrayGrid); -1 = not in the tray.
-    public int Tx = -1;
-    public int Ty = -1;
     // Charge progress 0..1.
     public float Charge;
     // Seconds left turned to stone / plague-sick.
@@ -78,8 +75,35 @@ public class ItemInstance
     public float FlyBox;
     public const float CardFlyTime = 0.6f;
     public const float CardFlyArc = 1f;
+    // The fight (2026-12-15, the user's call, after a reference video: at FIGHT the belly goes and its items fly out
+    // to float in a half ring over the slime, where they fight from): where BellyView last drew it, its grid's centre
+    // and its cell (logical px), so its shots leave from it (ShotView, FieldFx). ShowCell 0: not drawn yet.
+    public float ShowX, ShowY, ShowCell;
+    // Its place in that ring (BellyView.LayRing): its centre from the ring's middle and its cell there, laid for the
+    // fight numbered RingLaid (it keeps it through the fight: a theft does not move the others).
+    public float RingX, RingY, RingCell;
+    public int RingLaid;
+    // Its own picture thrown at a foe (a Throw, Pierce or Lob shot: Projectile.From): how many are in flight. It is away
+    // from its place meanwhile (BellyView does not draw it there) and flies back from where the last one ended (Dash).
+    public int Thrown;
+    // Seconds left of a dash from its place out to the floor point (DashX, DashY) and back, DashFor long: a bite (it
+    // winds up, strikes the foe at the slime's feet and comes home: BellyView.Strike), or only the way back from a thrown
+    // copy's end (DashBack). View only. A bite lands about 0.13 s in, when the sim's bite snaps shut (ChompView).
+    public float Dash, DashFor, DashX, DashY;
+    public bool DashBack;
+    public const float BiteDashTime = 0.42f;
+    public const float ThrowBackTime = 0.3f;
+    // The floor point it last shot at from where it floats (an arrow, a fireball, a bolt; Kicked): it recoils away from
+    // it as it fires, while its Pop lasts (BellyView.Recoil). View only.
+    public float KickX, KickY;
+    public bool Kicked;
     public float DmgMul = 1f;
     public float SpdMul = 1f;
+    // Crit chance and crit damage the passives touching it give (a Lucky Clover).
+    public float CritAdd;
+    public float CritDmgAdd;
+    // Touching items of its type (Bag.Recompute): each adds Combat.Resonance to DmgMul.
+    public int Resonance;
     public bool Warded;
     public bool HasGrant;
     public bool GrantPierce;
@@ -95,10 +119,13 @@ public class ItemInstance
 
     public string Id => Def.Id;
     public bool InBag => Gx >= 0;
-    public bool InTray => Tx >= 0;
     public EvoFxDef Fx => Evo != null ? Evo.Fx : NoFx;
     public ActDef Act => Evo != null && Evo.Act.IsActive ? Evo.Act : Def.Act;
     public bool IsActive => Act.IsActive;
+    // A booster that never attacks (the Lucky Clover, the Anvil, the Pocket Watch...; the user's call, 2026-12-16): it
+    // does not fly out to the ring in a fight but stays in the belly (BellyView), and its buff shows on each item it
+    // buffs instead, its picture flying into them and staying as a badge (ItemView.DrawBuffs).
+    public bool BuffOnly => !IsActive && Def.Passive.IsPassive;
     public string Name => Evo != null ? Evo.Name : Def.Name;
 
     // How high the bounce lifts it now, 0..1 (ItemView): 0 before it starts and once it is over.
@@ -173,6 +200,31 @@ public class ItemInstance
         FromShowcase = showcase;
     }
 
+    // Out to the floor point (x, y) and back (a bite), or only back from there (a thrown copy's end), over `time`.
+    public void StartDash(float x, float y, float time, bool back)
+    {
+        Dash = DashFor = time;
+        DashX = x;
+        DashY = y;
+        DashBack = back;
+    }
+
+    // A fight ends: nothing is away any more.
+    public void StopDash()
+    {
+        Thrown = 0;
+        Dash = 0f;
+        Kicked = false;
+    }
+
+    // It shot at the floor point (x, y) from where it floats: it recoils away from it (see KickX).
+    public void Kick(float x, float y)
+    {
+        KickX = x;
+        KickY = y;
+        Kicked = true;
+    }
+
     // Wherever it was going, it is there now (lifted by a finger, dropped on the floor).
     public void StopFly()
     {
@@ -209,6 +261,8 @@ public class ItemInstance
     {
         DmgMul = 1f;
         SpdMul = 1f;
+        CritAdd = CritDmgAdd = 0f;
+        Resonance = 0;
         Buffs.Clear();
         HasGrant = false;
         GrantPierce = false;

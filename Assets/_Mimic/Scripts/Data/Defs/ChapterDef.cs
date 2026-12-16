@@ -20,7 +20,8 @@ public class ChapterDef
     // Nightmare is ten, as every other chapter's). MimicDatabase cuts the list (Uncut, Played).
     public int FirstWaves;
     // The chapter's own start kit in place of Rules.Mimic's, on Normal only (the user's calls, 2026-11-13: chapter 1
-    // starts with an empty belly and three items in the tray, docs/Tutorial.png; the others keep the rules' kit;
+    // starts with an empty belly and three items in the tray, docs/Tutorial.png, on the shelf since the tray went on
+    // 2026-12-15; the others keep the rules' kit;
     // 2026-11-23: its Nightmare starts with the rules' kit set out in the belly, as every other chapter's).
     // Off: Rules.Mimic.Starter / StarterTray. A loop chapter never
     // has it (MimicDatabase.AddLoops).
@@ -44,7 +45,8 @@ public class ChapterDef
         }
     }
 
-    // The start kit a run of this chapter in this mode gets: its own on Normal, else the rules'.
+    // The start kit a run of this chapter in this mode gets: its own on Normal, else the rules'. KitTray: the kit's loose
+    // items, which wait on the shelf (RunManager.Setup).
     public List<StarterItem> KitBelly(MimicRules rules, bool hard) => OwnKit && !hard ? Starter : rules.Starter;
     public List<string> KitTray(MimicRules rules, bool hard) => OwnKit && !hard ? StarterTray : rules.StarterTray;
 

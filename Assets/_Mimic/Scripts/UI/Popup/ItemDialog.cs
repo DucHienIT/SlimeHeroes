@@ -7,7 +7,7 @@ using UnityEngine.UI;
 // Collection entry (demo Menu.showItem), laid out from the user's reference (2026-12-03, an item card from another
 // game; on the pack's chest info popup): the item big over the panel's top edge on a glow, its name, its tags as pills
 // in their colours and its best stars, what it does, its key numbers as boxes, its evolutions, the chapter it drops in.
-// The numbers are the item's own at one star, before talents and mutations (no "x1.85 damage" a star: the user's call).
+// The numbers are the item's own at one star, before mutations (no "x1.85 damage" a star: the user's call).
 // Not owned yet: the shadow, the name and the rest hidden. Its own Dim over the dialogs' backdrop hides the menu (the
 // user's call, 2026-12-03: the shared one let the menu show through).
 public class ItemDialog : UiDialog

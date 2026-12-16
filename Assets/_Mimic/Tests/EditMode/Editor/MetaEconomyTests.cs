@@ -14,8 +14,6 @@ namespace Mimic.Tests
         private const float HardMul = 2f;
         private static readonly int[] ChestAt = { 3, 6, 10 };
         private static readonly int[] ChestCoins = { 70, 150, 300 };
-        // Stats - Talent_DrawPath: step k (from 1) costs 10 x k, the whole 111-step path 62,160.
-        private const int TalentStepCost = 10, TalentPathSteps = 111, TalentPathTotal = 62160;
         private const int XpBase = 120, XpStep = 70, LevelCoins = 40;
 
         private GameData _data;
@@ -33,152 +31,17 @@ namespace Mimic.Tests
         {
             var meta = FreshMeta();
             var ch = _data.Chapters[chapter];
-            var tal = new TalentEffects();
             float k = ch.Reward * (hard ? HardMul : 1f);
             for (int w = 1; w <= ch.Waves.Count; w++)
             {
                 bool boss = ch.Waves[w - 1].IsBoss;
-                var r = meta.Chapters.WaveReward(ch, hard, w, boss, tal);
+                var r = meta.Chapters.WaveReward(ch, hard, w, boss);
                 Assert.AreEqual(JsMath.Round((WaveCoinsBase + WaveCoinsPer * w + (boss ? BossCoins : 0f)) * k), r.Coins, ch.Id + " wave " + w + " coins");
                 Assert.AreEqual(JsMath.Round((WaveXpBase + WaveXpPer * w + (boss ? BossXp : 0f)) * k), r.Xp, ch.Id + " wave " + w + " xp");
             }
-            var win = meta.Chapters.WinReward(ch, hard, tal);
+            var win = meta.Chapters.WinReward(ch, hard);
             Assert.AreEqual(JsMath.Round(WinCoins * k), win.Coins, "win coins");
             Assert.AreEqual(JsMath.Round(WinXp * k), win.Xp, "win xp");
-        }
-
-        [Test]
-        public void GreedyPurseRaisesCoinsOnly()
-        {
-            var meta = FreshMeta();
-            var ch = _data.Chapters[0];
-            var tal = new TalentEffects { Purse = 0.2f };
-            var r = meta.Chapters.WaveReward(ch, false, 3, false, tal);
-            Assert.AreEqual(JsMath.Round((WaveCoinsBase + WaveCoinsPer * 3) * ch.Reward * 1.2f), r.Coins);
-            Assert.AreEqual(JsMath.Round((WaveXpBase + WaveXpPer * 3) * ch.Reward), r.Xp);
-        }
-
-        [Test]
-        public void TalentPathHoldsEveryTalentMaxTimes()
-        {
-            foreach (var t in _data.Talents)
-                Assert.AreEqual(t.Max, _data.TalentPath.FindAll(id => id == t.Id).Count, t.Id + " steps in the draw path");
-            Assert.IsTrue(_data.TalentPath.TrueForAll(id => _data.TalentIndex(id) >= 0), "the draw path names an unknown talent");
-        }
-
-        // Every step costs more than the one before it, whatever talent it gives (Stats - Talent_DrawPath).
-        [Test]
-        public void TalentDrawsWalkThePathAtStepPrices()
-        {
-            var meta = FreshMeta();
-            meta.Coins.Add(TalentPathTotal);
-            var levels = new System.Collections.Generic.Dictionary<string, int>();
-            int spent = 0;
-            Assert.AreEqual(TalentPathSteps, _data.TalentPath.Count, "path length");
-            for (int step = 0; step < _data.TalentPath.Count; step++)
-            {
-                string id = _data.TalentPath[step];
-                levels.TryGetValue(id, out int lv);
-                levels[id] = ++lv;
-                int before = meta.Coins.Coins;
-                Assert.IsTrue(meta.Talents.TryDraw(out var d), "step " + step + " not drawn");
-                Assert.AreEqual(step, d.Step);
-                Assert.AreEqual(id, d.Id, "step " + step + " talent");
-                Assert.AreEqual(lv, d.Level, "step " + step + " level");
-                Assert.AreEqual(TalentStepCost * (step + 1), d.Cost, "step " + step + " cost");
-                Assert.AreEqual(before - d.Cost, meta.Coins.Coins, "step " + step + " coins");
-                Assert.AreEqual(lv, meta.Talents.LevelOf(id));
-                spent += d.Cost;
-            }
-            Assert.AreEqual(TalentPathTotal, spent, "whole path");
-            Assert.AreEqual(0, meta.Coins.Coins, "coins left");
-            Assert.IsFalse(meta.Talents.NextDraw().IsValid, "path should be used up");
-            Assert.IsFalse(meta.Talents.TryDraw(out _), "drawn past the end");
-            foreach (var t in _data.Talents) Assert.AreEqual(t.Max, meta.Talents.LevelOf(t.Id), t.Id + " should be maxed");
-        }
-
-        // DRAW X10 = ten DRAWs in a row: the same steps, levels and coins, from a fresh save and from one with
-        // levels off the path; the whole path in tens leaves one step that X10 refuses (nothing spent).
-        [Test]
-        public void TalentDrawTenMatchesTenSingleDraws()
-        {
-            const int ten = 10;
-            var single = FreshMeta();
-            var many = FreshMeta();
-            var odd = _data.Talents[_data.Talents.Count - 1];
-            single.Save.Meta.Talents[odd.Id] = 2;
-            many.Save.Meta.Talents[odd.Id] = 2;
-            single.Coins.Add(TalentPathTotal);
-            many.Coins.Add(TalentPathTotal);
-            var drawn = new System.Collections.Generic.List<TalentDraw>();
-            int rounds = 0;
-            while (true)
-            {
-                many.Talents.NextDraws(ten, drawn);
-                if (drawn.Count < ten) break;
-                int price = TalentManager.TotalCost(drawn);
-                Assert.IsTrue(many.Talents.TryDrawMany(ten, drawn), "X10 round " + rounds);
-                Assert.AreEqual(ten, drawn.Count);
-                Assert.AreEqual(price, TalentManager.TotalCost(drawn));
-                for (int i = 0; i < ten; i++)
-                {
-                    Assert.IsTrue(single.Talents.TryDraw(out var d), "single " + i + " of round " + rounds);
-                    Assert.AreEqual(d.Step, drawn[i].Step, "round " + rounds + " card " + i + " step");
-                    Assert.AreEqual(d.Id, drawn[i].Id);
-                    Assert.AreEqual(d.Level, drawn[i].Level);
-                    Assert.AreEqual(d.Cost, drawn[i].Cost);
-                }
-                Assert.AreEqual(single.Coins.Coins, many.Coins.Coins, "coins after round " + rounds);
-                foreach (var t in _data.Talents)
-                    Assert.AreEqual(single.Talents.LevelOf(t.Id), many.Talents.LevelOf(t.Id), t.Id + " after round " + rounds);
-                rounds++;
-            }
-            Assert.Greater(rounds, 0);
-            int coins = many.Coins.Coins;
-            Assert.IsFalse(many.Talents.TryDrawMany(ten, drawn), "X10 with fewer than ten left");
-            Assert.AreEqual(0, drawn.Count);
-            Assert.AreEqual(coins, many.Coins.Coins, "nothing spent");
-        }
-
-        [Test]
-        public void TalentDrawTenNotDrawnWithoutCoins()
-        {
-            var meta = FreshMeta();
-            var drawn = new System.Collections.Generic.List<TalentDraw>();
-            meta.Talents.NextDraws(10, drawn);
-            int price = TalentManager.TotalCost(drawn);
-            meta.Coins.Add(price - 1);
-            Assert.IsFalse(meta.Talents.TryDrawMany(10, drawn));
-            Assert.AreEqual(0, drawn.Count);
-            Assert.AreEqual(price - 1, meta.Coins.Coins);
-            foreach (var t in _data.Talents) Assert.AreEqual(0, meta.Talents.LevelOf(t.Id), t.Id);
-        }
-
-        [Test]
-        public void TalentNotDrawnWithoutCoins()
-        {
-            var meta = FreshMeta();
-            var first = meta.Talents.NextDraw();
-            meta.Coins.Add(first.Cost - 1);
-            Assert.IsFalse(meta.Talents.CanAffordNextDraw);
-            Assert.IsFalse(meta.Talents.TryDraw(out _));
-            Assert.AreEqual(0, meta.Talents.LevelOf(first.Id));
-            Assert.AreEqual(first.Cost - 1, meta.Coins.Coins);
-        }
-
-        // A save with levels off the path (bought in any order before the path existed) resumes at the
-        // first step it has not reached.
-        [Test]
-        public void TalentDrawResumesAtTheFirstMissingStep()
-        {
-            var meta = FreshMeta();
-            var last = _data.Talents[_data.Talents.Count - 1];
-            meta.Save.Meta.Talents[last.Id] = last.Max;
-            var next = meta.Talents.NextDraw();
-            Assert.AreEqual(0, next.Step);
-            Assert.AreEqual(_data.TalentPath[0], next.Id);
-            meta.Save.Meta.Talents[_data.TalentPath[0]] = 1;
-            Assert.AreEqual(1, meta.Talents.NextDraw().Step);
         }
 
         [TestCase(false)]
@@ -263,60 +126,8 @@ namespace Mimic.Tests
             Assert.AreEqual(3, meta.Account.Level);
             Assert.AreEqual(0, meta.Account.Xp);
             Assert.AreEqual(2 * LevelCoins, meta.Coins.Coins);
-            // The Enemies open with no reveal (2026-11-13: the first-run guide reveals Equipment instead), and level 3 no
-            // longer opens the Quests (2026-12-04: chapter 3 does).
+            // The Enemies open with no reveal (2026-11-13).
             Assert.AreEqual(0, meta.Save.Meta.News.Count, "a level queued an unlock news");
-            Assert.IsFalse(meta.Chapters.QuestsOpen, "level 3 opened the Quests");
-        }
-
-        // The unlock table (2026-12-04): the Quests tab and the AFK rewards open with chapter 3's first Normal win, which
-        // queues their reveals once (the AFK rewards' since 2026-12-14): not chapters 1-2, not a loss, not chapter 3's
-        // wave 5 (that opens chapter 4), not a second win.
-        [Test]
-        public void BeatingChapter3OpensTheQuestsAndAfk()
-        {
-            var gameOver = typeof(RunManager).GetMethod("GameOver", BindingFlags.Instance | BindingFlags.NonPublic);
-            var run = MimicTestData.NewRun(_data, 11, out var meta);
-            run.Feedback.Enabled = false;
-            const int gateIndex = 2;
-            Assert.AreEqual(gateIndex + 1, _data.Rules.Meta.QuestChapter, "Rules.Meta.QuestChapter is chapter 3");
-            Assert.AreEqual(gateIndex + 1, _data.Rules.Afk.AfterChapter, "Rules.Afk.AfterChapter is chapter 3");
-            int News(string id)
-            {
-                int n = 0;
-                foreach (var item in meta.Save.Meta.News) if (item.Kind == NewsKind.Feature && item.Id == id) n++;
-                return n;
-            }
-            int QuestNews() => News("quest");
-            int AfkNews() => News(AfkManager.NewsId);
-
-            for (int c = 0; c < gateIndex; c++)
-            {
-                run.NewRun(c, false);
-                gameOver.Invoke(run, new object[] { true });
-                Assert.IsFalse(meta.Chapters.QuestsOpen, "chapter " + (c + 1) + "'s win opened the Quests");
-                Assert.IsFalse(meta.Afk.IsOpen, "chapter " + (c + 1) + "'s win opened the AFK rewards");
-            }
-            run.NewRun(gateIndex, false);
-            gameOver.Invoke(run, new object[] { false });
-            meta.Chapters.SetBest(_data.Chapters[gateIndex], false, _data.Chapters[gateIndex + 1].UnlockWave, 0);
-            Assert.IsTrue(meta.Chapters.Unlocked(_data.Chapters[gateIndex + 1]), "chapter 4 is open");
-            Assert.IsFalse(meta.Chapters.QuestsOpen, "chapter 3 lost opened the Quests");
-            Assert.IsFalse(meta.Afk.IsOpen, "chapter 3 lost opened the AFK rewards");
-            Assert.AreEqual(0, QuestNews());
-            Assert.AreEqual(0, AfkNews());
-
-            run.NewRun(gateIndex, false);
-            gameOver.Invoke(run, new object[] { true });
-            Assert.IsTrue(meta.Chapters.QuestsOpen);
-            Assert.IsTrue(meta.Afk.IsOpen);
-            Assert.AreEqual(1, QuestNews(), "chapter 3's win queued the Quests reveal");
-            Assert.AreEqual(1, AfkNews(), "chapter 3's win queued the AFK rewards' reveal");
-
-            run.NewRun(gateIndex, false);
-            gameOver.Invoke(run, new object[] { true });
-            Assert.AreEqual(1, QuestNews(), "a second win queued another");
-            Assert.AreEqual(1, AfkNews(), "a second win queued another AFK reveal");
         }
 
         // The Encyclopedia: every star an item reaches pays ItemStarCoins once, collected by hand.
@@ -382,44 +193,6 @@ namespace Mimic.Tests
             Assert.AreEqual(0, foes.UnpaidFoes);
             Assert.AreEqual(0, foes.CollectAllFoes(), "nothing left");
             Assert.AreEqual(0, foes.UnpaidItems, "the items' rewards are their own");
-        }
-
-        // The game-over x2 pays every coin the run earned once more: only from chapter Meta.DoubleFromChapter on (2, the
-        // user's call, 2026-12-03), only once the run is over, only once, and not at all when the run earned nothing.
-        [Test]
-        public void GameOverDoublePaysTheRunCoinsOnce()
-        {
-            var gameOver = typeof(RunManager).GetMethod("GameOver", BindingFlags.Instance | BindingFlags.NonPublic);
-            var run = MimicTestData.NewRun(_data, 9, out var meta);
-            run.Feedback.Enabled = false;
-            int from = _data.Rules.Meta.DoubleFromChapter - 1;
-            Assert.AreEqual(1, from, "from chapter 2 on");
-
-            run.NewRun(from - 1, false);
-            gameOver.Invoke(run, new object[] { true });
-            Assert.Greater(run.Earned.Coins, 0, "a win pays coins");
-            Assert.IsFalse(run.DoubleOffered, "offered before its chapter");
-            Assert.IsFalse(run.DoubleCoins(), "doubled before its chapter");
-
-            run.NewRun(from, false);
-            Assert.IsFalse(run.DoubleCoins(), "doubled mid-run");
-            gameOver.Invoke(run, new object[] { true });
-            int wallet = meta.Coins.Coins, earned = run.Earned.Coins;
-            Assert.Greater(earned, 0, "a win pays coins");
-            Assert.IsTrue(run.DoubleOffered);
-            Assert.IsTrue(run.DoubleCoins());
-            Assert.IsTrue(run.Doubled);
-            Assert.IsFalse(run.DoubleOffered, "offered once taken");
-            Assert.AreEqual(wallet + earned, meta.Coins.Coins, "wallet");
-            Assert.AreEqual(2 * earned, run.Earned.Coins, "the result screen's coins");
-            Assert.IsFalse(run.DoubleCoins(), "doubled twice");
-            Assert.AreEqual(wallet + earned, meta.Coins.Coins, "wallet after a second x2");
-
-            run.NewRun(from, false);
-            gameOver.Invoke(run, new object[] { false });
-            Assert.IsFalse(run.Doubled, "the next run's game over starts undoubled");
-            Assert.AreEqual(0, run.Earned.Coins);
-            Assert.IsFalse(run.DoubleCoins(), "doubled nothing");
         }
 
         // Nightmare opens on every chapter with chapter 5's first Normal win (the unlock table, 2026-12-04; chapter 4 from

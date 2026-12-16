@@ -14,7 +14,6 @@ public class Bag : UnityEngine.MonoBehaviour
     private readonly List<ItemInstance> _near = new List<ItemInstance>(16);
     private readonly List<Cell> _rotated = new List<Cell>(4);
     private readonly List<Cell> _nudges = new List<Cell>(24);
-    private readonly List<Cell> _closed = new List<Cell>(24);
 
     public int Cols { get; private set; }
     public int Rows { get; private set; }
@@ -49,7 +48,8 @@ public class Bag : UnityEngine.MonoBehaviour
     public bool Inside(int x, int y) => x >= 0 && y >= 0 && x < Cols && y < Rows;
     public bool IsOpen(int x, int y) => Inside(x, y) && _open[y, x];
     public ItemInstance At(int x, int y) => Inside(x, y) ? _grid[y, x] : null;
-    // Every cell open. Not GrowIdx at the end alone: the free slots for an ad (OpenRandom) open cells out of GrowOrder.
+    // Every cell open. Not GrowIdx at the end alone: a save from before 2026-12-15 may hold cells the free slots for an
+    // ad opened out of GrowOrder.
     public bool Full => ClosedCount() == 0;
 
     public int OpenCount()
@@ -80,35 +80,6 @@ public class Bag : UnityEngine.MonoBehaviour
         int n = 0;
         for (int i = GrowIdx; i < order.Count; i++) if (!_open[order[i].Y, order[i].X]) n++;
         return n;
-    }
-
-    // Opens up to n closed cells of GrowOrder at random, appended to `opened` (the free slots for an ad,
-    // RunManager.TakeSlotAd): one at a time, each next to an open cell, so the belly stays one piece. Grow skips them
-    // later, and GrowIdx moves past those it reaches, so Full holds once every cell is open.
-    public void OpenRandom(int n, Rng rng, List<Cell> opened)
-    {
-        var order = _rules.Mimic.GrowOrder;
-        for (; n > 0; n--)
-        {
-            _closed.Clear();
-            for (int i = GrowIdx; i < order.Count; i++)
-                if (!_open[order[i].Y, order[i].X] && NextToOpen(order[i])) _closed.Add(order[i]);
-            // none next to the open belly (a GrowOrder that skips about): any closed one
-            if (_closed.Count == 0)
-                for (int i = GrowIdx; i < order.Count; i++)
-                    if (!_open[order[i].Y, order[i].X]) _closed.Add(order[i]);
-            if (_closed.Count == 0) break;
-            var c = rng.Pick(_closed);
-            _open[c.Y, c.X] = true;
-            opened?.Add(c);
-        }
-        while (GrowIdx < order.Count && _open[order[GrowIdx].Y, order[GrowIdx].X]) GrowIdx++;
-    }
-
-    private bool NextToOpen(Cell c)
-    {
-        foreach (var d in Orth) if (IsOpen(c.X + d.X, c.Y + d.Y)) return true;
-        return false;
     }
 
     public bool CanPlace(ItemInstance it, int gx, int gy) => CanPlace(it, it.Cells, gx, gy);
@@ -203,34 +174,59 @@ public class Bag : UnityEngine.MonoBehaviour
         if (o != null && o != self && !_near.Contains(o)) _near.Add(o);
     }
 
-    // Recompute every adjacency buff (demo: Bag.recompute). Called when Dirty.
+    // Waves cleared this run (RunManager.Wave keeps it): a PerWave passive's buff (the Golden Seed) grows with it.
+    [System.NonSerialized] public int Waves;
+    private readonly OnHitDef _infuse = new OnHitDef();
+
+    // Recompute every adjacency buff (demo: Bag.recompute). Called when Dirty. Resonance (the item set of 2026-12-15):
+    // an active item gains Combat.Resonance damage for each touching item of its role (type). A passive buffs the active items
+    // it reaches (PassesTo) and infuses its status into their hits (PassiveDef.Infuse, or its evolution's GrantOnHit);
+    // several cores add up, the stronger of a kind wins.
     public void Recompute(int greedLevel)
     {
         Dirty = false;
         foreach (var it in _items) it.ClearBuffs();
+        float res = _rules.Combat.Resonance;
         foreach (var p in _items)
         {
-            var fx = p.Fx;
-            if (fx.Ward)
+            if (p.Fx.Ward)
             {
                 p.Warded = true;
                 foreach (var n in Neighbors(p, false)) n.Warded = true;
             }
+            if (res <= 0 || !p.IsActive) continue;
+            var type = p.Def.Type;
+            if (type == ItemTags.None) continue;
+            int k = 0;
+            foreach (var n in Neighbors(p, false)) if (n.Def.Type == type) k++;
+            p.Resonance = k;
+            p.DmgMul += k * res;
+        }
+        foreach (var p in _items)
+        {
+            var fx = p.Fx;
             var pv = p.Def.Passive;
             if (!pv.IsPassive) continue;
             float val = BuffValue(p.Def, p.Star, greedLevel);
+            _infuse.Clear();
+            _infuse.OverlayWith(pv.Infuse);
+            _infuse.OverlayWith(fx.GrantOnHit);
+            // A core's burn and poison grow with its stars as a buff does (Star.Buff); its times and chill do not.
+            var buff = _rules.Star.Buff;
+            float k = p.Star >= 0 && p.Star < buff.Count ? buff[p.Star] : 1f;
+            _infuse.BurnDps *= k;
+            _infuse.PoisonDps *= k;
+            bool infuse = _infuse.Any || fx.GrantPierce;
             foreach (var n in Neighbors(p, fx.Diag))
             {
                 if (!PassesTo(p.Def, n)) continue;
-                AddStat(n, pv.Stat, val);
+                if (val > 0) AddStat(n, pv.Stat, val);
                 if (fx.ExtraVal > 0) AddStat(n, fx.ExtraStat, fx.ExtraVal);
-                if (fx.Grants)
+                if (infuse)
                 {
-                    // A later passive replaces an earlier grant outright, as in the demo.
                     n.HasGrant = true;
-                    n.GrantOnHit.Clear();
-                    n.GrantOnHit.OverlayWith(fx.GrantOnHit);
-                    n.GrantPierce = fx.GrantPierce;
+                    n.GrantOnHit.MergeWith(_infuse);
+                    n.GrantPierce |= fx.GrantPierce;
                 }
                 n.Buffs.Add(p);
             }
@@ -239,17 +235,24 @@ public class Bag : UnityEngine.MonoBehaviour
 
     private static void AddStat(ItemInstance n, StatKind stat, float val)
     {
-        if (stat == StatKind.Dmg) n.DmgMul += val;
-        else n.SpdMul += val;
+        switch (stat)
+        {
+            case StatKind.Dmg: n.DmgMul += val; break;
+            case StatKind.Spd: n.SpdMul += val; break;
+            case StatKind.Crit: n.CritAdd += val; break;
+            case StatKind.CritDmg: n.CritDmgAdd += val; break;
+        }
     }
 
     // ---- boosts from a spot (not in the demo): the boost zone, its arrows and its motes (BoostView) ----
 
-    // The buff a passive of `def` gives every item it reaches at `star` (a Boost item's grows with Greed).
+    // The buff a passive of `def` gives every item it reaches at `star`: x waves cleared for a PerWave one (the Golden
+    // Seed), and a Treasure item's grows with Super Boost (Greed).
     public float BuffValue(ItemDef def, int star, int greedLevel)
     {
         float val = def.At(ItemStat.Buff, star, _rules);
-        if (def.HasTag(ItemTags.Boost)) val *= 1f + greedLevel * _rules.MutVal.Greed;
+        if (def.Passive.PerWave) val *= Waves;
+        if (def.HasTag(ItemTags.Treasure)) val *= 1f + greedLevel * _rules.MutVal.Greed;
         return val;
     }
 

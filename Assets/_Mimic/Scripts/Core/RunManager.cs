@@ -1,31 +1,27 @@
 using System;
 using System.Collections.Generic;
 
-// One run: chapter, mode, the wave ladder, the Mimic's body, belly and tray, the reward draft and
+// One run: chapter, mode, the wave ladder, the slime's body and belly, the reward draft and
 // the bookkeeping into the meta save (demo: G + game.js). Sits on the Game object; MimicGameManager inits
 // and ticks it. The fight itself is the BattleManager wired in _battle.
-public partial class RunManager : UnityEngine.MonoBehaviour
+public class RunManager : UnityEngine.MonoBehaviour
 {
     private static readonly MutationId[] AllMutations = (MutationId[])Enum.GetValues(typeof(MutationId));
 
     [UnityEngine.SerializeField] private BattleManager _battle;
     [UnityEngine.SerializeField] private Bag _bag;
 
-    // The meta managers on the UI root: the run reads talents and bests, and pays coins, XP and stats in.
+    // The meta managers on the UI root: the run reads bests, and pays coins, XP and stats in.
     private UIManager _ui;
     private readonly List<RewardCard> _rewards = new List<RewardCard>(4);
     private readonly int[] _mut = new int[AllMutations.Length];
     private readonly Dictionary<string, int> _mutView = new Dictionary<string, int>();
     private readonly StatSnapshot _banked = new StatSnapshot();
-    // Earned.Coins at the last bank: the daily quests' "coins" counter gets the rise.
-    private int _bankedCoins;
     private readonly List<ItemInstance> _owned = new List<ItemInstance>(40);
     private readonly List<string> _pool = new List<string>(32);
     private readonly List<float> _weights = new List<float>(32);
     private readonly List<ChapterDef> _unlockedBefore = new List<ChapterDef>(8);
     private readonly List<Cell> _grown = new List<Cell>(8);
-    private readonly List<ChewBack> _chews = new List<ChewBack>(2);
-    private readonly TrayGrid _tray = new TrayGrid();
     private readonly List<ItemInstance> _twins = new List<ItemInstance>(8);
     // The guided run's draft mutations (TutorialRuntime.Draft).
     private readonly List<string> _scripted = new List<string>(4);
@@ -51,57 +47,46 @@ public partial class RunManager : UnityEngine.MonoBehaviour
         _ui = ui;
         Rng = rng;
         _battle.Init(this);
-        // A Tower climb saved in the chapter run's slot (before it had its own, 2026-12-09) moves to it.
-        var file = ui.Save.File;
-        if (file.Run != null && file.Run.Tower && file.Tower == null)
-        {
-            file.Tower = file.Run;
-            file.Run = null;
-        }
     }
 
     public RunPhase Phase { get; private set; } = RunPhase.Menu;
     public ChapterDef Chapter { get; private set; }
     public int ChapterIndex { get; private set; }
     public bool Hard { get; private set; }
-    public TalentEffects Talents { get; private set; } = new TalentEffects();
     // Waves cleared so far = index of the wave being prepared or fought.
-    public int Wave { get; private set; }
+    // Waves cleared; the belly's PerWave buffs follow it (Bag.Waves).
+    public int Wave
+    {
+        get => _wave;
+        private set
+        {
+            _wave = value;
+            if (_bag == null) return;
+            _bag.Waves = value;
+            _bag.Dirty = true;
+        }
+    }
+    private int _wave;
     public int WaveCount => Chapter == null ? 0 : Chapter.Waves.Count;
-    // The wave being prepared or fought is the run's last: winning it wins the run. A Tower floor is never the last (a climb has
-    // none, and a floor's wave may be the chapter's tenth: its Equipment is given at once, TowerWon, not dropped on the field).
-    public bool LastWave => !IsTower && Chapter != null && Wave == WaveCount - 1;
-    // A Tower floor sends its own wave (BuildFloorWave): the chapter wave with more foes and a boss.
-    public WaveDef CurrentWave => Chapter == null || Wave >= WaveCount ? null : IsTower ? _towerWave : Chapter.Waves[Wave];
+    // The wave being prepared or fought is the run's last: winning it wins the run.
+    public bool LastWave => Chapter != null && Wave == WaveCount - 1;
+    public WaveDef CurrentWave => Chapter == null || Wave >= WaveCount ? null : Chapter.Waves[Wave];
     public float Hp { get; internal set; }
     public float MaxHp { get; private set; }
-    // Damage every item hit gets on top of its own (Equipment's Attack): the stats bar's sword with a plus.
-    public float BonusAtk => Talents.Atk;
-    // Every item hit's chance to crit (DamageSystem.Hit): none of its own, only the critrate talent, the Equipment's crit
-    // bonus and the Lucky Hits mutation (the GD's sheet, 2026-12-07: weapons start at 0%).
-    public float CritChance => Talents.CritRate + Mut(MutationId.CritRate) * R.MutVal.CritRate;
-    // A crit deals this x the hit: Combat.CritBase (x2), plus the critdmg talent, the Equipment and Brutal Crits.
-    public float CritMul => R.Combat.CritBase + Talents.CritDmg + Mut(MutationId.CritDmg) * R.MutVal.CritDmg;
+    // Every item hit's chance to crit (DamageSystem.Hit): none of its own, only the Lucky Hits mutation (the GD's sheet,
+    // 2026-12-07: weapons start at 0%).
+    // Luck runes and the Crit Chance skill add to it (Runes, Skills).
+    public float CritChance => Runes.CritChance + Skills.CritChance + Mut(MutationId.CritRate) * R.MutVal.CritRate;
+    // A crit deals this x the hit: Combat.CritBase (x2), plus Fury runes, the Crit Damage skill and Brutal Crits.
+    public float CritMul => R.Combat.CritBase + Runes.CritDamage + Skills.CritDamage + Mut(MutationId.CritDmg) * R.MutVal.CritDmg;
+    // What the slotted runes give this run (RuneManager.Bonus): taken as it starts, kept in its save.
+    public RuneBonus Runes { get; private set; } = new RuneBonus();
+    // What the skill tree gives this run (SkillTreeManager.Bonus): taken as it starts, kept in its save.
+    public SkillBonus Skills { get; private set; } = new SkillBonus();
     public float Shield { get; internal set; }
     public Bag Bag => _bag;
-    public TrayGrid Tray => _tray;
     public IReadOnlyList<RewardCard> Rewards => _rewards;
-    // Free rerolls left this run (the Extra Reroll talent).
-    public int Rerolls { get; private set; }
-    // Rerolls and GET ALLs paid with a rewarded ad this run, a chapter run or a Tower climb (the GD's sheet, 2026-12-14:
-    // Rules.Reward.AdRerolls 3 and AdTakeAlls 1 a run, in any of its drafts). Kept in the run save, so leaving and
-    // continuing gives none back.
-    public int AdRerollsUsed { get; private set; }
-    public int TakeAllsUsed { get; private set; }
-    // Rerolls left this run for a rewarded ad, offered once the free ones are spent.
-    public int AdRerolls => Math.Max(0, R.Reward.AdRerolls - AdRerollsUsed);
-    public bool AdRerollOffered => Phase == RunPhase.Reward && Rerolls <= 0 && AdRerolls > 0;
-    // GET ALL (the user's call, 2026-12-11; Rules.Reward.AdTakeAllFrom): a draft of a run of that chapter or later offers
-    // every card of the set for a rewarded ad (RewardOverlay, AdTakeAll), while the run has GET ALLs left (AdTakeAlls); a
-    // Tower draft only with Tower.TakeAll. A set of one card has nothing more to give.
-    public bool TakeAllOffered => Phase == RunPhase.Reward && _rewards.Count > 1 && R.Reward.AdTakeAllFrom > 0
-        && ChapterIndex + 1 >= R.Reward.AdTakeAllFrom && TakeAllsUsed < R.Reward.AdTakeAlls && (!IsTower || R.Tower.TakeAll);
-    // Bumped by every set of cards dealt (a draft, a reroll), so the reward screen deals each one once.
+    // Bumped by every set of cards dealt, so the reward screen deals each one once.
     public int DealCount { get; private set; }
     public IReadOnlyDictionary<string, int> Mutations => _mutView;
     // Bumped whenever a mutation level changes, so views rebuild only then.
@@ -113,47 +98,17 @@ public partial class RunManager : UnityEngine.MonoBehaviour
     // queued for the menu. Only the first Nightmare a save opens, and any opened while the first-run guide holds that
     // reveal (GameOver); a later one opens unsaid.
     public bool AnnouncesHard { get; private set; }
-    // The game-over x2 was taken: the run's coins were paid a second time.
-    public bool Doubled { get; private set; }
-    // The game-over x2 is on offer: coins to double, not taken yet, a run of chapter Meta.DoubleFromChapter or later.
-    // On a Tower floor it doubles that floor's coins only: what the climb had earned before it (DoubleMark, set as the climb
-    // goes on) is never doubled twice. 0 in a chapter run, which it counts from the start.
-    public bool DoubleOffered => Phase == RunPhase.Over && !Doubled && Earned.Coins > DoubleMark
-        && ChapterIndex + 1 >= R.Meta.DoubleFromChapter && (!IsTower || R.Tower.DoubleCoins);
     public float Time { get; private set; }
-    // Left of the walk to the next tunnel that opens every wave after the first (the field view plays it). The
-    // wave waits for it: no foe comes and no item charges until the Mimic is there.
+    // Left of the slime's way into the fight at FIGHT (the board goes, the slime comes down the screen and its items fly
+    // out round it: BellyView, FieldView), then of the walk to the next tunnel that opens every wave after the first
+    // (the field view plays it), one after the other (the user's call, 2026-12-16: both at once read as a glitch). The
+    // wave waits for both: no foe comes and no item charges until the slime is there.
+    public float DeployT { get; private set; }
     public float WalkT { get; private set; }
+    // How far the way into the fight has come, 0..1 (1: done, or no wave started).
+    public float Deployed => R.Combat.DeployTime > 0f ? 1f - DeployT / R.Combat.DeployTime : 1f;
     public float WaveT { get; internal set; }
     public bool PhoenixUsed { get; internal set; }
-    // The revive offer: the Mimic fell for the first time this run (no Phoenix Tear left to save it), and the run
-    // stands still until the player watches the ad (Revive) or gives up (DeclineRevive). Once per run, kept in the save.
-    public bool ReviveOpen { get; private set; }
-    public bool ReviveUsed { get; private set; }
-    // The Rapid Fire booster (the user's call, 2026-11-26; HudHaste offers it in a fight): a rewarded ad, once a run, in a
-    // run of chapter Haste.FromChapter or later, makes every belly item charge in Haste.CdMul of its time (ItemFiring) for
-    // Haste.Time seconds of fighting. Its clock runs only while the items do (Tick), so it waits through the walk, prep and
-    // the draft. Kept in the save.
-    public bool HasteUsed { get; private set; }
-    public float HasteLeft { get; private set; }
-    public bool HasteActive => HasteLeft > 0f;
-    public bool HasteOffered => !HasteUsed && Phase == RunPhase.Fight && !ReviveOpen && R.Haste.Time > 0f
-        && ChapterIndex + 1 >= R.Haste.FromChapter && (!IsTower || R.Tower.RapidFire);
-    // The free belly slots for an ad (the GD's sheet, 2026-12-08; Rules.SlotAd): this prep offers them, on a button beside
-    // FIGHT (HudWavePreview). Decided as the prep of one of SlotAd.Waves begins (RollSlotAd) and kept in the prep save,
-    // so a run continued there shows the same; the FIGHT press or the ad taken (TakeSlotAd) ends it.
-    public bool SlotAdOffered { get; private set; }
-    // Cells the ad would open now: SlotAd.Cells, fewer if the belly has fewer closed.
-    public int SlotAdCells => Math.Min(R.SlotAd.Cells, Bag.ClosedCount());
-    // This run is the first of chapter SlotAd.SureChapter to get to wave SureWave: its prep there always offers them.
-    // Read as the run starts (Setup), before its waves move the chapter's best.
-    private bool _slotAdSure;
-    // The offer's chance and the cells it opens roll on their own dice, so the run's Rng draws what it drew before
-    // (the Bot Lab's seeded runs, the tests').
-    private readonly Rng _adDice = new Rng();
-    // An item's cooldown x this right now: its charge (ItemFiring.Tick) and its info card. Out of a fight it is 1, so the
-    // cards in prep show the item's own number.
-    public float HasteCdMul => HasteActive && Phase == RunPhase.Fight ? R.Haste.CdMul : 1f;
     // A merge took this item to the top star, or it is a new chapter's gift (ShowChapterGift): the run stands still
     // while the showcase shows it (HudShowcase), until
     // it closes (by itself once played; no tap skips it; CloseShowcase) and the item flies down into its place. Not saved:
@@ -169,15 +124,8 @@ public partial class RunManager : UnityEngine.MonoBehaviour
     // Longest the gift waits for the HUD (the walk in takes FieldView._arriveTime, 1.1 s): with no HUD to show it (a bot
     // run, a test) it comes down into its place then.
     private const float GiftWait = 5f;
-    // The revive offer or the showcase is up: MimicGameManager steps nothing.
-    public bool StandsStill => ReviveOpen || Showcase != null;
-    // Stats.Taken when the last wave started (-1 before it): a win with no HP lost since is perfect. The run is
-    // saved only in prep, so a resumed run restarts the wave and this with it.
-    private int _takenAtLastWave = -1;
-    // The win's Equipment items, rolled as the last wave's field empties (DropWinGear: they drop on the field) and
-    // given by the win (GameOver). Not saved: a resumed run restarts the wave, and rolls them again at its end.
-    private readonly List<EquipmentGain> _winGear = new List<EquipmentGain>(6);
-    private bool _winGearRolled;
+    // The showcase is up: MimicGameManager steps nothing.
+    public bool StandsStill => Showcase != null;
     public Enemy Boss { get; internal set; }
 
     // Presentation pulses the sim raises and decays (demo: G.shake / G.hurtFlash / G.mouthOpen).
@@ -191,13 +139,8 @@ public partial class RunManager : UnityEngine.MonoBehaviour
     public event Action StateChanged;
     // The save document changed and should be written.
     public event Action PersistRequested;
-    // The revive offer opened (analytics' soft fail), and the ad revive was taken (its revive).
-    public event Action Fell;
-    public event Action Revived;
     // This run was continued from the save (an app closed mid-run), not started fresh.
     public bool Resumed { get; private set; }
-    // Foes this wave sends in all (the analytics' wave progress).
-    public int WaveFoes => SpawnQueue.Count;
 
     // Foes still to come this wave plus those alive on the field (the HUD's "N left").
     public int FoesLeft
@@ -210,8 +153,16 @@ public partial class RunManager : UnityEngine.MonoBehaviour
         }
     }
 
+    // A passive in the belly that gives crit chance (the Lucky Clover): Brutal Crits has something to do.
+    private bool HoldsCrit()
+    {
+        var bag = _bag.ItemList;
+        for (int i = 0; i < bag.Count; i++) if (bag[i].Def.Passive.Stat == StatKind.Crit && bag[i].Def.Passive.Val > 0) return true;
+        return false;
+    }
+
     // A booster of one type only (its passive's ToTag, not ToAll: the Spellbook's Magic, the Bullseye's Ranged, the
-    // Anvil's Melee) is not handed out while the belly and the tray hold no item it would buff: no Spellbook before a
+    // Anvil's Melee) is not handed out while the belly holds no item it would buff: no Spellbook before a
     // Magic item (the user's call, 2026-11-12). New-item cards, foe drops and the starting gift ask it; an owned copy
     // never does. It allocates nothing (a drop rolls in a fight).
     internal bool BoostsNothing(ItemDef d)
@@ -220,8 +171,6 @@ public partial class RunManager : UnityEngine.MonoBehaviour
         if (!pv.IsPassive || pv.ToAll) return false;
         var bag = _bag.ItemList;
         for (int i = 0; i < bag.Count; i++) if (Bag.PassesTo(d, bag[i])) return false;
-        var tray = _tray.ItemList;
-        for (int i = 0; i < tray.Count; i++) if (Bag.PassesTo(d, tray[i])) return false;
         return true;
     }
 
@@ -238,14 +187,11 @@ public partial class RunManager : UnityEngine.MonoBehaviour
         }
     }
 
-    // An item this run may bring in at random (a new-item card, a foe's fallback drop, the Gift talent's): one the chapter
+    // An item this run may bring in at random (a new-item card, a foe's fallback drop): one the chapter
     // unlocks (rarity > 0), not a booster with nothing to boost, not one the guided run keeps off (the Coin Pouch,
     // TutorialRuntime.KeepsItemOff). It allocates nothing.
     private bool Offered(ItemDef d) =>
         d.Rarity > 0 && d.Chapter <= ItemChapter && !BoostsNothing(d) && !TutorialRuntime.KeepsItemOff(this, d);
-
-    // A Tower climb's draft cards are attack items only (the kit is): no boosters, healers or shields.
-    private bool Drafted(ItemDef d) => Offered(d) && (!IsTower || d.Act.HitsFoes);
 
     // The chapter whose items (ItemDef.Chapter) this run brings in: its own, but chapter 1's Nightmare takes chapter 5's,
     // its first loop (the user's call, 2026-11-25: chapter 1's Nightmare has the items chapter 5's Nightmare has).
@@ -255,49 +201,31 @@ public partial class RunManager : UnityEngine.MonoBehaviour
     public int MutationLevel(string id) => _mutView.TryGetValue(id, out int lv) ? lv : 0;
 
     // ---- setup ----
-    // floor: a Tower climb on that floor (0: a chapter run), which plays that floor's wave of chapter `chapterIndex`;
-    // towerKit off: a climb being resumed, which lays out its own items.
-    private void Setup(int chapterIndex, bool hard, TalentEffects tal, int floor = 0, bool towerKit = true)
+    private void Setup(int chapterIndex, bool hard, RuneBonus runes, SkillBonus skills)
     {
         ChapterIndex = chapterIndex;
-        Floor = floor;
-        PicksLeft = 0;
-        TowerCleared = false;
-        // Nightmare plays the chapter uncut (chapter 1: all ten waves, Normal its first five); the Tower always does.
-        Chapter = IsTower ? TowerChapter(chapterIndex) : Data.Chapters[chapterIndex].Played(hard);
+        // Nightmare plays the chapter uncut (chapter 1: all ten waves, Normal its first five).
+        Chapter = Data.Chapters[chapterIndex].Played(hard);
         Hard = hard;
-        Talents = tal;
-        Wave = IsTower ? TowerWave(floor, Chapter) : 0;
-        _towerWave = IsTower ? BuildFloorWave(Chapter.Waves[Wave]) : null;
-        MaxHp = R.Mimic.Hp + tal.Hp;
+        Wave = 0;
+        Runes = runes ?? new RuneBonus();
+        Skills = skills ?? new SkillBonus();
+        // The Max HP skill adds its points (SkillBonus.Health), then Life runes a share more (RuneBonus.Health).
+        MaxHp = JsMath.Round((R.Mimic.Hp + Skills.Health) * (1f + Runes.Health));
         Hp = MaxHp;
         Shield = 0f;
         Bag.Prepare(R);
         Combat.ClearField();
         PhoenixUsed = false;
-        ReviveOpen = false;
-        ReviveUsed = false;
-        HasteUsed = false;
-        HasteLeft = 0f;
-        SlotAdOffered = false;
-        var slot = R.SlotAd;
-        _slotAdSure = chapterIndex + 1 == slot.SureChapter
-            && _ui.Chapters.Best(Data.Chapters[chapterIndex], false).Wave < slot.SureWave - 1;
         Showcase = null;
         ChapterGift = null;
-        _takenAtLastWave = -1;
-        _winGear.Clear();
-        _winGearRolled = false;
-        Rerolls = tal.Reroll;
-        AdRerollsUsed = 0;
-        TakeAllsUsed = 0;
         Array.Clear(_mut, 0, _mut.Length);
         _mutView.Clear();
         MutationVersion++;
         SpawnQueue.Clear();
         SpawnNext = 0;
+        DeployT = 0f;
         WalkT = 0f;
-        _towerWalk = false;
         WaveT = 0f;
         Combat.ClearT = 0f;
         Combat.BurpT = 0f;
@@ -305,34 +233,27 @@ public partial class RunManager : UnityEngine.MonoBehaviour
         Shake = HurtFlash = MouthOpen = 0f;
         Stats = new RunStats();
         Earned = new RunEarnings();
-        MarkFloor();
         _rewards.Clear();
-        _chews.Clear();
         Time = 0f;
         Win = false;
         Resumed = false;
         AnnouncesHard = false;
-        _tray.Prepare(R.Mimic.TrayMax, R.Mimic.TrayRows, IsTower ? R.Mimic.TrayMax : R.Mimic.TrayCap + tal.Tray);
         _banked.Take(Stats);
-        _bankedCoins = Earned.Coins;
-        if (IsTower)
-        {
-            // The belly and the tray open all the way, and the kit is set out in them.
-            Bag.Grow(int.MaxValue, null);
-            if (towerKit) GiveTowerKit();
-            return;
-        }
         // The chapter's own start kit on Normal, else the rules' (ChapterDef.OwnKit: chapter 1's, 2026-11-13; its
         // Nightmare has the rules', 2026-11-23).
         foreach (var s in Chapter.KitBelly(R.Mimic, Hard)) Bag.Place(MakeItem(s.Id, 1), s.X, s.Y);
-        if (tal.Cells > 0) Bag.Grow(tal.Cells, null);
-        var kitTray = Chapter.KitTray(R.Mimic, Hard);
-        for (int i = 0; i < kitTray.Count; i++) AddToTray(MakeItem(kitTray[i], 1));
-        for (int i = 0; i < tal.Gift; i++)
+        // The Belly Slot skill: more of the belly open from the start, in the order the belly grows.
+        if (Skills.BellyCells > 0) Bag.Grow(Skills.BellyCells, null);
+        // The kit's loose items (StarterTray: the loot tray's until it went, 2026-12-15) wait on the shelf for the finger,
+        // as a wave's loot does.
+        var kitShelf = Chapter.KitTray(R.Mimic, Hard);
+        for (int i = 0; i < kitShelf.Count; i++) Combat.Loot.Leave(MakeItem(kitShelf[i], 1), true);
+        // The Start Items skill: a random common item (rarity 1) the run may bring in, each on the shelf.
+        for (int i = 0; i < Skills.StartItems; i++)
         {
             _pool.Clear();
             foreach (var d in Data.Items) if (d.Rarity == 1 && Offered(d)) _pool.Add(d.Id);
-            AddToTray(MakeItem(Rng.Pick(_pool), 1));
+            if (_pool.Count > 0) Combat.Loot.Leave(MakeItem(Rng.Pick(_pool), 1), true);
         }
     }
 
@@ -341,74 +262,49 @@ public partial class RunManager : UnityEngine.MonoBehaviour
 
     public void NewRun(int chapterIndex, bool hard)
     {
-        Setup(chapterIndex, hard, _ui.Equipment.Apply(_ui.Talents.Effects()));
+        // No rune manager or skill tree (the Bot Lab's rig): none of theirs.
+        Setup(chapterIndex, hard, _ui.Runes != null ? _ui.Runes.Bonus() : null, _ui.Skills != null ? _ui.Skills.Bonus() : null);
         _ui.Chapters.CountRun();
-        _ui.Quests.Bump("runs", 1);
         _ui.Chapters.Remember(chapterIndex, hard);
         GiveChapterGift(false);
         Phase = RunPhase.Prep;
-        RollSlotAd();
         SaveRun();
         StateChanged?.Invoke();
         Feedback.Toast(ToastKind.RunStart, chapter: Chapter, value: hard ? 1 : 0);
         Feedback.Say(_ui.Chapters.Runs <= 1 ? SpeechKind.FirstRun : SpeechKind.RunStart);
     }
 
-    // ---- the in-progress run save (written at the start of a prep phase; a Tower climb also at a floor's result, SaveClimb) ----
+    // ---- the in-progress run save (written at the start of a prep phase) ----
     public void SaveRun()
     {
         if (Phase != RunPhase.Prep) return;
-        var r = PackRun(Chapter.Id, Wave, IsTower ? Floor : 0);
-        // A Tower climb has its own slot (SaveFile.Tower): a chapter run's save and a living climb never overwrite each other.
-        if (IsTower) _ui.Save.File.Tower = r;
-        else _ui.Save.File.Run = r;
+        _ui.Save.File.Run = PackRun(Chapter.Id, Wave);
         PersistRequested?.Invoke();
     }
 
-    // The save slot of the run being played, or null.
-    private RunSave ActiveSave => IsTower ? _ui.Save.File.Tower : _ui.Save.File.Run;
-
-    // The run as a save: its body, belly, tray and shelf as they are, at `chapterId` and `wave` (a Tower floor's, towerFloor > 0).
-    private RunSave PackRun(string chapterId, int wave, int towerFloor)
+    // The run as a save: its body, belly and shelf as they are, at `chapterId` and `wave`.
+    private RunSave PackRun(string chapterId, int wave)
     {
         var r = new RunSave
         {
-            Chapter = chapterId, Hard = Hard, Talents = Talents, Wave = wave, Hp = Hp, MaxHp = MaxHp,
-            TrayCap = _tray.OpenCols, GrowIdx = Bag.GrowIdx, Stats = Stats, Earned = Earned, Rerolls = Rerolls,
-            AdRerollsUsed = AdRerollsUsed, TakeAllsUsed = TakeAllsUsed, ReviveUsed = ReviveUsed, HasteUsed = HasteUsed, HasteLeft = HasteLeft, SlotAd = SlotAdOffered,
-            Tower = towerFloor > 0, TowerFloor = towerFloor,
+            Chapter = chapterId, Hard = Hard, Wave = wave, Hp = Hp, MaxHp = MaxHp,
+            GrowIdx = Bag.GrowIdx, Stats = Stats, Earned = Earned,
+            Runes = Runes, Skills = Skills,
         };
         foreach (var kv in _mutView) r.Mutations[kv.Key] = kv.Value;
-        foreach (var it in _tray.ItemList) r.Tray.Add(PackTray(it));
         foreach (var it in Bag.ItemList) r.Items.Add(Pack(it));
-        foreach (var f in Combat.FloorList) r.Floor.Add(Pack(f.Item));
+        foreach (var f in Combat.FloorList)
+        {
+            var o = Pack(f.Item);
+            if (o != null) o.Own = f.Own;
+            r.Floor.Add(o);
+        }
         Bag.SaveOpen(r.Open);
         return r;
     }
 
-    // Continuing a saved run takes the talents and the Equipment the player has now (bought or changed in the menu
-    // since), not the ones the run started with (the user's call, 2026-11-05: the menu and the run must agree). Only
-    // the numbers: the cells, tray, gift and rerolls were laid out on the board when the run began and stay. Max HP
-    // moves by the change, and HP with it (never below 1); mutations stay where they are.
-    private void ResyncMeta()
-    {
-        var was = Talents;
-        var now = _ui.Equipment.Apply(_ui.Talents.Effects());
-        now.Cells = was.Cells;
-        now.Tray = was.Tray;
-        now.Gift = was.Gift;
-        now.Reroll = was.Reroll;
-        float change = now.Hp - was.Hp;
-        Talents = now;
-        MaxHp = Math.Max(1f, MaxHp + change);
-        Hp = Math.Max(1f, Math.Min(MaxHp, Hp + change));
-    }
-
     private static ItemSave Pack(ItemInstance it) =>
         it == null ? null : new ItemSave { Id = it.Id, Star = it.Star, Rot = it.Rot, Gx = it.Gx, Gy = it.Gy };
-
-    // A tray item keeps its tray cell in Gx, Gy.
-    private static ItemSave PackTray(ItemInstance it) => new ItemSave { Id = it.Id, Star = it.Star, Rot = it.Rot, Gx = it.Tx, Gy = it.Ty };
 
     private ItemInstance Unpack(ItemSave o)
     {
@@ -420,27 +316,26 @@ public partial class RunManager : UnityEngine.MonoBehaviour
 
     public bool ResumeRun() => LoadRun(_ui.Save.File.Run);
 
-    // Puts a saved run back, in its prep: the chapter run's (SaveFile.Run) or a Tower climb's (SaveFile.Tower, ContinueTowerRun).
+    // Puts the saved run (SaveFile.Run) back, in its prep.
     private bool LoadRun(RunSave r)
     {
         if (r == null) return false;
         // A run its chapter cannot hold any more (a chapter 1 Normal run past wave 5, saved before chapter 1 was cut
         // to 5 waves) is dropped: the menu says so and offers PLAY.
-        bool tower = r.Tower && r.TowerFloor > 0;
-        int chapter = tower ? R.Tower.ChapterOf(r.TowerFloor) : Data.ChapterIndex(r.Chapter);
-        if (tower ? r.Wave >= Data.Chapters[chapter].Played(true).Waves.Count
-            : Data.Chapters[chapter].Id != r.Chapter || r.Wave >= Data.Chapters[chapter].Played(r.Hard).Waves.Count)
+        int chapter = Data.ChapterIndex(r.Chapter);
+        if (Data.Chapters[chapter].Id != r.Chapter || r.Wave >= Data.Chapters[chapter].Played(r.Hard).Waves.Count)
         {
-            if (r.Tower) _ui.Save.File.Tower = null;
-            else _ui.Save.File.Run = null;
+            _ui.Save.File.Run = null;
             PersistRequested?.Invoke();
             return false;
         }
-        Setup(chapter, r.Hard, r.Talents ?? new TalentEffects(), tower ? r.TowerFloor : 0, towerKit: false);
+        Setup(chapter, r.Hard, r.Runes, r.Skills);
         Resumed = true;
         Bag.Prepare(R);
+        // Setup's kit lies on the shelf: the save says what is there.
+        Combat.Loot.ClearFloor();
         Bag.LoadOpen(r.Open, r.GrowIdx);
-        // An item on the 6x5 belly's fifth row (a save from before 2026-11-03) goes to the tray, below.
+        // An item on the 6x5 belly's fifth row (a save from before 2026-11-03) goes to the shelf, below.
         var spilled = new List<ItemInstance>();
         foreach (var o in r.Items)
         {
@@ -453,36 +348,20 @@ public partial class RunManager : UnityEngine.MonoBehaviour
         Hp = r.Hp;
         MaxHp = r.MaxHp;
         foreach (var kv in r.Mutations) SetMutation(kv.Key, kv.Value);
-        ResyncMeta();
-        Rerolls = r.Rerolls;
-        AdRerollsUsed = r.AdRerollsUsed;
-        TakeAllsUsed = r.TakeAllsUsed;
-        ReviveUsed = r.ReviveUsed;
-        HasteUsed = r.HasteUsed;
-        HasteLeft = r.HasteLeft;
-        SlotAdOffered = r.SlotAd && Bag.ClosedCount() > 0;
         Stats = r.Stats ?? new RunStats();
         Earned = r.Earned ?? new RunEarnings();
-        // A save from before the tray grid counted slots (one per column now) and kept no tray cells: what does not
-        // fit where it was takes the first spot, or waits on the floor.
-        _tray.Prepare(R.Mimic.TrayMax, R.Mimic.TrayRows, r.TrayCap);
+        // A save from before the loot tray went (2026-12-15) may hold tray items: they wait on the shelf with the rest.
         foreach (var o in r.Tray)
         {
             var it = Unpack(o);
-            if (it == null) continue;
-            if (o.Gx >= 0 && _tray.CanPlace(it, o.Gx, o.Gy)) _tray.Place(it, o.Gx, o.Gy);
-            else if (!_tray.Add(it)) Combat.Loot.Leave(it);
+            if (it != null) Combat.Loot.Leave(it, true);
         }
-        foreach (var it in spilled) if (!_tray.Add(it)) Combat.Loot.Leave(it);
-        foreach (var o in r.Floor) Combat.Loot.Leave(Unpack(o));
+        foreach (var it in spilled) Combat.Loot.Leave(it, true);
+        foreach (var o in r.Floor) if (o != null) Combat.Loot.Leave(Unpack(o), o.Own);
         _banked.Take(Stats);
-        _bankedCoins = Earned.Coins;
-        // a continued climb's x2 doubles the coins of its next floor, not those it has earned already, and its result shows that
-        // floor's own pay and stats
-        if (IsTower) MarkFloor();
         Phase = RunPhase.Prep;
         StateChanged?.Invoke();
-        if (!IsTower) Feedback.Toast(ToastKind.RunResumed, chapter: Chapter, value: Wave + 1);
+        Feedback.Toast(ToastKind.RunResumed, chapter: Chapter, value: Wave + 1);
         return true;
     }
 
@@ -492,13 +371,10 @@ public partial class RunManager : UnityEngine.MonoBehaviour
     public void Quit()
     {
         Bank();
-        ReviveOpen = false;
         Showcase = null;
         ChapterGift = null;
         Phase = RunPhase.Menu;
-        // A Tower climb's save stays (the user's call, 2026-12-09: the build lives until death): after a win it holds the next floor,
-        // before the first fight the prep; from a fight on there is none (StartWave dropped it), and the climb is over.
-        if (!IsTower) _ui.Save.File.Run = null;
+        _ui.Save.File.Run = null;
         PersistRequested?.Invoke();
         StateChanged?.Invoke();
     }
@@ -522,24 +398,12 @@ public partial class RunManager : UnityEngine.MonoBehaviour
                 SpawnQueue.Add(new SpawnEntry { T = (s.T + i * s.Gap) * pace, Type = s.Type, HpMul = s.HpMul, Seq = seq++ });
         SpawnQueue.Sort((a, b) => a.T != b.T ? a.T.CompareTo(b.T) : a.Seq.CompareTo(b.Seq));
         Combat.Loot.BeginWave();
-        WalkT = Wave > 0 || _towerWalk ? R.Combat.WalkTime : 0f;
-        _towerWalk = false;
+        DeployT = R.Combat.DeployTime;
+        WalkT = Wave > 0 ? R.Combat.WalkTime : 0f;
         WaveT = 0f;
         Combat.ClearT = 0f;
         PhoenixUsed = false;
-        _takenAtLastWave = LastWave ? Stats.Taken : -1;
-        _winGear.Clear();
-        _winGearRolled = false;
-        SlotAdOffered = false;
         Phase = RunPhase.Fight;
-        // A Tower floor's fight drops the climb's prep save: nothing to walk back into after a kill mid-fight, which would replay a
-        // floor about to be lost for free (the climb is over, as a death ends it; the floor stays). The climb's ticket was paid
-        // by NewTowerRun.
-        if (IsTower)
-        {
-            _ui.Save.File.Tower = null;
-            PersistRequested?.Invoke();
-        }
         foreach (var it in Bag.ItemList) it.Charge = Math.Min(it.Charge, R.Combat.ChargeCapAtWaveStart);
         // No "Wave n - name" toast (the user's call, 2026-11-16): the prep preview already showed the name.
         // ToastKind.WaveStart stays in the enum, the palette and HudMessages index by it.
@@ -566,7 +430,7 @@ public partial class RunManager : UnityEngine.MonoBehaviour
         if (total <= 0) return;
         _ui.Coins.Add(total);
         Earned.Coins += total;
-        ActiveSave?.Floor.Clear();
+        _ui.Save.File.Run?.Floor.Clear();
         PersistRequested?.Invoke();
     }
 
@@ -574,7 +438,7 @@ public partial class RunManager : UnityEngine.MonoBehaviour
     // star; the GD's sheet, 2026-11-19): to the wallet and the run, each item's flying up from it (FxKind.Paid,
     // HudCoinFly). Paid as the draft is taken (PickReward), when the reward overlay goes and the belly shows, or with
     // the win after the last wave, which has no draft; the save written with the pick or the win holds them, so a
-    // run continued at its draft pays them once. The tray's items make none.
+    // run continued at its draft pays them once. The shelf's items make none.
     private void PayResources()
     {
         int total = 0;
@@ -597,12 +461,6 @@ public partial class RunManager : UnityEngine.MonoBehaviour
     {
         var s = Stats;
         var b = _banked;
-        _ui.Quests.Bump("kills", s.Kills - b.Kills);
-        _ui.Quests.Bump("merges", s.Merges - b.Merges);
-        _ui.Quests.Bump("evolves", s.Evolves - b.Evolves);
-        _ui.Quests.Bump("spits", s.Spits - b.Spits);
-        _ui.Quests.Bump("eaten", s.Eaten - b.Eaten);
-        _ui.Quests.Bump("bosses", s.Bosses - b.Bosses);
         foreach (var t in s.Met) _ui.Collection.SeeFoe(t);
         foreach (var kv in s.Foes)
         {
@@ -610,29 +468,24 @@ public partial class RunManager : UnityEngine.MonoBehaviour
             if (n > 0) _ui.Collection.KillFoe(kv.Key, n);
         }
         foreach (var it in Bag.ItemList) _ui.Collection.NoteItem(it.Id, it.Star);
-        foreach (var it in _tray.ItemList) _ui.Collection.NoteItem(it.Id, it.Star);
         _banked.Take(Stats);
-        _ui.Quests.Bump("coins", Earned.Coins - _bankedCoins);
-        _bankedCoins = Earned.Coins;
     }
 
-    // The player's own belly moves the daily quests count (BellyGestures): an item turned, an item put into the belly
-    // from the tray or the floor.
-    public void NoteTurn() => _ui.Quests.Bump("turns", 1);
-    public void NoteStored() => _ui.Quests.Bump("stored", 1);
-
-    // A kind the player has never had: not in the Encyclopedia (which notes the belly and the tray at each wave's end,
-    // Bank) and no copy in the belly or the tray now. Its shelf items wear a "NEW" tag (ShelfView; the user's call,
-    // 2026-11-13), which goes once one of them is taken into the belly or the tray.
+    // A kind the player has never had: not in the Encyclopedia (which notes the belly at each wave's end, Bank) and no
+    // copy in the belly now. Its shelf items wear a "NEW" tag (ShelfView; the user's call, 2026-11-13), which goes once
+    // one of them is taken into the belly.
     public bool IsNewItem(string id)
     {
         if (_ui.Collection.ItemBest(id) > 0) return false;
         var bag = Bag.ItemList;
         for (int i = 0; i < bag.Count; i++) if (bag[i].Id == id) return false;
-        var tray = _tray.ItemList;
-        for (int i = 0; i < tray.Count; i++) if (tray[i].Id == id) return false;
         return true;
     }
+
+    // A wave's or a win's pay with the Gold and Wisdom runes and the Gold Rush skill on it (RuneBonus.Coins, Xp,
+    // SkillBonus.Coins).
+    private Reward Boost(Reward r) =>
+        new Reward(JsMath.Round(r.Coins * (1f + Runes.Coins + Skills.Coins)), JsMath.Round(r.Xp * (1f + Runes.Xp)));
 
     private List<int> Earn(Reward r)
     {
@@ -648,20 +501,14 @@ public partial class RunManager : UnityEngine.MonoBehaviour
     {
         if (Phase != RunPhase.Fight) return;
         Combat.ClearShots();
-        foreach (var it in Bag.ItemList) { it.Stun = 0f; it.Sick = 0f; }
+        foreach (var it in Bag.ItemList) { it.Stun = 0f; it.Sick = 0f; it.StopDash(); }
         Combat.Loot.SweepFloor();
-        if (IsTower)
-        {
-            TowerWon();
-            return;
-        }
         bool wasBoss = Chapter.Waves[Wave].IsBoss;
         Wave++;
-        var r = _ui.Chapters.WaveReward(Chapter, Hard, Wave, wasBoss, Talents);
+        var r = Boost(_ui.Chapters.WaveReward(Chapter, Hard, Wave, wasBoss));
         var ups = Earn(r);
         Feedback.Float(FloatKind.Coins, R.Layout.W / 2f, 300f, r.Coins, Tint.Coins, true);
         if (ups.Count > 0) Feedback.Toast(ToastKind.LevelUp, value: ups[ups.Count - 1]);
-        _ui.Quests.Bump("waves", 1);
 
         var rec = _ui.Chapters.Best(Chapter, Hard);
         _unlockedBefore.Clear();
@@ -705,9 +552,8 @@ public partial class RunManager : UnityEngine.MonoBehaviour
             // 54, 2026-11-12: the copy of the best star was lowered to the cap, and a MERGE card merged with nothing).
             CollectOwned(_owned);
             int cap = loot.OwnedStarCap(Wave);
-            if (IsTower) cap = Math.Max(cap, R.Tower.PickStarCap);
             for (int k = _owned.Count - 1; k >= 0; k--)
-                if (_owned[k].Star >= R.Star.Max || _owned[k].Star > cap || (IsTower && !_owned[k].Def.Act.HitsFoes)) _owned.RemoveAt(k);
+                if (_owned[k].Star >= R.Star.Max || _owned[k].Star > cap) _owned.RemoveAt(k);
             if (_owned.Count > 0 && Rng.Chance(loot.OwnedChance))
             {
                 int top = 0;
@@ -719,7 +565,7 @@ public partial class RunManager : UnityEngine.MonoBehaviour
             }
             // A new-item card: any item the chapter unlocks, never a booster with nothing to boost (BoostsNothing).
             _pool.Clear();
-            foreach (var d in Data.Items) if (Drafted(d)) _pool.Add(d.Id);
+            foreach (var d in Data.Items) if (Offered(d)) _pool.Add(d.Id);
             _weights.Clear();
             foreach (var x in _pool) _weights.Add(loot.RarityWeight(Data.Item(x).Rarity, Wave + 1));
             string id = _pool[Rng.WeightedIndex(_weights)];
@@ -734,11 +580,10 @@ public partial class RunManager : UnityEngine.MonoBehaviour
             if (MutationLevel(m.Id) >= m.Max) continue;
             if (m.NeedHurt > 0 && Hp / MaxHp > m.NeedHurt) continue;
             if (m.Id == "grow" && Bag.Full) continue;
-            if (m.Id == "tongue" && _tray.Full) continue;
-            // Long Fangs boosts the Fang alone, which a chapter 1 Normal run starts without (ChapterDef.OwnKit, 2026-11-13).
-            if (m.Id == "shark" && !Holds("fang", false)) continue;
-            // Brutal Crits does nothing while no hit can crit (no talent, Equipment or Lucky Hits yet).
-            if (m.Id == "critdmg" && CritChance <= 0f) continue;
+            // Mighty Swing boosts the War Hammer alone, which a chapter 1 Normal run starts without (ChapterDef.OwnKit, 2026-11-13).
+            if (m.Id == "shark" && !Holds(ItemFiring.FistId, false)) continue;
+            // Brutal Crits does nothing while no hit can crit (no Lucky Hits and no Lucky Clover yet).
+            if (m.Id == "critdmg" && CritChance <= 0f && !HoldsCrit()) continue;
             _pool.Add(m.Id);
         }
         Rng.Shuffle(_pool);
@@ -751,8 +596,8 @@ public partial class RunManager : UnityEngine.MonoBehaviour
     }
 
     // The guided run's draft (TutorialRuntime.Draft), in its order: the guide's mutation cards (one at its top level
-    // or unknown is left out), then new items up to Reward.Cards: items the chapter unlocks that the belly, the tray and
-    // the shelf hold none of, at one star, by rarity as any new-item card.
+    // or unknown is left out), then new items up to Reward.Cards: items the chapter unlocks that the belly and the shelf
+    // hold none of, at one star, by rarity as any new-item card.
     private void ScriptedDraft()
     {
         foreach (var id in _scripted)
@@ -776,13 +621,11 @@ public partial class RunManager : UnityEngine.MonoBehaviour
         }
     }
 
-    // An item of this kind in the belly or the tray, and on the floor (the shelf) too if `floor`.
+    // An item of this kind in the belly, and on the floor (the shelf) too if `floor`.
     private bool Holds(string id, bool floor)
     {
         var bag = Bag.ItemList;
         for (int i = 0; i < bag.Count; i++) if (bag[i].Id == id) return true;
-        var tray = _tray.ItemList;
-        for (int i = 0; i < tray.Count; i++) if (tray[i].Id == id) return true;
         if (!floor) return false;
         var list = Combat.FloorList;
         for (int i = 0; i < list.Count; i++) if (list[i].Item != null && list[i].Item.Id == id) return true;
@@ -798,87 +641,27 @@ public partial class RunManager : UnityEngine.MonoBehaviour
         SaveRun();
     }
 
-    public bool Reroll()
-    {
-        if (Phase != RunPhase.Reward || Rerolls <= 0) return false;
-        Rerolls--;
-        RollReward();
-        StateChanged?.Invoke();
-        return true;
-    }
-
-    // Its rewarded ad was watched (RewardOverlay): a new set of cards, as a free reroll deals. One of the run's AdRerolls.
-    public bool AdReroll()
-    {
-        if (!AdRerollOffered) return false;
-        AdRerollsUsed++;
-        RollReward();
-        StateChanged?.Invoke();
-        return true;
-    }
-
     public void PickReward(int index) => PickReward(index, 0f, 0f, 0f);
 
-    // From the reward overlay: an item card's item flies into its place out of the card's picture, centred at
+    // From the reward overlay: an item card's item flies onto the shelf out of the card's picture, centred at
     // (fromX, fromY) and fromBox px on its longer side, logical px (ItemInstance.StartFromCard); fromBox 0 puts it
-    // there at once (bots, tests).
+    // there at once (bots, tests). On the shelf it waits for the finger like the wave's loot (the loot tray it went
+    // into until 2026-12-15 is gone).
     public void PickReward(int index, float fromX, float fromY, float fromBox)
     {
         if (Phase != RunPhase.Reward || index < 0 || index >= _rewards.Count) return;
         // The wave's coins from the belly first, so an item this card brings makes none for a wave it missed.
         PayResources();
-        TakeCard(_rewards[index], fromX, fromY, fromBox);
-        _ui.Quests.Bump("picks", 1);
-        EndPick();
-    }
-
-    // GET ALL's rewarded ad was watched (RewardOverlay): every card of the set is taken, as one pick (a Tower draft deals its
-    // next set), and one of the run's AdTakeAlls is spent. The mutations first, so a belly or tray they open (Grow, Second
-    // Stomach) has room for the items. Card i's item flies in from (fromX[i], fromY[i]), fromBox[i] px (PickReward); null
-    // puts the items in place at once (bots, tests).
-    public bool AdTakeAll(float[] fromX, float[] fromY, float[] fromBox)
-    {
-        if (!TakeAllOffered) return false;
-        TakeAllsUsed++;
-        PayResources();
-        for (int i = 0; i < _rewards.Count; i++)
-            if (_rewards[i].Kind == RewardKind.Mutation) TakeCard(_rewards[i], 0f, 0f, 0f);
-        for (int i = 0; i < _rewards.Count; i++)
+        var c = _rewards[index];
+        if (c.Kind != RewardKind.Item) ApplyMutation(c.Id);
+        else
         {
-            if (_rewards[i].Kind == RewardKind.Mutation) continue;
-            bool from = fromBox != null && i < fromBox.Length;
-            TakeCard(_rewards[i], from ? fromX[i] : 0f, from ? fromY[i] : 0f, from ? fromBox[i] : 0f);
-        }
-        _ui.Quests.Bump("picks", _rewards.Count);
-        EndPick();
-        return true;
-    }
-
-    private void TakeCard(RewardCard c, float fromX, float fromY, float fromBox)
-    {
-        if (c.Kind != RewardKind.Item)
-        {
-            ApplyMutation(c.Id);
-            return;
-        }
-        var it = MakeItem(c.Id, c.Star);
-        if (!AddToTray(it) && !AutoPlace(it)) Combat.Loot.Leave(it);
-        if (fromBox > 0f) it.StartFromCard(fromX, fromY, fromBox);
-    }
-
-    // A pick is done (PickReward, AdTakeAll).
-    private void EndPick()
-    {
-        // A Tower climb's opening draft: another set of cards while picks are left, the prep after the last.
-        if (IsTower && PicksLeft > 0 && --PicksLeft > 0)
-        {
-            RollReward();
-            StateChanged?.Invoke();
-            return;
+            var it = MakeItem(c.Id, c.Star);
+            Combat.Loot.Leave(it, true);
+            if (fromBox > 0f) it.StartFromCard(fromX, fromY, fromBox);
         }
         _rewards.Clear();
         Phase = RunPhase.Prep;
-        RollSlotAd();
         SaveRun();
         StateChanged?.Invoke();
     }
@@ -896,24 +679,8 @@ public partial class RunManager : UnityEngine.MonoBehaviour
                 break;
             case MutationId.Hide: MaxHp += v.HideHp; Hp += v.HideHp; break;
             case MutationId.Nap: Hp = MaxHp; break;
-            case MutationId.Tongue: OpenTray(1); break;
         }
         Bag.Dirty = true;
-    }
-
-    // Opens tray columns and tells the view which cells came open (the open ones stay in the middle, so a column
-    // may open on either side).
-    private void OpenTray(int cols)
-    {
-        int first = _tray.FirstOpen, open = _tray.OpenCols;
-        _tray.Open(cols);
-        _grown.Clear();
-        for (int x = _tray.FirstOpen; x < _tray.FirstOpen + _tray.OpenCols; x++)
-        {
-            if (x >= first && x < first + open) continue;
-            for (int y = 0; y < _tray.Rows; y++) _grown.Add(new Cell(x, y));
-        }
-        if (_grown.Count > 0) Feedback.PushCells(FxKind.TrayOpen, _grown, Tint.Plain, 0);
     }
 
     private void SetMutation(string id, int level)
@@ -925,35 +692,13 @@ public partial class RunManager : UnityEngine.MonoBehaviour
 
     private static MutationId ParseMutation(string id) => (MutationId)Enum.Parse(typeof(MutationId), id, true);
 
-    // ---- tray (TrayGrid) ----
-    // Whether a floor item would still find room in the tray once the loot already on its way has landed.
-    public bool TrayFits(ItemInstance it, List<ItemInstance> incoming) => _tray.Fits(it, incoming);
-
-    // The first spot it fits, turned if it must; the tray cures stone and plague.
-    public bool AddToTray(ItemInstance it)
-    {
-        if (!_tray.Add(it)) return false;
-        if (it.InBag) Bag.Remove(it);
-        it.Stun = 0f;
-        it.Sick = 0f;
-        return true;
-    }
-
-    // Written as is, like the demo's drag-and-drop: stone and plague stay on the item (AddToTray cures them).
-    public void PlaceInTray(ItemInstance it, int x, int y)
-    {
-        if (it.InBag) Bag.Remove(it);
-        _tray.Place(it, x, y);
-    }
-
-    // Takes the item out of wherever it is (belly or tray).
+    // Takes the item out of the belly, if it is there.
     public void Detach(ItemInstance it)
     {
         if (it.InBag) Bag.Remove(it);
-        else _tray.Remove(it);
     }
 
-    // First free spot that fits, trying all four rotations (bots, and a reward with a full tray).
+    // First free spot that fits, trying all four rotations (bots, a chapter's gift, a thief's loot given back).
     public bool AutoPlace(ItemInstance it)
     {
         for (int r = 0; r < 4; r++)
@@ -1030,7 +775,7 @@ public partial class RunManager : UnityEngine.MonoBehaviour
     }
 
     // What `it` could merge with right now (not in the demo): its twins (same item and star, neither stoned) that a
-    // finger could bring together with it, in the belly and the tray, and in prep on the shelf; the shelf not while a
+    // finger could bring together with it, in the belly, and in prep on the shelf; the shelf not while a
     // lesson keeps it shut (TutorialRuntime.AllowsShelf); while a lesson walks a merge, its twin alone
     // (TutorialRuntime.AllowsMerge). For the held item's merge lines (DragView) and a merge's bounce.
     public void CollectTwins(ItemInstance it, List<ItemInstance> into)
@@ -1038,7 +783,6 @@ public partial class RunManager : UnityEngine.MonoBehaviour
         into.Clear();
         if (it == null || it.Stun > 0f) return;
         AddTwins(it, Bag.ItemList, into);
-        AddTwins(it, _tray.ItemList, into);
         if (Phase != RunPhase.Prep || !TutorialRuntime.AllowsShelf) return;
         var floor = Combat.FloorList;
         int n = BellyLayout.Shelved(floor.Count);
@@ -1072,7 +816,7 @@ public partial class RunManager : UnityEngine.MonoBehaviour
 
     // The buffs the held item gets from its neighbours if let go now, worked out as BellyStatsIf does, for its info card
     // during the drag (BellyView.DrawInfo): where it lands, or, for a merge, the belly twin's a star up. 1 and 1 (no
-    // buff) when it lands nowhere in the belly, or a swap sends it to the tray.
+    // buff) when it lands nowhere in the belly.
     public bool HeldBuffsIf(ItemInstance held, in BellyDrop drop, out float dmgMul, out float spdMul) =>
         DropIf(held, drop, out _, out _, out _, out dmgMul, out spdMul);
 
@@ -1149,14 +893,6 @@ public partial class RunManager : UnityEngine.MonoBehaviour
         return lands;
     }
 
-    // ---- spitting (the item must already be detached) ----
-    public void Spit(ItemInstance it, float x, float y)
-    {
-        Combat.Projectiles.Spit(it, x, y);
-        if (Mut(MutationId.Chew) > 0 && Rng.Chance(Mut(MutationId.Chew) * R.MutVal.Chew))
-            _chews.Add(new ChewBack { T = R.Combat.ChewDelay, Item = it });
-    }
-
     // ---- test hooks (editor cheats, tests) ----
     // Jump a prep phase to wave index `wave`, opening the cells the skipped waves would have grown.
     public void CheatJumpToWave(int wave)
@@ -1164,7 +900,6 @@ public partial class RunManager : UnityEngine.MonoBehaviour
         if (Phase != RunPhase.Prep || wave <= Wave || wave >= WaveCount) return;
         Bag.Grow((wave - Wave) * R.Mimic.GrowPerWave, null);
         Wave = wave;
-        RollSlotAd();
         SaveRun();
         StateChanged?.Invoke();
     }
@@ -1182,12 +917,14 @@ public partial class RunManager : UnityEngine.MonoBehaviour
         SaveRun();
     }
 
-    // One more tray column, as Second Stomach opens it (its unlock plays), without the mutation.
-    public void CheatOpenTray()
+    // Tools > Mimic > Cheats, the Designer: an item given by hand: onto the shelf in prep (it waits for the finger),
+    // else into the belly's first free spot. False when the belly has no room.
+    public bool CheatGive(ItemInstance it)
     {
-        if (Phase != RunPhase.Prep || _tray.Full) return;
-        OpenTray(1);
+        if (Phase != RunPhase.Prep) return AutoPlace(it);
+        Combat.Loot.Leave(it, true);
         SaveRun();
+        return true;
     }
 
     // ---- the top star's showcase ----
@@ -1204,7 +941,7 @@ public partial class RunManager : UnityEngine.MonoBehaviour
     // ---- a chapter's gift (the user's calls, 2026-11-19 and 2026-11-20, from a reference video's "New Gear!" screen) ----
     // Every run of a chapter from chapter 2 on, either mode, is given the item its round names (ChapterDef.Gift: one
     // per round, the authored round, then each loop, from the chapter asset's Gifts), at star 1, into the belly's first
-    // free spot (else the tray, else the floor) at once, so the prep save holds it. The first time an item is given
+    // free spot (else the shelf) at once, so the prep save holds it. The first time an item is given
     // that way it is introduced (MetaSave.GiftsShown, kept at once): it waits up unseen (ItemInstance.InBanner) until
     // the run has walked into its tunnel, the HUD then shows it (ShowChapterGift, HudNewItem) and it comes down into
     // its place as a top star's item does (CloseShowcase, Land); with no HUD it comes down by itself once GiftWait runs
@@ -1225,7 +962,7 @@ public partial class RunManager : UnityEngine.MonoBehaviour
         if (id == null) return false;
         var it = MakeItem(id, 1);
         _ui.Collection.NoteItem(it.Id, it.Star);
-        if (!AutoPlace(it) && !AddToTray(it)) Combat.Loot.Leave(it);
+        if (!AutoPlace(it)) Combat.Loot.Leave(it, true);
         bool introduce = cheat || _ui.Save.Meta.GiftsShown.Add(id);
         if (!introduce) return true;
         it.StartFromBanner(true);
@@ -1243,7 +980,7 @@ public partial class RunManager : UnityEngine.MonoBehaviour
     }
 
     // Tools > Mimic > Cheats: any item at random (every item in the data, whatever the chapter) taken to the top star as
-    // a merge takes it there: a star below it into the belly's first free spot (else the tray), then the top star's
+    // a merge takes it there: a star below it into the belly's first free spot, then the top star's
     // evolution (Merge: the showcase, its flight down, its stomp). Null when there is no room, or in a showcase.
     public ItemInstance CheatTopStar()
     {
@@ -1252,7 +989,7 @@ public partial class RunManager : UnityEngine.MonoBehaviour
         foreach (var d in Data.Items) _pool.Add(d.Id);
         if (_pool.Count == 0) return null;
         var it = MakeItem(Rng.Pick(_pool), R.Star.Max - 1);
-        if (!AutoPlace(it) && !AddToTray(it)) return null;
+        if (!AutoPlace(it)) return null;
         Merge(it);
         SaveRun();
         return it;
@@ -1271,116 +1008,19 @@ public partial class RunManager : UnityEngine.MonoBehaviour
         StateChanged?.Invoke();
     }
 
-    // ---- the revive offer ----
-    // The Mimic's HP hit 0 in a fight: the first time this run the run waits on the revive offer, after that it ends.
+    // ---- the fall ----
+    // The Mimic's HP hit 0 in a fight (no Phoenix Tear left to save it): the run ends.
     internal void Fall()
     {
-        if (ReviveOpen) return;
         Hp = 0f;
-        if (ReviveUsed)
-        {
-            GameOver(false);
-            return;
-        }
-        ReviveUsed = true;
-        ReviveOpen = true;
-        Fell?.Invoke();
-        StateChanged?.Invoke();
-    }
-
-    // The ad was watched: back at Combat.ReviveHp of max HP, with the Phoenix's blast around the mouth.
-    public void Revive()
-    {
-        if (!ReviveOpen) return;
-        ReviveOpen = false;
-        Hp = Math.Max(1f, JsMath.Round(MaxHp * R.Combat.ReviveHp));
-        Combat.Damage.MouthBlast();
-        Revived?.Invoke();
-        StateChanged?.Invoke();
-    }
-
-    public void DeclineRevive()
-    {
-        if (!ReviveOpen) return;
-        ReviveOpen = false;
         GameOver(false);
     }
 
-    // ---- the Rapid Fire booster ----
-    // Its ad was watched (HudHaste): the items charge faster from now on, for Haste.Time seconds of fighting. Written into
-    // the prep save at once, as the shelf's sale is: the run continued after leaving mid-fight replays the wave with the
-    // booster on and its whole time left, and offers no second one.
-    public bool StartHaste()
+    // Tools > Mimic > Cheats: the run is won at once, as its last wave's end wins it (the waves left pay nothing): a full
+    // result panel. False when there is no run to win.
+    public bool CheatWin()
     {
-        if (!HasteOffered) return false;
-        HasteUsed = true;
-        HasteLeft = R.Haste.Time;
-        var save = ActiveSave;
-        if (save != null)
-        {
-            save.HasteUsed = true;
-            save.HasteLeft = HasteLeft;
-        }
-        PersistRequested?.Invoke();
-        return true;
-    }
-
-    // Tools > Mimic > Cheats: the run's booster is offered again (its time left is dropped).
-    public void CheatHasteAgain()
-    {
-        HasteUsed = false;
-        HasteLeft = 0f;
-    }
-
-    // ---- the free belly slots for an ad (the GD's sheet, 2026-12-08) ----
-    // A prep begins: in a run of chapter SlotAd.FromChapter or later, the prep of one of SlotAd.Waves (1-based) offers
-    // them at SlotAd.Chance, and always the first time a run of SureChapter gets to SureWave (_slotAdSure). Never with
-    // no closed cell left to open.
-    private void RollSlotAd()
-    {
-        var s = R.SlotAd;
-        int chapter = ChapterIndex + 1, wave = Wave + 1;
-        SlotAdOffered = s.Cells > 0 && chapter >= s.FromChapter && s.Waves.Contains(wave) && Bag.ClosedCount() > 0
-            && ((_slotAdSure && chapter == s.SureChapter && wave == s.SureWave) || _adDice.Chance(s.Chance));
-    }
-
-    // Its ad was watched (HudWavePreview): SlotAdCells closed cells open at random, each next to the open belly, and
-    // unlock as a wave's grown cells do (FxKind.Grow, ChestView). Once: the offer goes, and the prep save is written
-    // with the cells. False when this prep no longer offers it.
-    public bool TakeSlotAd()
-    {
-        if (!SlotAdOffered || Phase != RunPhase.Prep) return false;
-        SlotAdOffered = false;
-        _grown.Clear();
-        Bag.OpenRandom(R.SlotAd.Cells, _adDice, _grown);
-        if (_grown.Count > 0) Feedback.PushCells(FxKind.Grow, _grown, Tint.Plain, 0);
-        Bag.Dirty = true;
-        SaveRun();
-        StateChanged?.Invoke();
-        return true;
-    }
-
-    // Tools > Mimic > Cheats: this prep offers them, whatever the chapter and wave (not with the belly full).
-    public void CheatSlotAd()
-    {
-        if (Phase != RunPhase.Prep || Bag.ClosedCount() == 0) return;
-        SlotAdOffered = true;
-        SaveRun();
-        StateChanged?.Invoke();
-    }
-
-    // Tools > Mimic > Cheats: the run is won at once, as its last wave's end wins it (the waves left pay nothing), and
-    // gives `extraGear` more Equipment items of the win's rarities on top of its own drop: a full result panel. Not
-    // in the Tower. False when there is no run to win.
-    public bool CheatWin(int extraGear)
-    {
-        if (IsTower || (Phase != RunPhase.Prep && Phase != RunPhase.Fight && Phase != RunPhase.Reward)) return false;
-        if (!_winGearRolled) RollWinGear(_ui.Chapters.Best(Chapter, Hard).Wins == 0);
-        for (int i = 0; i < extraGear; i++)
-        {
-            var id = _ui.Equipment.RollItem(_ui.Equipment.RollWinRarity(Rng), Rng);
-            if (id != null) _winGear.Add(new EquipmentGain { Id = id, Kind = EquipmentGainKind.Win });
-        }
+        if (Phase != RunPhase.Prep && Phase != RunPhase.Fight && Phase != RunPhase.Reward) return false;
         Wave = WaveCount;
         PayResources();
         GameOver(true);
@@ -1394,7 +1034,6 @@ public partial class RunManager : UnityEngine.MonoBehaviour
         Phase = RunPhase.Over;
         Win = win;
         AnnouncesHard = false;
-        Doubled = false;
         if (win)
         {
             var rec = _ui.Chapters.Best(Chapter, Hard);
@@ -1409,100 +1048,34 @@ public partial class RunManager : UnityEngine.MonoBehaviour
             // The menu reveals it: the skull flies onto the chapter's Nightmare toggle (MenuScreen.NextNews; several
             // waiting play as one, the furthest chapter's).
             if (AnnouncesHard) _ui.Account.AddNews(new NewsItem { Kind = NewsKind.Hard, Id = Chapter.Id });
-            // The win that beats chapter Meta.QuestChapter opens the Quests tab, the one that beats Afk.AfterChapter the
-            // AFK rewards (both chapter 3): their reveals are queued for the menu (MenuScreen.NextNews, "Quests
-            // unlocked!", then "Patrol unlocked!" on the Play page). Read before SetBest opens them.
-            bool questsShut = !_ui.Chapters.QuestsOpen;
-            // The same for the Modes button, which opens with the Tower (chapter Rules.Tower.AfterChapter, 4): the reveal plays on the
-            // Play tab, onto the button's lock.
-            bool afkShut = !_ui.Afk.IsOpen;
-            bool modesShut = !_ui.Tower.ModesOpen;
             _ui.Chapters.SetBest(Chapter, Hard, Math.Max(rec.Wave, Wave), rec.Wins + 1);
-            if (questsShut && _ui.Chapters.QuestsOpen) _ui.Account.AddNews(new NewsItem { Kind = NewsKind.Feature, Id = "quest" });
-            if (afkShut && _ui.Afk.IsOpen) _ui.Account.AddNews(new NewsItem { Kind = NewsKind.Feature, Id = AfkManager.NewsId });
-            if (modesShut && _ui.Tower.ModesOpen) _ui.Account.AddNews(new NewsItem { Kind = NewsKind.Feature, Id = NewsItem.ModesId });
-            Earn(_ui.Chapters.WinReward(Chapter, Hard, Talents));
-            // The Equipment items the field showed (DropWinGear), rolled here when it did not (a test, a cheat).
-            if (!_winGearRolled) RollWinGear(rec.Wins == 0);
-            _ui.Equipment.GiveWin(ChapterManager.ModeKey(Chapter, Hard), _winGear, Earned.Equipment);
-            _ui.Equipment.GrantWinBlueprints(_ui.Chapters.RewardMul(Chapter, Hard), Rng, Earned.Blueprints);
-            _ui.Quests.Bump("win:" + Chapter.Id, 1);
-            _ui.Quests.Bump("wins", 1);
-            if (Hard) _ui.Quests.Bump("hardWins", 1);
+            Earn(Boost(_ui.Chapters.WinReward(Chapter, Hard)));
             _ui.Chapters.SelectAfterWin(ChapterIndex, Hard);
             Feedback.Sound(Sfx.Win);
         }
         else Feedback.Sound(Sfx.Lose);
         Bank();
-        // a death ends the Tower climb (its build resets, the floor stays); a chapter run's save goes with it
-        if (IsTower) _ui.Save.File.Tower = null;
-        else _ui.Save.File.Run = null;
+        _ui.Save.File.Run = null;
         PersistRequested?.Invoke();
         StateChanged?.Invoke();
-    }
-
-    // The last wave's field is empty, every foe dead or gone (BattleManager, once per wave): the run is won once the
-    // clear delay is over. Its Equipment items are rolled now and drop where the last foe fell, in view for that delay
-    // (LootManager.DropGear; the user's call, 2026-12-09: the last wave drops no belly item, the win's gear instead).
-    // The win gives them (GameOver); a run lost before that never does.
-    internal void DropWinGear()
-    {
-        if (_winGearRolled) return;
-        RollWinGear(_ui.Chapters.Best(Chapter, Hard).Wins == 0);
-        Combat.Loot.DropGear(_winGear);
-    }
-
-    // firstWin: the chapter mode has no win yet. Perfect: no HP lost since the last wave started.
-    private void RollWinGear(bool firstWin)
-    {
-        _winGearRolled = true;
-        _winGear.Clear();
-        bool perfect = _takenAtLastWave >= 0 && Stats.Taken == _takenAtLastWave;
-        _ui.Equipment.RollWin(ChapterManager.ModeKey(Chapter, Hard), firstWin, perfect, Rng, _winGear);
-    }
-
-    // The game-over x2: every coin the run earned (a Tower floor: that floor's) is paid once more, once. False when it is not
-    // on offer.
-    public bool DoubleCoins()
-    {
-        if (!DoubleOffered) return false;
-        Doubled = true;
-        int again = Earned.Coins - DoubleMark;
-        _ui.Coins.Add(again);
-        Earned.Coins += again;
-        PersistRequested?.Invoke();
-        StateChanged?.Invoke();
-        return true;
     }
 
     // ---- the step ----
     public void Tick(float dt)
     {
         Time += dt;
-        bool walking = WalkT > 0f;
-        if (walking) WalkT = Math.Max(0f, WalkT - dt);
-        bool fighting = Phase == RunPhase.Fight && !walking && !ReviveOpen;
-        if (fighting)
-        {
-            Combat.Tick(dt);
-            if (HasteLeft > 0f) HasteLeft = Math.Max(0f, HasteLeft - dt);
-        }
+        bool walking = DeployT > 0f || WalkT > 0f;
+        if (DeployT > 0f) DeployT = Math.Max(0f, DeployT - dt);
+        else if (WalkT > 0f) WalkT = Math.Max(0f, WalkT - dt);
+        bool fighting = Phase == RunPhase.Fight && !walking;
+        if (fighting) Combat.Tick(dt);
         else if (Bag != null && Bag.Dirty) Bag.Recompute(Mut(MutationId.Greed));
         if (Bag == null) return;
-        for (int i = _chews.Count - 1; i >= 0; i--)
-        {
-            var c = _chews[i];
-            c.T -= dt;
-            if (c.T > 0f) { _chews[i] = c; continue; }
-            _chews.RemoveAt(i);
-            if (AddToTray(c.Item)) Feedback.Toast(ToastKind.ChewedBack, item: c.Item.Def);
-        }
         // A merge's pop settles in every phase. ItemFiring settles it only for belly items while fighting (as the
         // demo); the demo's pop swelled a half-cell emoji, ours swells a picture that fills its tiles, so a pop
-        // held through prep, or by a tray item, spills over the cells around it. A shelf twin merged into in prep too.
+        // held through prep spills over the cells around it. A shelf twin merged into in prep too.
         // A merge's bounce and a swap's flight run out everywhere, in every phase.
         Settle(Bag.ItemList, dt, !fighting);
-        Settle(_tray.ItemList, dt, true);
         var floor = Combat.FloorList;
         for (int i = 0; i < floor.Count; i++) Settle(floor[i].Item, dt, true);
         Shake = Math.Max(0f, Shake - dt * 30f);
@@ -1557,7 +1130,7 @@ public partial class RunManager : UnityEngine.MonoBehaviour
     {
         it.FromBanner = false;
         it.FromShowcase = false;
-        if (!it.InBag && !it.InTray && Phase != RunPhase.Prep) return;
+        if (!it.InBag && Phase != RunPhase.Prep) return;
         Shake = Math.Max(Shake, EvolveLandShake);
         Feedback.ItemFx(FxKind.Evolve, it);
         Feedback.Sound(Sfx.Boom);
@@ -1567,9 +1140,8 @@ public partial class RunManager : UnityEngine.MonoBehaviour
 
     // The top star's stomp (the user's call, 2026-12-07: "like an earthquake, it stomps down and the other items
     // bounce"): it is pressed into its cells and springs back (ItemInstance.Stomp), and every other item in the belly
-    // bounces toward the camera, the nearest first and highest, the wave running out QuakeRipple a cell. The loot tray's
-    // items do not (the user's call, the same day). Landed outside the belly (the tray, the shelf), every belly item is
-    // QuakeFar cells off. A bounce, no shake.
+    // bounces toward the camera, the nearest first and highest, the wave running out QuakeRipple a cell. Landed outside
+    // the belly (the shelf), every belly item is QuakeFar cells off. A bounce, no shake.
     public const float QuakeDelay = 0.04f;
     public const float QuakeRipple = 0.05f;
     public const float QuakeHigh = 1.6f;
@@ -1608,23 +1180,14 @@ public partial class RunManager : UnityEngine.MonoBehaviour
     {
         into.Clear();
         foreach (var it in Bag.ItemList) into.Add(it);
-        foreach (var it in _tray.ItemList) into.Add(it);
     }
 
-    // An item of this id and star in the belly or the tray that a copy could merge into (a reward card's MERGE).
+    // An item of this id and star in the belly that a copy could merge into (a reward card's MERGE).
     private bool OwnsTwin(string id, int star)
     {
         if (star >= R.Star.Max) return false;
         var bag = Bag.ItemList;
         for (int i = 0; i < bag.Count; i++) if (bag[i].Id == id && bag[i].Star == star) return true;
-        var tray = _tray.ItemList;
-        for (int i = 0; i < tray.Count; i++) if (tray[i].Id == id && tray[i].Star == star) return true;
         return false;
-    }
-
-    private struct ChewBack
-    {
-        public float T;
-        public ItemInstance Item;
     }
 }

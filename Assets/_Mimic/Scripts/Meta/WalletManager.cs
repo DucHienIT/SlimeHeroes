@@ -1,8 +1,7 @@
 using System;
 using UnityEngine;
 
-// The coin wallet. Spending and earning only change the document; the caller saves. Named apart from the
-// legacy MyAssets CoinsManager, which AdsManager still uses.
+// The coin wallet. Spending and earning only change the document; the caller saves.
 public class WalletManager : MonoBehaviour
 {
     [SerializeField] private SaveManager _save;

@@ -1,0 +1,16 @@
+{
+  "description": "Item pictures in the die-cut sticker look the user picked on 2026-12-15: NEW item designs (shapes unlike the old game's), drawn with the line work of refs/items_sticker/line_*.png (thick bold dark outline round every part + thick white die-cut border, flat bold colours, chunky, few details). Generate with gen (not edit) and state the item's footprint (vertical, wide, L) so it fits its cells; a script fits it into the cell box.",
+  "size": "1024x1024",
+  "background": "transparent",
+  "fit": "trim",
+  "margin": 0.0,
+  "out_dir": "items_sticker",
+  "prefix": "st",
+  "refs": [
+    ".claude/gpt-image/refs/items_sticker/line_bomb.png",
+    ".claude/gpt-image/refs/items_sticker/line_potion.png",
+    ".claude/gpt-image/refs/items_sticker/line_coin.png",
+    ".claude/gpt-image/refs/items_sticker/line_shield.png"
+  ],
+  "system_prompt": "A game item for a casual mobile game, drawn with EXACTLY the line work and rendering of the reference stickers: a thick bold very dark outline round every part (about 3% of the item's size), a thick clean pure white die-cut border hugging the whole silhouette outside that outline, bold flat colours with one darker shade and one glossy white highlight per part, a small soft drop shadow. VERY SIMPLE (the user's call: fewer details): a bold, chunky silhouette readable at 40 px, at most three flat colours plus the outline, no gems unless asked, no ornaments, no filigree, no stitching, no rivets, no engravings, no small parts, no decorative lines; no texture, no gradients beyond the shade, no sparkles, no glow, no text. The DESIGN (silhouette) of the item must be new and different from the references: only copy their line work and rendering. One item alone, centred, transparent background."
+}

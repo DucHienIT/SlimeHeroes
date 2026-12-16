@@ -21,4 +21,8 @@ public class FpvRules
     public float ViewBot;
     public float JawSnap;
     public float CamFollow;
+    // The fight's longer way down to the slime (FpvProjection.Project's drop): the share of the drop a floor point gets
+    // goes as its depth's share of the way from the gate to the mouth line to this power (1: the whole floor stretched
+    // evenly; more: the far floor kept nearer the picture, the near end stretched more).
+    public float DropCurve;
 }

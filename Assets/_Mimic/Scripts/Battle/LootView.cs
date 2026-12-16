@@ -2,8 +2,7 @@ using UnityEngine;
 using UnityEngine.Rendering;
 
 // A dropped item waiting for the tongue, or flying into the mouth (demo: render.js drawFloorLoot inside
-// drawFloorLootFP's withProj, 20 px off the floor). Also one of the win's Equipment items, out on the field as the last
-// wave ends (ShowGear).
+// drawFloorLootFP's withProj, 20 px off the floor).
 public class LootView : MonoBehaviour
 {
     private const float StarSpriteR = 12f;
@@ -30,23 +29,11 @@ public class LootView : MonoBehaviour
     [SerializeField] private float _starGap;
     [SerializeField] private float _starRise;
 
-    [Header("Equipment (the win's, LootManager.DropGear)")]
-    // In place of the gold glow, tinted by the item's rarity (its size is its own scale here).
-    [SerializeField] private SpriteRenderer _rarityGlow;
-    // The picture's width, demo px (an item's picture is _iconSize, a font size).
-    [SerializeField] private float _gearIconSize;
-    // Each is thrown from where the last foe fell to its place: seconds in the air, the arc's height (demo px), and
-    // the next one's throw after the one before.
-    [SerializeField] private float _gearThrowTime;
-    [SerializeField] private float _gearThrowArc;
-    [SerializeField] private float _gearThrowStep;
-
     public void SetOrder(int order) => _group.sortingOrder = order;
 
     public void Hide()
     {
         FieldSpace.Show(_glow, false);
-        FieldSpace.Show(_rarityGlow, false);
         FieldSpace.Show(_rays, false);
         FieldSpace.Show(_icon, false);
         for (int i = 0; i < _stars.Length; i++) FieldSpace.Show(_stars[i], false);
@@ -56,7 +43,6 @@ public class LootView : MonoBehaviour
     {
         FieldSpace.Stand(transform, f, fl.X, fl.Y, false, _size);
         FieldSpace.Show(_glow, true);
-        FieldSpace.Show(_rarityGlow, false);
         FieldSpace.Show(_rays, true);
         FieldSpace.Show(_icon, true);
         bool onFloor = fl.State == FloorState.Floor;
@@ -75,40 +61,6 @@ public class LootView : MonoBehaviour
 
         int star = fl.Item.Star;
         Stars(star > 1 ? star : 0, bob - _lift);
-    }
-
-    // The index-th of the win's Equipment items (FloorLoot.Gear): thrown in its turn from where the last foe fell to
-    // its place, then bobbing there as loot does. icon: its picture; rarity: its rarity's colour; stars: its sub-tier.
-    public void ShowGear(in FieldFrame f, FloorLoot fl, int index, Sprite icon, Color rarity, int stars)
-    {
-        float age = fl.Age - index * _gearThrowStep;
-        if (age < 0f || icon == null)
-        {
-            Hide();
-            return;
-        }
-        float t = Mathf.Clamp01(age / _gearThrowTime);
-        float ease = 1f - (1f - t) * (1f - t);
-        float arc = Mathf.Sin(t * Mathf.PI) * _gearThrowArc;
-        FieldSpace.Stand(transform, f, Mathf.Lerp(fl.Sx, fl.X, ease), Mathf.Lerp(fl.Sy, fl.Y, ease), false, _size);
-        FieldSpace.Show(_glow, false);
-        FieldSpace.Show(_rarityGlow, true);
-        FieldSpace.Show(_rays, true);
-        FieldSpace.Show(_icon, true);
-        float bob = t >= 1f ? Mathf.Sin((age - _gearThrowTime) * _bounceFreq) * _bounceAmp : 0f;
-        float dy = bob - _lift - arc;
-        var at = FieldSpace.Local(0f, dy);
-
-        _rarityGlow.transform.localPosition = at;
-        FieldSpace.Tint(_rarityGlow, rarity, t);
-        _rays.transform.localPosition = at;
-        _rays.transform.localRotation = FieldSpace.Turn(f.T * _raysSpin);
-        FieldSpace.Tint(_rays, _bakedTint, t);
-        FieldSpace.Use(_icon, icon);
-        _icon.transform.localPosition = at;
-        _icon.transform.localScale = FieldSpace.Scale(_gearIconSize / (icon.bounds.size.x * LogicalFrame.PixelsPerUnit));
-        FieldSpace.Tint(_icon, _bakedTint, 1f);
-        Stars(stars, dy);
     }
 
     // n stars in a row over the picture, whose middle is dy below the feet point (demo px, y down).

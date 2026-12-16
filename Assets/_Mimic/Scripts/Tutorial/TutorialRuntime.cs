@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 
 // The one door gameplay asks the first-run guide through. Gameplay never holds a TutorialManager: it asks here, and
@@ -15,11 +14,7 @@ public static class TutorialRuntime
         if (_active == manager) _active = null;
     }
 
-    // True while a lesson holds the fight frozen behind the overlay: MimicGameManager stops stepping the run, the
-    // belly's touches stay live (a hold is not a pause).
-    public static bool IsHolding => _active != null && _active.IsHolding;
-
-    // Whether a finger may take this item up (belly, tray or shelf). While a lesson points at items, only those
+    // Whether a finger may take this item up (belly or shelf). While a lesson points at items, only those
     // answer; any other gets the refusal sound.
     public static bool AllowsPick(ItemInstance item) => _active == null || _active.AllowsPick(item);
 
@@ -40,10 +35,6 @@ public static class TutorialRuntime
     // an item into the belly or onto its twin: an item put on the shelf would be sold at the next FIGHT.
     public static bool AllowsShelf => _active == null || _active.AllowsShelf;
 
-    // Whether a held item may be thrown in a fight. Not in the guided run before its throw lesson: an item thrown away
-    // would break the merges the lessons walk through (docs/Tutorial.png's note).
-    public static bool AllowsSpit => _active == null || _active.AllowsSpit;
-
     // Whether the wave may start (the FIGHT button, the Space key). Not while a prep lesson waits to be taken.
     public static bool AllowsFight => _active == null || _active.AllowsFight;
 
@@ -51,18 +42,13 @@ public static class TutorialRuntime
     // 1 until the first run ends (the user's call, 2026-11-13). Leaving the app still pauses the fight.
     public static bool LocksRunButtons => _active != null && _active.LocksRunButtons;
 
-    // Whether the menu's Talents tab is still shut: until the guide's Talents lesson, which opens it with a reveal.
-    public static bool TalentsShut => _active != null && _active.TalentsShut;
-
-    // Whether the menu's Equipment tab is still shut: until the guide's Equipment lesson, which opens it with a reveal.
-    public static bool EquipmentShut => _active != null && _active.EquipmentShut;
-
-    // Whether the menu's Encyclopedia tab is still shut: it opens with the Talents, its reveal just before theirs.
+    // Whether the menu's Encyclopedia tab is still shut: until the guide's EncyclopediaMenu step, which opens it with a
+    // reveal after the second run.
     public static bool EncyclopediaShut => _active != null && _active.EncyclopediaShut;
 
     // Whether the menu holds a Nightmare's unlock reveal: until the guide's second run is played. The guided run's win
-    // opens chapter 1's, and its reveal would land in the Equipment lesson and put the second run in Nightmare. After
-    // the second run it plays first, then the Talents' reveal and lesson.
+    // opens chapter 1's, and its reveal would put the second run in Nightmare. After the second run it plays first, then
+    // the Encyclopedia's reveal.
     public static bool HoldsNightmare => _active != null && _active.HoldsNightmare;
 
     // The guided run's loot (RunManager wave index `wave`, its foes' drops between them): true with the items in
@@ -86,15 +72,4 @@ public static class TutorialRuntime
         hp = dmg = pace = 1f;
         return false;
     }
-
-    // The guide's first step showed (analytics' tutorial_begin). Raised once per save.
-    public static event Action Began;
-
-    // A step was passed, with its analytics name (MimicAnalytics sends it). Raised on the way out of a step, never on
-    // the way in: a step shown but never passed is what the funnel is there to find. A step with no analytics name
-    // (FinishRun, FinishSecondRun) is not raised.
-    public static event Action<TutorialStepId, string> StepPassed;
-
-    internal static void RaiseBegan() => Began?.Invoke();
-    internal static void RaiseStepPassed(TutorialStepId step, string name) => StepPassed?.Invoke(step, name);
 }

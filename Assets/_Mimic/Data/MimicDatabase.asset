@@ -17,8 +17,6 @@ MonoBehaviour:
   _enemies: {fileID: 11400000, guid: c8e10d52b29a1bf4994c097f6950f54c, type: 2}
   _tele: {fileID: 11400000, guid: 555402733d8ddb64d9446460fb21d471, type: 2}
   _mutations: {fileID: 11400000, guid: 68ca8e5c6e307a44484e0c2fe0756909, type: 2}
-  _talents: {fileID: 11400000, guid: 51dba8857c6241c43bf6c4bc7a93963b, type: 2}
-  _quests: {fileID: 11400000, guid: 2eff1f3eef63aee48b09d108c91179f0, type: 2}
   _chapters:
   - {fileID: 11400000, guid: 91d9081bed7b6c94fac6d4c56522b397, type: 2}
   - {fileID: 11400000, guid: 79a26aa7fa26ddc46988f908a1a4dd2b, type: 2}

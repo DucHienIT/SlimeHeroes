@@ -12,8 +12,6 @@ public class BattleManager : UnityEngine.MonoBehaviour
     internal readonly List<Zone> ZoneList = new List<Zone>(8);
     internal readonly List<Hex> HexList = new List<Hex>(8);
     internal readonly List<FloorLoot> FloorList = new List<FloorLoot>(16);
-    // The win's Equipment items lying on the field as the last wave ends (LootManager.DropGear): shown, never picked up.
-    internal readonly List<FloorLoot> GearList = new List<FloorLoot>(6);
 
     // Shots and fire pools are prefabs (Projectile + ShotView, Zone + ZoneView) standing on the field's layers.
     [UnityEngine.SerializeField] private Projectile _shotPrefab;
@@ -74,7 +72,6 @@ public class BattleManager : UnityEngine.MonoBehaviour
     public IReadOnlyList<Zone> Zones => ZoneList;
     public IReadOnlyList<Hex> HexesOnBelly => HexList;
     public IReadOnlyList<FloorLoot> Floor => FloorList;
-    public IReadOnlyList<FloorLoot> Gear => GearList;
 
     // A foe left the field (killed, escaped, blew up). Raised once, when it is dropped from the list.
     public event Action<Enemy> EnemyRemoved;
@@ -116,11 +113,8 @@ public class BattleManager : UnityEngine.MonoBehaviour
         bool fieldEmpty = run.SpawnNext >= q.Count && EnemyList.Count == 0;
         if (run.Phase == RunPhase.Fight && fieldEmpty)
         {
-            // The last wave won: its Equipment drops (RunManager.DropWinGear) and stays in view a while longer.
-            bool last = run.LastWave;
-            if (last) run.DropWinGear();
             ClearT += dt;
-            if (ClearT > (last ? T.WinClearDelay : T.ClearDelay)) run.WaveClear();
+            if (ClearT > T.ClearDelay) run.WaveClear();
         }
         else ClearT = 0f;
     }
@@ -201,7 +195,12 @@ public class BattleManager : UnityEngine.MonoBehaviour
     // End of a wave: shots, hexes and fire pools vanish (demo: waveClear).
     internal void ClearShots()
     {
-        foreach (var p in ProjList) FreeProj(p);
+        foreach (var p in ProjList)
+        {
+            // A thrown item whose picture is still in flight is home again.
+            if (p.From != null) p.From.StopDash();
+            FreeProj(p);
+        }
         ProjList.Clear();
         foreach (var h in HexList) FreeHex(h);
         HexList.Clear();

@@ -60,8 +60,6 @@ public static class MimicCatalogBuilder
         { "ui_tab_foe", "Components/Icon_ItemIcons/128/ItemIcon_Skull_Boss.png" },
         { "ui_tab_items", "Components/Icon_ItemIcons/128/ItemIcon_Bag.png" },
         { "ui_tab_play", "Components/Icon_ItemIcons/128/ItemIcon_Battle.png" },
-        { "ui_tab_quest", "Components/Icon_ItemIcons/128/ItemIcon_Scroll.png" },
-        { "ui_tab_talent", "Components/Icon_ItemIcons/128/ItemIcon_Card_2_Purple.png" },
         { "ui_timer", "Components/Icon_ItemIcons/128/ItemIcon_Timer_Gold.png" },
         { "ui_trash", "Demo/Demo_IconMisc/Icon_Trash.png" },
         { "ui_trophy", "Components/Icon_ItemIcons/128/ItemIcon_Trophy.png" },
@@ -71,10 +69,12 @@ public static class MimicCatalogBuilder
     // The demo's inline colour for each Tint, in Tint order (combat.js / game.js call sites).
     private static readonly string[] TintHex =
     {
-        "#ffffff", "#99ffff", "#ffe9b0", "#bbffff", "#ff4a4a", "#ff5a5a", "#ff5a5a", "#e8e0cc", "#c8ffd8",
+        "#ffffff", "#99ffff", "#ffe9b0", "#bbffff", "#ff4a4a", "#ff8a3a", "#ff5a5a", "#e8e0cc", "#c8ffd8",
         "#ffffff", "#ffcf4a", "#99ff66", "#ff8a3a", "#9be86a", "#b6f07a", "#77ff77", "#66ff66", "#99ccff", "#ff7aa0",
         "#ffa040", "#ffb35a", "#fff27a", "#aaaaaa", "#c9a6ff", "#e0b070", "#8a6a3a", "#ff5a3a", "#ffe08a", "#ffe680", "#ffffff", "#ffd84a",
-        "#cccccc", "#ff8888",
+        "#cccccc", "#ff8888", "#9cf06a", "#e0b8ff", "#a8e4ff",
+        // ItemType: resolved through the event's item (MimicPalette.ItemTypeText), never this.
+        "#ffffff",
     };
 
     // The demo's toast colour for each ToastKind, in ToastKind order.
@@ -84,29 +84,28 @@ public static class MimicCatalogBuilder
         "#c8ffb0", "#ffe08a", "#ffb36b", "#ffcf6b", "#ffcf6b", "#b6f07a", "#99ff99", "#cccccc", "#ffcf4a", "#b6f07a",
     };
 
-    // Talent card frames, in TalentGrade order (not in the demo: the old menu's card grades, in the
-    // GUI Pro-FantasyHero rarity colours).
-    private static readonly string[] GradeHex = { "#8f86b3", "#3e8bff", "#b65cff" };
-
-    // Item type colours, in ItemTags order (None, Melee, Ranged, Magic, Defense, Boost, Explosion, Heal, Holy,
-    // Resource): the GD's tag sheet's hues (2026-11-06), softened at the user's call (Ranged back to the old green; None
-    // keeps the old tan; Melee royal blue since 2026-11-09, brown-red before; Defense teal since 2026-11-11, periwinkle
-    // before; Boost pink since 2026-11-12, yellow before: it hid the star row; Resource leather brown, 2026-11-19, not
-    // gold for the same reason), and the belly block colours of tools/mimic/bake/item_art.js (TILE_COLOR by TILE). Keep
-    // the two in step.
+    // Item role colours, in ItemTags order (None, Warrior, Ranger, Mage, Guardian, Healer, Treasure): the item set of
+    // 2026-12-15 took old tag colours (Warrior the old Heal red, Ranger the Ranged green, Mage the Magic purple, Guardian
+    // the Melee royal blue, Healer the Boost pink, Treasure the Resource leather brown: gold itself would hide the star
+    // row; None the old tan). The belly blocks are drawn in them (Art/Items/block_<role>_<footprint>.png,
+    // tools/mimic/items_art/blocks.py). Keep the two in step.
     private static readonly string[] TypeHex =
     {
-        "#c9a679", "#3d85c6", "#5cb848", "#9b6ad8", "#2fae9a", "#d0559e", "#f08a2e", "#e06666", "#e9e1c6", "#9c6438",
+        "#c9a679", "#e06666", "#5cb848", "#9b6ad8", "#3d85c6", "#d0559e", "#9c6438",
+    };
+    // Each type's damage-number colour (MimicPalette._itemTypeTexts), in the same order: lighter than its blocks.
+    private static readonly string[] TypeTextHex =
+    {
+        "#fff3e0", "#ff6b5e", "#7dea4f", "#c08cff", "#5cc2ff", "#ff74c4", "#ffc04a",
     };
 
     [MenuItem("Tools/Mimic/Build Catalogs")]
     public static void Build()
     {
         if (TintHex.Length != Enum.GetValues(typeof(Tint)).Length || ToastHex.Length != Enum.GetValues(typeof(ToastKind)).Length
-            || GradeHex.Length != Enum.GetValues(typeof(TalentGrade)).Length || TypeHex.Length != Enum.GetValues(typeof(ItemTags)).Length)
+            || TypeHex.Length != Enum.GetValues(typeof(ItemTags)).Length || TypeTextHex.Length != TypeHex.Length)
         {
-            Debug.LogError("[MimicCatalog] TintHex / ToastHex / GradeHex / TypeHex out of step with the Tint / ToastKind / TalentGrade / "
-                + "ItemTags enums");
+            Debug.LogError("[MimicCatalog] TintHex / ToastHex / TypeHex out of step with the Tint / ToastKind / ItemTags enums");
             return;
         }
         BuildPalette();
@@ -133,7 +132,7 @@ public static class MimicCatalogBuilder
         }
         foreach (var t in visual["tele"]) added += AddMissing(hexes, new MimicPalette.IdColor { Id = (string)t["id"], Color = Rgb((string)t["col"]) });
 
-        palette.Fill(Parse(TintHex), Parse(ToastHex), Parse(TypeHex), bodies, trims, hexes, Parse(GradeHex));
+        palette.Fill(Parse(TintHex), Parse(ToastHex), Parse(TypeHex), Parse(TypeTextHex), bodies, trims, hexes);
         EditorUtility.SetDirty(palette);
         Debug.Log($"[MimicCatalog] palette: {TintHex.Length} tints, {TypeHex.Length} item types, {bodies.Count} foes, {hexes.Count} hexes"
             + $" ({added} rows added from config.json)");

@@ -4,7 +4,7 @@ using UnityEngine;
 // The demo's looping CSS animations: bob (ready chest, news icon) and pulse (ready buttons), plus a sweep (a light
 // streak crossing a button, clipped by a RectMask2D on it, then waiting off to the side).
 // Play(true) starts it, Play(false) stops it and puts the rect back. Only a bob or a sweep touches the position:
-// a pulse target may sit in a layout group (the quest CLAIM button), and writing back a position read
+// a pulse target may sit in a layout group, and writing back a position read
 // before the layout ran would throw it out of its slot.
 public class UiLoop : MonoBehaviour
 {

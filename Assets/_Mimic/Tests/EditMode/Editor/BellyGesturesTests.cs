@@ -3,9 +3,9 @@ using NUnit.Framework;
 
 namespace Mimic.Tests
 {
-    // The demo's ui.js touch rules, driven through BellyGestures with logical points. Every test starts from an
-    // empty, fully open belly and an empty tray (its first columns open, as a run starts), then places exactly what
-    // it needs.
+    // The demo's ui.js touch rules, driven through BellyGestures with logical points, between waves (the only time a
+    // finger touches the belly since 2026-12-15). Every test starts from an empty, fully open belly and an empty shelf
+    // (a run starts with the kit's loose items there), then places exactly what it needs.
     public class BellyGesturesTests
     {
         private const int Pointer = 1;
@@ -26,7 +26,7 @@ namespace Mimic.Tests
             _run = MimicTestData.NewRun(_data, 5, out _);
             _run.NewRun(0, false);
             foreach (var it in new System.Collections.Generic.List<ItemInstance>(_run.Bag.Items)) _run.Bag.Remove(it);
-            MimicTestData.EmptyTray(_run);
+            MimicTestData.EmptyShelf(_run);
             _run.Bag.Grow(_run.Bag.Cols * _run.Bag.Rows, null);
             _run.Feedback.Clear();
             _l = _data.Rules.Layout;
@@ -43,29 +43,17 @@ namespace Mimic.Tests
             return it;
         }
 
-        // Tray cells in these tests count from the first open column (the open ones are the middle ones).
-        private int OpenX(int x) => _run.Tray.FirstOpen + x;
-        private ItemInstance TrayAt(int x, int y) => _run.Tray.At(OpenX(x), y);
-
-        private ItemInstance Stow(string id, int x, int y, int star = 1)
-        {
-            var it = _run.MakeItem(id, star);
-            x = OpenX(x);
-            Assert.IsTrue(_run.Tray.CanPlace(it, x, y), id + " does not fit the tray at " + x + "," + y);
-            _run.PlaceInTray(it, x, y);
-            return it;
-        }
-
         private float CellX(int x) => _g.Frame.CellX(x) + _g.Frame.Cell / 2f;
         private float CellY(int y) => _g.Frame.CellY(y) + _g.Frame.Cell / 2f;
 
-        // The centre of tray cell (x, y), and the finger point that lifts a 1x1 item onto it.
-        private float TrayX(int x) => _g.Frame.TrayX0(_run.Tray) + (OpenX(x) + 0.5f) * _g.Frame.Cell;
-        private float TrayY(int y) => _g.Frame.TrayTop + (y + 0.5f) * _g.Frame.Cell;
-        private float TrayLiftY(int y) => TrayY(y) + BellyGestures.TrayDragLift;
-
         // The finger point that lifts a 1x1 item onto the centre of cell (x, y).
         private float LiftY(int y) => CellY(y) + _l.DragLift;
+
+        // The middle of the shelf's board (under the belly), and the finger point that holds a belly item there (lifted
+        // DragLift, as over the belly).
+        private float ShelfMidX => _l.W / 2f;
+        private float ShelfMidY => _g.Frame.ShelfY + _g.Frame.ShelfH / 2f;
+        private float ShelfLiftY(float y) => y + _l.DragLift;
 
         private void Press(float x, float y) => Assert.IsTrue(_g.Down(x, y, _now, Pointer), "nothing picked at " + x + "," + y);
 
@@ -77,7 +65,7 @@ namespace Mimic.Tests
             _g.Move(toX, toY, Pointer);
         }
 
-        private void Release() => _g.Up(Pointer, false, 0f, 0f);
+        private void Release() => _g.Up(Pointer, false);
 
         private bool Fed(FxKind kind, int code = -1)
         {
@@ -97,55 +85,14 @@ namespace Mimic.Tests
             Assert.IsTrue(Fed(FxKind.Sound, (int)Sfx.Place));
         }
 
-        [Test]
-        public void TapRotatesTrayItem()
-        {
-            var bow = Stow("bow", 0, 0);
-            Press(TrayX(0), TrayY(1));
-            Release();
-            Assert.AreEqual(1, bow.Rot);
-            Assert.AreSame(bow, TrayAt(1, 0), "the turned bow does not lie along the top row");
-            Assert.IsNull(TrayAt(0, 1));
-        }
-
-        // The tray has two rows: a bow standing at the left with fangs beside it has nowhere to lie down.
-        [Test]
-        public void JammedTrayItemFloatsStuck()
-        {
-            var bow = Stow("bow", 0, 0);
-            Stow("fang", 1, 0);
-            Stow("fang", 1, 1);
-            Press(TrayX(0), TrayY(0));
-            Release();
-            Assert.AreEqual(0, bow.Rot);
-            Assert.IsTrue(Fed(FxKind.Float, (int)FloatKind.Jammed));
-        }
-
-        // Bug 26: a bow standing in the tray's last open column, a potion left of its top, lies down on the bottom row
-        // (on the free cell left of its foot), which none of the demo's eight nudges tried.
-        [Test]
-        public void TrayItemAtTheEdgeLiesDownOnTheRowThatIsFree()
-        {
-            int last = _run.Tray.OpenCols - 1;
-            Assert.GreaterOrEqual(last, 1, "the tray opens fewer than two columns");
-            var bow = Stow("bow", last, 0);
-            Stow("fang", last - 1, 0);
-            Press(TrayX(last), TrayY(0));
-            Release();
-            Assert.AreEqual(1, bow.Rot);
-            Assert.AreSame(bow, TrayAt(last - 1, 1));
-            Assert.AreSame(bow, TrayAt(last, 1));
-            Assert.IsNull(TrayAt(last, 0));
-            Assert.IsFalse(Fed(FxKind.Float, (int)FloatKind.Jammed));
-        }
-
-        // The same corner in the belly: right edge, top row, a fang left of the bow's top.
+        // Bug 26: a bow standing at the belly's right edge, top row, a fang left of its top, lies down on the row under
+        // it (on the free cell left of its foot), which none of the demo's eight nudges tried.
         [Test]
         public void BellyItemAtTheEdgeLiesDownOnTheRowThatIsFree()
         {
             int right = _run.Bag.Cols - 1;
             var bow = Put("bow", right, 0);
-            Put("fang", right - 1, 0);
+            Put("snowball", right - 1, 0);
             Press(CellX(right), CellY(0));
             Release();
             Assert.AreEqual(1, bow.Rot);
@@ -176,7 +123,7 @@ namespace Mimic.Tests
             var sword = Put("sword", 0, 0);
             for (int y = 0; y < _run.Bag.Rows; y++)
                 for (int x = 0; x < _run.Bag.Cols; x++)
-                    if (_run.Bag.At(x, y) == null) Put("fang", x, y);
+                    if (_run.Bag.At(x, y) == null) Put("snowball", x, y);
             Press(CellX(0), CellY(0));
             Release();
             Assert.AreEqual(0, sword.Rot);
@@ -188,7 +135,7 @@ namespace Mimic.Tests
         [Test]
         public void TapDoesNotTurnASymmetricItem()
         {
-            var fang = Put("fang", 2, 1);
+            var fang = Put("snowball", 2, 1);
             Assert.IsFalse(fang.Def.Turns);
             Press(CellX(2), CellY(1));
             Release();
@@ -233,7 +180,7 @@ namespace Mimic.Tests
         [Test]
         public void PetrifiedItemCannotBePicked()
         {
-            var fang = Put("fang", 2, 1);
+            var fang = Put("snowball", 2, 1);
             fang.Stun = 3f;
             Assert.IsTrue(_g.Down(CellX(2), CellY(1), _now, Pointer));
             Assert.IsFalse(_g.Pressed);
@@ -245,7 +192,7 @@ namespace Mimic.Tests
         [Test]
         public void DragPlacesItemAndOpensTheMouth()
         {
-            var dagger = Put("dagger", 1, 1);
+            var dagger = Put("froststar", 1, 1);
             DragTo(CellX(1), CellY(1), CellX(4), LiftY(2));
             Assert.IsFalse(dagger.InBag, "the lifted item should leave the belly");
             Assert.AreEqual(DropZone.Bag, _g.Zone);
@@ -267,8 +214,8 @@ namespace Mimic.Tests
         [Test]
         public void DraggedNextToABoosterItIsBoostedThere()
         {
-            var coin = Put("coin", 2, 1);
-            var dagger = Put("dagger", 0, 3);
+            var coin = Put("clover", 2, 1);
+            var dagger = Put("froststar", 0, 3);
             DragTo(CellX(0), CellY(3), CellX(3), LiftY(1));
             Assert.IsTrue(_g.BellySpot(out int gx, out int gy, out var cells, out _, out var replaces));
             Assert.AreEqual(3, gx);
@@ -283,9 +230,9 @@ namespace Mimic.Tests
         [Test]
         public void DraggedBoosterShowsItsZoneAndWhatItWouldBoost()
         {
-            var dagger = Put("dagger", 3, 1);
+            var dagger = Put("froststar", 3, 1);
             Put("bomb", 2, 2);
-            var coin = Put("coin", 0, 3);
+            var coin = Put("clover", 0, 3);
             DragTo(CellX(0), CellY(3), CellX(2), LiftY(1));
             Assert.IsTrue(_g.BellySpot(out int gx, out int gy, out var cells, out int star, out var replaces));
             var zone = new List<Cell>();
@@ -318,8 +265,8 @@ namespace Mimic.Tests
         [Test]
         public void BoosterOverATwinLandsOnItsCells()
         {
-            var twin = Put("coin", 3, 1);
-            Put("coin", 0, 3);
+            var twin = Put("clover", 3, 1);
+            Put("clover", 0, 3);
             DragTo(CellX(0), CellY(3), CellX(3), LiftY(1));
             Assert.IsTrue(_g.BellySpot(out int gx, out int gy, out _, out int star, out var replaces));
             Assert.AreSame(twin, replaces);
@@ -330,11 +277,11 @@ namespace Mimic.Tests
         }
 
         [Test]
-        public void NoBellySpotOverTheTray()
+        public void NoBellySpotOverTheShelf()
         {
-            Put("coin", 0, 3);
-            DragTo(CellX(0), CellY(3), TrayX(1), TrayLiftY(0));
-            Assert.AreEqual(DropZone.Tray, _g.Zone);
+            Put("clover", 0, 3);
+            DragTo(CellX(0), CellY(3), ShelfMidX, ShelfLiftY(ShelfMidY));
+            Assert.AreEqual(DropZone.Shelf, _g.Zone);
             Assert.IsFalse(_g.BellySpot(out _, out _, out _, out _, out _));
             _g.Cancel();
         }
@@ -342,8 +289,8 @@ namespace Mimic.Tests
         [Test]
         public void DropInTheBellyPlaysItsBoosts()
         {
-            Put("coin", 2, 1);
-            var dagger = Put("dagger", 0, 3);
+            Put("clover", 2, 1);
+            var dagger = Put("froststar", 0, 3);
             DragTo(CellX(0), CellY(3), CellX(3), LiftY(1));
             _run.Feedback.Clear();
             Release();
@@ -353,7 +300,7 @@ namespace Mimic.Tests
         [Test]
         public void DropThatGoesBackPlaysNoBoost()
         {
-            var dagger = Put("dagger", 0, 3);
+            var dagger = Put("froststar", 0, 3);
             // A 1x1 over a cell a stoned item takes (no swap with it): blocked, so it goes back.
             Put("bow", 4, 1).Stun = 5f;
             DragTo(CellX(0), CellY(3), CellX(4), LiftY(1));
@@ -367,8 +314,8 @@ namespace Mimic.Tests
         [Test]
         public void MergedBoosterPlaysItsBoostsAgain()
         {
-            Put("coin", 1, 1);
-            var b = Put("coin", 3, 1);
+            Put("clover", 1, 1);
+            var b = Put("clover", 3, 1);
             DragTo(CellX(1), CellY(1), CellX(3), LiftY(1));
             _run.Feedback.Clear();
             Release();
@@ -379,9 +326,9 @@ namespace Mimic.Tests
         [Test]
         public void MergedActiveItemPlaysNoBoost()
         {
-            Put("fang", 1, 1);
-            var b = Put("fang", 3, 1);
-            Put("coin", 4, 1);
+            Put("snowball", 1, 1);
+            var b = Put("snowball", 3, 1);
+            Put("clover", 4, 1);
             DragTo(CellX(1), CellY(1), CellX(3), LiftY(1));
             _run.Feedback.Clear();
             Release();
@@ -394,7 +341,7 @@ namespace Mimic.Tests
         [Test]
         public void BoostListsMatchRecompute()
         {
-            string[] fill = { "fang", "orb", "coin", "potion", "bow", "skull", "gem", "dagger", "bomb" };
+            string[] fill = { "snowball", "thunderring", "clover", "potion", "bow", "skull", "gem", "froststar", "bomb" };
             var bag = _run.Bag;
             var got = new List<ItemInstance>();
             var want = new List<ItemInstance>();
@@ -434,8 +381,8 @@ namespace Mimic.Tests
         [Test]
         public void DropOnTwinMerges()
         {
-            var a = Put("fang", 1, 1);
-            var b = Put("fang", 3, 1);
+            var a = Put("snowball", 1, 1);
+            var b = Put("snowball", 3, 1);
             DragTo(CellX(1), CellY(1), CellX(3), LiftY(1));
             Assert.AreSame(b, _g.Merge);
             Release();
@@ -451,8 +398,8 @@ namespace Mimic.Tests
         public void BlockedDropGoesHome()
         {
             var shield = Put("shield", 0, 0);
-            Put("fang", 3, 2);
-            Put("fang", 4, 2);
+            Put("snowball", 3, 2);
+            Put("snowball", 4, 2);
             DragTo(CellX(0), CellY(0), CellX(3), LiftY(1));
             Assert.IsFalse(_g.Valid);
             Assert.IsNull(_g.Merge);
@@ -467,7 +414,10 @@ namespace Mimic.Tests
         public void CancelRestoresCellAndRotation()
         {
             var bow = Put("bow", 2, 1);
-            DragTo(CellX(2), CellY(1), CellX(4), LiftY(3));
+            // A quarter cell left of column 4's middle: the turned bow (2 wide) lies on columns 3-4. On the middle it is
+            // a tie between 3-4 and 4-5, which float noise settled either way.
+            DragTo(CellX(2), CellY(1), CellX(4) - _g.Frame.Cell / 4f, LiftY(2));
+            Assert.AreEqual(DropZone.Bag, _g.Zone);
             _g.RotateHeld();
             Assert.AreEqual(1, bow.Rot);
             _g.Cancel();
@@ -478,105 +428,19 @@ namespace Mimic.Tests
             Assert.IsFalse(_g.Pressed);
         }
 
-        // ---- tray ----
-        [Test]
-        public void DropOnTrayLandsOnTheCellsUnderIt()
-        {
-            var coin = Put("coin", 2, 1);
-            DragTo(CellX(2), CellY(1), TrayX(3), TrayLiftY(1));
-            Assert.AreEqual(DropZone.Tray, _g.Zone);
-            Assert.IsTrue(_g.Valid);
-            Assert.AreEqual(OpenX(3), _g.Gx);
-            Assert.AreEqual(1, _g.Gy);
-            Release();
-            Assert.AreSame(coin, TrayAt(3, 1));
-            Assert.IsFalse(coin.InBag);
-        }
-
-        // On the bow, with no room round the coin's cell for the bow to swap into, the coin goes to the first free spot.
-        [Test]
-        public void DropOnATakenSpotWithNoSwapGoesToTheFirstFreeOne()
-        {
-            Stow("fang", 0, 0);
-            Stow("bow", 2, 0);
-            var coin = Put("coin", 2, 1);
-            Put("fang", 1, 1);
-            Put("fang", 3, 1);
-            Put("fang", 2, 0);
-            Put("fang", 2, 2);
-            DragTo(CellX(2), CellY(1), TrayX(2), TrayLiftY(1));
-            Assert.IsNull(_g.Swap);
-            Assert.IsTrue(_g.Valid);
-            Release();
-            Assert.AreSame(coin, TrayAt(0, 1));
-        }
-
-        // A sword stands three cells tall: over the two-row tray it lies down under the finger (the user's call,
-        // 2026-11-09: it used to go to the first spot it fitted), turned while still held so the ghost shows it.
-        [Test]
-        public void TallItemTurnsToFitTheTray()
-        {
-            var sword = Put("sword", 0, 0);
-            DragTo(CellX(0), CellY(1), TrayX(2), TrayLiftY(0));
-            Assert.IsTrue(_g.Valid);
-            Assert.AreEqual(1, sword.Rot, "the held sword did not lie down over the tray");
-            Assert.AreEqual(OpenX(1), _g.Gx, "the sword is not centred under the finger");
-            Assert.AreEqual(0, _g.Gy);
-            Release();
-            Assert.AreEqual(1, sword.Rot);
-            Assert.AreSame(sword, TrayAt(1, 0));
-            Assert.AreSame(sword, TrayAt(3, 0));
-            Assert.IsNull(TrayAt(0, 0));
-        }
-
-        // Where only the top row is free, a bow (two tall) lies flat under the finger instead of going elsewhere.
-        [Test]
-        public void ItemTurnsToFitTheFreeCellsUnderIt()
-        {
-            for (int x = 0; x < _run.Tray.OpenCols; x++) Stow("fang", x, 1);
-            var bow = Put("bow", 2, 1);
-            // The finger on the line between tray columns 1 and 2.
-            DragTo(CellX(2), CellY(1), TrayX(1) + _g.Frame.Cell / 2f, TrayLiftY(0));
-            Assert.IsTrue(_g.Valid);
-            Assert.AreEqual(1, bow.Rot);
-            Assert.AreEqual(OpenX(1), _g.Gx);
-            Assert.AreEqual(0, _g.Gy);
-            Release();
-            Assert.AreEqual(1, bow.Rot);
-            Assert.AreSame(bow, TrayAt(1, 0));
-            Assert.AreSame(bow, TrayAt(2, 0));
-        }
-
-        // The tray's turn is the tray's alone: back over the belly the sword stands again, as the player left it.
-        [Test]
-        public void ItemTurnedByTheTrayTurnsBackOverTheBelly()
-        {
-            var sword = Put("sword", 0, 0);
-            DragTo(CellX(0), CellY(1), TrayX(2), TrayLiftY(0));
-            Assert.AreEqual(1, sword.Rot);
-            _g.Move(CellX(4), LiftY(1), Pointer);
-            Assert.AreEqual(DropZone.Bag, _g.Zone);
-            Assert.AreEqual(0, sword.Rot, "the sword left the tray lying down");
-            Assert.IsTrue(_g.Valid);
-            Release();
-            Assert.IsTrue(sword.InBag);
-            Assert.AreEqual(0, sword.Rot);
-            Assert.AreEqual(4, sword.Gx);
-            Assert.AreEqual(0, sword.Gy);
-        }
-
-        // The belly turns it too (the user's call, 2026-11-09): a sword lying in the tray, dragged over the belly where
-        // there are no three free cells in a row, stands up into three in a column, blade up (turn 0, not 2).
+        // ---- turning to fit (the user's calls, 2026-11-09) ----
+        // The belly turns the held item to fit: a sword lying on the shelf, dragged over the belly where there are no
+        // three free cells in a row, stands up into three in a column, blade up (turn 0, not 2).
         [Test]
         public void ItemTurnsToFitTheBelly()
         {
-            var sword = _run.MakeItem("sword", 1);
+            var sword = Leave("sword");
             sword.SetRot(1);
-            Assert.IsTrue(_run.Tray.CanPlace(sword, OpenX(0), 0));
-            _run.PlaceInTray(sword, OpenX(0), 0);
-            Put("fang", 1, 1);
-            Put("fang", 3, 1);
-            DragTo(TrayX(1), TrayY(0), CellX(2), LiftY(1));
+            Put("snowball", 1, 1);
+            Put("snowball", 3, 1);
+            ShelfPoint(0, out float x, out float y);
+            // Taken at its centre, it is held there: on cell (2, 1).
+            DragTo(x, y, CellX(2), CellY(1));
             Assert.AreEqual(DropZone.Bag, _g.Zone);
             Assert.IsTrue(_g.Valid, "the sword found no turn that fits");
             Assert.AreEqual(0, sword.Rot, "the sword did not stand up blade up");
@@ -587,16 +451,17 @@ namespace Mimic.Tests
             Assert.AreEqual(0, sword.Rot);
             Assert.AreSame(sword, _run.Bag.At(2, 0));
             Assert.AreSame(sword, _run.Bag.At(2, 2));
+            Assert.AreEqual(0, _run.Combat.Floor.Count, "the placed sword is still on the shelf");
         }
 
         // Where its own turn fits, the held item keeps it: a lying sword with room in a row stays lying.
         [Test]
         public void ItemKeepsItsTurnWhereItFits()
         {
-            var sword = _run.MakeItem("sword", 1);
+            var sword = Leave("sword");
             sword.SetRot(1);
-            _run.PlaceInTray(sword, OpenX(0), 0);
-            DragTo(TrayX(1), TrayY(0), CellX(2), LiftY(1));
+            ShelfPoint(0, out float x, out float y);
+            DragTo(x, y, CellX(2), CellY(1));
             Assert.IsTrue(_g.Valid);
             Assert.AreEqual(1, sword.Rot);
             Release();
@@ -604,144 +469,37 @@ namespace Mimic.Tests
             Assert.AreSame(sword, _run.Bag.At(3, 1));
         }
 
-        // With no room, the sword still shows lying down over the tray, and goes back standing.
+        // ---- no touch in a fight (2026-12-15, the user's call: the items fly out behind the slime and fight from there;
+        // nothing is arranged or spat) ----
         [Test]
-        public void TurnedItemGoesHomeAtItsOwnTurn()
+        public void NothingIsTakenInAFight()
         {
-            MimicTestData.FillTray(_run, "fang");
-            var sword = Put("sword", 0, 0);
-            DragTo(CellX(0), CellY(1), TrayX(1), TrayLiftY(0));
-            Assert.IsFalse(_g.Valid);
-            Assert.AreEqual(1, sword.Rot, "over the full tray the sword does not show lying down");
-            Release();
-            Assert.IsTrue(sword.InBag);
-            Assert.AreEqual(0, sword.Rot);
-            Assert.AreEqual(0, sword.Gx);
-            Assert.AreEqual(0, sword.Gy);
-        }
-
-        // A 2x2 over a tray full of 1x1 fangs: no spot, and no swap (it would cover four of them).
-        [Test]
-        public void DropOnAFullTrayGoesHome()
-        {
-            MimicTestData.FillTray(_run, "fang");
-            var shield = Put("shield", 2, 1);
-            DragTo(CellX(2), CellY(1), TrayX(1), TrayLiftY(0));
-            Assert.IsFalse(_g.Valid);
-            Assert.IsNull(_g.Swap);
-            Release();
-            Assert.AreEqual(2, shield.Gx);
-            Assert.AreEqual(1, shield.Gy);
-            Assert.IsTrue(Fed(FxKind.Sound, (int)Sfx.Bad));
-        }
-
-        [Test]
-        public void TrayTwinMergesInTheTray()
-        {
-            var a = Stow("coin", 0, 0);
-            var b = Stow("coin", 2, 0);
-            DragTo(TrayX(0), TrayY(0), TrayX(2), TrayLiftY(0));
-            Assert.AreSame(b, _g.Merge);
-            Release();
-            Assert.AreEqual(2, b.Star);
-            Assert.IsFalse(a.InTray);
-            Assert.AreEqual(1, _run.Tray.Items.Count);
-        }
-
-        [Test]
-        public void TrayItemMovesInTheTray()
-        {
-            var bow = Stow("bow", 0, 0);
-            DragTo(TrayX(0), TrayY(0), TrayX(3), TrayLiftY(0) + _g.Frame.Cell / 2f);
-            Assert.IsTrue(_g.Valid);
-            Release();
-            Assert.AreSame(bow, TrayAt(3, 0));
-            Assert.AreSame(bow, TrayAt(3, 1));
-            Assert.IsNull(TrayAt(0, 0));
-        }
-
-        [Test]
-        public void TrayItemGoesIntoTheBelly()
-        {
-            var bow = Stow("bow", 0, 0);
-            // The bow is 1x2: lift its centre onto the line between cells (4,1) and (4,2).
-            DragTo(TrayX(0), TrayY(0), CellX(4), CellY(1) + _g.Frame.Cell / 2f + _l.DragLift);
-            Assert.IsTrue(_g.Valid);
-            Release();
-            Assert.AreEqual(4, bow.Gx);
-            Assert.AreEqual(1, bow.Gy);
-            Assert.IsFalse(bow.InTray);
-            Assert.IsNull(_run.Tray.Holder, "the dropped item's cells are still held");
-            Assert.IsTrue(_run.Tray.CanPlace(_run.MakeItem("shield", 1), OpenX(0), 0), "the dropped item's cells are still held");
-        }
-
-        [Test]
-        public void LootPassesByTheCellsOfAHeldTrayItem()
-        {
-            var bow = Stow("bow", 0, 0);
-            MimicTestData.FillTray(_run, "fang");
-            // Stoned: no swap with it, so the bow goes back.
-            Put("dagger", 3, 1).Stun = 5f;
-            DragTo(TrayX(0), TrayY(0), CellX(3), LiftY(1));
-            Assert.IsFalse(bow.InTray);
-            var coin = _run.MakeItem("coin", 1);
-            Assert.IsFalse(_run.TrayFits(coin, new System.Collections.Generic.List<ItemInstance>()), "the held item's cells count as free");
-            Assert.IsFalse(_run.AddToTray(coin), "loot took the held item's cells");
-            Assert.IsFalse(_g.Valid);
-            Release();
-            Assert.AreSame(bow, TrayAt(0, 0));
-            Assert.AreSame(bow, TrayAt(0, 1));
-            Assert.IsFalse(bow.InBag);
-        }
-
-        // The tongue reaches only for what still fits once the loot on its way has landed.
-        [Test]
-        public void TrayFitsCountsTheLootOnItsWay()
-        {
-            MimicTestData.FillTray(_run, "fang");
-            _run.Tray.Remove(TrayAt(2, 0));
-            _run.Tray.Remove(TrayAt(2, 1));
-            var none = new System.Collections.Generic.List<ItemInstance>();
-            Assert.IsTrue(_run.TrayFits(_run.MakeItem("bow", 1), none));
-            Assert.IsFalse(_run.TrayFits(_run.MakeItem("shield", 1), none), "a 2x2 fits one free column");
-            var coming = new System.Collections.Generic.List<ItemInstance> { _run.MakeItem("coin", 1) };
-            Assert.IsTrue(_run.TrayFits(_run.MakeItem("gem", 1), coming));
-            Assert.IsFalse(_run.TrayFits(_run.MakeItem("bow", 1), coming), "the coin on its way leaves one cell");
-        }
-
-        [Test]
-        public void LongTongueOpensATrayColumn()
-        {
-            int open = _run.Tray.OpenCols;
-            Assert.Less(open, _run.Tray.Cols, "the tray starts fully open");
-            typeof(RunManager).GetMethod("ApplyMutation", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)
-                .Invoke(_run, new object[] { "tongue" });
-            Assert.AreEqual(open + 1, _run.Tray.OpenCols);
-            Assert.IsTrue(_run.Tray.IsOpen(open, _run.Tray.Rows - 1));
-        }
-
-        // ---- spit (in the prep phase the field is the shelf's: see the shelf's tests) ----
-        [Test]
-        public void SpitDuringFightLaunchesTheItem()
-        {
-            var fang = Put("fang", 2, 1);
+            var fang = Put("snowball", 2, 1);
             _run.StartWave();
             Assert.AreEqual(RunPhase.Fight, _run.Phase);
-            int shots = _run.Combat.Shots.Count;
-            DragTo(CellX(2), CellY(1), _l.W / 2f, _l.SpitLineY - 200f);
-            Release();
-            Assert.AreEqual(shots + 1, _run.Combat.Shots.Count);
-            Assert.AreEqual(1, _run.Stats.Spits);
-            Assert.IsFalse(fang.InBag);
-            Assert.IsFalse(fang.InTray);
+            Assert.IsFalse(_g.Down(CellX(2), CellY(1), _now, Pointer), "a finger took a belly item in a fight");
+            Assert.IsFalse(_g.Pressed);
+            // Nor the loot lying on the floor.
+            var f = _run.Combat.Loot.Drop(_run.MakeItem("clover", 1), _l.W / 2f, _l.MouthY);
+            var p = FpvProjection.Project(_data.Rules, f.X, f.Y, 0f, 0f);
+            Assert.IsFalse(_g.Down(p.X, p.Y - 20f * p.K, _now, Pointer), "a finger took loot in a fight");
+            Assert.IsFalse(_g.Pressed);
+            Assert.AreEqual(FloorState.Floor, f.State);
+            _g.Move(CellX(4), LiftY(2), Pointer);
+            _g.Up(Pointer, false);
+            Assert.IsFalse(_g.Dragging);
+            Assert.IsTrue(fang.InBag);
+            Assert.AreEqual(2, fang.Gx);
+            Assert.AreEqual(1, fang.Gy);
+            Assert.IsFalse(Fed(FxKind.Sound, (int)Sfx.Bad), "a touch in a fight was refused out loud");
         }
 
         // ---- swap: an item let go on a copy of itself it cannot merge with trades places with it (not in the demo) ----
         [Test]
         public void HigherStarSwapsWithItsLowerCopyInTheBelly()
         {
-            var high = Put("fang", 1, 1, 2);
-            var low = Put("fang", 3, 1);
+            var high = Put("snowball", 1, 1, 2);
+            var low = Put("snowball", 3, 1);
             DragTo(CellX(1), CellY(1), CellX(3), LiftY(1));
             Assert.AreSame(low, _g.Swap);
             Assert.IsNull(_g.Merge);
@@ -760,8 +518,8 @@ namespace Mimic.Tests
         [Test]
         public void LowerStarSwapsToo()
         {
-            var low = Put("fang", 1, 1);
-            var high = Put("fang", 3, 1, 2);
+            var low = Put("snowball", 1, 1);
+            var high = Put("snowball", 3, 1, 2);
             DragTo(CellX(1), CellY(1), CellX(3), LiftY(1));
             Assert.AreSame(high, _g.Swap);
             Release();
@@ -775,8 +533,8 @@ namespace Mimic.Tests
         [Test]
         public void TwinsMergeAndTopStarTwinsSwap()
         {
-            var a = Put("fang", 1, 1, 2);
-            var b = Put("fang", 3, 1, 2);
+            var a = Put("snowball", 1, 1, 2);
+            var b = Put("snowball", 3, 1, 2);
             DragTo(CellX(1), CellY(1), CellX(3), LiftY(1));
             Assert.AreSame(b, _g.Merge);
             Assert.IsNull(_g.Swap);
@@ -797,9 +555,9 @@ namespace Mimic.Tests
         [Test]
         public void TwinInTheWayMergesNeverSwaps()
         {
-            Put("pick", 0, 0);
-            var twin = Put("pick", 3, 1);
-            Put("dagger", 3, 3);
+            Put("boomerang", 0, 0);
+            var twin = Put("boomerang", 3, 1);
+            Put("froststar", 3, 3);
             Assert.IsNull(_run.Bag.At(3, 2), "the pickaxe's gap is not on (3, 2)");
             float nudge = _g.Frame.Cell * 0.1f;
             DragTo(CellX(0), CellY(0), CellX(3) + nudge, LiftY(2) + nudge);
@@ -815,8 +573,8 @@ namespace Mimic.Tests
         [Test]
         public void DifferentItemsSwapPlaces()
         {
-            var fang = Put("fang", 1, 1, 3);
-            var dagger = Put("dagger", 3, 1);
+            var fang = Put("snowball", 1, 1, 3);
+            var dagger = Put("froststar", 3, 1);
             DragTo(CellX(1), CellY(1), CellX(3), LiftY(1));
             Assert.AreSame(dagger, _g.Swap);
             Assert.IsTrue(_g.Valid);
@@ -833,8 +591,8 @@ namespace Mimic.Tests
         [Test]
         public void SwappedItemsFlyToTheirPlaces()
         {
-            var fang = Put("fang", 1, 1, 3);
-            var dagger = Put("dagger", 3, 1);
+            var fang = Put("snowball", 1, 1, 3);
+            var dagger = Put("froststar", 3, 1);
             var fr = _g.Frame;
             DragTo(CellX(1), CellY(1), CellX(3), LiftY(1));
             float ghostX = _g.HeldX, ghostY = _g.HeldY;
@@ -857,31 +615,34 @@ namespace Mimic.Tests
             Assert.AreEqual(fr.CellX(1), pose.X, "the landed dagger is not on its new cell");
         }
 
-        // A bow standing in the tray, swapped onto a belly tome lying flat, flies up turning from flat to standing.
+        // A bow standing in the belly, swapped onto a tome lying flat, lies down on the tome's cells, and the tome hops
+        // over into the bow's, turning on its way from flat to standing.
         [Test]
         public void SwappedItemTurnsOnItsWay()
         {
             var tome = _run.MakeItem("tome", 1);
             _run.Bag.Place(tome, 2, 1);
-            var bow = Stow("bow", 0, 0);
-            DragTo(TrayX(0), TrayY(0), CellX(2), LiftY(1));
+            var bow = Put("bow", 0, 0);
+            DragTo(CellX(0), CellY(0), CellX(2), LiftY(1));
             Assert.AreSame(tome, _g.Swap);
             Release();
-            Assert.IsTrue(tome.InTray);
+            Assert.IsTrue(tome.InBag);
             Assert.AreEqual(1, tome.Rot, "the tome does not stand in the bow's cells");
+            Assert.AreSame(tome, _run.Bag.At(0, 0));
+            Assert.AreSame(tome, _run.Bag.At(0, 1));
             Assert.AreEqual(-90f, tome.FlyTurn, "the tome does not start flat");
             Assert.AreEqual(0f, bow.FlyTurn);
         }
 
-        // A tray bow let go on a belly dagger lies over the dagger's cell (and the free one under it: the fang above
-        // takes the other), and the dagger takes one of the two cells the bow left in the tray, shown as SwapCells.
+        // A belly bow let go on a dagger lies over the dagger's cell (and the free one under it: the fang above takes
+        // the other), and the dagger takes one of the two cells the bow left, shown as SwapCells.
         [Test]
         public void BiggerItemLiesOverTheOtherWhichTakesItsOldCells()
         {
-            var dagger = Put("dagger", 2, 1);
-            Put("fang", 2, 0);
-            var bow = Stow("bow", 0, 0);
-            DragTo(TrayX(0), TrayY(0), CellX(2), LiftY(1));
+            var dagger = Put("froststar", 2, 1);
+            Put("snowball", 2, 0);
+            var bow = Put("bow", 0, 0);
+            DragTo(CellX(0), CellY(0), CellX(2), LiftY(1));
             Assert.AreSame(dagger, _g.Swap);
             Assert.AreEqual(2, _g.Gx);
             Assert.AreEqual(1, _g.Gy);
@@ -890,9 +651,8 @@ namespace Mimic.Tests
             Release();
             Assert.AreSame(bow, _run.Bag.At(2, 1));
             Assert.AreSame(bow, _run.Bag.At(2, 2));
-            Assert.IsTrue(dagger.InTray);
-            Assert.IsTrue(TrayAt(0, 0) == dagger || TrayAt(0, 1) == dagger, "the dagger did not take the bow's old cells");
-            Assert.IsNull(_run.Tray.Holder, "the held tray cells were not let go");
+            Assert.IsTrue(dagger.InBag);
+            Assert.IsTrue(_run.Bag.At(0, 0) == dagger || _run.Bag.At(0, 1) == dagger, "the dagger did not take the bow's old cells");
         }
 
         // Two items of one shape take each other's cells exactly, each turned to fit them.
@@ -937,40 +697,28 @@ namespace Mimic.Tests
             Assert.IsFalse(Fed(FxKind.Sound, (int)Sfx.Bad));
         }
 
-        // The shield in the belly has no 2x2 round the dagger's tray cell to go to: no swap, the dagger goes back.
+        // The shield has no 2x2 round the dagger's old cell to go to (a fang takes one of them): no swap, the dagger
+        // goes back.
         [Test]
         public void NoSwapWhereTheOtherCannotGoBack()
         {
             var shield = Put("shield", 3, 1);
-            var dagger = Stow("dagger", 0, 0);
-            Stow("fang", 1, 1);
-            DragTo(TrayX(0), TrayY(0), CellX(3), LiftY(1));
+            var dagger = Put("froststar", 0, 0);
+            Put("snowball", 1, 1);
+            DragTo(CellX(0), CellY(0), CellX(3), LiftY(1));
             Assert.IsNull(_g.Swap);
             Assert.IsFalse(_g.Valid);
             Release();
-            Assert.AreSame(dagger, TrayAt(0, 0));
+            Assert.AreSame(dagger, _run.Bag.At(0, 0));
             Assert.AreSame(shield, _run.Bag.At(3, 1));
             Assert.IsTrue(Fed(FxKind.Sound, (int)Sfx.Bad));
-        }
-
-        [Test]
-        public void BellyItemSwapsWithAnotherTrayItem()
-        {
-            var bow = Stow("bow", 2, 0);
-            var coin = Put("coin", 2, 1);
-            DragTo(CellX(2), CellY(1), TrayX(2), TrayLiftY(1));
-            Assert.AreSame(bow, _g.Swap);
-            Release();
-            Assert.IsTrue(coin.InTray);
-            Assert.IsTrue(TrayAt(2, 0) == coin || TrayAt(2, 1) == coin);
-            Assert.AreSame(bow, _run.Bag.At(2, 1), "the bow does not lie on the coin's old cell");
         }
 
         // A shelf item's partner goes to its shelf place.
         [Test]
         public void ShelfItemSwapsWithAnotherBellyItem()
         {
-            var dagger = Put("dagger", 2, 1);
+            var dagger = Put("froststar", 2, 1);
             var bow = Leave("bow");
             ShelfPoint(0, out float x, out float y);
             DragTo(x, y, CellX(2), CellY(1));
@@ -984,46 +732,35 @@ namespace Mimic.Tests
             Assert.AreEqual(FloorState.Floor, _run.Combat.Floor[0].State);
         }
 
-        // The tray item takes the belly copy's cells at the copy's turn; the copy lies in the tray as the held one lay.
+        // The shelf item takes the belly copy's cells at the copy's turn; the copy goes to the shelf place, as it lay.
         [Test]
-        public void TrayItemSwapsIntoTheBellyAtTheCopysTurn()
+        public void ShelfItemSwapsIntoTheBellyAtTheCopysTurn()
         {
             var low = _run.MakeItem("bow", 1);
             low.SetRot(1);
             Assert.IsTrue(_run.Bag.CanPlace(low, 1, 1));
             _run.Bag.Place(low, 1, 1);
-            var high = Stow("bow", 0, 0, 3);
-            DragTo(TrayX(0), TrayY(0), CellX(1), LiftY(1));
+            var high = Leave("bow", 3);
+            ShelfPoint(0, out float x, out float y);
+            DragTo(x, y, CellX(1), CellY(1));
             Assert.AreSame(low, _g.Swap);
             Release();
             Assert.IsTrue(high.InBag);
             Assert.AreEqual(1, high.Gx);
             Assert.AreEqual(1, high.Gy);
             Assert.AreEqual(1, high.Rot);
-            Assert.IsTrue(low.InTray);
-            Assert.AreEqual(0, low.Rot);
-            Assert.AreSame(low, TrayAt(0, 0));
-            Assert.AreSame(low, TrayAt(0, 1));
-            Assert.IsNull(_run.Tray.Holder, "the held tray cells were not let go");
-        }
-
-        [Test]
-        public void HigherStarSwapsWithItsLowerCopyInTheTray()
-        {
-            var high = Stow("coin", 0, 0, 2);
-            var low = Stow("coin", 2, 0);
-            DragTo(TrayX(0), TrayY(0), TrayX(2), TrayLiftY(0));
-            Assert.AreSame(low, _g.Swap);
-            Release();
-            Assert.AreSame(high, TrayAt(2, 0));
-            Assert.AreSame(low, TrayAt(0, 0));
+            Assert.IsFalse(low.InBag);
+            Assert.AreEqual(1, low.Rot, "the copy turned on its way to the shelf");
+            Assert.AreEqual(1, _run.Combat.Floor.Count);
+            Assert.AreSame(low, _run.Combat.Floor[0].Item, "the copy did not take the shelf place");
+            Assert.AreEqual(FloorState.Floor, _run.Combat.Floor[0].State);
         }
 
         [Test]
         public void LeftoverSwapsWithItsLowerCopyAndTheCopyTakesTheShelfPlace()
         {
-            var low = Put("dagger", 2, 2);
-            var high = Leave("dagger");
+            var low = Put("froststar", 2, 2);
+            var high = Leave("froststar");
             high.SetStar(2);
             ShelfPoint(0, out float x, out float y);
             DragTo(x, y, CellX(2), CellY(2));
@@ -1041,8 +778,8 @@ namespace Mimic.Tests
         [Test]
         public void StonedCopyDoesNotSwap()
         {
-            Put("fang", 1, 1, 2);
-            var low = Put("fang", 3, 1);
+            Put("snowball", 1, 1, 2);
+            var low = Put("snowball", 3, 1);
             low.Stun = 5f;
             DragTo(CellX(1), CellY(1), CellX(3), LiftY(1));
             Assert.IsNull(_g.Swap);
@@ -1050,20 +787,19 @@ namespace Mimic.Tests
         }
 
         [Test]
-        public void NothingIsPickedOutsidePrepAndFight()
+        public void NothingIsPickedOnTheMenu()
         {
-            Put("fang", 2, 1);
+            Put("snowball", 2, 1);
             _run.Quit();
             Assert.IsFalse(_g.Down(CellX(2), CellY(1), _now, Pointer));
             Assert.IsFalse(_g.Pressed);
         }
 
-        // ---- the shelf: loot the last wave left (prep only; not in the demo) ----
-        // Fills the tray with fangs and leaves `id` on the floor, which puts it on the shelf in prep.
-        private ItemInstance Leave(string id)
+        // ---- the shelf: loot the last wave left, under the belly (prep only; not in the demo) ----
+        // Leaves `id` on the floor, which puts it on the shelf in prep, on top of the pile.
+        private ItemInstance Leave(string id, int star = 1)
         {
-            MimicTestData.FillTray(_run, "fang");
-            var it = _run.MakeItem(id, 1);
+            var it = _run.MakeItem(id, star);
             _run.Combat.Loot.Drop(it, _l.W / 2f, _l.MouthY);
             return it;
         }
@@ -1072,7 +808,7 @@ namespace Mimic.Tests
         private ShelfSpot[] ShelfNow()
         {
             var spots = new ShelfSpot[BellyLayout.ShelfCapacity];
-            BellyLayout.LayShelf(_g.Frame.Cell, _run.Combat.Floor, spots);
+            BellyLayout.LayShelf(_g.Frame, _run.Combat.Floor, spots);
             return spots;
         }
 
@@ -1083,12 +819,22 @@ namespace Mimic.Tests
             y = spots[i].Y;
         }
 
-        // The belly's cell as drawn on a 9:16 screen, and the most it gets on a tall one (Layout.CellMax).
-        private const float Cell916 = 82f;
-        private const float CellTall = 100f;
+        // The belly and the shelf as drawn on a 9:16 screen (the cells about 86 px), and on a tall one, where the cells
+        // get their most (Layout.CellMax).
+        private BellyFrame Frame916 => new BellyFrame(_data.Rules);
+        private BellyFrame FrameTall
+        {
+            get
+            {
+                var fr = new BellyFrame(_data.Rules);
+                fr.Fit(_l.H * 2f);
+                return fr;
+            }
+        }
+        private BellyFrame[] Frames => new[] { Frame916, FrameTall };
 
-        // Drops items of these grid sizes on the shelf (toss seeds seed, seed + 1, ...) at this cell size.
-        private static ShelfSpot[] Shelf(float cell, int seed, params (int w, int h)[] shapes)
+        // Drops items of these grid sizes on the frame's shelf (toss seeds seed, seed + 1, ...).
+        private static ShelfSpot[] Shelf(BellyFrame fr, int seed, params (int w, int h)[] shapes)
         {
             var spots = new ShelfSpot[shapes.Length];
             for (int i = 0; i < shapes.Length; i++)
@@ -1097,7 +843,7 @@ namespace Mimic.Tests
                 spots[i].Bh = shapes[i].h;
                 spots[i].Place.Seed = seed + i;
             }
-            BellyLayout.LayShelf(cell, shapes.Length, spots);
+            BellyLayout.LayShelf(fr, shapes.Length, spots);
             return spots;
         }
 
@@ -1125,11 +871,11 @@ namespace Mimic.Tests
         // How much of the smaller of the two it is.
         private static float Share(ShelfSpot a, ShelfSpot b) => Overlap(a, b, out float areaA, out float areaB) / System.Math.Min(areaA, areaB);
 
-        // The board's dark well (the frame less 14 / 18 / 14 / 14).
-        private float WellLeft => (_l.W - BellyLayout.ShelfWidth) / 2f + 14f;
-        private float WellRight => (_l.W + BellyLayout.ShelfWidth) / 2f - 14f;
-        private static float WellTop => BellyLayout.ShelfTop + 18f;
-        private static float WellBottom => BellyLayout.ShelfTop + BellyLayout.ShelfHeight - 14f;
+        // The board's dark well (its frame less BellyFrame.ShelfWell on every side), which the items lie in.
+        private float WellLeft => (_l.W - BellyFrame.ShelfWidth) / 2f + BellyFrame.ShelfWell;
+        private float WellRight => (_l.W + BellyFrame.ShelfWidth) / 2f - BellyFrame.ShelfWell;
+        private static float WellTop(BellyFrame fr) => fr.ShelfY + BellyFrame.ShelfWell;
+        private static float WellBottom(BellyFrame fr) => fr.ShelfY + fr.ShelfH - BellyFrame.ShelfWell;
 
         private static readonly (int, int)[] Shapes = { (1, 1), (2, 1), (1, 2), (2, 2), (3, 1), (1, 3), (3, 2), (2, 3) };
 
@@ -1141,6 +887,26 @@ namespace Mimic.Tests
             return list;
         }
 
+        // The shelf's board lies under the belly's (the loot tray's place until 2026-12-15), on the screen, as wide as
+        // BellyFrame.ShelfWidth and ShelfRows of the belly's cells tall in its item area, on a 9:16 and a tall screen.
+        [Test]
+        public void TheShelfLiesUnderTheBelly()
+        {
+            foreach (var fr in Frames)
+            {
+                string at = " (cell " + fr.Cell + ", bottom " + fr.Bottom + ")";
+                Assert.GreaterOrEqual(fr.ShelfY, fr.Top + _l.Rows * fr.Cell, "the shelf is over the belly's cells" + at);
+                Assert.LessOrEqual(fr.ShelfY + fr.ShelfH, fr.Bottom, "the shelf runs off the screen" + at);
+                Assert.AreEqual(BellyFrame.ShelfRows * fr.Cell, fr.ShelfAreaHeight, 0.01f, "the item area's height" + at);
+                Assert.AreEqual(fr.ShelfY + BellyFrame.ShelfWell + BellyFrame.ShelfPad, fr.ShelfTop, 0.01f, at);
+                Assert.AreEqual(WellLeft + BellyFrame.ShelfPad, fr.ShelfLeft, 0.01f, at);
+                Assert.AreEqual(BellyFrame.ShelfWidth - 2f * (BellyFrame.ShelfWell + BellyFrame.ShelfPad), fr.ShelfAreaWidth, 0.01f, at);
+                Assert.Greater(fr.ShelfY - 6f, _l.SpitLineY, "the shelf's zone reaches the field" + at);
+            }
+            Assert.AreEqual(_data.Rules.Layout.CellMax, FrameTall.Cell, 0.01f, "the tall screen's cells are not at their most");
+            Assert.Less(Frame916.Cell, FrameTall.Cell);
+        }
+
         // Every count up to a full shelf, every mix of the items' grids, on a 9:16 and a tall screen: each item is
         // drawn at the belly's cell size, so it looks as it will in the belly; one too tall for the well lies on its
         // side; each is tossed inside the well the same way for the same pile, and the finger finds the one on top
@@ -1148,12 +914,13 @@ namespace Mimic.Tests
         [Test]
         public void ShelfItemsLieAtTheBellysSizeInTheWell()
         {
-            foreach (float cell in new[] { Cell916, CellTall })
+            foreach (var fr in Frames)
                 for (int mix = 0; mix < Shapes.Length; mix++)
                     for (int n = 1; n <= BellyLayout.ShelfCapacity; n++)
                     {
-                        var spots = Shelf(cell, 1 + 100 * mix, Mix(mix, n));
-                        var again = Shelf(cell, 1 + 100 * mix, Mix(mix, n));
+                        float cell = fr.Cell;
+                        var spots = Shelf(fr, 1 + 100 * mix, Mix(mix, n));
+                        var again = Shelf(fr, 1 + 100 * mix, Mix(mix, n));
                         for (int i = 0; i < n; i++)
                         {
                             var s = spots[i];
@@ -1163,13 +930,13 @@ namespace Mimic.Tests
                             float square = s.Bh == 3 ? 90f : 0f;
                             Assert.LessOrEqual(System.Math.Abs(s.Tilt - square), BellyLayout.ShelfMaxTilt + 0.001f, "tilted too far, or a 3-tall item not on its side" + at);
                             BellyLayout.ShelfBox(s, out float hw, out float hh);
-                            Assert.IsTrue(s.X - hw >= WellLeft && s.X + hw <= WellRight && s.Y - hh >= WellTop && s.Y + hh <= WellBottom, "leaves the well" + at);
+                            Assert.IsTrue(s.X - hw >= WellLeft && s.X + hw <= WellRight && s.Y - hh >= WellTop(fr) && s.Y + hh <= WellBottom(fr), "leaves the well" + at);
                             Assert.GreaterOrEqual(BellyLayout.ShelfPickAt(spots, n, s.X, s.Y), i, "picks one under it" + at);
                         }
                         Assert.AreEqual(n - 1, BellyLayout.ShelfPickAt(spots, n, spots[n - 1].X, spots[n - 1].Y), "the top item is not picked");
                     }
             // A few lie tossed, not square.
-            var four = Shelf(Cell916, 1, Many(4, (1, 1)));
+            var four = Shelf(Frame916, 1, Many(4, (1, 1)));
             float minTilt = float.MaxValue, maxTilt = float.MinValue;
             foreach (var s in four) { minTilt = System.Math.Min(minTilt, s.Tilt); maxTilt = System.Math.Max(maxTilt, s.Tilt); }
             Assert.Greater(maxTilt - minTilt, 15f, "4 leftovers lie almost square");
@@ -1180,45 +947,51 @@ namespace Mimic.Tests
         [Test]
         public void ShelfPileStaysPutAsItemsComeAndGo()
         {
-            foreach (float cell in new[] { Cell916, CellTall })
+            foreach (var fr in Frames)
                 for (int mix = 0; mix < Shapes.Length; mix++)
                     for (int n = 1; n <= BellyLayout.ShelfCapacity; n++)
                     {
-                        var pile = Shelf(cell, 1 + 100 * mix, Mix(mix, n));
-                        string at = " (" + n + " items, mix " + mix + ", cell " + cell + ")";
+                        var pile = Shelf(fr, 1 + 100 * mix, Mix(mix, n));
+                        string at = " (" + n + " items, mix " + mix + ", cell " + fr.Cell + ")";
                         for (int k = 0; k < n; k++)
                         {
                             var rest = new ShelfSpot[n - 1];
                             for (int j = 0; j < n - 1; j++) rest[j] = pile[j < k ? j : j + 1];
-                            BellyLayout.LayShelf(cell, n - 1, rest);
+                            BellyLayout.LayShelf(fr, n - 1, rest);
                             for (int j = 0; j < n - 1; j++) Assert.IsTrue(LiesAt(rest[j], pile[j < k ? j : j + 1]), "taking item " + k + " moved another" + at);
                         }
                     }
         }
 
-        // A few leftovers lie partly over each other even with room left (a messy pile), but none hides another.
+        // A few leftovers lie partly over each other even with room left (a messy pile), but none hides another: at most
+        // a little over half of one's box under another's. The well is ShelfRows (2.1) cells tall under the belly since
+        // 2026-12-15 (it was 240 px in the field), so a shield leaves a coin no room above or below it, and the toss's
+        // columns come coarser: a coin by a shield on a 9:16 screen gets up to 0.51 (seed 22).
+        private const float MostShared = 0.55f;
+
         [Test]
         public void FewShelfItemsLieMessyButInSight()
         {
             var sets = new[] { Many(3, (1, 1)), new[] { (1, 2), (1, 1), (2, 1) }, new[] { (2, 2), (1, 1) } };
-            foreach (float cell in new[] { Cell916, CellTall })
+            foreach (var fr in Frames)
                 for (int seed = 1; seed < 60; seed += 7)
                     foreach (var set in sets)
                     {
-                        var spots = Shelf(cell, seed, set);
+                        var spots = Shelf(fr, seed, set);
                         for (int i = 0; i < spots.Length; i++)
                             for (int k = 0; k < i; k++)
-                                Assert.LessOrEqual(Share(spots[i], spots[k]), 0.5f, "item " + i + " hides item " + k + " (seed " + seed + ", cell " + cell + ")");
+                                Assert.LessOrEqual(Share(spots[i], spots[k]), MostShared, "item " + i + " hides item " + k + " (seed " + seed + ", cell " + fr.Cell + ")");
                     }
             int messy = 0;
+            var nine16 = Frame916;
             for (int seed = 1; seed <= 30; seed++)
             {
-                var coins = Shelf(Cell916, seed, Many(3, (1, 1)));
+                var coins = Shelf(nine16, seed, Many(3, (1, 1)));
                 if (Share(coins[0], coins[1]) > 0.05f || Share(coins[0], coins[2]) > 0.05f || Share(coins[1], coins[2]) > 0.05f) messy++;
             }
             Assert.Greater(messy, 15, "3 leftovers mostly lie neatly apart");
             // Three shields and a sword on a tall screen: the sword lies on its side, on top, picked first.
-            var shields = Shelf(CellTall, 1, (2, 2), (2, 2), (2, 2), (1, 3));
+            var shields = Shelf(FrameTall, 1, (2, 2), (2, 2), (2, 2), (1, 3));
             Assert.AreEqual(90f, shields[3].Tilt, BellyLayout.ShelfMaxTilt, "the sword does not lie on its side");
             Assert.AreEqual(3, BellyLayout.ShelfPickAt(shields, 4, shields[3].X, shields[3].Y), "the sword on top is not picked");
         }
@@ -1243,8 +1016,8 @@ namespace Mimic.Tests
         [Test]
         public void LeftoverMergesIntoItsTwin()
         {
-            var twin = Put("dagger", 2, 2);
-            Leave("dagger");
+            var twin = Put("froststar", 2, 2);
+            Leave("froststar");
             ShelfPoint(0, out float x, out float y);
             DragTo(x, y, CellX(2), CellY(2));
             Assert.AreSame(twin, _g.Merge);
@@ -1258,8 +1031,8 @@ namespace Mimic.Tests
         [Test]
         public void ShelfTwinsMergeOnTheShelf()
         {
-            var twin = Leave("dagger");
-            var other = Leave("dagger");
+            var twin = Leave("froststar");
+            var other = Leave("froststar");
             var before = ShelfNow();
             // Taken at its centre (it lies on top), it is held there: its centre on the twin's.
             DragTo(before[1].X, before[1].Y, before[0].X, before[0].Y);
@@ -1283,8 +1056,8 @@ namespace Mimic.Tests
         [Test]
         public void ShelfCopyOfAnotherStarDoesNotMerge()
         {
-            var low = Leave("dagger");
-            var high = Leave("dagger");
+            var low = Leave("froststar");
+            var high = Leave("froststar");
             high.SetStar(2);
             var before = ShelfNow();
             DragTo(before[1].X, before[1].Y, before[0].X, before[0].Y);
@@ -1301,11 +1074,11 @@ namespace Mimic.Tests
         [Test]
         public void BellyItemMergesIntoItsShelfTwinEvenWithTheShelfFull()
         {
-            for (int i = 0; i < BellyLayout.ShelfCapacity - 1; i++) Leave("coin");
-            var twin = Leave("dagger");
-            var dagger = Put("dagger", 2, 1);
+            for (int i = 0; i < BellyLayout.ShelfCapacity - 1; i++) Leave("clover");
+            var twin = Leave("froststar");
+            var dagger = Put("froststar", 2, 1);
             var s = ShelfNow()[BellyLayout.ShelfCapacity - 1];
-            DragTo(CellX(2), CellY(1), s.X, s.Y + _l.DragLift);
+            DragTo(CellX(2), CellY(1), s.X, ShelfLiftY(s.Y));
             Assert.AreEqual(DropZone.Shelf, _g.Zone);
             Assert.AreSame(twin, _g.Merge);
             Release();
@@ -1313,22 +1086,6 @@ namespace Mimic.Tests
             Assert.AreEqual(2, twin.Star);
             Assert.AreEqual(BellyLayout.ShelfCapacity, _run.Combat.Floor.Count);
             Assert.IsFalse(Fed(FxKind.Sound, (int)Sfx.Bad));
-        }
-
-        [Test]
-        public void LeftoverTradesPlacesWithATrayItem()
-        {
-            Leave("bow");
-            var gem = Leave("gem");
-            var fang = TrayAt(1, 0);
-            ShelfPoint(1, out float x, out float y);
-            DragTo(x, y, TrayX(1), TrayY(0));
-            Assert.AreSame(fang, _g.Swap);
-            Release();
-            Assert.AreSame(gem, TrayAt(1, 0));
-            Assert.AreEqual(2, _run.Combat.Floor.Count);
-            Assert.AreSame(fang, _run.Combat.Floor[1].Item, "the tray item did not take the shelf place");
-            Assert.AreEqual(FloorState.Floor, _run.Combat.Floor[1].State);
         }
 
         // A point on shelf item i that picks it, not one lying over it (a few points over its grid, as drawn).
@@ -1352,17 +1109,17 @@ namespace Mimic.Tests
         }
 
         // Moved on the shelf (the user's call, 2026-11-04: arrange it), a shelf item follows the finger as it was taken,
-        // keeps its turn and lies on top exactly where it showed; the rest stay put. No spit, no bad drop.
+        // keeps its turn and lies on top exactly where it showed; the rest stay put. No bad drop.
         [Test]
         public void LeftoverMovedOnTheShelfLiesWhereItWasLetGo()
         {
-            var coin = Leave("coin");
+            var coin = Leave("clover");
             var gem = Leave("gem");
             var before = ShelfNow();
             Assert.IsTrue(ShelfFreePoint(0, out float x, out float y), "the coin lies hidden under the gem");
             // Towards the middle of the well, so it does not meet an edge.
             float dx = before[0].X < _l.W / 2f ? 40f : -40f;
-            float dy = before[0].Y < BellyLayout.ShelfTop + BellyLayout.ShelfHeight / 2f ? 30f : -30f;
+            float dy = before[0].Y < ShelfMidY ? 30f : -30f;
             DragTo(x, y, x + dx, y + dy);
             Assert.AreSame(coin, _g.Item, "the coin was not picked");
             Assert.AreEqual(DropZone.Shelf, _g.Zone);
@@ -1383,33 +1140,35 @@ namespace Mimic.Tests
             Assert.IsTrue(LiesAt(after[1], shown), "the coin does not lie where it showed");
             Assert.IsTrue(Fed(FxKind.Sound, (int)Sfx.Place));
             Assert.IsFalse(Fed(FxKind.Sound, (int)Sfx.Bad));
-            Assert.IsFalse(Fed(FxKind.Toast, (int)ToastKind.SpitFightOnly), "a shelf item moved on the shelf is a spit");
         }
 
         // Pulled off the shelf (the user's call, 2026-11-04: it was hard), a shelf item stays where the finger took it,
-        // with no jump: once its centre is under the board it is off the shelf (let go there, it goes back where it
-        // lay), and further down it lands in the belly under where it shows.
+        // with no jump: once its centre is over the board's top edge it is off the shelf (over the belly, where a bow
+        // half off the cells has no place: let go there, it goes back where it lay), back over the board it is on the
+        // shelf again, and further up it lands in the belly under where it shows.
         [Test]
         public void LeftoverPulledOffTheShelfStaysOnTheFinger()
         {
             var bow = Leave("bow");
             var before = ShelfNow();
+            var fr = _g.Frame;
             Assert.IsTrue(ShelfFreePoint(0, out float x, out float y));
             float gx = x - before[0].X, gy = y - before[0].Y;
             Assert.Greater(gx * gx + gy * gy, 1f, "the bow was taken at its centre: no offset to keep");
-            float fy = BellyLayout.ShelfBottom + gy + 10f;
-            Assert.Less(fy, _l.SpitLineY);
+            float fy = fr.ShelfY + gy - 10f;
             DragTo(x, y, x, fy);
-            Assert.AreEqual(DropZone.None, _g.Zone, "the bow pulled off the board is still on the shelf");
+            Assert.AreNotEqual(DropZone.Shelf, _g.Zone, "the bow pulled off the board is still on the shelf");
+            Assert.IsFalse(_g.Valid, "the bow off the board's top edge has a place");
             Assert.AreEqual(x - gx, _g.HeldX, 0.01f, "the bow jumped off the finger");
             Assert.AreEqual(fy - gy, _g.HeldY, 0.01f, "the bow jumped off the finger");
-            // Moved back up over the board, it is on the shelf again, where it shows.
-            _g.Move(x, BellyLayout.ShelfBottom + gy - 10f, Pointer);
+            // Moved back down over the board, it is on the shelf again, where it shows.
+            _g.Move(x, fr.ShelfY + gy + 10f, Pointer);
             Assert.AreEqual(DropZone.Shelf, _g.Zone);
-            Assert.AreEqual(BellyLayout.ShelfBottom - 10f, _g.HeldY, 0.01f);
+            Assert.AreEqual(fr.ShelfY + 10f, _g.HeldY, 0.01f);
             _g.Move(x, fy, Pointer);
             Release();
             Assert.IsTrue(LiesAt(ShelfNow()[0], before[0]), "the bow let go off the shelf did not go back where it lay");
+            Assert.AreEqual(FloorState.Floor, _run.Combat.Floor[0].State);
             // On into the belly: held the same way, it lands at (2, 1), its centre on the line between rows 1 and 2.
             DragTo(x, y, CellX(2) + gx, _g.Frame.CellY(2) + gy);
             Assert.AreEqual(DropZone.Bag, _g.Zone);
@@ -1429,11 +1188,11 @@ namespace Mimic.Tests
         [Test]
         public void LeftoverLetGoWithNoPlaceGoesBackWhereItLay()
         {
-            var coin = Leave("coin");
+            var coin = Leave("clover");
             var bow = Leave("bow");
             for (int y = 0; y < _run.Bag.Rows; y++)
                 for (int x = 0; x < _run.Bag.Cols; x++)
-                    Put("fang", x, y);
+                    Put("snowball", x, y);
             var before = ShelfNow();
             ShelfPoint(1, out float px, out float py);
             DragTo(px, py, CellX(2), CellY(1));
@@ -1451,26 +1210,32 @@ namespace Mimic.Tests
             Assert.IsTrue(Fed(FxKind.Sound, (int)Sfx.Bad));
         }
 
-        // A shelf sword lies down over the (full) tray, and goes back on the shelf at its own turn.
+        // A shelf sword lies down to fit a row of the belly, and dropped back from there (the game paused), goes back on
+        // the shelf at its own turn.
         [Test]
-        public void LeftoverTurnedOverTheTrayGoesBackAtItsOwnTurn()
+        public void LeftoverTurnedOverTheBellyGoesBackAtItsOwnTurn()
         {
             var sword = Leave("sword");
+            Put("snowball", 2, 0);
+            Put("snowball", 2, 2);
+            var before = ShelfNow();
             ShelfPoint(0, out float x, out float y);
-            DragTo(x, y, TrayX(1), TrayY(0));
-            Assert.AreEqual(DropZone.Tray, _g.Zone);
-            Assert.IsFalse(_g.Valid, "the full tray takes the sword");
-            Assert.AreEqual(1, sword.Rot, "over the tray the sword does not lie down");
-            Release();
+            DragTo(x, y, CellX(2), CellY(1));
+            Assert.AreEqual(DropZone.Bag, _g.Zone);
+            Assert.IsTrue(_g.Valid, "the sword finds no turn that fits");
+            Assert.AreEqual(1, sword.Rot, "over the belly the sword does not lie down");
+            _g.Cancel();
             Assert.AreEqual(0, sword.Rot);
+            Assert.IsFalse(sword.InBag);
             Assert.AreSame(sword, _run.Combat.Floor[0].Item);
             Assert.AreEqual(FloorState.Floor, _run.Combat.Floor[0].State);
+            Assert.IsTrue(LiesAt(ShelfNow()[0], before[0]), "the sword did not go back where it lay");
         }
 
         [Test]
         public void LeftoverPastTheShelfIsPickedOnTheFloor()
         {
-            for (int i = 0; i < BellyLayout.ShelfCapacity; i++) Leave("coin");
+            for (int i = 0; i < BellyLayout.ShelfCapacity; i++) Leave("clover");
             var bow = Leave("bow");
             var f = _run.Combat.Floor[BellyLayout.ShelfCapacity];
             var p = FpvProjection.Project(_data.Rules, f.X, f.Y, 0f, 0f);
@@ -1482,119 +1247,120 @@ namespace Mimic.Tests
         }
 
         // Let go on the shelf, an item lies where it was let go at the turn it is given (a shelf item moved keeps its
-        // own, one from the belly or the tray lies square), kept inside the well (a 3-tall one on its side), and stays
-        // there while the pile changes round it.
+        // own, one from the belly lies square), kept inside the well (a 3-tall one on its side), and stays there while
+        // the pile changes round it.
         [Test]
         public void ItemLetGoOnTheShelfLiesWhereItWasLetGo()
         {
-            foreach (float cell in new[] { Cell916, CellTall })
+            foreach (var fr in Frames)
+            {
+                float cell = fr.Cell, top = fr.ShelfTop, bottom = fr.ShelfTop + fr.ShelfAreaHeight;
+                float midY = fr.ShelfY + fr.ShelfH / 2f;
                 foreach (var (w, h) in Shapes)
                     foreach (float turn in new[] { 0f, 0.7f, -0.7f })
-                        foreach (var (x, y) in new[] { (360f, 280f), (0f, 0f), (720f, 600f) })
-                    {
-                        var s = BellyLayout.ShelfDropAt(cell, w, h, turn, x, y);
-                        string at = " (" + w + "x" + h + " turn " + turn + " at " + x + "," + y + ", cell " + cell + ")";
-                        float square = h == 3 ? 90f : 0f;
-                        Assert.AreEqual(turn, s.Place.Turn, "its turn was not kept" + at);
-                        if (turn == 0f) Assert.AreEqual(square, s.Tilt, 0.001f, "tilted, or a 3-tall item not on its side" + at);
-                        else Assert.LessOrEqual(System.Math.Abs(s.Tilt - square), BellyLayout.ShelfMaxTilt * 0.7f + 0.001f, "tilted too far" + at);
-                        Assert.AreEqual(cell, s.Cell, "not drawn at the belly's cell size" + at);
-                        BellyLayout.ShelfBox(s, out float hw, out float hh);
-                        Assert.IsTrue(s.X - hw >= WellLeft - 0.01f && s.X + hw <= WellRight + 0.01f && s.Y - hh >= WellTop - 0.01f && s.Y + hh <= WellBottom + 0.01f, "leaves the well" + at);
-                        if (x == 360f)
+                        foreach (var (x, y) in new[] { (360f, midY), (0f, 0f), (720f, fr.Bottom + 200f) })
                         {
-                            Assert.AreEqual(x, s.X, 0.01f, "not where it was let go" + at);
-                            Assert.AreEqual(y, s.Y, 0.01f, "not where it was let go" + at);
+                            var s = BellyLayout.ShelfDropAt(fr, w, h, turn, x, y);
+                            string at = " (" + w + "x" + h + " turn " + turn + " at " + x + "," + y + ", cell " + cell + ")";
+                            float square = h == 3 ? 90f : 0f;
+                            Assert.AreEqual(turn, s.Place.Turn, "its turn was not kept" + at);
+                            if (turn == 0f) Assert.AreEqual(square, s.Tilt, 0.001f, "tilted, or a 3-tall item not on its side" + at);
+                            else Assert.LessOrEqual(System.Math.Abs(s.Tilt - square), BellyLayout.ShelfMaxTilt * 0.7f + 0.001f, "tilted too far" + at);
+                            Assert.AreEqual(cell, s.Cell, "not drawn at the belly's cell size" + at);
+                            BellyLayout.ShelfBox(s, out float hw, out float hh);
+                            Assert.IsTrue(s.X - hw >= WellLeft - 0.01f && s.X + hw <= WellRight + 0.01f && s.Y - hh >= WellTop(fr) - 0.01f && s.Y + hh <= WellBottom(fr) + 0.01f, "leaves the well" + at);
+                            if (x == 360f)
+                            {
+                                Assert.AreEqual(x, s.X, 0.01f, "not where it was let go" + at);
+                                Assert.AreEqual(y, s.Y, 0.01f, "not where it was let go" + at);
+                            }
+                            else
+                            {
+                                Assert.AreEqual(x == 0f ? fr.ShelfLeft : fr.ShelfLeft + fr.ShelfAreaWidth, x == 0f ? s.X - hw : s.X + hw, 0.01f, "not pushed into the nearest corner" + at);
+                                Assert.AreEqual(x == 0f ? top : bottom, x == 0f ? s.Y - hh : s.Y + hh, 0.01f, "not pushed into the nearest corner" + at);
+                            }
+                            var pile = new ShelfSpot[3];
+                            pile[0] = new ShelfSpot { Bw = 1, Bh = 1, Place = new ShelfPlace { Seed = 3 } };
+                            pile[1] = s;
+                            pile[2] = new ShelfSpot { Bw = 2, Bh = 1, Place = new ShelfPlace { Seed = 4 } };
+                            BellyLayout.LayShelf(fr, 3, pile);
+                            Assert.IsTrue(LiesAt(pile[1], s), "the pile moved it" + at);
                         }
-                        else Assert.AreEqual(x == 0f ? WellLeft + 6f : WellRight - 6f, x == 0f ? s.X - hw : s.X + hw, 0.01f, "not pushed into the nearest corner" + at);
-                        var pile = new ShelfSpot[3];
-                        pile[0] = new ShelfSpot { Bw = 1, Bh = 1, Place = new ShelfPlace { Seed = 3 } };
-                        pile[1] = s;
-                        pile[2] = new ShelfSpot { Bw = 2, Bh = 1, Place = new ShelfPlace { Seed = 4 } };
-                        BellyLayout.LayShelf(cell, 3, pile);
-                        Assert.IsTrue(LiesAt(pile[1], s), "the pile moved it" + at);
-                    }
+            }
         }
 
-        // An empty shelf stays hidden while an item is moved about in the belly or the tray, and shows only once one
-        // is taken up over the field (the user's call, 2026-11-04: it popped up for any drag).
+        // A belly item dragged down over the shelf (the user's call, 2026-12-15: the shelf took the loot tray's place
+        // under the belly) is in its zone once its centre, lifted DragLift as over the belly, is past ShelfY - 6; let go,
+        // it lies on top of the pile where it showed, the player's own, square. Taken back into the belly, it counts as
+        // no pick-up.
         [Test]
-        public void EmptyShelfShowsOnlyForAnItemTakenUpOverTheField()
+        public void BellyItemLetGoOverTheShelfLiesOnTopOfThePile()
         {
-            Put("fang", 2, 1);
-            Assert.AreEqual(0, _run.Combat.Floor.Count);
-            DragTo(CellX(2), CellY(1), CellX(4), CellY(2));
-            Assert.AreEqual(DropZone.Bag, _g.Zone);
-            Assert.IsFalse(_g.ShelfWanted, "the empty shelf shows for an item moved about in the belly");
-            _g.Move(CellX(4), _l.SpitLineY + 10f, Pointer);
-            Assert.IsFalse(_g.ShelfWanted, "the empty shelf shows before the item leaves the belly");
-            _g.Move(CellX(4), _l.SpitLineY - 10f, Pointer);
-            Assert.IsTrue(_g.ShelfWanted, "the shelf does not show for an item taken up over the field");
-            _g.Move(CellX(4), CellY(2), Pointer);
-            Assert.IsFalse(_g.ShelfWanted, "the shelf stays up after the item went back down into the belly");
-            Release();
-            Assert.IsFalse(_g.ShelfWanted);
-            Stow("dagger", 0, 0);
-            DragTo(TrayX(0), TrayY(0), TrayX(2), TrayY(0));
-            Assert.AreEqual(DropZone.Tray, _g.Zone);
-            Assert.IsFalse(_g.ShelfWanted, "the empty shelf shows for an item moved about in the tray");
-            Release();
-        }
-
-        // In the prep phase the field is the shelf's (the user's call, 2026-11-04): a belly item let go there lies on
-        // it where it was let go, instead of being refused as a spit.
-        [Test]
-        public void BellyItemLetGoOverTheFieldInPrepLiesOnTheShelf()
-        {
-            var fang = Put("fang", 2, 1);
-            float x = _l.W / 2f + 100f, y = BellyLayout.ShelfTop + 140f;
-            DragTo(CellX(2), CellY(1), x, y + _l.DragLift);
+            var coin = Leave("clover");
+            var fang = Put("snowball", 2, 1);
+            var fr = _g.Frame;
+            float x = ShelfMidX + 100f, y = ShelfMidY;
+            float edge = fr.ShelfY - BellyGestures.ShelfZoneLead + _l.DragLift;
+            DragTo(CellX(2), CellY(1), x, edge - 1f);
+            Assert.AreEqual(DropZone.Bag, _g.Zone, "the shelf's zone starts over the belly");
+            _g.Move(x, edge + 1f, Pointer);
+            Assert.AreEqual(DropZone.Shelf, _g.Zone, "the centre on the shelf's frame is not over the shelf");
+            Assert.AreEqual(edge + 1f - _l.DragLift, _g.HeldY, 0.01f, "not lifted DragLift over the shelf");
+            _g.Move(x, ShelfLiftY(y), Pointer);
             Assert.AreEqual(DropZone.Shelf, _g.Zone);
             Assert.IsTrue(_g.Valid);
+            Assert.IsFalse(_g.BellySpot(out _, out _, out _, out _, out _), "a belly spot over the shelf");
             _run.Feedback.Clear();
             Release();
             Assert.IsFalse(fang.InBag);
-            Assert.IsFalse(fang.InTray);
-            Assert.AreEqual(1, _run.Combat.Floor.Count);
-            Assert.AreSame(fang, _run.Combat.Floor[0].Item);
-            Assert.AreEqual(FloorState.Floor, _run.Combat.Floor[0].State);
-            var s = ShelfNow()[0];
+            var floor = _run.Combat.Floor;
+            Assert.AreEqual(2, floor.Count);
+            Assert.AreSame(coin, floor[0].Item);
+            Assert.AreSame(fang, floor[1].Item, "the fang is not on top of the pile");
+            Assert.AreEqual(FloorState.Floor, floor[1].State);
+            Assert.IsTrue(floor[1].Own, "the fang put down is not the player's own");
+            var s = ShelfNow()[1];
             Assert.AreEqual(x, s.X, 0.01f, "the fang does not lie where it was let go");
             Assert.AreEqual(y, s.Y, 0.01f, "the fang does not lie where it was let go");
             Assert.AreEqual(0f, s.Tilt);
             Assert.IsTrue(Fed(FxKind.Sound, (int)Sfx.Place));
-            Assert.IsFalse(Fed(FxKind.Toast, (int)ToastKind.SpitFightOnly), "refused as a spit");
-        }
+            Assert.IsFalse(Fed(FxKind.Sound, (int)Sfx.Bad));
 
-        // A tray item goes on top of the pile and gives its tray cells up; picked again, it goes back.
-        [Test]
-        public void TrayItemLetGoOverTheFieldInPrepLiesOnTopOfTheShelf()
-        {
-            var coin = Leave("coin");
-            var fang = TrayAt(0, 0);
-            DragTo(TrayX(0), TrayY(0), _l.W / 2f, BellyLayout.ShelfTop + 140f + _l.DragLift);
-            Assert.AreEqual(DropZone.Shelf, _g.Zone);
-            Release();
-            Assert.IsFalse(fang.InTray);
-            Assert.IsNull(TrayAt(0, 0));
-            Assert.IsNull(_run.Tray.Holder, "the tray still keeps the cells of the item put on the shelf");
-            Assert.AreEqual(2, _run.Combat.Floor.Count);
-            Assert.AreSame(coin, _run.Combat.Floor[0].Item);
-            Assert.AreSame(fang, _run.Combat.Floor[1].Item, "the fang is not on top of the pile");
-            ShelfPoint(1, out float x, out float y);
-            DragTo(x, y, TrayX(0), TrayY(0));
+            // Picked again, it goes back into the belly; taking it back is no pick-up.
+            DragTo(s.X, s.Y, CellX(2), CellY(1));
             Assert.AreSame(fang, _g.Item, "the fang on top was not picked");
             Release();
-            Assert.AreSame(fang, TrayAt(0, 0));
+            Assert.AreSame(fang, _run.Bag.At(2, 1));
             Assert.AreEqual(1, _run.Combat.Floor.Count);
+            Assert.AreEqual(0, _run.Stats.Eaten, "the player's own item taken back counts as eaten");
+        }
+
+        // Over the field there is nothing to drop on between waves (the spit went in 2026-12-15): let go there, a belly
+        // item goes back where it lay.
+        [Test]
+        public void BellyItemLetGoOverTheFieldGoesBack()
+        {
+            var fang = Put("snowball", 2, 1);
+            DragTo(CellX(2), CellY(1), _l.W / 2f, _l.SpitLineY - 10f);
+            Assert.AreEqual(DropZone.None, _g.Zone);
+            // The bar reads it back on its own cells.
+            Assert.IsTrue(_g.BellyLanding(out var drop));
+            Assert.IsTrue(drop.Lands);
+            Assert.AreEqual(2, drop.Gx);
+            Assert.AreEqual(1, drop.Gy);
+            Release();
+            Assert.IsTrue(fang.InBag);
+            Assert.AreEqual(2, fang.Gx);
+            Assert.AreEqual(1, fang.Gy);
+            Assert.AreEqual(0, _run.Combat.Floor.Count, "the fang let go over the field lies on the shelf");
         }
 
         [Test]
         public void FullShelfSendsTheItemBack()
         {
-            for (int i = 0; i < BellyLayout.ShelfCapacity; i++) Leave("coin");
-            var fang = Put("fang", 2, 1);
-            DragTo(CellX(2), CellY(1), _l.W / 2f, BellyLayout.ShelfTop + 140f + _l.DragLift);
+            for (int i = 0; i < BellyLayout.ShelfCapacity; i++) Leave("clover");
+            var fang = Put("snowball", 2, 1);
+            DragTo(CellX(2), CellY(1), ShelfMidX, ShelfLiftY(ShelfMidY));
             Assert.AreEqual(DropZone.Shelf, _g.Zone);
             Assert.IsFalse(_g.Valid, "a full shelf takes more");
             Release();
@@ -1615,44 +1381,40 @@ namespace Mimic.Tests
             Assert.IsFalse(_g.Down(x, y, _now, Pointer));
         }
 
-        // A merge swells the picture (Pop). Outside a fight it settles too, in the belly, in the tray and on the shelf:
+        // A merge swells the picture (Pop). Outside a fight it settles too, in the belly and on the shelf:
         // the demo only settled it in a fight, and our pictures fill their tiles, so a held swell spills over.
         [Test]
         public void MergePopSettlesInPrep()
         {
             Assert.AreEqual(RunPhase.Prep, _run.Phase);
-            var inBag = Put("dagger", 0, 0);
-            var inTray = Stow("dagger", 0, 0);
-            var onShelf = Leave("dagger");
-            Assert.IsTrue(_run.TryMerge(_run.MakeItem("dagger", 1), inBag));
-            Assert.IsTrue(_run.TryMerge(_run.MakeItem("dagger", 1), inTray));
-            Assert.IsTrue(_run.TryMerge(_run.MakeItem("dagger", 1), onShelf));
+            var inBag = Put("froststar", 0, 0);
+            var onShelf = Leave("froststar");
+            Assert.IsTrue(_run.TryMerge(_run.MakeItem("froststar", 1), inBag));
+            Assert.IsTrue(_run.TryMerge(_run.MakeItem("froststar", 1), onShelf));
             Assert.Greater(inBag.Pop, 0f);
-            Assert.Greater(inTray.Pop, 0f);
             Assert.Greater(onShelf.Pop, 0f);
             for (int i = 0; i < 60; i++) _run.Tick(1f / 60f);
             Assert.AreEqual(0f, inBag.Pop, "belly item still swollen after 1 s of prep");
-            Assert.AreEqual(0f, inTray.Pop, "tray item still swollen after 1 s of prep");
             Assert.AreEqual(0f, onShelf.Pop, "shelf item still swollen after 1 s of prep");
         }
 
         // ---- merge hints (the user's calls, 2026-11-06; not in the demo) ----
-        // The held item's merge lines run to its twins: same item and star, not stoned, in the belly, the tray and on
-        // the shelf in prep.
+        // The held item's merge lines run to its twins: same item and star, not stoned, in the belly and on the shelf in
+        // prep.
         [Test]
-        public void TwinsAreFoundInTheBellyTheTrayAndOnTheShelf()
+        public void TwinsAreFoundInTheBellyAndOnTheShelf()
         {
-            var held = Put("dagger", 0, 0);
-            var inBag = Put("dagger", 2, 0);
-            var inTray = Stow("dagger", 0, 0);
-            Put("dagger", 4, 0, 2);
-            var stoned = Put("dagger", 0, 2);
+            var held = Put("froststar", 0, 0);
+            var inBag = Put("froststar", 2, 0);
+            Leave("froststar", 2);
+            Put("froststar", 4, 0, 2);
+            var stoned = Put("froststar", 0, 2);
             stoned.Stun = 5f;
-            Put("fang", 2, 2);
-            var onShelf = Leave("dagger");
+            Put("snowball", 2, 2);
+            var onShelf = Leave("froststar");
             var twins = new System.Collections.Generic.List<ItemInstance>();
             _run.CollectTwins(held, twins);
-            CollectionAssert.AreEquivalent(new[] { inBag, inTray, onShelf }, twins);
+            CollectionAssert.AreEquivalent(new[] { inBag, onShelf }, twins);
             held.Stun = 5f;
             _run.CollectTwins(held, twins);
             Assert.IsEmpty(twins, "a stoned item cannot be taken up to merge");
@@ -1662,7 +1424,7 @@ namespace Mimic.Tests
         [Test]
         public void PressTimeCountsWhileHeld()
         {
-            Put("dagger", 0, 0);
+            Put("froststar", 0, 0);
             Press(CellX(0), CellY(0));
             _g.Tick(_now + 0.25f);
             Assert.AreEqual(0.25f, _g.HeldFor, 0.0001f);
@@ -1675,10 +1437,10 @@ namespace Mimic.Tests
         [Test]
         public void MergeKnocksAndBouncesTheNextPair()
         {
-            var a = Put("dagger", 0, 0);
-            var b = Put("dagger", 2, 0);
-            var next = Stow("dagger", 0, 0, 2);
-            var other = Put("fang", 4, 0);
+            var a = Put("froststar", 0, 0);
+            var b = Put("froststar", 2, 0);
+            var next = Leave("froststar", 2);
+            var other = Put("snowball", 4, 0);
             Assert.IsTrue(_run.TryMerge(a, b));
             Assert.Greater(_run.Shake, 0f, "a merge did not knock the screen");
             Assert.Greater(b.Hop, 0f, "the merged item did not bounce");
@@ -1694,9 +1456,9 @@ namespace Mimic.Tests
         [Test]
         public void MergeWithNoTwinLeftDoesNotBounce()
         {
-            var a = Put("dagger", 0, 0);
-            var b = Put("dagger", 2, 0);
-            var lone = Stow("dagger", 0, 0);
+            var a = Put("froststar", 0, 0);
+            var b = Put("froststar", 2, 0);
+            var lone = Leave("froststar");
             Assert.IsTrue(_run.TryMerge(a, b));
             Assert.Greater(_run.Shake, 0f);
             Assert.AreEqual(0f, b.Hop);
@@ -1712,8 +1474,8 @@ namespace Mimic.Tests
         {
             int at = _data.Rules.Star.EvolveAt;
             Assert.Less(at, _data.Rules.Star.Max);
-            var a = Put("dagger", 0, 0, at - 1);
-            var b = Put("dagger", 2, 1, at - 1);
+            var a = Put("froststar", 0, 0, at - 1);
+            var b = Put("froststar", 2, 1, at - 1);
             Assert.IsTrue(_run.TryMerge(a, b));
             Assert.AreEqual(at, b.Star);
             Assert.AreEqual(0f, _run.Shake, "an evolution's merge knocked the screen (the user's call, 2026-11-12: no shake)");
@@ -1724,7 +1486,7 @@ namespace Mimic.Tests
             Assert.IsTrue(Fed(FxKind.Banner, (int)BannerKind.Evolve));
             Assert.IsFalse(Fed(FxKind.Evolve), "the evolve rings burst on its empty cells");
             Assert.IsFalse(_g.Down(CellX(2), CellY(1), _now, Pointer), "a finger took it out of the banner");
-            Assert.IsFalse(_run.CanSwap(Put("fang", 4, 1), b), "it swapped from up in the banner");
+            Assert.IsFalse(_run.CanSwap(Put("snowball", 4, 1), b), "it swapped from up in the banner");
             _run.Tick(ItemInstance.EvolveHold);
             Assert.IsFalse(b.InBanner);
             Assert.IsTrue(b.FromBanner);
@@ -1756,8 +1518,8 @@ namespace Mimic.Tests
         public void TopStarOpensTheShowcaseAndFliesDownWhenItCloses()
         {
             int top = _data.Rules.Star.Max;
-            var a = Put("dagger", 0, 0, top - 1);
-            var b = Put("dagger", 2, 1, top - 1);
+            var a = Put("froststar", 0, 0, top - 1);
+            var b = Put("froststar", 2, 1, top - 1);
             Assert.IsTrue(_run.TryMerge(a, b));
             Assert.AreEqual(top, b.Star);
             Assert.AreSame(b, _run.Showcase, "the top star opened no showcase");
@@ -1767,7 +1529,7 @@ namespace Mimic.Tests
             Assert.IsTrue(b.FromShowcase);
             Assert.IsTrue(Fed(FxKind.Banner, (int)BannerKind.EvolveMax));
             Assert.IsFalse(Fed(FxKind.Evolve), "the evolve rings burst on its empty cells");
-            Assert.IsFalse(_run.CanSwap(Put("fang", 4, 1), b), "it swapped from up in the showcase");
+            Assert.IsFalse(_run.CanSwap(Put("snowball", 4, 1), b), "it swapped from up in the showcase");
 
             _run.CloseShowcase();
             Assert.IsNull(_run.Showcase);
@@ -1798,8 +1560,8 @@ namespace Mimic.Tests
         public void ShowcaseClosesItselfWithNoPlayer()
         {
             int top = _data.Rules.Star.Max;
-            var a = Put("dagger", 0, 0, top - 1);
-            var b = Put("dagger", 2, 1, top - 1);
+            var a = Put("froststar", 0, 0, top - 1);
+            var b = Put("froststar", 2, 1, top - 1);
             Assert.IsTrue(_run.TryMerge(a, b));
             _run.Tick(ItemInstance.EvolveHold / 2f);
             Assert.AreSame(b, _run.Showcase);
@@ -1814,8 +1576,8 @@ namespace Mimic.Tests
         public void TopStarBoosterPlaysItsBoostsWhenItLands()
         {
             int top = _data.Rules.Star.Max;
-            Put("coin", 1, 1, top - 1);
-            var b = Put("coin", 3, 1, top - 1);
+            Put("clover", 1, 1, top - 1);
+            var b = Put("clover", 3, 1, top - 1);
             DragTo(CellX(1), CellY(1), CellX(3), LiftY(1));
             _run.Feedback.Clear();
             Release();
@@ -1832,8 +1594,8 @@ namespace Mimic.Tests
         public void TopStarLiftedOnItsWayDownLandsNoSlam()
         {
             int top = _data.Rules.Star.Max;
-            var a = Put("dagger", 0, 0, top - 1);
-            var b = Put("dagger", 2, 1, top - 1);
+            var a = Put("froststar", 0, 0, top - 1);
+            var b = Put("froststar", 2, 1, top - 1);
             Assert.IsTrue(_run.TryMerge(a, b));
             _run.Tick(ItemInstance.EvolveHold);
             DragTo(CellX(2), CellY(1), CellX(4), LiftY(2));
@@ -1847,17 +1609,17 @@ namespace Mimic.Tests
         }
 
         // The top star stomps in (the user's call, 2026-12-07): pressed into its cells as it lands, and every other belly
-        // item bounces toward the camera, the one next to it first and highest, the far one later and lower; the loot
-        // tray's items do not. Star 4 stomps nothing.
+        // item bounces toward the camera, the one next to it first and highest, the far one later and lower; the
+        // shelf's items do not. Star 4 stomps nothing.
         [Test]
         public void TopStarLandingStompsAndQuakesTheOthers()
         {
             int top = _data.Rules.Star.Max;
-            var a = Put("dagger", 0, 0, top - 1);
-            var b = Put("dagger", 2, 1, top - 1);
-            var near = Put("fang", 3, 1);
-            var far = Put("fang", 5, 3);
-            var stowed = Stow("fang", 0, 0);
+            var a = Put("froststar", 0, 0, top - 1);
+            var b = Put("froststar", 2, 1, top - 1);
+            var near = Put("snowball", 3, 1);
+            var far = Put("snowball", 5, 3);
+            var stowed = Leave("snowball");
             Assert.IsTrue(_run.TryMerge(a, b));
             _run.CloseShowcase();
             const float step = 1f / 60f;
@@ -1872,7 +1634,7 @@ namespace Mimic.Tests
             Assert.Greater(far.Hop, near.Hop, "the far item did not bounce later than the near one");
             Assert.Greater(near.HopHigh, far.HopHigh, "the near item does not bounce higher");
             Assert.IsTrue(near.HopToCamera, "the quake's bounce goes up the screen, not toward the camera");
-            Assert.AreEqual(0f, stowed.Hop, "the loot tray bounced (the user's call: only the belly does)");
+            Assert.AreEqual(0f, stowed.Hop, "the shelf bounced (the user's call: only the belly does)");
             float pressMax = 0f, pressMin = 0f;
             for (int i = 0; i < 60; i++)
             {
@@ -1888,8 +1650,8 @@ namespace Mimic.Tests
             Assert.AreEqual(0f, stowed.Hop, "still bouncing after 1 s");
 
             int at = _data.Rules.Star.EvolveAt;
-            var c = Put("dagger", 0, 3, at - 1);
-            var d = Put("dagger", 1, 3, at - 1);
+            var c = Put("froststar", 0, 3, at - 1);
+            var d = Put("froststar", 1, 3, at - 1);
             Assert.IsTrue(_run.TryMerge(c, d));
             _run.Tick(ItemInstance.EvolveHold);
             _run.Tick(ItemInstance.EvolveFlyTime + 0.05f);
@@ -1901,7 +1663,7 @@ namespace Mimic.Tests
         [Test]
         public void CheatTopStarEvolvesThroughTheShowcase()
         {
-            var other = Put("fang", 5, 3);
+            var other = Put("snowball", 5, 3);
             var it = _run.CheatTopStar();
             Assert.IsNotNull(it);
             Assert.AreEqual(_data.Rules.Star.Max, it.Star);
@@ -1918,7 +1680,7 @@ namespace Mimic.Tests
         [Test]
         public void BounceHopsTwiceAndLands()
         {
-            var it = _run.MakeItem("dagger", 1);
+            var it = _run.MakeItem("froststar", 1);
             float total = ItemInstance.HopDelay + ItemInstance.HopTime;
             float peak = 0f, second = 0f;
             // 0: waiting / going up, 1: the first hop is up, 2: it landed once.
@@ -1960,23 +1722,28 @@ namespace Mimic.Tests
             return false;
         }
 
+        // A shelf item counts only once it is over the belly, and only where it would land.
         [Test]
-        public void TrayItemCountsOnlyOnceOverTheBelly()
+        public void ShelfItemCountsOnlyOverTheBelly()
         {
-            var dagger = Put("dagger", 0, 1);
-            Stow("coin", 0, 0);
+            // Two Ranger items touching resonate (Combat.Resonance): the Snowball raises the Frost Star's damage.
+            var dagger = Put("froststar", 0, 1);
+            Leave("snowball");
             Settled(out float before, out _);
-            DragTo(TrayX(0), TrayY(0), TrayX(2), TrayLiftY(0));
-            Assert.IsFalse(Preview(out float attack, out _), "a tray item over the tray lands in the belly");
+            ShelfPoint(0, out float x, out float y);
+            DragTo(x, y, x + 30f, y);
+            Assert.AreEqual(DropZone.Shelf, _g.Zone);
+            Assert.IsFalse(Preview(out float attack, out _), "a shelf item over the shelf lands in the belly");
             Assert.AreEqual(before, attack, 1e-4f);
-            _g.Move(CellX(1), LiftY(1), Pointer);
+            // Taken at its centre, it is held there: on cell (1, 1).
+            _g.Move(CellX(1), CellY(1), Pointer);
             Assert.AreEqual(DropZone.Bag, _g.Zone);
             Assert.IsTrue(Preview(out attack, out _));
-            Assert.Greater(attack, before, "the coin next to the dagger should raise the attack");
+            Assert.Greater(attack, before, "the Snowball next to the Frost Star should raise the attack");
             // The belly is left as it was.
             Assert.AreEqual(1, _run.Bag.Items.Count);
             Assert.IsNull(_run.Bag.At(1, 1));
-            Assert.AreEqual(1f, dagger.DmgMul, 1e-4f, "the preview left the coin's buff on the dagger");
+            Assert.AreEqual(1f, dagger.DmgMul, 1e-4f, "the preview left the snowball's buff on the dagger");
             Assert.IsFalse(_run.Bag.Dirty);
             Release();
             Settled(out float after, out _);
@@ -1994,10 +1761,10 @@ namespace Mimic.Tests
             DragTo(CellX(2), CellY(1), CellX(2) + cs / 2f, CellY(1) + cs / 2f + _l.DragLift);
             Assert.IsTrue(Preview(out _, out float armor));
             Assert.AreEqual(before, armor, 1e-4f);
-            _g.Move(TrayX(3), TrayLiftY(0), Pointer);
-            Assert.AreEqual(DropZone.Tray, _g.Zone);
+            _g.Move(ShelfMidX, ShelfLiftY(ShelfMidY), Pointer);
+            Assert.AreEqual(DropZone.Shelf, _g.Zone);
             Assert.IsTrue(_g.Valid);
-            Assert.IsFalse(Preview(out _, out armor), "a belly item let go in the tray lands in the belly");
+            Assert.IsFalse(Preview(out _, out armor), "a belly item let go on the shelf lands in the belly");
             Assert.AreEqual(0f, armor, 1e-4f);
             Release();
             Settled(out _, out float after);
@@ -2007,9 +1774,9 @@ namespace Mimic.Tests
         [Test]
         public void BellyItemLetGoWhereItCannotGoCountsOnItsOwnCells()
         {
-            Put("fang", 1, 1);
+            Put("snowball", 1, 1);
             // Stoned: no swap with it.
-            Put("dagger", 3, 1).Stun = 5f;
+            Put("froststar", 3, 1).Stun = 5f;
             Settled(out float before, out _);
             DragTo(CellX(1), CellY(1), CellX(3), LiftY(1));
             Assert.IsFalse(_g.Valid);
@@ -2026,10 +1793,11 @@ namespace Mimic.Tests
         [Test]
         public void MergeOnTheBellyReadsTheNextStar()
         {
-            var inBag = Put("dagger", 1, 1);
-            Stow("dagger", 0, 0);
+            var inBag = Put("froststar", 1, 1);
+            Leave("froststar");
             Settled(out float before, out _);
-            DragTo(TrayX(0), TrayY(0), CellX(1), LiftY(1));
+            ShelfPoint(0, out float x, out float y);
+            DragTo(x, y, CellX(1), CellY(1));
             Assert.AreSame(inBag, _g.Merge);
             Assert.IsTrue(Preview(out float attack, out _));
             Assert.Greater(attack, before);
@@ -2052,8 +1820,9 @@ namespace Mimic.Tests
         [Test]
         public void HeldItemShowsTheBuffsWhereItLands()
         {
-            Put("coin", 0, 0);
-            var dagger = Put("dagger", 1, 0);
+            // Two Ranger items touching resonate (Combat.Resonance).
+            Put("snowball", 0, 0);
+            var dagger = Put("froststar", 1, 0);
             Settled(out float before, out _);
             float buffed = dagger.DmgMul;
             Assert.Greater(buffed, 1f);
@@ -2068,26 +1837,28 @@ namespace Mimic.Tests
             Assert.IsTrue(Preview(out float attack, out _));
             Assert.Less(attack, before, "away from the coin the dagger should hit softer");
             Assert.AreEqual(1f, dagger.DmgMul, 1e-4f, "the preview left a buff on the held dagger");
-            _g.Move(TrayX(3), TrayLiftY(0), Pointer);
-            Assert.AreEqual(DropZone.Tray, _g.Zone);
+            _g.Move(ShelfMidX, ShelfLiftY(ShelfMidY), Pointer);
+            Assert.AreEqual(DropZone.Shelf, _g.Zone);
             Assert.IsFalse(HeldBuffs(out dmg, out _));
-            Assert.AreEqual(1f, dmg, 1e-4f, "over the tray the card should show no buff");
+            Assert.AreEqual(1f, dmg, 1e-4f, "over the shelf the card should show no buff");
             Release();
-            Assert.IsTrue(dagger.InTray);
-            Assert.AreEqual(1f, dagger.DmgMul, 1e-4f, "in the tray the dagger kept the coin's buff");
+            Assert.IsFalse(dagger.InBag);
+            CollectionAssert.Contains(MimicTestData.FloorItems(_run), dagger, "the dagger let go on the shelf is not there");
+            Assert.AreEqual(1f, dagger.DmgMul, 1e-4f, "on the shelf the dagger kept the snowball's buff");
         }
 
         [Test]
         public void MergeShowsTheTwinsBuffs()
         {
-            Put("coin", 0, 0);
-            var twin = Put("dagger", 1, 0);
-            Stow("dagger", 0, 0);
+            Put("snowball", 0, 0);
+            var twin = Put("froststar", 1, 0);
+            Leave("froststar");
             Settled(out _, out _);
-            DragTo(TrayX(0), TrayY(0), CellX(1), LiftY(0));
+            ShelfPoint(0, out float x, out float y);
+            DragTo(x, y, CellX(1), CellY(0));
             Assert.AreSame(twin, _g.Merge);
             Assert.IsTrue(HeldBuffs(out float dmg, out _));
-            Assert.Greater(dmg, 1f, "merged next to the coin, the dagger should show its buff");
+            Assert.Greater(dmg, 1f, "merged next to the Snowball, the Frost Star should show its resonance");
             Assert.AreEqual(1, twin.Star, "the preview left the merge's star");
             _g.Cancel();
         }
@@ -2095,10 +1866,11 @@ namespace Mimic.Tests
         [Test]
         public void SwapIntoTheBellyReadsTheHeldStar()
         {
-            var low = Put("dagger", 1, 1);
-            var high = Stow("dagger", 0, 0, 3);
+            var low = Put("froststar", 1, 1);
+            var high = Leave("froststar", 3);
             Settled(out float before, out _);
-            DragTo(TrayX(0), TrayY(0), CellX(1), LiftY(1));
+            ShelfPoint(0, out float x, out float y);
+            DragTo(x, y, CellX(1), CellY(1));
             Assert.AreSame(low, _g.Swap);
             Assert.IsTrue(Preview(out float attack, out _));
             Assert.Greater(attack, before);
@@ -2110,34 +1882,13 @@ namespace Mimic.Tests
             Assert.AreEqual(attack, after, 1e-4f, "the swap did not give what the bar showed");
         }
 
-        // A belly item swapped with a lower tray copy leaves the copy on its own cells: the belly reads the copy's star.
-        [Test]
-        public void SwapOutOfTheBellyReadsTheCopysStar()
-        {
-            Put("coin", 0, 1);
-            var high = Put("dagger", 1, 1, 3);
-            Stow("dagger", 0, 0);
-            Settled(out float before, out _);
-            DragTo(CellX(1), CellY(1), TrayX(0), TrayLiftY(0));
-            Assert.AreEqual(DropZone.Tray, _g.Zone);
-            Assert.IsNotNull(_g.Swap);
-            Assert.IsTrue(Preview(out float attack, out _));
-            Assert.Less(attack, before);
-            Assert.AreEqual(3, high.Star, "the preview left the copy's star on the held item");
-            Assert.IsFalse(high.InBag, "the preview left the held item in the belly");
-            Release();
-            Assert.IsTrue(high.InTray);
-            Settled(out float after, out _);
-            Assert.AreEqual(attack, after, 1e-4f, "the swap did not give what the bar showed");
-        }
-
         // Two copies in the belly trade places: each place reads the other's star.
         [Test]
         public void SwapInsideTheBellyReadsBothPlaces()
         {
-            Put("coin", 0, 1);
-            var high = Put("dagger", 4, 2, 3);
-            var low = Put("dagger", 1, 1);
+            Put("clover", 0, 1);
+            var high = Put("froststar", 4, 2, 3);
+            var low = Put("froststar", 1, 1);
             DragTo(CellX(4), CellY(2), CellX(1), LiftY(1));
             Assert.AreSame(low, _g.Swap);
             Assert.IsTrue(Preview(out float attack, out _));
@@ -2150,15 +1901,16 @@ namespace Mimic.Tests
             Assert.AreEqual(attack, after, 1e-4f, "the swap did not give what the bar showed");
         }
 
-        // A tray fang swapped onto a belly dagger next to the coin: the bar reads the fang there, the dagger gone.
+        // A shelf fang swapped onto a belly dagger next to the coin: the bar reads the fang there, the dagger gone.
         [Test]
         public void SwapWithAnotherItemReadsTheHeldItemOnItsPlace()
         {
-            Put("coin", 0, 1);
-            var dagger = Put("dagger", 1, 1);
-            var fang = Stow("fang", 0, 0, 3);
+            Put("clover", 0, 1);
+            var dagger = Put("froststar", 1, 1);
+            var fang = Leave("snowball", 3);
             Settled(out float before, out _);
-            DragTo(TrayX(0), TrayY(0), CellX(1), LiftY(1));
+            ShelfPoint(0, out float x, out float y);
+            DragTo(x, y, CellX(1), CellY(1));
             Assert.AreSame(dagger, _g.Swap);
             Assert.IsTrue(Preview(out float attack, out _));
             Assert.AreNotEqual(before, attack, "the bar did not move");
@@ -2176,9 +1928,9 @@ namespace Mimic.Tests
         public void SwapPreviewKeepsTheBellysOrder()
         {
             var bow = Put("bow", 3, 0);
-            var coin = Put("coin", 0, 0);
-            var dagger = Put("dagger", 1, 1);
-            Put("fang", 4, 2);
+            var coin = Put("clover", 0, 0);
+            var dagger = Put("froststar", 1, 1);
+            Put("snowball", 4, 2);
             DragTo(CellX(4), CellY(2), CellX(3), LiftY(0));
             Assert.AreSame(bow, _g.Swap);
             var order = new List<ItemInstance>(_run.Bag.Items);

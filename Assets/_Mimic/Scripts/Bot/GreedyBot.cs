@@ -1,47 +1,30 @@
 using System;
 using System.Collections.Generic;
 
-// The demo's greedy bot (tools/sim.js): merges and places tray items, spits what does not fit at the front foe, and
-// picks owned items, then the preferred mutations. The EditMode suite plays whole runs with it, BotLab.unity
+// The demo's greedy bot (tools/sim.js), cut to the game as it is since 2026-12-15 (no loot tray, nothing touched in a
+// fight): between waves it takes the shelf (merges, places), and it picks owned items, then the preferred mutations. The EditMode suite plays whole runs with it, BotLab.unity
 // (BotLab) measures win rates with it, and Tools > Mimic > Auto Play (MimicAutoPlay) plays the real game with it.
 public class GreedyBot
 {
-    // The sim step and how often the bot tidies its bag, as in the demo's sim (every 15 steps of 1/30 s).
+    // The sim step and how often the bot looks at its bag, as in the demo's sim (every 15 steps of 1/30 s).
     public const float Step = 1f / 30f;
     public const int BagEvery = 15;
     // A finger's drop into the belly opens the mouth this much (BellyGestures.PlaceMouthOpen).
     private const float PlaceMouthOpen = 0.4f;
 
-    private static readonly string[] MutPref = { "grow", "gut", "hide", "shark", "greed", "burp", "nap", "acid", "critrate", "critdmg", "tongue", "thorns", "magnet", "owl", "chew" };
+    private static readonly string[] MutPref = { "grow", "gut", "hide", "shark", "greed", "burp", "nap", "critrate", "critdmg", "thorns", "magnet", "owl" };
 
     private readonly RunManager _run;
-    private readonly List<Enemy> _live = new List<Enemy>(32);
 
     public GreedyBot(RunManager run) { _run = run; }
 
-    public void ManageBag()
-    {
-        var run = _run;
-        // Last first: an item leaving the tray does not move the ones before it.
-        var tray = run.Tray.Items;
-        for (int i = tray.Count - 1; i >= 0; i--)
-        {
-            var it = tray[i];
-            var twin = Twin(it, run.Bag.Items);
-            if (twin != null) { run.TryMerge(it, twin); continue; }
-            if (Place(it)) { run.Tray.Remove(it); continue; }
-            if (run.Phase != RunPhase.Fight) continue;
-            run.Combat.FillLive(_live);
-            var f = BattleManager.Front(_live);
-            if (f == null) continue;
-            run.Tray.Remove(it);
-            run.Spit(it, f.X, f.Y);
-        }
-    }
+    // The bag's turn (every BagEvery steps, and between waves): in a fight there is nothing to do (the items fight on
+    // their own behind the slime, and no finger touches them); between waves it takes the shelf (TakeShelf).
+    public void ManageBag() => TakeShelf();
 
-    // In the prep phase, the shelf's items go where a finger would take them: onto a twin in the belly or the tray,
-    // into the belly, into the tray. What finds no room stays, and the FIGHT press sells it. Every drop of a wave lands
-    // on the shelf, so this is all the loot a run gets. The tests leave the shelf alone.
+    // In the prep phase, the shelf's items go where a finger would take them: onto a twin in the belly, into the belly.
+    // What finds no room stays, and the FIGHT press sells it. Every drop of a wave, the reward's item and the kit's loose
+    // items land on the shelf, so this is all the loot a run gets.
     public void TakeShelf()
     {
         var run = _run;
@@ -54,10 +37,10 @@ public class GreedyBot
             var f = floor[i];
             var it = f.Item;
             if (it == null || f.State != FloorState.Floor) continue;
-            var twin = Twin(it, run.Bag.Items) ?? Twin(it, run.Tray.Items);
+            var twin = Twin(it, run.Bag.Items);
             // As a finger does it (BellyGestures): hold the place, drop the item, and the place goes only if it landed.
             if (!loot.Hold(f)) continue;
-            bool landed = twin != null ? run.TryMerge(it, twin) : Place(it) || run.AddToTray(it);
+            bool landed = twin != null ? run.TryMerge(it, twin) : Place(it);
             if (landed) loot.Take(f);
             else loot.PutBack(f, it);
         }

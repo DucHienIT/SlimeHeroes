@@ -188,3 +188,10 @@ MonoBehaviour:
     Size: 27
     BigSize: 30
     Hidden: 0
+  - Kind: 25
+    Text: frozen!
+    ShowsValue: 0
+    Coin: 0
+    Size: 27
+    BigSize: 30
+    Hidden: 0

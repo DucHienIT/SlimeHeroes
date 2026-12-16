@@ -15,6 +15,7 @@ MonoBehaviour:
   _id: tomb
   _corridor: {fileID: 2800000, guid: 473eb818c8cbd3243ab2cfa67f536621, type: 3}
   _lava: {fileID: 0}
+  _near: {fileID: 21300000, guid: be25a93248fe8b2dcadbe7a5b0c0f540, type: 3}
   _flames:
   - {fileID: 21300000, guid: 099786e9a4ec1fd448509b9d67bcf6b2, type: 3}
   - {fileID: 21300000, guid: 4d395de3347a77146bd044654c3eac26, type: 3}

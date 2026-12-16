@@ -9,7 +9,7 @@ using UnityEngine.UI;
 // reached with a marker under each chest. The rows are copies of one authored row, made as the list grows (UiRows).
 public class ChestRow : MonoBehaviour
 {
-    // the gold glow round the card while a chest of the chapter is ready (as a ready quest card's)
+    // the gold glow round the card while a chest of the chapter is ready
     [SerializeField] private GameObject _glow;
     [SerializeField] private TMP_Text _title;
     [SerializeField] private UiBar _bar;

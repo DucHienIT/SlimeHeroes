@@ -28,13 +28,9 @@ public class UiContext
     public SaveManager Save => UI.Save;
     public WalletManager Coins => UI.Coins;
     public AccountManager Account => UI.Account;
-    public TalentManager Talents => UI.Talents;
     public ChapterManager Chapters => UI.Chapters;
     public ChestManager Chests => UI.Chests;
-    public QuestManager Quests => UI.Quests;
     public CollectionManager Collection => UI.Collection;
-    public EquipmentManager Equipment => UI.Equipment;
-    public AfkManager Afk => UI.Afk;
-    public DailyLoginManager DailyLogin => UI.DailyLogin;
-    public TowerManager Tower => UI.Tower;
+    public RuneManager Runes => UI.Runes;
+    public SkillTreeManager Skills => UI.Skills;
 }

@@ -61,15 +61,7 @@ public class EnemyManager : UnityEngine.MonoBehaviour
     {
         var run = _c.Run;
         var hard = _c.R.Hard;
-        // The Tower's foes, bosses too, are as tough as the floor says, whatever their chapter or wave.
-        if (run.IsTower)
-        {
-            hpK = run.FloorHp;
-            dmgK = run.FloorDmg;
-            // a boss has the floor's HP whichever boss it is (TowerRules.BossHpRef), their own running from 750 to 4800
-            if (d.Boss && run.BossHpRef > 0f && d.Hp > 0f) hpK *= run.BossHpRef / d.Hp;
-        }
-        else if (d.Boss)
+        if (d.Boss)
         {
             hpK = run.Hard ? hard.Boss : 1f;
             dmgK = run.Hard ? hard.Atk : 1f;
@@ -168,13 +160,22 @@ public class EnemyManager : UnityEngine.MonoBehaviour
                 fb.Float(FloatKind.Surfaced, e.X, e.Y - 30f, 0f, Tint.Surface);
             }
             if (d.EnrageAt > 0 && !e.Enraged && e.Hp / e.MaxHp <= d.EnrageAt) Enrage(e);
-            if (e.BleedT > 0)
+            if (e.BurnT > 0)
             {
-                e.BleedT -= dt;
-                _c.Damage.Dot(e, e.BleedDps * dt, Tint.Bleed, dt);
+                e.BurnT -= dt;
+                _c.Damage.Dot(e, e.BurnDps * dt, Tint.Burn, dt);
                 if (e.Dead) continue;
             }
-            if (e.SlowT > 0) e.SlowT -= dt;
+            if (e.PoisonT > 0)
+            {
+                e.PoisonT -= dt;
+                _c.Damage.Dot(e, e.PoisonDps * e.PoisonN * dt, Tint.Poison, dt);
+                if (e.PoisonT <= 0) e.PoisonN = 0;
+                if (e.Dead) continue;
+            }
+            if (e.ShockT > 0) e.ShockT -= dt;
+            if (e.SlowT > 0) { e.SlowT -= dt; if (e.SlowT <= 0) e.ChillN = 0; }
+            if (e.FrozenT > 0) e.FrozenT -= dt;
             if (e.StunT > 0) { e.StunT -= dt; continue; }
             float hs = 1f + e.Haste;
             float spd = e.Spd * hs * (e.SlowT > 0 ? 1f - e.SlowP : 1f);
@@ -413,7 +414,7 @@ public class EnemyManager : UnityEngine.MonoBehaviour
         if (item.Def.Booby)
         {
             _c.Fb.Toast(ToastKind.ThiefTookBomb, item: item.Def);
-            _c.Damage.Explode(e.X, e.Y, item.Def.At(ItemStat.Booby, item.Star, _c.R), item.Def.At(ItemStat.SpitR, item.Star, _c.R), null);
+            _c.Damage.Explode(e.X, e.Y, item.Def.At(ItemStat.Booby, item.Star, _c.R), item.Def.At(ItemStat.SpitR, item.Star, _c.R), null, default, false);
             return;
         }
         e.Carry.Add(item);

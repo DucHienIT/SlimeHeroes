@@ -1,7 +1,8 @@
 using TMPro;
 using UnityEngine;
 
-// What the Mimic says, in a bubble over its mouth (demo: G.say + R.bubble). Hidden under a banner.
+// What the slime says, in a bubble over its top (demo: G.say + R.bubble). Hidden under a banner. It goes down with the
+// slime's top for the fight (BellyFrame.HeroTopDrop: logical px, the HUD canvas's units).
 public class HudSpeech : MonoBehaviour
 {
     [SerializeField] private RectTransform _bubble;
@@ -11,8 +12,13 @@ public class HudSpeech : MonoBehaviour
     [SerializeField] private float _life;
 
     private float _left;
+    private Vector2 _at;
 
-    private void Awake() => _bubble.gameObject.SetActive(false);
+    private void Awake()
+    {
+        _at = _bubble.anchoredPosition;
+        _bubble.gameObject.SetActive(false);
+    }
 
     public void Say(string line)
     {
@@ -21,11 +27,13 @@ public class HudSpeech : MonoBehaviour
         _left = _life;
     }
 
-    public void Tick(float dt, bool hidden)
+    public void Tick(float dt, bool hidden, float drop)
     {
         _left -= dt;
         bool show = _left > 0f && !hidden;
         if (_bubble.gameObject.activeSelf != show) _bubble.gameObject.SetActive(show);
-        if (show) _group.alpha = Mathf.Min(1f, _left * 4f);
+        if (!show) return;
+        _group.alpha = Mathf.Min(1f, _left * 4f);
+        _bubble.anchoredPosition = new Vector2(_at.x, _at.y - drop);
     }
 }

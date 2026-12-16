@@ -4,8 +4,8 @@ using UnityEditor;
 using UnityEngine;
 
 // Tools > Mimic > Auto Play: in Play mode the greedy bot (GreedyBot, the one the EditMode suite plays with) plays
-// the real game through the calls a finger makes. Prep: it takes the shelf, merges and places the tray, then FIGHT.
-// Fight: it tidies the tray every half second of game time (a tray item with no room is spat at the front foe).
+// the real game through the calls a finger makes. Prep: it takes the shelf (merges, places), then FIGHT. Fight:
+// nothing to touch (the items fight on their own behind the slime); it looks every half second of game time anyway.
 // Reward: it picks a card. Over: it logs the run, and with Loop Runs back to the menu and into the same chapter
 // and mode again. For soak tests, balance runs and watching a chapter play out. Nothing in the scene or the build:
 // the bot drives MimicGameManager from the Editor's update. Runs pay into the real save, as a player's would.
@@ -154,8 +154,7 @@ public static class MimicAutoPlay
                 }
                 break;
             case RunPhase.Fight:
-                // A tutorial hold freezes the clock until the tray item it points at is spat or placed.
-                if (run.Time >= _nextTidy || TutorialRuntime.IsHolding)
+                if (run.Time >= _nextTidy)
                 {
                     _bot.ManageBag();
                     _nextTidy = run.Time + TidyEvery;

@@ -4,7 +4,7 @@ using UnityEngine;
 // The Check mode: every problem of every table, errors first, grouped by where it is fixed. Open goes there.
 public partial class MimicDesignerWindow
 {
-    private static readonly string[] AreaNames = { "Items", "Roguelike: mutations", "Roguelike: rewards & loot", "Roguelike: start kit", "Talents", "Talents: draw path" };
+    private static readonly string[] AreaNames = { "Items", "Roguelike: mutations", "Roguelike: rewards & loot", "Roguelike: start kit" };
 
     private void DrawCheckTab()
     {
@@ -66,14 +66,6 @@ public partial class MimicDesignerWindow
                 break;
             case CheckArea.Rewards: _mode = Mode.Roguelike; _runTab = RunTab.Rewards; break;
             case CheckArea.StartKit: _mode = Mode.Roguelike; _runTab = RunTab.StartKit; break;
-            case CheckArea.Talents:
-                _mode = Mode.Talents; _talentTab = TalentTab.Talents;
-                if (issue.Item >= 0 && issue.Item < _data.Talents.Count) _selectedTalent = _data.Talents[issue.Item].Id;
-                break;
-            case CheckArea.DrawPath:
-                _mode = Mode.Talents; _talentTab = TalentTab.DrawPath;
-                if (issue.Item >= 0) _selectedStep = issue.Item;
-                break;
         }
     }
 }

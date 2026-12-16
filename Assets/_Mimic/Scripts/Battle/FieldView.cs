@@ -1,7 +1,7 @@
 using UnityEngine;
 
-// Everything above the Mimic's jaws (demo: render.js draw() between clipView and drawJaws, plus drawTexts):
-// the corridor, fire pools, floor loot and tongue, foes, shots, field fx, the jaws, and the floating texts.
+// The corridor and everything in it (demo: render.js draw() between clipView and drawJaws, plus drawTexts): the
+// corridor, fire pools, floor loot, foes, shots, field fx, the slime hero at its near end, and the floating texts.
 // One LateUpdate draws every layer in the demo's order. It also decides where the eyes look (camX, bob) and
 // writes it to FpvEye for everything else that projects into the corridor.
 // Runs after FeedbackRouter so the fx it dispatched this frame are drawn this frame.
@@ -21,7 +21,7 @@ public class FieldView : MonoBehaviour
     [SerializeField] private FoeLayer _foes;
     [SerializeField] private ShotLayer _shots;
     [SerializeField] private FieldFx _fx;
-    [SerializeField] private JawsView _jaws;
+    [SerializeField] private SlimeView _hero;
     [SerializeField] private FloatTextLayer _texts;
 
     [Header("Icons (IconCatalog keys)")]
@@ -43,10 +43,9 @@ public class FieldView : MonoBehaviour
 
     [Header("Arrival (a run starts with a walk out of the dark)")]
     [SerializeField] private float _arriveTime;
-    // The jaws start shut and are open by this share of the arrival.
-    [SerializeField] private float _arriveJawOpen;
 
-    // The view through the teeth, world space, for the Mimic/FieldSprite shader (it follows the screen shake).
+    // The corridor's view (HudH down to the screen's bottom), world space, for the Mimic/FieldSprite shader (it follows
+    // the screen shake).
     private static readonly int FieldClipId = Shader.PropertyToID("_FieldClip");
 
     private static readonly FxKind[] Kinds =
@@ -80,7 +79,7 @@ public class FieldView : MonoBehaviour
     {
         var icons = new FieldIcons(_icons, _bombIcon, _coinIcon);
         _corridor.Init(LogicalFrame.Width);
-        _loot.Init(icons, _game.UI != null ? _game.UI.Equipment : null);
+        _loot.Init(icons);
         _foes.Init(icons, _palette);
         _shots.Init(icons);
         _fx.Init();
@@ -120,12 +119,20 @@ public class FieldView : MonoBehaviour
         _lastTime = run.Time;
         var combat = run.Combat;
         Arrive(run.Phase, dt);
+        // The walk waits for the slime's way into the fight (RunManager.DeployT): the tunnel left stays whole until then.
         bool walkOn = run.Phase == RunPhase.Fight && run.WalkT > 0f;
         float walk = walkOn ? 1f - run.WalkT / rules.Combat.WalkTime : _arrive;
+        bool deploying = run.Phase == RunPhase.Fight && run.DeployT > 0f;
         int to = Tunnel(run), from = walkOn ? to - 1 : -1;
-        Clip(rules);
-        Look(rules, combat, run.Time, dt, walk);
-        var f = new FieldFrame(rules, run.Time, simDt, dt, _camX, _bob);
+        var frame = _game.BellyFrame;
+        Clip(rules, frame != null ? frame.Bottom : rules.Layout.H);
+        // The slime comes down the screen for the fight as the items fly out (BellyView, BellyFrame.Fight), in a hop,
+        // growing, and the floor is drawn longer with it (FpvProjection.Project).
+        float fight = frame != null ? frame.Fight : 0f;
+        float drop = frame != null ? frame.HeroDrop : 0f;
+        float grow = frame != null ? frame.HeroScale : 1f;
+        Look(rules, combat, run.Time, dt, walk, drop);
+        var f = new FieldFrame(rules, run.Time, simDt, dt, _camX, _bob, drop);
 
         if (run.Chapter != _chapter)
         {
@@ -134,23 +141,24 @@ public class FieldView : MonoBehaviour
         }
         _corridor.Tick(f, from, to, walk);
         _zones.Tick(f, combat.Zones);
-        _loot.Tick(f, combat.Floor, combat.Gear, _zones.Band, run.Phase == RunPhase.Prep ? BellyLayout.Shelved(combat.Floor.Count) : 0);
+        _loot.Tick(f, combat.Floor, _zones.Band, run.Phase == RunPhase.Prep ? BellyLayout.Shelved(combat.Floor.Count) : 0);
         _foes.Tick(f, combat.Enemies, combat.HexesOnBelly);
         _shots.Tick(f, combat.Shots);
         _fx.Tick(f);
-        float shut = _arrive < 1f ? 1f - Mathf.SmoothStep(0f, 1f, _arrive / _arriveJawOpen) : 0f;
-        _jaws.Tick(f, Mathf.Max(_fx.JawClose(), shut), run.MouthOpen, run.HurtFlash);
+        _hero.Tick(f, _fx.Bite(), run.MouthOpen, run.HurtFlash, deploying ? 1f : walk, _walkHops, Mathf.Sin(fight * Mathf.PI), grow);
         _texts.Tick(f);
     }
 
-    private void Clip(Rules rules)
+    // Down to the screen's bottom (2026-12-15: the corridor's floor goes on under the slime, where the items float in a
+    // fight; Fpv.ViewBot before), so the near floor and the shots leaving the items show there.
+    private void Clip(Rules rules, float bottom)
     {
-        var lo = transform.TransformPoint(LogicalFrame.ToWorld(0f, rules.Fpv.ViewBot));
+        var lo = transform.TransformPoint(LogicalFrame.ToWorld(0f, bottom));
         var hi = transform.TransformPoint(LogicalFrame.ToWorld(rules.Layout.W, rules.Layout.HudH));
         Shader.SetGlobalVector(FieldClipId, new Vector4(lo.x, lo.y, hi.x, hi.y));
     }
 
-    // A run starting (from the menu, or Play again) walks into its tunnel out of the dark, the PLAY dive's other
+    // A run starting (from the menu, or Play again) hops into its tunnel out of the dark, the PLAY dive's other
     // half (DiveCurtain). Leaving the prep phase before it ends (a quick FIGHT) cuts it short.
     private void Arrive(RunPhase phase, float dt)
     {
@@ -161,18 +169,18 @@ public class FieldView : MonoBehaviour
         _game.Arriving = _arrive < 1f;
     }
 
-    // The tunnel the Mimic stands in: the first, then one more at the FIGHT press of every later wave
+    // The tunnel the slime stands in: the first, then one more at the FIGHT press of every later wave
     // (RunManager.WalkT). After a won wave it is still the one the wave was fought in.
     private static int Tunnel(RunManager run)
     {
-        // A won chapter wave has been counted already (Wave is the next one); a won Tower floor has not (it stays on its wave).
-        bool fought = run.Phase == RunPhase.Fight || run.Phase == RunPhase.Over && (!run.Win || run.IsTower);
+        // A won chapter wave has been counted already (Wave is the next one).
+        bool fought = run.Phase == RunPhase.Fight || run.Phase == RunPhase.Over && !run.Win;
         return Mathf.Max(0, fought ? run.Wave : run.Wave - 1);
     }
 
     // The sideways glance follows the nearest foe through the gate; with none, the eyes drift. Plus the head bob,
-    // and the hops of a walk to the next tunnel (walk below 1), strongest halfway.
-    private void Look(Rules rules, BattleManager combat, float t, float dt, float walk)
+    // and the hops of a walk to the next tunnel (walk below 1), strongest halfway. The floor's drop goes with them.
+    private void Look(Rules rules, BattleManager combat, float t, float dt, float walk, float drop)
     {
         Enemy near = null;
         float minY = rules.Layout.GateY + _gateMargin;
@@ -189,7 +197,7 @@ public class FieldView : MonoBehaviour
         _camX = Mathf.Lerp(_camX, target, Mathf.Min(1f, dt * _glanceRate));
         _bob = Mathf.Sin(t * _bobFreq) * _bobAmp;
         if (walking) _bob -= Mathf.Abs(Mathf.Sin(walk * _walkHops * Mathf.PI)) * Mathf.Sin(walk * Mathf.PI) * _walkDip;
-        _eye.Set(_camX, _bob);
+        _eye.Set(_camX, _bob, drop);
     }
 
     private void OnFeedback(in FxEvent e)
@@ -202,7 +210,7 @@ public class FieldView : MonoBehaviour
             case FxKind.Blast: _fx.Blast(e, Colour(e)); break;
             case FxKind.Bolt: _fx.Bolt(e); break;
             case FxKind.Beam: _fx.Beam(e, Colour(e)); break;
-            case FxKind.Burp: _jaws.Burp(); break;
+            case FxKind.Burp: _hero.Burp(); break;
             case FxKind.Float: _texts.Spawn(e, Colour(e)); break;
         }
     }

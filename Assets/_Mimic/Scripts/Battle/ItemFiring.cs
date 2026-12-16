@@ -12,37 +12,40 @@ public class ItemFiring : UnityEngine.MonoBehaviour
     private readonly OnHitDef _onHit = new OnHitDef();
     private readonly float[] _score = new float[128];
 
+    // The War Hammer, the item Mighty Swing (MutationId.Shark) boosts.
+    public const string FistId = "hammer";
+
     // Called by BattleManager.Init before the first fight.
     public void Init(BattleManager c) => _c = c;
 
     public void Tick(float dt)
     {
         var run = _c.Run;
-        float gut = 1f + run.Mut(MutationId.Gut) * _c.R.MutVal.Gut + run.Talents.Spd;
-        // The Rapid Fire booster (RunManager.HasteCdMul): 0.5 while it lasts.
-        float haste = run.HasteCdMul;
+        // Gut Growth and the Haste runes: items charge that share faster.
+        float gut = 1f + run.Mut(MutationId.Gut) * _c.R.MutVal.Gut + run.Runes.Haste + run.Skills.Haste;
         var items = run.Bag.Items;
         for (int i = 0; i < items.Count; i++)
         {
             var it = items[i];
             it.Flash = Math.Max(0f, it.Flash - dt);
             it.Pop = Math.Max(0f, it.Pop - dt * 3f);
+            if (it.Dash > 0f) it.Dash = Math.Max(0f, it.Dash - dt);
             if (it.Stun > 0) { it.Stun -= dt; continue; }
             float sick = 1f;
             if (it.Sick > 0) { it.Sick -= dt; sick = _c.R.Hex.SickSlow; }
             var a = it.Act;
             if (!a.IsActive) continue;
-            float cd = Stat(it, ItemStat.Cd) * haste / (it.SpdMul * gut * sick);
+            float cd = Stat(it, ItemStat.Cd) / (it.SpdMul * gut * sick);
             if (it.Charge < 1f) it.Charge = Math.Min(1f, it.Charge + dt / cd);
             if (it.Charge >= 1f && Fire(it)) { it.Charge = 0f; it.Flash = 0.18f; it.Pop = 1f; }
         }
     }
 
-    // An item's number at its star (typed per star, or its formula), before talents, mutations and buffs.
+    // An item's number at its star (typed per star, or its formula), before mutations and buffs.
     private float Stat(ItemInstance it, ItemStat s) => it.Def.At(s, it.Star, _c.R);
 
-    // An item's act range at its star, with the run's range bonus (Equipment).
-    private float Reach(ItemInstance it) => Stat(it, ItemStat.Range) * (1f + _c.Run.Talents.Range);
+    // An item's act range at its star.
+    private float Reach(ItemInstance it) => Stat(it, ItemStat.Range);
 
     // The farthest a shot item (throw, cleave, snipe, pierce, fireball, bomb) aims: foes within its Range of the mouth.
     // Range 0 = the whole corridor, as in the demo (the user's call, 2026-11-10: shots reach 90% of it).
@@ -60,18 +63,16 @@ public class ItemFiring : UnityEngine.MonoBehaviour
         _live.RemoveRange(n, _live.Count - n);
     }
 
-    public float ItemDamage(ItemInstance it) => OwnDamage(it, it.DmgMul) + _c.Run.Talents.Atk;
-
-    // An item's own damage per hit: ItemDamage without the Equipment's +Attack, which the stats bar shows apart (its
-    // +ATK cell) and counts into the belly's total.
-    public float OwnDamage(ItemInstance it) => OwnDamage(it, it.DmgMul);
+    // An item's damage per hit, with its neighbours' buff.
+    public float ItemDamage(ItemInstance it) => OwnDamage(it, it.DmgMul);
 
     // The same with dmgMul for its neighbours' buff: its info card, for a dragged item, shows the buff where it lands.
     public float OwnDamage(ItemInstance it, float dmgMul)
     {
         var run = _c.Run;
-        float d = Stat(it, ItemStat.Dmg) * dmgMul * (1f + run.Talents.Dmg);
-        if (it.Id == "fang") d *= 1f + run.Mut(MutationId.Shark) * _c.R.MutVal.SharkDmg;
+        // Power runes: a share more on every item (RuneBonus.Damage).
+        float d = Stat(it, ItemStat.Dmg) * dmgMul * (1f + run.Runes.Damage + run.Skills.Damage);
+        if (it.Id == FistId) d *= 1f + run.Mut(MutationId.Shark) * _c.R.MutVal.SharkDmg;
         return d;
     }
 
@@ -104,23 +105,19 @@ public class ItemFiring : UnityEngine.MonoBehaviour
         return h;
     }
 
-    // The run's shot speed factor (Equipment's bullet speed bonus).
-    private float ShotSpd => 1f + _c.Run.Talents.ShotSpd;
-
     // Seconds between shots right now.
     public float ItemCooldown(ItemInstance it) => ItemCooldown(it, it.SpdMul);
 
-    // The same with spdMul for its neighbours' buff (the info card, as OwnDamage). The Rapid Fire booster counts in a
-    // fight only (RunManager.HasteCdMul).
+    // The same with spdMul for its neighbours' buff (the info card, as OwnDamage).
     public float ItemCooldown(ItemInstance it, float spdMul)
     {
         var run = _c.Run;
-        float gut = 1f + run.Mut(MutationId.Gut) * _c.R.MutVal.Gut + run.Talents.Spd;
-        return Stat(it, ItemStat.Cd) * run.HasteCdMul / (spdMul * gut);
+        float gut = 1f + run.Mut(MutationId.Gut) * _c.R.MutVal.Gut + run.Runes.Haste + run.Skills.Haste;
+        return Stat(it, ItemStat.Cd) / (spdMul * gut);
     }
 
-    // On-hit = the item's own act (with its numbers typed per star) + what an adjacent passive grants + its evolution
-    // (later wins).
+    // On-hit = the item's own act (with its numbers typed per star, then its evolution's: later wins) + the statuses the
+    // cores touching it infuse (Bag.Recompute; the stronger of a kind wins). A Healer's hit is holy.
     private HitOpts HitOptsOf(ItemInstance it)
     {
         var a = it.Act;
@@ -128,12 +125,25 @@ public class ItemFiring : UnityEngine.MonoBehaviour
         _onHit.Clear();
         _onHit.OverlayWith(a.OnHit);
         it.Def.PerStarOnHit(it.Star, _onHit);
-        if (it.HasGrant) _onHit.OverlayWith(it.GrantOnHit);
         _onHit.OverlayWith(fx.OnHit);
-        var o = new HitOpts { PierceArmor = a.ArmorBreak || fx.PierceArmor || (it.HasGrant && it.GrantPierce), Execute = fx.Execute, Item = true, Holy = it.Def.HasTag(ItemTags.Holy) };
+        if (it.HasGrant) _onHit.MergeWith(it.GrantOnHit);
+        var o = new HitOpts
+        {
+            PierceArmor = a.ArmorBreak || fx.PierceArmor || (it.HasGrant && it.GrantPierce),
+            Execute = fx.Execute,
+            Item = true,
+            Holy = it.Def.HasTag(ItemTags.Healer),
+            From = it.Def,
+            Shatter = fx.Shatter,
+            CritAdd = it.CritAdd,
+            CritDmgAdd = it.CritDmgAdd,
+        };
         o.SetOnHit(_onHit);
         return o;
     }
+
+    // Targets per charge: the act's own, or its evolution's when that is more.
+    private static int Shots(ActDef a, EvoFxDef fx) => Math.Max(1, Math.Max(a.Shots, fx.Shots));
 
     // Up to n distinct targets; the foe carrying loot always first. frontFirst: nearest the mouth first.
     private void PickTargets(int n, bool frontFirst)
@@ -174,7 +184,7 @@ public class ItemFiring : UnityEngine.MonoBehaviour
             case ActType.Cleave:
             {
                 KeepNear(ShotMinY(it));
-                PickTargets(Math.Max(1, fx.Shots), true);
+                PickTargets(Shots(a, fx), true);
                 if (_targets.Count == 0) return false;
                 float splash = Stat(it, ItemStat.Splash), splashR = Stat(it, ItemStat.Radius);
                 for (int i = 0; i < _targets.Count; i++)
@@ -182,8 +192,9 @@ public class ItemFiring : UnityEngine.MonoBehaviour
                     var e = _targets[i];
                     var p = _c.NewProj(ProjKind.Throw);
                     p.X = ox + i * T.ThrowStep; p.Y = oy; p.Target = e; p.Tx = e.X; p.Ty = e.Y;
-                    p.Spd = T.ThrowSpeed * ShotSpd; p.Dmg = ItemDamage(it); p.Look = it.Def; p.Spin = i;
-                    p.Splash = splash; p.R = splashR; p.Hit = ho; p.Evo = evo;
+                    p.Spd = T.ThrowSpeed; p.Dmg = ItemDamage(it); p.Look = it.Def; p.Spin = i;
+                    p.Splash = splash; p.R = splashR; p.Hit = ho; p.Evo = evo; p.Knock = fx.Knock;
+                    Away(p, it);
                 }
                 run.MouthOpen = 0.6f;
                 _c.Fb.Sound(Sfx.Throw, 0.05f);
@@ -192,15 +203,17 @@ public class ItemFiring : UnityEngine.MonoBehaviour
             case ActType.Snipe:
             {
                 KeepNear(ShotMinY(it));
-                PickTargets(Math.Max(1, fx.Shots), false);
+                PickTargets(Shots(a, fx), false);
                 if (_targets.Count == 0) return false;
                 for (int i = 0; i < _targets.Count; i++)
                 {
                     var e = _targets[i];
                     var p = _c.NewProj(ProjKind.Arrow);
                     p.X = ox + (i - (_targets.Count - 1) / 2f) * T.ArrowStep; p.Y = oy; p.Target = e; p.Tx = e.X; p.Ty = e.Y;
-                    p.Spd = T.ArrowSpeed * ShotSpd; p.Dmg = ItemDamage(it); p.Hit = ho; p.Evo = evo; p.Look = it.Def;
+                    p.Spd = T.ArrowSpeed; p.Dmg = ItemDamage(it); p.Hit = ho; p.Evo = evo; p.Look = it.Def;
+                    From(p, it);
                 }
+                it.Kick(_targets[0].X, _targets[0].Y);
                 run.MouthOpen = 0.5f;
                 _c.Fb.Sound(Sfx.Arrow, 0.05f);
                 return true;
@@ -218,9 +231,10 @@ public class ItemFiring : UnityEngine.MonoBehaviour
                     float ang = baseAng + (i - (n - 1) / 2f) * T.FanSpread;
                     var p = _c.NewProj(ProjKind.Pierce);
                     p.X = ox; p.Y = oy;
-                    p.Vx = (float)Math.Cos(ang) * T.PierceSpeed * ShotSpd; p.Vy = (float)Math.Sin(ang) * T.PierceSpeed * ShotSpd;
+                    p.Vx = (float)Math.Cos(ang) * T.PierceSpeed; p.Vy = (float)Math.Sin(ang) * T.PierceSpeed;
                     p.Dmg = ItemDamage(it); p.Width = width; p.Look = it.Def; p.Ang = ang; p.Life = T.PierceLife;
                     p.Hit = ho; p.Knock = fx.Knock; p.Evo = evo;
+                    Away(p, it);
                 }
                 run.MouthOpen = 0.7f;
                 _c.Fb.Sound(Sfx.Throw, 0.05f);
@@ -228,13 +242,31 @@ public class ItemFiring : UnityEngine.MonoBehaviour
             }
             case ActType.Fireball:
             case ActType.Bomb:
-                return Lob(it, a, fx, ox, oy, evo);
+                return Lob(it, a, fx, ho, ox, oy, evo);
             case ActType.Chain: return Chain(it, a, fx, ho, ox, oy, evo);
             case ActType.Heal: return Heal(it, a, fx);
             case ActType.Shield: return Shield(it, fx);
             case ActType.Ring: return Ring(it, a, fx, ho);
         }
         return false;
+    }
+
+    // An item's shot leaves from the item where it floats behind the slime (ShotView blends its first stretch from
+    // there): it remembers its item and where on the floor it set off.
+    private static void From(Projectile p, ItemInstance it)
+    {
+        p.From = it;
+        p.StartX = p.X;
+        p.StartY = p.Y;
+    }
+
+    // A shot that is the item's own picture (a throw, a pierce, a lobbed bomb): the item is away until it is back
+    // (ItemInstance.Thrown; ProjectileManager brings it back from where the shot ends).
+    private static void Away(Projectile p, ItemInstance it)
+    {
+        From(p, it);
+        p.Away = true;
+        it.Thrown++;
     }
 
     private bool Bite(ItemInstance it, ActDef a, EvoFxDef fx, HitOpts ho, float ox, bool evo)
@@ -255,27 +287,33 @@ public class ItemFiring : UnityEngine.MonoBehaviour
         }
         float dealt = 0f;
         float dmg = ItemDamage(it);
+        // The item strikes out at the (first) foe and back (BellyView draws the dash).
+        it.StartDash(_targets[0].X, _targets[0].Y, ItemInstance.BiteDashTime, false);
         foreach (var e in _targets)
         {
             dealt += _c.Damage.Hit(e, dmg, ho);
+            _c.Damage.Knock(e, fx.Knock);
             _c.Fb.Fx(FxKind.Chomp, e.X, e.Y, 0f, Tint.Plain, evo);
         }
-        if (fx.Lifesteal > 0 && dealt > 0)
-        {
-            float h = Math.Min(run.MaxHp - run.Hp, dealt * fx.Lifesteal);
-            if (h >= 1f)
-            {
-                run.Hp += h;
-                _c.Fb.Float(FloatKind.Lifesteal, _c.L.W / 2f + _c.Rng.Range(-80f, 80f), _c.L.LidTop + 16f, JsMath.Round(h), Tint.Lifesteal);
-            }
-        }
+        Lifesteal(fx, dealt);
         run.MouthOpen = 1f;
         _c.Fb.Sound(Sfx.Chomp, 0.06f);
         return true;
     }
 
+    // Heals the slime fx.Lifesteal of the damage dealt (whole points, never over its max HP).
+    private void Lifesteal(EvoFxDef fx, float dealt)
+    {
+        if (fx.Lifesteal <= 0 || dealt <= 0) return;
+        var run = _c.Run;
+        float h = Math.Min(run.MaxHp - run.Hp, dealt * fx.Lifesteal);
+        if (h < 1f) return;
+        run.Hp += h;
+        _c.Fb.Float(FloatKind.Lifesteal, _c.L.W / 2f + _c.Rng.Range(-80f, 80f), _c.L.LidTop + 16f, JsMath.Round(h), Tint.Lifesteal);
+    }
+
     // Fireball / bomb: aim at the thickest crowd within reach (the crowd round a target counts every foe, in reach or not).
-    private bool Lob(ItemInstance it, ActDef a, EvoFxDef fx, float ox, float oy, bool evo)
+    private bool Lob(ItemInstance it, ActDef a, EvoFxDef fx, HitOpts ho, float ox, float oy, bool evo)
     {
         if (_live.Count == 0) return false;
         var run = _c.Run;
@@ -298,7 +336,7 @@ public class ItemFiring : UnityEngine.MonoBehaviour
             _score[i] = s + e.Y / 1000f;
         }
         if (near == 0) return false;
-        int n = Math.Min(Math.Max(1, fx.Shots), near);
+        int n = Math.Min(Shots(a, fx), near);
         _targets.Clear();
         for (int k = 0; k < n; k++)
         {
@@ -312,11 +350,12 @@ public class ItemFiring : UnityEngine.MonoBehaviour
         {
             var p = _c.NewProj(bomb ? ProjKind.Lob : ProjKind.Fireball);
             p.X = ox; p.Y = oy; p.Target = t; p.Tx = t.X; p.Ty = t.Y; p.Dmg = ItemDamage(it);
-            p.ZoneDps = fx.ZoneDps; p.ZoneDur = fx.ZoneDur; p.Evo = evo;
+            p.ZoneDps = fx.ZoneDps; p.ZoneDur = fx.ZoneDur; p.Evo = evo; p.Hit = ho; p.Knock = fx.Knock;
             p.R = blast;
-            if (bomb) { p.Spd = T.LobSpeed * ShotSpd; p.Look = it.Def; }
-            else p.Spd = T.FireballSpeed * ShotSpd;
+            if (bomb) { p.Spd = T.LobSpeed; p.Look = it.Def; Away(p, it); }
+            else { p.Spd = T.FireballSpeed; From(p, it); }
         }
+        if (!bomb) it.Kick(_targets[0].X, _targets[0].Y);
         run.MouthOpen = 0.8f;
         _c.Fb.Sound(bomb ? Sfx.Throw : Sfx.Fire, 0.08f);
         return true;
@@ -327,6 +366,7 @@ public class ItemFiring : UnityEngine.MonoBehaviour
         var e = BattleManager.Front(_live);
         if (e == null) return false;
         var run = _c.Run;
+        it.Kick(e.X, e.Y);
         _chained.Clear();
         float px = ox, py = oy;
         float dmg = ItemDamage(it);
@@ -340,7 +380,8 @@ public class ItemFiring : UnityEngine.MonoBehaviour
         for (int j = 0; j < jumps && e != null; j++)
         {
             _chained.Add(e);
-            _c.Fb.Line(FxKind.Bolt, px, py, e.X, e.Y, evo);
+            // The first jump leaves from the item itself (FieldFx: where it floats behind the slime).
+            _c.Fb.Line(FxKind.Bolt, px, py, e.X, e.Y, evo, Tint.Plain, j == 0 ? it : null);
             _c.Damage.Hit(e, dmg, opt);
             px = e.X; py = e.Y;
             Enemy next = null;
@@ -378,8 +419,9 @@ public class ItemFiring : UnityEngine.MonoBehaviour
         return did;
     }
 
-    // The Holy Bell's toll: hurts and stuns every foe within Range of the mouth, fliers too, and cleanses like a heal.
-    // Holds its charge while there is no foe in reach and nothing to cure.
+    // A ring (the War Drum's shockwave, the Snow Globe's cold wave): hits every foe within Range of the feet, fliers too,
+    // with its statuses, and cleanses like a heal. Holds its charge while there is no foe in reach and nothing to cure.
+    // Its evolution's knockback pushes them back and its lifesteal heals from the damage dealt.
     private bool Ring(ItemInstance it, ActDef a, EvoFxDef fx, HitOpts ho)
     {
         var run = _c.Run;
@@ -389,8 +431,15 @@ public class ItemFiring : UnityEngine.MonoBehaviour
         bool cured = Cleanse(it, a, fx);
         if (_targets.Count == 0 && !cured) return false;
         float dmg = ItemDamage(it);
-        foreach (var e in _targets) _c.Damage.Hit(e, dmg, ho);
-        _c.Fb.Fx(FxKind.Blast, _c.L.W / 2f, _c.L.MouthY, Stat(it, ItemStat.Range), Tint.Gold);
+        float dealt = 0f;
+        foreach (var e in _targets)
+        {
+            dealt += _c.Damage.Hit(e, dmg, ho);
+            _c.Damage.Knock(e, fx.Knock);
+        }
+        Lifesteal(fx, dealt);
+        // A chilling ring (the Snow Globe) flashes icy, any other gold.
+        _c.Fb.Fx(FxKind.Blast, _c.L.W / 2f, _c.L.MouthY, Stat(it, ItemStat.Range), a.OnHit.SlowDur > 0 ? Tint.Freeze : Tint.Gold);
         _c.Fb.ItemFx(FxKind.Sparkle, it);
         run.MouthOpen = Math.Max(run.MouthOpen, 0.8f);
         run.Shake = Math.Max(run.Shake, 3f);
@@ -402,12 +451,24 @@ public class ItemFiring : UnityEngine.MonoBehaviour
     {
         var run = _c.Run;
         bool did = Cleanse(it, a, fx);
+        float amount = Stat(it, ItemStat.Amount);
         if (run.Hp < run.MaxHp)
         {
-            float h = Math.Min(run.MaxHp - run.Hp, Stat(it, ItemStat.Amount));
+            float h = Math.Min(run.MaxHp - run.Hp, amount);
             run.Hp += h;
+            amount -= h;
             did = true;
             _c.Fb.Float(FloatKind.MimicHeal, _c.L.W / 2f + _c.Rng.Range(-60f, 60f), _c.L.LidTop + 20f, JsMath.Round(h), Tint.MimicHeal);
+        }
+        // Sunrise Tonic: what heals past max HP becomes shield (up to the usual cap), in a fight only.
+        if (fx.Overheal && amount > 0 && _live.Count > 0)
+        {
+            float cap = run.MaxHp * 0.5f;
+            if (run.Shield < cap)
+            {
+                run.Shield = Math.Min(cap, run.Shield + amount);
+                did = true;
+            }
         }
         if (!did) return false;
         _c.Fb.ItemFx(FxKind.Sparkle, it);

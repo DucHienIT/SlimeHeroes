@@ -1,7 +1,7 @@
 using System;
 
-// Everything in flight, its impact, spitting, and the fire pools impacts leave
-// (demo: combat.js updateProjectiles / hitProj / spit / updateZones).
+// Everything in flight, its impact, and the fire pools impacts leave (demo: combat.js updateProjectiles / hitProj /
+// updateZones; its spit went with every touch in a fight, 2026-12-15).
 public class ProjectileManager : UnityEngine.MonoBehaviour
 {
     private BattleManager _c;
@@ -40,9 +40,19 @@ public class ProjectileManager : UnityEngine.MonoBehaviour
         for (int i = list.Count - 1; i >= 0; i--)
         {
             if (!list[i].Done) continue;
+            ComeBack(list[i]);
             _c.FreeProj(list[i]);
             list.RemoveAt(i);
         }
+    }
+
+    // A thrown item's picture ended (hit, or flew off): with none of its copies left in flight, the item flies back
+    // from there to its place behind the slime (ItemInstance.StartDash, the way back only).
+    private static void ComeBack(Projectile p)
+    {
+        var it = p.From;
+        if (!p.Away || it == null || it.Thrown <= 0) return;
+        if (--it.Thrown == 0) it.StartDash(p.X, p.Y, ItemInstance.ThrowBackTime, true);
     }
 
     // Flies straight, hitting each foe on its line once; may knock them back.
@@ -61,9 +71,7 @@ public class ProjectileManager : UnityEngine.MonoBehaviour
             if (BattleManager.Dist(p.X, p.Y, e.X, e.Y) >= e.Def.R + p.Width * 0.5f) continue;
             p.HitSet.Add(e);
             _c.Damage.Hit(e, p.Dmg, p.Hit);
-            if (p.Knock <= 0 || e.Dead || e.State == EnemyState.Flee) continue;
-            e.Y = Math.Max(L.GateY + T.KnockMinY, e.Y - p.Knock);
-            if (e.State == EnemyState.Act) e.State = EnemyState.Walk;
+            _c.Damage.Knock(e, p.Knock);
         }
         float off = T.PierceOffscreen;
         if (p.Life <= 0 || p.Y < L.FieldTop - off || p.X < -off || p.X > L.W + off) p.Done = true;
@@ -83,13 +91,16 @@ public class ProjectileManager : UnityEngine.MonoBehaviour
             case ProjKind.Throw:
                 if (p.Target == null || p.Target.Dead) break;
                 dmg.Hit(p.Target, p.Dmg, p.Hit);
+                dmg.Knock(p.Target, p.Knock);
                 if (p.Splash > 0)
                 {
                     var es = _c.EnemyList;
                     for (int i = 0; i < es.Count; i++)
                     {
                         var e = es[i];
-                        if (!e.Dead && e != p.Target && BattleManager.Dist(e.X, e.Y, p.Tx, p.Ty) < p.R) dmg.Hit(e, p.Dmg * p.Splash, p.Hit);
+                        if (e.Dead || e == p.Target || BattleManager.Dist(e.X, e.Y, p.Tx, p.Ty) >= p.R) continue;
+                        dmg.Hit(e, p.Dmg * p.Splash, p.Hit);
+                        dmg.Knock(e, p.Knock);
                     }
                     fb.Fx(FxKind.Slash, p.Tx, p.Ty, p.R);
                 }
@@ -101,16 +112,13 @@ public class ProjectileManager : UnityEngine.MonoBehaviour
                 fb.Sound(Sfx.Hit, 0.04f);
                 break;
             case ProjKind.Fireball:
-                dmg.Aoe(p.Tx, p.Ty, p.R, p.Dmg, true);
+                dmg.Aoe(p.Tx, p.Ty, p.R, p.Dmg, p.Hit, p.Knock);
                 fb.Fx(FxKind.Blast, p.Tx, p.Ty, p.R, Tint.FireBlast);
                 if (p.ZoneDur > 0) AddZone(p.Tx, p.Ty, p.R * T.ZoneRadiusFireball, p.ZoneDps, p.ZoneDur);
                 break;
             case ProjKind.Lob:
-                dmg.Explode(p.Tx, p.Ty, p.Dmg, p.R, _c.Run.Data.Item("bomb"), p.Look != null && p.Look.HasTag(ItemTags.Holy));
+                dmg.Explode(p.Tx, p.Ty, p.Dmg, p.R, p.Look, p.Hit, true, p.Knock);
                 if (p.ZoneDur > 0) AddZone(p.Tx, p.Ty, p.R * T.ZoneRadiusLob, p.ZoneDps, p.ZoneDur);
-                break;
-            case ProjKind.Spit:
-                dmg.Explode(p.Tx, p.Ty, p.Dmg, p.R, p.SpatItem.Def, p.SpatItem.Def.HasTag(ItemTags.Holy));
                 break;
         }
     }
@@ -143,27 +151,5 @@ public class ProjectileManager : UnityEngine.MonoBehaviour
             _c.FreeZone(zones[i]);
             zones.RemoveAt(i);
         }
-    }
-
-    // SPIT: the item flies from the middle of the mouth to (x, y) and bursts, ignoring armor.
-    public void Spit(ItemInstance it, float x, float y)
-    {
-        var run = _c.Run;
-        var L = _c.L;
-        float acid = 1f + run.Mut(MutationId.Acid) * _c.R.MutVal.Acid;
-        var p = _c.NewProj(ProjKind.Spit);
-        p.X = p.StartX = L.W / 2f;
-        p.Y = p.StartY = L.MouthGapY;
-        p.Tx = x;
-        p.Ty = Math.Min(y, L.MouthY);
-        p.Spd = _c.R.Spit.Speed;
-        p.Dmg = it.Def.At(ItemStat.Spit, it.Star, _c.R) * acid;
-        p.R = it.Def.At(ItemStat.SpitR, it.Star, _c.R);
-        p.SpatItem = it;
-        p.Look = it.Def;
-        run.MouthOpen = 1.4f;
-        run.Stats.Spits++;
-        _c.Fb.Sound(Sfx.Spit);
-        _c.Fb.Toast(ToastKind.Spat, item: it.Def);
     }
 }

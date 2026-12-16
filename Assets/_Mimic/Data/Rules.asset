@@ -48,6 +48,7 @@ MonoBehaviour:
       ViewBot: 616
       JawSnap: 95
       CamFollow: 0.25
+      DropCurve: 1.5
     Mimic:
       Hp: 240
       StartCells:
@@ -101,23 +102,17 @@ MonoBehaviour:
       - X: 5
         Y: 3
       GrowPerWave: 1
-      TrayCap: 4
-      TrayMax: 6
-      TrayRows: 2
       StarterTray:
       - bow
       Starter:
-      - Id: fang
+      - Id: hammer
         X: 2
         Y: 0
-      - Id: fang
-        X: 3
-        Y: 0
-      - Id: dagger
+      - Id: froststar
         X: 1
         Y: 1
-      - Id: coin
-        X: 2
+      - Id: clover
+        X: 4
         Y: 1
     Star:
       Max: 5
@@ -228,9 +223,6 @@ MonoBehaviour:
     Reward:
       Cards: 3
       ItemCards: 1
-      AdRerolls: 3
-      AdTakeAllFrom: 1
-      AdTakeAlls: 1
     Meta:
       XpBase: 120
       XpStep: 70
@@ -248,13 +240,8 @@ MonoBehaviour:
       ChestAt: 03000000060000000a000000
       ChestCoins: 46000000960000002c010000
       UnlockFoeLevel: 2
-      QuestChapter: 3
-      TalentCostBase: 10
-      TalentCostStep: 10
       ItemStarCoins: 10
       FoeCoins: 10
-      DoubleFromChapter: 2
-      SpeedAdMinutes: 60
     Combat:
       SpawnSpread: 110
       TargetMargin: 30
@@ -297,7 +284,6 @@ MonoBehaviour:
       KnockMinY: 20
       PhoenixBlastDmg: 60
       PhoenixBlastReach: 160
-      ReviveHp: 1
       SummonSpread: 50
       SummonClamp: 80
       SummonBack: 30
@@ -308,111 +294,18 @@ MonoBehaviour:
       TongueDelay: 0.25
       LootFlyTime: 0.35
       ClearDelay: 1.1
-      WinClearDelay: 2.4
       WaveHealFrac: 0.1
       ChewDelay: 0.6
       ChargeCapAtWaveStart: 0.6
       StartChargeMax: 0.3
+      DeployTime: 0.5
       WalkTime: 1.8
       CritBase: 2
-    Haste:
-      FromChapter: 2
-      CdMul: 0.5
-      Time: 60
-    SlotAd:
-      FromChapter: 2
-      Waves: 0300000006000000
-      Chance: 0.5
-      Cells: 2
-      SureChapter: 2
-      SureWave: 3
-    Afk:
-      AfterChapter: 3
-      CapMinutes: 720
-      CoinsPerHour: 120
-      XpPerHour: 150
-      ItemMinutes: 240
-      BlueprintMinutes: 40
-      ReadyMinutes: 10
-      GreetMinutes: 60
-      QuickMinutes: 360
-      QuickPerDay: 3
-    Tower:
-      AfterChapter: 4
-      TicketMinutes: 480
-      MaxTickets: 3
-      AdTicketsPerDay: 2
-      Chapters: 4
-      FloorsPerChapter: 10
-      Picks: 3
-      HpBase: 0.6
-      HpPerFloor: 0.36
-      DmgBase: 0.7
-      DmgPerFloor: 0.18
-      CoinsBase: 120
-      CoinsPerFloor: 30
-      XpBase: 0
-      XpPerFloor: 0
-      BossMul: 2
-      Items: 1
-      BossItems: 2
-      RarityWeights:
-      - 80
-      - 20
-      BossRarityWeights:
-      - 0
-      - 70
-      - 30
-      BlueprintEvery: 2
-      Blueprints:
-      - 1
-      - 1
-      - 2
-      - 2
-      - 2
-      - 4
-      - 4
-      - 4
-      - 6
-      - 6
-      - 6
-      - 8
-      - 8
-      - 8
-      - 10
-      - 10
-      - 10
-      BlueprintStep: 2
-      BlueprintStepEvery: 3
-      DropItems: 0
-      FoeCoinBase: 1
-      FoeCoinPerFloor: 0.1
-      BossCoinMul: 10
-      DoubleCoins: 0
-      RapidFire: 0
-      TakeAll: 0
-      Foes: 45
-      SpawnSpeed: 2
-      ContinueTickets: 0
-      FightAtOnce: 1
-      BossDelay: 4
-      BossPool: []
-      FloorsPerBoss: 2
-      BossHpRef: 1200
-      PickStarCap: 3
-      Kit:
-      - Id: 
-        Star: 3
-        Belly: 2
-        Tray: 2
-      - Id: 
-        Star: 3
-        Belly: 1
-        Tray: 1
-      - Id: 
-        Star: 2
-        Belly: 2
-        Tray: 2
-      KitPool: []
-      KitMaxRarity: 2
-      KitMaxCells: 28
+      ChillToFreeze: 3
+      FreezeTime: 0.8
+      ShockMul: 0.25
+      PoisonMaxStacks: 5
+      BurnSpreadR: 120
+      Resonance: 0.1
+      ScorchDur: 3
+      ShieldBurstReach: 200

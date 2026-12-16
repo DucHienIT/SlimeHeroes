@@ -49,7 +49,7 @@ namespace Mimic.Tests
             {
                 var e = run.Combat.Foes.Spawn(Foe, 360f, 420f);
                 float hp = e.Hp;
-                run.Combat.Damage.Aoe(e.X, e.Y, 40f, 10f, true);
+                run.Combat.Damage.Aoe(e.X, e.Y, 40f, 10f, default);
                 Assert.Less(e.Hp, hp, "the blast was dodged");
                 hp = e.Hp;
                 run.Combat.Damage.Hit(e, 10f, HitOpts.Pierce(Tint.Burp));

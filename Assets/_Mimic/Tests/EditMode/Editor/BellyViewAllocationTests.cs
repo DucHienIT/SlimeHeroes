@@ -8,8 +8,9 @@ using UnityEngine.SceneManagement;
 
 namespace Mimic.Tests
 {
-    // CODE_RULES 5.1 for the belly: once warm, a frame of BellyView (full bag mid-fight, and a drag in progress)
-    // allocates nothing. The prefab is drawn in a preview scene, driven through its private Draw, nothing rendered.
+    // CODE_RULES 5.1 for the belly: once warm, a frame of BellyView (full bag mid-fight, and a drag in progress between
+    // waves) allocates nothing. The prefab is drawn in a preview scene, driven through its private Draw, nothing rendered.
+    // Every touch is a prep phase's (2026-12-15: in a fight the items are out behind the slime and none is touched).
     public class BellyViewAllocationTests
     {
         private const BindingFlags Any = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
@@ -37,7 +38,7 @@ namespace Mimic.Tests
             var eyeGo = new GameObject("Eye");
             SceneManager.MoveGameObjectToScene(eyeGo, _scene);
             var eye = eyeGo.AddComponent<FpvEye>();
-            eye.Set(12f, 2f);
+            eye.Set(12f, 2f, 0f);
             _gestures = new BellyGestures(_run, new BellyFrame(_data.Rules));
             typeof(BellyView).GetField("_eye", Any).SetValue(_view, eye);
             typeof(BellyView).GetField("_gestures", Any).SetValue(_view, _gestures);
@@ -56,12 +57,17 @@ namespace Mimic.Tests
         }
 
         // A full belly in a fight: every star look, stone, plague, charge fills, a hex with its line.
-        private void FullBagFight()
+        private void FullBagFight() => FullBag(true);
+
+        // The same belly between waves, with loot on the shelf (the kit's loose items and a gem), for the touches.
+        private void FullBagPrep() => FullBag(false);
+
+        private void FullBag(bool fight)
         {
             _run.NewRun(0, false);
             foreach (var it in new System.Collections.Generic.List<ItemInstance>(_run.Bag.Items)) _run.Bag.Remove(it);
             _run.Bag.Grow(_run.Bag.Cols * _run.Bag.Rows, null);
-            string[] ids = { "fang", "dagger", "coin", "bomb", "gem", "potion" };
+            string[] ids = { "snowball", "froststar", "clover", "bomb", "gem", "potion" };
             int n = 0;
             for (int y = 0; y < _run.Bag.Rows; y++)
                 for (int x = 0; x < _run.Bag.Cols; x++, n++)
@@ -72,8 +78,9 @@ namespace Mimic.Tests
                     if (n % 7 == 3) it.Stun = 2.5f;
                     if (n % 11 == 5) it.Sick = 2f;
                 }
-            _run.PlaceInTray(_run.MakeItem("gem", 3), 1, 0);
-            _run.StartWave();
+            _run.Combat.Loot.Drop(_run.MakeItem("gem", 3), 360f, 250f);
+            if (fight) _run.StartWave();
+            Assert.AreEqual(fight ? RunPhase.Fight : RunPhase.Prep, _run.Phase);
             _run.Feedback.Clear();
         }
 
@@ -82,7 +89,7 @@ namespace Mimic.Tests
         {
             var fr = _gestures.Frame;
             float x = fr.CellX(1) + fr.Cell / 2f, y = fr.CellY(3) + fr.Cell / 2f;
-            Assert.AreEqual("dagger", _run.Bag.At(1, 3).Id);
+            Assert.AreEqual("froststar", _run.Bag.At(1, 3).Id);
             Assert.IsTrue(_gestures.Down(x, y, 0f, 1));
             _gestures.Move(x + 20f, y - 20f, 1);
             Assert.IsTrue(_gestures.Dragging, "the dagger did not lift");
@@ -116,7 +123,7 @@ namespace Mimic.Tests
         [Test]
         public void DragFrameAllocatesNothing()
         {
-            FullBagFight();
+            FullBagPrep();
             // Free a cell next to a coin, then hold a dagger over it, wiggling the finger every frame.
             var target = _run.Bag.At(3, 2);
             _run.Bag.Remove(target);
@@ -145,7 +152,7 @@ namespace Mimic.Tests
         [Test]
         public void SwapDragFrameAllocatesNothing()
         {
-            FullBagFight();
+            FullBagPrep();
             Assert.AreEqual("bomb", _run.Bag.At(3, 2).Id);
             LiftDagger();
             var fr = _gestures.Frame;
@@ -169,14 +176,14 @@ namespace Mimic.Tests
         [Test]
         public void SwapFlightFrameAllocatesNothing()
         {
-            FullBagFight();
+            FullBagPrep();
             var bomb = _run.Bag.At(3, 2);
             var dagger = _run.Bag.At(1, 3);
             LiftDagger();
             var fr = _gestures.Frame;
             _gestures.Move(fr.CellX(3) + fr.Cell / 2f, fr.CellY(2) + fr.Cell / 2f + _data.Rules.Layout.DragLift, 1);
             Assert.AreSame(bomb, _gestures.Swap);
-            _gestures.Up(1, false, 0f, 0f);
+            _gestures.Up(1, false);
             Assert.Greater(bomb.Fly, 0f);
             Action step = () =>
             {
@@ -264,11 +271,11 @@ namespace Mimic.Tests
         [Test]
         public void BoosterDragFrameAllocatesNothing()
         {
-            FullBagFight();
+            FullBagPrep();
             _run.Bag.Remove(_run.Bag.At(1, 2));
             var fr = _gestures.Frame;
             float x = fr.CellX(2) + fr.Cell / 2f, y = fr.CellY(3) + fr.Cell / 2f;
-            Assert.AreEqual("coin", _run.Bag.At(2, 3).Id);
+            Assert.AreEqual("clover", _run.Bag.At(2, 3).Id);
             Assert.IsTrue(_gestures.Down(x, y, 0f, 1));
             _gestures.Move(x + 20f, y - 20f, 1);
             Assert.IsTrue(_gestures.Dragging, "the coin did not lift");
@@ -291,19 +298,19 @@ namespace Mimic.Tests
             _gestures.Cancel();
         }
 
-        // A coin pressed in the tray, then lifted over it: its reach round it as it shows, over the tray, no arrow (it
-        // showed nothing off the belly).
+        // A coin pressed on the shelf, then lifted over it: its reach round it as it shows, over the shelf, no arrow (it
+        // shows nothing off the belly).
         [Test]
-        public void HeldTrayBoosterShowsItsReach()
+        public void HeldShelfBoosterShowsItsReach()
         {
-            FullBagFight();
-            var coin = _run.MakeItem("coin", 1);
-            int cx = -1;
-            for (int x = 0; x < _run.Tray.Cols && cx < 0; x++) if (_run.Tray.CanPlace(coin, x, 0)) cx = x;
-            Assert.GreaterOrEqual(cx, 0, "no tray cell for the coin");
-            _run.PlaceInTray(coin, cx, 0);
+            FullBagPrep();
+            MimicTestData.EmptyShelf(_run);
+            var coin = _run.MakeItem("clover", 1);
+            _run.Combat.Loot.Drop(coin, 360f, 250f);
             var fr = _gestures.Frame;
-            float px = fr.TrayX0(_run.Tray) + (cx + 0.5f) * fr.Cell, py = fr.TrayTop + 0.5f * fr.Cell;
+            var spots = new ShelfSpot[BellyLayout.ShelfCapacity];
+            Assert.AreEqual(1, BellyLayout.LayShelf(fr, _run.Combat.Floor, spots));
+            float px = spots[0].X, py = spots[0].Y;
             Assert.IsTrue(_gestures.Down(px, py, 0f, 1));
             Assert.AreSame(coin, _gestures.Item);
             _gestures.Tick(1f);
@@ -313,16 +320,16 @@ namespace Mimic.Tests
             Assert.AreEqual(4, Shown(fills), "the coin's four sides");
             Assert.AreEqual(0, Shown(BoostPool<SpriteRenderer>("_arrows")));
             Assert.Less(Vector3.Distance(fills[0].transform.localPosition, LogicalFrame.ToWorld(px, py)), LogicalFrame.Units(2f * fr.Cell),
-                "the squares are not round the coin in the tray");
-            Assert.Greater(fills[0].sortingOrder, SortingBand.Shelf, "the squares are under the tray");
+                "the squares are not round the coin on the shelf");
+            Assert.Greater(fills[0].sortingOrder, SortingBand.Shelf, "the squares are under the shelf");
             Assert.Less(fills[0].sortingOrder, SortingBand.Drag, "the squares are over the held item");
-            TestContext.WriteLine("booster held in the tray: " + bytes + " B over " + Frames + " frames");
+            TestContext.WriteLine("booster held on the shelf: " + bytes + " B over " + Frames + " frames");
             Assert.AreEqual(0, bytes);
 
             _gestures.Move(px + 20f, py - 20f, 1);
             Assert.IsTrue(_gestures.Dragging, "the coin did not lift");
             _draw(_run, Dt);
-            Assert.AreEqual(DropZone.Tray, _gestures.Zone);
+            Assert.AreEqual(DropZone.Shelf, _gestures.Zone);
             Assert.AreEqual(4, Shown(fills), "no squares round the lifted coin");
             _gestures.Cancel();
         }
@@ -333,7 +340,7 @@ namespace Mimic.Tests
         {
             FullBagFight();
             var coin = _run.Bag.At(2, 2);
-            Assert.AreEqual("coin", coin.Id);
+            Assert.AreEqual("clover", coin.Id);
             var view = (BoostView)Boost;
             long best = long.MaxValue;
             using (var alloc = new AllocCounter())
@@ -352,48 +359,86 @@ namespace Mimic.Tests
             Assert.AreEqual(0, best);
         }
 
-        // The dagger held over the tray: the landing cells on the tray's grid, and a spot found for it when the one
-        // under the finger is taken (the gem there is stoned, so it does not swap with it).
+        // A booster that never attacks (a clover between a frost star and a snowball) out in a fight (2026-12-16): it
+        // takes no place in the half ring, stays in the belly (gone with the board), and its picture sits as a badge on
+        // each item it buffs. Then a frame with the badges on allocates nothing.
         [Test]
-        public void TrayDragFrameAllocatesNothing()
+        public void BoosterStaysInTheBellyAndBadgesWhatItBuffs()
         {
-            FullBagFight();
-            _run.Tray.At(1, 0).Stun = 5f;
+            _run.NewRun(0, false);
+            foreach (var it in new System.Collections.Generic.List<ItemInstance>(_run.Bag.Items)) _run.Bag.Remove(it);
+            _run.Bag.Grow(_run.Bag.Cols * _run.Bag.Rows, null);
+            var star = _run.MakeItem("froststar", 1);
+            var clover = _run.MakeItem("clover", 1);
+            var ball = _run.MakeItem("snowball", 1);
+            _run.Bag.Place(star, 1, 1);
+            _run.Bag.Place(clover, 2, 1);
+            _run.Bag.Place(ball, 3, 1);
+            _run.Bag.Recompute(0);
+            Assert.IsTrue(clover.BuffOnly, "the clover should be a booster that never attacks");
+            Assert.IsFalse(star.BuffOnly);
+            Assert.Contains(clover, star.Buffs, "the clover does not buff the frost star next to it");
+            _run.StartWave();
+            _run.Feedback.Clear();
+            // All the way out (the way out is the sim's; FightSnapshot does the same).
+            typeof(BellyView).GetField("_fightT", Any).SetValue(_view, 1f);
+            for (int f = 0; f < WarmFrames; f++) _draw(_run, Dt);
+
+            var fr = _gestures.Frame;
+            var views = (ItemView[])typeof(BellyView).GetField("_bagItems", Any).GetValue(_view);
+            int ci = IndexOf(clover), si = IndexOf(star), bi = IndexOf(ball);
+            Assert.IsFalse(views[ci].gameObject.activeSelf, "the clover should be gone with the board");
+            Assert.AreEqual(fr.HeroX, clover.ShowX, 0.01f, "a thief should pull the clover out of the slime's middle");
+            // Two in the ring, evenly: a quarter and three quarters of the half circle.
+            Assert.Less(star.RingX, 0f);
+            Assert.Greater(ball.RingX, 0f);
+            Assert.AreEqual(-star.RingX, ball.RingX, 0.01f, "the two attackers are not evenly round the slime");
+
+            var picture = ((BellyArt)typeof(ItemView).GetField("_art", Any).GetValue(views[si])).Item("clover").PictureAt(1, _data.Rules.Star.Max);
+            foreach (int v in new[] { si, bi })
+            {
+                var icons = (SpriteRenderer[])typeof(ItemView).GetField("_buffIcons", Any).GetValue(views[v]);
+                var discs = (SpriteRenderer[])typeof(ItemView).GetField("_buffDiscs", Any).GetValue(views[v]);
+                Assert.IsTrue(icons[0].enabled && discs[0].enabled, "no clover badge on " + views[v].Item.Id);
+                Assert.AreSame(picture, icons[0].sprite);
+                Assert.IsFalse(icons[1].enabled, "one booster, one badge");
+            }
+
+            long bytes = QuietestFrames(() => _draw(_run, Dt));
+            TestContext.WriteLine("fight with buff badges: " + bytes + " B over " + Frames + " frames");
+            Assert.AreEqual(0, bytes);
+        }
+
+        private int IndexOf(ItemInstance it)
+        {
+            var items = _run.Bag.Items;
+            for (int i = 0; i < items.Count; i++) if (items[i] == it) return i;
+            Assert.Fail(it.Id + " is not in the belly");
+            return -1;
+        }
+
+        // The dagger held over the shelf: where it would lie there worked out every frame (BellyLayout.ShelfDropAt, the
+        // shelf twins it could merge into), the ghost lying bare over the pile of the kit's loose items and a gem.
+        [Test]
+        public void ShelfDragFrameAllocatesNothing()
+        {
+            FullBagPrep();
             LiftDagger();
             var fr = _gestures.Frame;
-            float tx = fr.TrayX0(_run.Tray) + 1.5f * fr.Cell;
-            float ty = fr.TrayTop + 0.5f * fr.Cell + BellyGestures.TrayDragLift;
+            float tx = LogicalFrame.Width / 2f;
+            float ty = fr.ShelfY + fr.ShelfH / 2f + _run.Data.Rules.Layout.DragLift;
             int frame = 0;
             Action step = () =>
             {
                 _gestures.Move(tx + (frame++ % 2), ty, 1);
                 _draw(_run, Dt);
             };
+            _gestures.Tick(1f);
             for (int f = 0; f < WarmFrames; f++) step();
             long bytes = QuietestFrames(step);
-            Assert.AreEqual(DropZone.Tray, _gestures.Zone);
-            Assert.IsTrue(_gestures.Valid, "the dagger finds no spot in the tray");
-            Assert.IsFalse(_gestures.Gx == 1 && _gestures.Gy == 0, "the gem's cell was taken as free");
-            TestContext.WriteLine("drag over the tray: " + bytes + " B over " + Frames + " frames");
-            Assert.AreEqual(0, bytes);
-            _gestures.Cancel();
-        }
-
-        [Test]
-        public void SpitAimFrameAllocatesNothing()
-        {
-            FullBagFight();
-            LiftDagger();
-            int frame = 0;
-            Action step = () =>
-            {
-                _gestures.Move(300f + (frame++ % 3) * 10f, 320f, 1);
-                _draw(_run, Dt);
-            };
-            for (int f = 0; f < WarmFrames; f++) step();
-            long bytes = QuietestFrames(step);
-            Assert.AreEqual(DropZone.Spit, _gestures.Zone);
-            TestContext.WriteLine("spit aim: " + bytes + " B over " + Frames + " frames");
+            Assert.AreEqual(DropZone.Shelf, _gestures.Zone);
+            Assert.IsTrue(_gestures.Valid, "the dagger finds no place on the shelf");
+            TestContext.WriteLine("drag over the shelf: " + bytes + " B over " + Frames + " frames");
             Assert.AreEqual(0, bytes);
             _gestures.Cancel();
         }

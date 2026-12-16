@@ -169,10 +169,6 @@ MonoBehaviour:
     Sprite: {fileID: 21300000, guid: 5843ed47722c1754bb02f354d716780f, type: 3}
   - Key: enemy_zombie
     Sprite: {fileID: 21300000, guid: a4b0f1cd4969cfc47b5af4bdfeb4cc4e, type: 3}
-  - Key: item_axe
-    Sprite: {fileID: 21300000, guid: 59164819fbc5bda46a5f88aa3aed693c, type: 3}
-  - Key: item_axe_max
-    Sprite: {fileID: 21300000, guid: 21b84d6309c348bfbbdf303925d19a87, type: 3}
   - Key: item_bell
     Sprite: {fileID: 21300000, guid: f67ba40fcf8dbdf4a839e918bdfbea27, type: 3}
   - Key: item_bell_max
@@ -181,6 +177,10 @@ MonoBehaviour:
     Sprite: {fileID: 21300000, guid: ef391869ac467254986818b95fd9b83a, type: 3}
   - Key: item_bomb_max
     Sprite: {fileID: 21300000, guid: f564dc23c2dc486b98ba48db778a2a27, type: 3}
+  - Key: item_boomerang
+    Sprite: {fileID: 21300000, guid: 9cfa133ff3d7bd146b0538bd144703fb, type: 3}
+  - Key: item_boomerang_max
+    Sprite: {fileID: 21300000, guid: 4a7d52de4fbe43bdb2b2b0efe3766d59, type: 3}
   - Key: item_bow
     Sprite: {fileID: 21300000, guid: 7b5c1eaba78c63b45adb04e41806c864, type: 3}
   - Key: item_bow_max
@@ -189,9 +189,9 @@ MonoBehaviour:
     Sprite: {fileID: 21300000, guid: 58861164a6bd62243ba010835a537f70, type: 3}
   - Key: item_candle_max
     Sprite: {fileID: 21300000, guid: ba30bce4254c494ca219246fe41c0016, type: 3}
-  - Key: item_coin
+  - Key: item_clover
     Sprite: {fileID: 21300000, guid: 3333aec8a8ebd1541912bbd555271e5c, type: 3}
-  - Key: item_coin_max
+  - Key: item_clover_max
     Sprite: {fileID: 21300000, guid: aaa74def926744d8a062581cc73db138, type: 3}
   - Key: item_croctooth
     Sprite: {fileID: 21300000, guid: 74c06966b32033d4a8ed36d03380e9d1, type: 3}
@@ -201,26 +201,26 @@ MonoBehaviour:
     Sprite: {fileID: 21300000, guid: 8008b7a5f2df6bd48bfebe2b8a0e24cb, type: 3}
   - Key: item_crossbow_max
     Sprite: {fileID: 21300000, guid: a5463cb6f4ef318448b39561e743da1d, type: 3}
-  - Key: item_dagger
-    Sprite: {fileID: 21300000, guid: a78f38466ab69d646975898a42549628, type: 3}
-  - Key: item_dagger_max
-    Sprite: {fileID: 21300000, guid: 439377c5453d4c5d87114266743da034, type: 3}
   - Key: item_elvenbow
     Sprite: {fileID: 21300000, guid: ab05db14c6032b44e9cbdcb1aacbde2c, type: 3}
   - Key: item_elvenbow_max
     Sprite: {fileID: 21300000, guid: 59eb0148d9d2db84eb780e05c0eeaae5, type: 3}
-  - Key: item_fang
-    Sprite: {fileID: 21300000, guid: 8b040ba9543936f4b8d42cb458ae0bd9, type: 3}
-  - Key: item_fang_max
-    Sprite: {fileID: 21300000, guid: 26a4bdcb836d47bfacb8ca47d2bf8602, type: 3}
   - Key: item_flame
     Sprite: {fileID: 21300000, guid: c7153747fc2e0aa40984bc92078a39f4, type: 3}
   - Key: item_flame_max
     Sprite: {fileID: 21300000, guid: 31140119dd504585a0a6829cc992ed67, type: 3}
+  - Key: item_froststar
+    Sprite: {fileID: 21300000, guid: a78f38466ab69d646975898a42549628, type: 3}
+  - Key: item_froststar_max
+    Sprite: {fileID: 21300000, guid: 439377c5453d4c5d87114266743da034, type: 3}
   - Key: item_gem
     Sprite: {fileID: 21300000, guid: 75b134ba832369c4c89a6fe8c8bcc507, type: 3}
   - Key: item_gem_max
     Sprite: {fileID: 21300000, guid: bdea1fea3c7240db8cb4b95c229d85eb, type: 3}
+  - Key: item_hammer
+    Sprite: {fileID: 21300000, guid: 8b040ba9543936f4b8d42cb458ae0bd9, type: 3}
+  - Key: item_hammer_max
+    Sprite: {fileID: 21300000, guid: 26a4bdcb836d47bfacb8ca47d2bf8602, type: 3}
   - Key: item_holywater
     Sprite: {fileID: 21300000, guid: 8169f6a1c206b984d83febb6f65041d2, type: 3}
   - Key: item_holywater_max
@@ -229,14 +229,10 @@ MonoBehaviour:
     Sprite: {fileID: 21300000, guid: 8077395944dd7884881c1aeb4d1d979a, type: 3}
   - Key: item_icespear_max
     Sprite: {fileID: 21300000, guid: bf33a67da84dd9e439a048530469458f, type: 3}
-  - Key: item_orb
-    Sprite: {fileID: 21300000, guid: e7514e14bc854034da9ac46e89e8df71, type: 3}
-  - Key: item_orb_max
-    Sprite: {fileID: 21300000, guid: 96ae2e9e7ee049488b388c2eacf395db, type: 3}
-  - Key: item_pick
-    Sprite: {fileID: 21300000, guid: 9cfa133ff3d7bd146b0538bd144703fb, type: 3}
-  - Key: item_pick_max
-    Sprite: {fileID: 21300000, guid: 4a7d52de4fbe43bdb2b2b0efe3766d59, type: 3}
+  - Key: item_mace
+    Sprite: {fileID: 21300000, guid: d604fbeea4501b64684d0c30b266e842, type: 3}
+  - Key: item_mace_max
+    Sprite: {fileID: 21300000, guid: 42aab48b5b4018e4dad2f91ee7401b98, type: 3}
   - Key: item_potion
     Sprite: {fileID: 21300000, guid: a6327e7ec9c96f3408c990f882ab81eb, type: 3}
   - Key: item_potion_max
@@ -249,14 +245,14 @@ MonoBehaviour:
     Sprite: {fileID: 21300000, guid: 30bb5004b3e38fb418c2507a0d683b7c, type: 3}
   - Key: item_scale_max
     Sprite: {fileID: 21300000, guid: f7e6e3fa5c4044c591b308361d534260, type: 3}
+  - Key: item_scythe
+    Sprite: {fileID: 21300000, guid: 59164819fbc5bda46a5f88aa3aed693c, type: 3}
+  - Key: item_scythe_max
+    Sprite: {fileID: 21300000, guid: 21b84d6309c348bfbbdf303925d19a87, type: 3}
   - Key: item_shield
     Sprite: {fileID: 21300000, guid: a32eb7fe74557754b995ab3d57b2e359, type: 3}
   - Key: item_shield_max
     Sprite: {fileID: 21300000, guid: 6e403e0ef0af403892f0d7c04c6c69c6, type: 3}
-  - Key: item_shovel
-    Sprite: {fileID: 21300000, guid: d604fbeea4501b64684d0c30b266e842, type: 3}
-  - Key: item_shovel_max
-    Sprite: {fileID: 21300000, guid: 42aab48b5b4018e4dad2f91ee7401b98, type: 3}
   - Key: item_skull
     Sprite: {fileID: 21300000, guid: a4388a0c5c2d3224a8ce7371f551eebd, type: 3}
   - Key: item_skull_max
@@ -281,6 +277,10 @@ MonoBehaviour:
     Sprite: {fileID: 21300000, guid: 4b26070b155ff034d9fd092e53c9ea5b, type: 3}
   - Key: item_thornwhip_max
     Sprite: {fileID: 21300000, guid: 990379ca6bcc7344cba5a3f9f99a8772, type: 3}
+  - Key: item_thunderring
+    Sprite: {fileID: 21300000, guid: e7514e14bc854034da9ac46e89e8df71, type: 3}
+  - Key: item_thunderring_max
+    Sprite: {fileID: 21300000, guid: 96ae2e9e7ee049488b388c2eacf395db, type: 3}
   - Key: item_tnt
     Sprite: {fileID: 21300000, guid: 9fab613e130072b4bb454955afdf0db4, type: 3}
   - Key: item_tnt_max
@@ -331,68 +331,6 @@ MonoBehaviour:
     Sprite: {fileID: 21300000, guid: 989f9510572e3be4889ad015ca565267, type: 3}
   - Key: mut_tongue
     Sprite: {fileID: 21300000, guid: 2e14ec3d6bdac5747baf1c1a41c6092b, type: 3}
-  - Key: quest_b12
-    Sprite: {fileID: 21300000, guid: 0e0fbf1e9e5fa054a9ff1480fe1992d8, type: 3}
-  - Key: quest_b3
-    Sprite: {fileID: 21300000, guid: d28dcd706432f134c84597c1553765f4, type: 3}
-  - Key: quest_e15
-    Sprite: {fileID: 21300000, guid: 64bfadca34f569348b935ddcd18a8b2a, type: 3}
-  - Key: quest_e3
-    Sprite: {fileID: 21300000, guid: f68f87b483b7bc147925f0b8306af934, type: 3}
-  - Key: quest_eat150
-    Sprite: {fileID: 21300000, guid: 11dcf8b3eca0dd846a0cb92ab1c6136e, type: 3}
-  - Key: quest_hard1
-    Sprite: {fileID: 21300000, guid: a3ffb5ab5ba5370469a01c5f6008695b, type: 3}
-  - Key: quest_items
-    Sprite: {fileID: 21300000, guid: 70f17b18138327b4688f310d7db727b2, type: 3}
-  - Key: quest_k100
-    Sprite: {fileID: 21300000, guid: 4281c5044ad0f6a488a18378e9d57a94, type: 3}
-  - Key: quest_k1000
-    Sprite: {fileID: 21300000, guid: 5478a0d26367beb4891c39ea29b540e2, type: 3}
-  - Key: quest_lv12
-    Sprite: {fileID: 21300000, guid: 804a897e414f30148855763af359d372, type: 3}
-  - Key: quest_lv5
-    Sprite: {fileID: 21300000, guid: 790c0741e7f8a47459334272c9a6b1f0, type: 3}
-  - Key: quest_m25
-    Sprite: {fileID: 21300000, guid: 1097de0e3d9cb824487f860dc75afa55, type: 3}
-  - Key: quest_s30
-    Sprite: {fileID: 21300000, guid: 48cb5cfcb07182348b756a3b909bc2bc, type: 3}
-  - Key: quest_wcrypt
-    Sprite: {fileID: 21300000, guid: c03fc0fd16a899c47923ff08d6e0f736, type: 3}
-  - Key: quest_wlair
-    Sprite: {fileID: 21300000, guid: 2f0b6b5c4e8eec14f94787e362aed9f2, type: 3}
-  - Key: quest_wmine
-    Sprite: {fileID: 21300000, guid: 337de924793a27145899590697473e9b, type: 3}
-  - Key: quest_wtomb
-    Sprite: {fileID: 21300000, guid: b3c60375ac3ee234ba3ecf2deb9d03b1, type: 3}
-  - Key: talent_cells
-    Sprite: {fileID: 21300000, guid: efd73f9675bfa954eb97cc7371522ef2, type: 3}
-  - Key: talent_critdmg
-    Sprite: {fileID: 21300000, guid: cc58283f29c44f93a81962ae6c776908, type: 3}
-  - Key: talent_critrate
-    Sprite: {fileID: 21300000, guid: 763696b043c94233a55af5e4da233745, type: 3}
-  - Key: talent_defense
-    Sprite: {fileID: 21300000, guid: 5f6aa4f8457f4061bfd65048c8c3a4b7, type: 3}
-  - Key: talent_dmg
-    Sprite: {fileID: 21300000, guid: 2397df2761bb3814b9bbff8588b546cc, type: 3}
-  - Key: talent_dodge
-    Sprite: {fileID: 21300000, guid: d3ad1a4d635946ca8617e63305fa2fc4, type: 3}
-  - Key: talent_gift
-    Sprite: {fileID: 21300000, guid: e6036ef72e8601f4fab690403912dcc6, type: 3}
-  - Key: talent_hp
-    Sprite: {fileID: 21300000, guid: 0458fb702c030464a9ee0dba4925c041, type: 3}
-  - Key: talent_lifesteal
-    Sprite: {fileID: 21300000, guid: 715989b71dcf42bebab922d50f5407cc, type: 3}
-  - Key: talent_magnet
-    Sprite: {fileID: 21300000, guid: b0541d99bc91e654cb25163fbf12933c, type: 3}
-  - Key: talent_purse
-    Sprite: {fileID: 21300000, guid: deeb8e910b6c00e4eb1cbe3943e96ae0, type: 3}
-  - Key: talent_reroll
-    Sprite: {fileID: 21300000, guid: 5c541313d9228f94588bc5a76efd4392, type: 3}
-  - Key: talent_spd
-    Sprite: {fileID: 21300000, guid: 214edcdab6cc9534eb354e0e87d5fa49, type: 3}
-  - Key: talent_tray
-    Sprite: {fileID: 21300000, guid: cc3541da6a452db4e90255ee7248c41f, type: 3}
   - Key: tele_avalanche
     Sprite: {fileID: 21300000, guid: 01f6a1373de29ba4a98539a2c79d89e7, type: 3}
   - Key: tele_blizzard
@@ -463,8 +401,6 @@ MonoBehaviour:
     Sprite: {fileID: 21300000, guid: f47ea840cef024a06bd9889708b41535, type: 3}
   - Key: ui_crown
     Sprite: {fileID: 21300000, guid: 12293b7c26b4b814a9e3dc785cff623a, type: 3}
-  - Key: ui_daily_login
-    Sprite: {fileID: 21300000, guid: a6d2d8f257b5d224a8cd226802c47f60, type: 3}
   - Key: ui_diamond
     Sprite: {fileID: 21300000, guid: f70f0083275d341de9de233e381011b8, type: 3}
   - Key: ui_dice
@@ -529,10 +465,6 @@ MonoBehaviour:
     Sprite: {fileID: 21300000, guid: 5f735fd7696fd32dba66a7793fec2526, type: 3}
   - Key: ui_tab_play
     Sprite: {fileID: 21300000, guid: cebce4f8d1f260f7c5b82acbe959d8d6, type: 3}
-  - Key: ui_tab_quest
-    Sprite: {fileID: 21300000, guid: 6a52754a4b7af765725bfa94407509f5, type: 3}
-  - Key: ui_tab_talent
-    Sprite: {fileID: 21300000, guid: 60eb0b08fa2c9b586e85ec116c157c71, type: 3}
   - Key: ui_tap
     Sprite: {fileID: 21300000, guid: 79fab1ddfe692254694fad261f10d67a, type: 3}
   - Key: ui_timer

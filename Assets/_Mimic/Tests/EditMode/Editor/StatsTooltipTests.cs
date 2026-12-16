@@ -48,11 +48,10 @@ namespace Mimic.Tests
 
         private int Open => Field<int>("_tipStat");
 
-        // A prep run, the Equipment's +Attack at bonus (0: its board hidden), one frame drawn so the bar is laid out.
-        private void Prep(float bonus)
+        // A prep run, one frame drawn so the bar is laid out.
+        private void Prep()
         {
             _run.NewRun(0, false);
-            _run.Talents.Atk = bonus;
             _draw(_run, 1f / 60f);
         }
 
@@ -79,7 +78,7 @@ namespace Mimic.Tests
         [Test]
         public void TapOnANumberShowsItsTooltipAndTheSameTapClosesIt()
         {
-            Prep(0f);
+            Prep();
             string[] icons = { "_attackIcon", "_armorIcon", "_hpIcon" };
             for (int i = 0; i < icons.Length; i++)
             {
@@ -94,7 +93,7 @@ namespace Mimic.Tests
         [Test]
         public void TheNumberRightOfAnIconCountsForIt()
         {
-            Prep(0f);
+            Prep();
             // Just left of the DEF icon is still the attack number's (its digits run up to there).
             var armor = Field<SpriteRenderer>("_armorIcon").bounds;
             Assert.IsTrue(_stats.Press(new Vector3(armor.min.x - LogicalFrame.Units(4f), armor.center.y, 0f)));
@@ -103,19 +102,10 @@ namespace Mimic.Tests
             Assert.AreEqual(0, Open);
         }
 
-        // The first frame places the boards at once (later ones slide, which edit mode never plays).
         [Test]
-        public void EquipmentAttackHasItsTooltip()
+        public void TapRightOfTheBoardIsNotTheBars()
         {
-            Prep(3f);
-            Assert.IsTrue(_stats.Press(Field<SpriteRenderer>("_bonusAttackIcon").bounds.center));
-            AssertShows(3, "_bonusAttackIcon");
-        }
-
-        [Test]
-        public void NoEquipmentAttackNoTooltipWhereItsBoardWouldBe()
-        {
-            Prep(0f);
+            Prep();
             Assert.IsFalse(_stats.Press(new Vector3(LogicalFrame.Units(240f), _stats.transform.position.y, 0f)));
             Assert.AreEqual(-1, Open);
         }
@@ -123,10 +113,10 @@ namespace Mimic.Tests
         [Test]
         public void TapOffTheBarIsNotTheBars()
         {
-            Prep(0f);
+            Prep();
             var y = _stats.transform.position.y;
             var x = Field<SpriteRenderer>("_attackIcon").bounds.center.x;
-            // Over the jaws, and down on the HP bar and the belly.
+            // Over the corridor, and down on the belly's board.
             Assert.IsFalse(_stats.Press(new Vector3(x, y + LogicalFrame.Units(40f), 0f)));
             Assert.IsFalse(_stats.Press(new Vector3(x, y - LogicalFrame.Units(60f), 0f)));
             Assert.AreEqual(-1, Open);
@@ -135,7 +125,7 @@ namespace Mimic.Tests
         [Test]
         public void CloseTipShutsTheOpenTooltip()
         {
-            Prep(0f);
+            Prep();
             Assert.IsTrue(_stats.Press(Field<SpriteRenderer>("_attackIcon").bounds.center));
             _stats.CloseTip();
             Assert.AreEqual(-1, Open);

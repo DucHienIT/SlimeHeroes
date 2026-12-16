@@ -74,7 +74,7 @@ public sealed class StatInfo
 
     public static readonly StatInfo[] All =
     {
-        new StatInfo(ItemStat.Cd, "Cooldown (s)", "Seconds to charge. Speed buffs, the Gut mutation and talents shorten it.", (d, a) => a.IsActive),
+        new StatInfo(ItemStat.Cd, "Cooldown (s)", "Seconds to charge. Speed buffs and the Gut mutation shorten it.", (d, a) => a.IsActive),
         new StatInfo(ItemStat.Dmg, "Damage", "Per hit. Formula: Damage x star power.", (d, a) => a.HitsFoes),
         new StatInfo(ItemStat.Range, "Range (px)", "Bite: reach from the mouth (the Shark mutation adds to it). Chain: how far a bolt jumps. "
             + "Throw, Cleave, Snipe, Pierce, Fireball, Bomb: how far up from the mouth it aims; 0 = the whole corridor.",
@@ -87,21 +87,30 @@ public sealed class StatInfo
         new StatInfo(ItemStat.Jumps, "Jumps", "Foes hit per charge; 99 = every foe. Formula: the act's Jumps + 1 per star above 1, or an evolution's Jumps.",
             (d, a) => ActInfo.UsesJumps(a.Type), whole: true),
         new StatInfo(ItemStat.Amount, "Heal / shield", "Per charge. Formula: Amount x star power.", (d, a) => ActInfo.UsesAmount(a.Type)),
-        new StatInfo(ItemStat.SlowPct, "Slow", "Speed taken off the foe (needs Slow for).", (d, a) => ActInfo.CarriesOnHit(a.Type), core: false, percent: true),
-        new StatInfo(ItemStat.SlowDur, "Slow for (s)", "0 = no slow.", (d, a) => ActInfo.CarriesOnHit(a.Type), core: false),
-        new StatInfo(ItemStat.Stun, "Stun (s)", "The foe stops for this long. 0 = none.", (d, a) => ActInfo.CarriesOnHit(a.Type), core: false),
-        new StatInfo(ItemStat.BleedDps, "Bleed per s", "Damage per second while it bleeds (needs Bleed for).", (d, a) => ActInfo.CarriesOnHit(a.Type), core: false),
-        new StatInfo(ItemStat.BleedDur, "Bleed for (s)", "0 = no bleed.", (d, a) => ActInfo.CarriesOnHit(a.Type), core: false),
-        new StatInfo(ItemStat.Shred, "Shred armor", "Armor taken off the foe for good on every hit.", (d, a) => ActInfo.CarriesOnHit(a.Type), core: false),
+        new StatInfo(ItemStat.SlowPct, "Chill", "Speed taken off the foe (needs Chill for). Combat.ChillToFreeze chills in a row freeze it.",
+            (d, a) => ActInfo.CarriesOnHit(a.Type), core: false, percent: true),
+        new StatInfo(ItemStat.SlowDur, "Chill for (s)", "0 = no chill.", (d, a) => ActInfo.CarriesOnHit(a.Type), core: false),
+        new StatInfo(ItemStat.Stun, "Daze (s)", "The foe stops for this long. 0 = none.", (d, a) => ActInfo.CarriesOnHit(a.Type), core: false),
+        new StatInfo(ItemStat.BurnDps, "Burn per s", "Damage per second while it burns (needs Burn for); spreads when the foe dies.",
+            (d, a) => ActInfo.CarriesOnHit(a.Type), core: false),
+        new StatInfo(ItemStat.BurnDur, "Burn for (s)", "0 = no burn.", (d, a) => ActInfo.CarriesOnHit(a.Type), core: false),
+        new StatInfo(ItemStat.PoisonDps, "Poison per s", "Damage per second per stack (needs Poison for); stacks up to Combat.PoisonMaxStacks.",
+            (d, a) => ActInfo.CarriesOnHit(a.Type), core: false),
+        new StatInfo(ItemStat.PoisonDur, "Poison for (s)", "0 = no poison.", (d, a) => ActInfo.CarriesOnHit(a.Type), core: false),
+        new StatInfo(ItemStat.Shock, "Shock (s)", "The foe takes Combat.ShockMul more from every hit for this long. 0 = none.",
+            (d, a) => ActInfo.CarriesOnHit(a.Type), core: false),
+        new StatInfo(ItemStat.Shred, "Crack armor", "Armor taken off the foe for good on every hit.", (d, a) => ActInfo.CarriesOnHit(a.Type), core: false),
         new StatInfo(ItemStat.Buff, "Passive buff", "What it adds to each touching active item. Formula: Buff at star 1 x star buff.", (d, a) => d.Passive.IsPassive,
             percent: true),
         new StatInfo(ItemStat.Armor, "Armor", "Taken off every hit on the Mimic (stoned items give none). Formula: Armor per star x star.", (d, a) => true, core: false),
-        new StatInfo(ItemStat.Spit, "Spit damage", "Blast when spat; ignores armor, the Acid mutation adds to it. Formula: Spit damage x spit multiplier.",
+        new StatInfo(ItemStat.Spit, "Spit damage", "No longer used: nothing is spat since 2026-12-15 (its radius still sizes a booby trap).",
             (d, a) => true),
         new StatInfo(ItemStat.SpitR, "Spit radius (px)", "Blast radius when spat or stolen as a booby trap.", (d, a) => true),
         new StatInfo(ItemStat.Booby, "Booby blast", "Damage when a thief steals it. Formula: Spit damage x star power.", (d, a) => d.Booby),
         new StatInfo(ItemStat.Coins, "Coins a wave", "Paid after each wave cleared while it lies in the belly (the tray's make none). "
             + "Formula: Coins at star 1, doubled each star.", (d, a) => true, core: false, whole: true),
+        new StatInfo(ItemStat.Scorch, "Scorch per s", "Burn a melee attacker takes for Combat.ScorchDur. Formula: Scorch x star power.",
+            (d, a) => d.Scorch > 0f, core: false),
     };
 
     public static StatInfo Of(ItemStat stat)
@@ -199,10 +208,13 @@ public sealed class FxField
     public static string OnHitText(OnHitDef o)
     {
         var parts = new List<string>();
-        if (o.SlowDur > 0) parts.Add("slow " + (o.SlowPct * 100f).ToString("0", CultureInfo.InvariantCulture) + "% " + o.SlowDur.ToString("0.##", CultureInfo.InvariantCulture) + "s");
-        if (o.Stun > 0) parts.Add("stun " + o.Stun.ToString("0.##", CultureInfo.InvariantCulture) + "s");
-        if (o.BleedDur > 0) parts.Add("bleed " + o.BleedDps.ToString("0.##", CultureInfo.InvariantCulture) + "/s " + o.BleedDur.ToString("0.##", CultureInfo.InvariantCulture) + "s");
-        if (o.Shred > 0) parts.Add("shred " + o.Shred.ToString("0.##", CultureInfo.InvariantCulture) + " armor");
+        var c = CultureInfo.InvariantCulture;
+        if (o.SlowDur > 0) parts.Add("chill " + (o.SlowPct * 100f).ToString("0", c) + "% " + o.SlowDur.ToString("0.##", c) + "s");
+        if (o.Stun > 0) parts.Add("daze " + o.Stun.ToString("0.##", c) + "s");
+        if (o.BurnDur > 0) parts.Add("burn " + o.BurnDps.ToString("0.##", c) + "/s " + o.BurnDur.ToString("0.##", c) + "s");
+        if (o.PoisonDur > 0) parts.Add("poison " + o.PoisonDps.ToString("0.##", c) + "/s " + o.PoisonDur.ToString("0.##", c) + "s");
+        if (o.Shock > 0) parts.Add("shock " + o.Shock.ToString("0.##", c) + "s");
+        if (o.Shred > 0) parts.Add("crack " + o.Shred.ToString("0.##", c) + " armor");
         return parts.Count == 0 ? "none" : string.Join(", ", parts);
     }
 }
@@ -211,11 +223,12 @@ public static class EvoFxFields
 {
     public static readonly FxField[] All =
     {
-        FxField.Num("Lifesteal", FxFieldKind.Percent, "Bite", "Heals the Mimic by this share of the bite damage dealt.", f => f.Lifesteal, (f, v) => f.Lifesteal = v),
+        FxField.Num("Lifesteal", FxFieldKind.Percent, "Bite, Ring", "Heals the slime by this share of the damage dealt.", f => f.Lifesteal, (f, v) => f.Lifesteal = v),
         FxField.Num("Bite all", FxFieldKind.Bool, "Bite", "Bites every ground foe within reach at once.", f => f.BiteAll ? 1 : 0, (f, v) => f.BiteAll = v != 0),
         FxField.Num("Shots", FxFieldKind.Int, "Throw, Cleave, Snipe, Fireball, Bomb", "Distinct targets per charge.", f => f.Shots, (f, v) => f.Shots = (int)v),
         FxField.Num("Fan", FxFieldKind.Int, "Pierce", "Spears per charge, fanned out.", f => f.Fan, (f, v) => f.Fan = (int)v),
-        FxField.Num("Knockback", FxFieldKind.Float, "Pierce", "Pushes every foe the spear hits this many px back.", f => f.Knock, (f, v) => f.Knock = v),
+        FxField.Num("Knockback", FxFieldKind.Float, "Bite, Throw, Cleave, Pierce, Fireball, Bomb", "Pushes every foe it hits this many px back.", f => f.Knock, (f, v) => f.Knock = v),
+        FxField.Num("Shatter", FxFieldKind.Percent, "single hits", "This much more damage to a dazed or frozen foe (100% = double).", f => f.Shatter, (f, v) => f.Shatter = v),
         FxField.Hit("On hit", "single hits", "Status each hit leaves (replaces the act's own, field by field).", f => f.OnHit),
         FxField.Num("Execute", FxFieldKind.Percent, "single hits", "Kills a non-boss foe left under this share of its HP.", f => f.Execute, (f, v) => f.Execute = v),
         FxField.Num("Pierce armor", FxFieldKind.Bool, "single hits", "Hits ignore armor.", f => f.PierceArmor ? 1 : 0, (f, v) => f.PierceArmor = v != 0),
@@ -227,10 +240,13 @@ public static class EvoFxFields
         FxField.Num("Ward", FxFieldKind.Bool, "any", "This item and the items touching it are immune to hexes.", f => f.Ward ? 1 : 0, (f, v) => f.Ward = v != 0),
         FxField.Num("Reflect", FxFieldKind.Percent, "any", "Sends this share of every melee hit on the Mimic back at the attacker.", f => f.Reflect, (f, v) => f.Reflect = v),
         FxField.Num("Shield cap", FxFieldKind.Percent, "Shield", "Shield cap as a share of max HP (default 50%).", f => f.ShieldCap, (f, v) => f.ShieldCap = v),
+        FxField.Num("Shield burst", FxFieldKind.Percent, "Shield", "When an enemy breaks the shield, every foe within Combat.ShieldBurstReach takes this x the shield's size (with On hit).",
+            f => f.ShieldBurst, (f, v) => f.ShieldBurst = v),
+        FxField.Num("Overheal", FxFieldKind.Bool, "Heal", "Healing past max HP becomes shield.", f => f.Overheal ? 1 : 0, (f, v) => f.Overheal = v != 0),
         FxField.Num("Diagonal reach", FxFieldKind.Bool, "Passive", "The passive also buffs the diagonal neighbours.", f => f.Diag ? 1 : 0, (f, v) => f.Diag = v != 0),
         FxField.Num("Extra buff", FxFieldKind.Extra, "Passive", "A second flat buff to each item it buffs (not scaled by star).", f => f.ExtraVal, (f, v) => f.ExtraVal = v),
         FxField.Num("Magnet", FxFieldKind.Percent, "any", "Each foe drop's chance of one star more (up to Rules > Loot > MagnetMaxStar); never more drops.", f => f.Magnet, (f, v) => f.Magnet = v),
-        FxField.Hit("Grant on hit", "Passive", "Gives this status to the items it buffs.", f => f.GrantOnHit),
+        FxField.Hit("Grant on hit", "Passive", "Its infusion at this star: the status the items it reaches leave (replaces Infuse, field by field).", f => f.GrantOnHit),
         FxField.Num("Grant pierce", FxFieldKind.Bool, "Passive", "The items it buffs ignore armor.", f => f.GrantPierce ? 1 : 0, (f, v) => f.GrantPierce = v != 0),
     };
 }

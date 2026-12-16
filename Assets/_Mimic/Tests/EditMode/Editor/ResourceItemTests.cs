@@ -5,7 +5,7 @@ namespace Mimic.Tests
 {
     // A Resource item makes coins after each wave cleared while it lies in the belly (the GD's sheet, 2026-11-19: the Coin
     // Pouch makes 1 / 2 / 4 / 8 by star, doubled each star). They are paid as the draft is taken, or with the win after
-    // the last wave; the tray's make none.
+    // the last wave; the shelf's make none.
     public class ResourceItemTests
     {
         private const int Seed = 5;
@@ -47,7 +47,7 @@ namespace Mimic.Tests
         {
             var d = _data.Item(Pouch);
             Assert.IsNotNull(d, "no Coin Pouch in Items.asset");
-            Assert.AreEqual(ItemTags.Resource, d.Type, "the Coin Pouch's first tag");
+            Assert.AreEqual(ItemTags.Treasure, d.Type, "the Treasure Chest's role");
             int[] want = { 1, 2, 4, 8, 16 };
             for (int s = 1; s <= _data.Rules.Star.Max; s++)
                 Assert.AreEqual(want[s - 1], JsMath.Round(d.At(ItemStat.Coins, s, _data.Rules)), "coins at star " + s);
@@ -59,17 +59,17 @@ namespace Mimic.Tests
         public void BellyPouchesPayWithTheDraft()
         {
             _run.StartWave();
-            MimicTestData.EmptyTray(_run);
             var belly = _run.MakeItem(Pouch, 3);
             Assert.IsTrue(_run.AutoPlace(belly), "no room for the pouch in the belly");
-            Assert.IsTrue(_run.AddToTray(_run.MakeItem(Pouch, 1)), "no room for the pouch in the tray");
+            // One more lies on the floor, so on the shelf when the wave ends: it makes nothing.
+            _run.Combat.Loot.Drop(_run.MakeItem(Pouch, 1), 360f, 250f);
             WaveClear();
             Assert.AreEqual(RunPhase.Reward, _run.Phase);
             int wallet = _meta.Coins.Coins, earned = _run.Earned.Coins;
             _run.Feedback.Enabled = true;
             _run.PickReward(0);
             Assert.AreEqual(RunPhase.Prep, _run.Phase);
-            Assert.AreEqual(wallet + 4, _meta.Coins.Coins, "the wallet did not get the star-3 pouch's 4 coins (or the tray's paid)");
+            Assert.AreEqual(wallet + 4, _meta.Coins.Coins, "the wallet did not get the star-3 pouch's 4 coins (or the shelf's paid)");
             Assert.AreEqual(earned + 4, _run.Earned.Coins, "the run did not earn the pouch's coins");
             Assert.AreEqual(1, PaidEvents(out int coins), "one Paid event per belly pouch");
             Assert.AreEqual(4, coins);
@@ -83,8 +83,8 @@ namespace Mimic.Tests
             Assert.IsTrue(_run.AutoPlace(_run.MakeItem(Pouch, 4)), "no room for the pouch in the belly");
             int earned = _run.Earned.Coins;
             var ch = _run.Chapter;
-            int reward = _meta.Chapters.WaveReward(ch, false, _run.WaveCount, ch.Waves[_run.WaveCount - 1].IsBoss, _run.Talents).Coins
-                + _meta.Chapters.WinReward(ch, false, _run.Talents).Coins;
+            int reward = _meta.Chapters.WaveReward(ch, false, _run.WaveCount, ch.Waves[_run.WaveCount - 1].IsBoss).Coins
+                + _meta.Chapters.WinReward(ch, false).Coins;
             WaveClear();
             Assert.AreEqual(RunPhase.Over, _run.Phase);
             Assert.IsTrue(_run.Win);

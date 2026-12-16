@@ -141,7 +141,6 @@ public class GameManager : MonoBehaviour
     public void Reload()
     {
         PlayClickSound();
-        AdsManager.Instance.ShowInterstitialAd();
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
@@ -180,7 +179,6 @@ public class GameManager : MonoBehaviour
     public void Next()
     {
         PlayClickSound();
-        AdsManager.Instance.ShowInterstitialAd();
 
         PlayerPrefs.SetInt("Level", levelNo + 1);
         SceneManager.LoadScene(0);
@@ -191,22 +189,15 @@ public class GameManager : MonoBehaviour
         SceneManager.LoadScene(0);
     }
 
-    public void ShowRewardVideo()
-    {
-        AdsManager.Instance.ShowRewardedAd();
-    }
-
     public void OpenScene(int index)
     {
         PlayClickSound();
-        AdsManager.Instance.ShowInterstitialAd();
         SceneManager.LoadScene(index);
     }
 
     public void SkipLevel()
     {
         PlayClickSound();
-        AdsManager.Instance.ShowInterstitialAd();
 
         if (CoinsManager.Instance.collectedCoins >= skipLevelCoinAmount)
         {

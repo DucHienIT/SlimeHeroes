@@ -5,9 +5,9 @@ using NUnit.Framework;
 namespace Mimic.Tests
 {
     // What a reward card or a drop may hand out (the user's calls, 2026-11-12): chapter 1 keeps to the plain mutations
-    // (MutationDef.Chapter, RunManager.RollReward), and a booster of one type only (the Anvil Melee, the Bullseye Ranged,
-    // the Spellbook Magic) is not handed out while the belly and the tray hold no item it would buff
-    // (RunManager.BoostsNothing: cards, drops, the gift). And how a picked item card's item gets to its place.
+    // (MutationDef.Chapter, RunManager.RollReward), and a booster of one role only (the Anvil Warrior, the Bullseye
+    // Ranger, the Spellbook Mage) is not handed out while the belly holds no item it would buff
+    // (RunManager.BoostsNothing: cards, drops, the gift). And how a picked item card's item gets to its place: the shelf.
     public class RewardPoolTests
     {
         private const int Seed = 47;
@@ -84,28 +84,33 @@ namespace Mimic.Tests
             Assert.IsTrue(hard.Exists(id => _data.Item(id).Chapter > 0), "no later chapter's item in chapter 1 Nightmare");
         }
 
-        // An item card is a MERGE card exactly when the belly or the tray holds its twin (bug 54): after wave 1 the copy
-        // star cap is 1, and with every owned item at star 2 a copy used to come at star 1, a MERGE card with no twin.
+        // An item card is a MERGE card exactly when the belly holds its twin (bug 54): after wave 1 the copy star cap is
+        // 1, and with every owned item at star 2 a copy used to come at star 1, a MERGE card with no twin. A copy on the
+        // shelf is no twin: it is not the player's until a finger puts it in the belly.
         [Test]
         public void MergeCardsHaveATwin()
         {
             var run = NewRun(0, Seed);
             typeof(RunManager).GetProperty("Wave").SetValue(run, 1);
             Assert.AreEqual(1, _data.Rules.Loot.OwnedStarCap(run.Wave), "the copy star cap after wave 1 is not 1");
+            // Chapter 1's kit waits on the shelf (its belly starts empty): a finger puts it in the belly.
+            var kit = MimicTestData.FloorItems(run);
+            Assert.IsNotEmpty(kit, "chapter 1's kit is not on the shelf");
+            MimicTestData.EmptyShelf(run);
+            foreach (var it in kit) Assert.IsTrue(run.AutoPlace(it), "no room in the belly for the kit's " + it.Id);
             foreach (var it in run.Bag.Items) it.SetStar(2);
-            foreach (var it in run.Tray.Items) it.SetStar(2);
 
             int merges = CheckMergeCards(run);
             Assert.AreEqual(0, merges, "a MERGE card with only star 2 items owned and the cap at 1");
 
-            var first = run.Bag.Items.Count > 0 ? run.Bag.Items[0] : run.Tray.Items[0];
-            Assert.IsTrue(run.AddToTray(run.MakeItem(first.Id, 1)), "no room in the tray");
+            Assert.IsTrue(run.AutoPlace(run.MakeItem(run.Bag.Items[0].Id, 1)), "no room in the belly");
             merges = CheckMergeCards(run);
             Assert.Greater(merges, 0, "no MERGE card with a star 1 item owned");
         }
 
-        // A picked item card's item flies into its place out of the card's picture (the overlay says where it showed and
+        // A picked item card's item flies onto the shelf out of the card's picture (the overlay says where it showed and
         // how big), starting there at that size, and lands with a pop; picked with no picture (bots) it is there at once.
+        // On the shelf it is the player's own (FloorLoot.Own: taking it is no pick-up) and waits for the finger.
         [TestCase(true)]
         [TestCase(false)]
         public void APickedItemFliesInFromItsCard(bool fromCard)
@@ -118,16 +123,32 @@ namespace Mimic.Tests
             int card = -1;
             for (int i = 0; i < run.Rewards.Count; i++) if (run.Rewards[i].Kind == RewardKind.Item) card = i;
             Assert.GreaterOrEqual(card, 0, "no item card");
+            var want = run.Rewards[card];
             var before = new HashSet<ItemInstance>(run.Bag.Items);
-            before.UnionWith(run.Tray.Items);
+            before.UnionWith(MimicTestData.FloorItems(run));
+            int bellyBefore = run.Bag.Items.Count;
 
             if (fromCard) run.PickReward(card, x, y, box);
             else run.PickReward(card);
+            Assert.AreEqual(RunPhase.Prep, run.Phase);
+            Assert.AreEqual(bellyBefore, run.Bag.Items.Count, "the card's item went into the belly");
             ItemInstance it = null;
-            foreach (var o in run.Bag.Items) if (!before.Contains(o)) it = o;
-            foreach (var o in run.Tray.Items) if (!before.Contains(o)) it = o;
-            foreach (var f in run.Combat.Floor) if (f.Item != null && !before.Contains(f.Item)) it = f.Item;
-            Assert.IsNotNull(it, "the card's item is nowhere");
+            FloorLoot lies = null;
+            int at = -1;
+            var floor = run.Combat.Floor;
+            for (int i = 0; i < floor.Count; i++)
+            {
+                if (floor[i].Item == null || before.Contains(floor[i].Item)) continue;
+                it = floor[i].Item;
+                lies = floor[i];
+                at = i;
+            }
+            Assert.IsNotNull(it, "the card's item is not on the shelf");
+            Assert.AreEqual(want.Id, it.Id);
+            Assert.AreEqual(want.Star, it.Star);
+            Assert.IsTrue(lies.Own, "the card's item on the shelf is not the player's own");
+            Assert.AreEqual(FloorState.Floor, lies.State);
+            Assert.Less(at, BellyLayout.ShelfCapacity, "the card's item lies past the shelf");
             if (!fromCard)
             {
                 Assert.AreEqual(0f, it.Fly, "it flew with no card to fly from");
@@ -159,7 +180,6 @@ namespace Mimic.Tests
                     if (c.Kind != RewardKind.Item) continue;
                     bool twin = false;
                     foreach (var it in run.Bag.Items) twin |= it.Id == c.Id && it.Star == c.Star;
-                    foreach (var it in run.Tray.Items) twin |= it.Id == c.Id && it.Star == c.Star;
                     twin &= c.Star < _data.Rules.Star.Max;
                     Assert.AreEqual(twin, c.Owned, c.Id + " star " + c.Star + (c.Owned ? ": MERGE card with no twin" : ": ITEM card with a twin"));
                     if (c.Owned) merges++;
@@ -168,11 +188,12 @@ namespace Mimic.Tests
             return merges;
         }
 
-        // A booster of one type (the Anvil Melee, the Bullseye Ranged, the Spellbook Magic) is on no card and off no foe
-        // while the belly and the tray hold no item of that type, not even off a foe whose table is that booster alone;
-        // once one is held, it comes.
+
+        // A booster of one role (the Anvil Warrior, the Bullseye Ranger, the Spellbook Mage) is on no card and off no foe
+        // while the belly holds no item of that type (one on the shelf does not count), not even off a foe whose table is
+        // that booster alone; once one is held, it comes.
         [Test]
-        public void NoBoosterBeforeAnItemItBuffs([Values(ItemTags.Melee, ItemTags.Ranged, ItemTags.Magic)] ItemTags tag)
+        public void NoBoosterBeforeAnItemItBuffs([Values(ItemTags.Warrior, ItemTags.Ranger, ItemTags.Mage)] ItemTags tag)
         {
             ItemDef booster = null, weapon = null;
             foreach (var d in _data.Items)
@@ -185,9 +206,9 @@ namespace Mimic.Tests
             Assert.IsNotNull(weapon, "no chapter 1 " + tag + " item");
 
             var run = NewRun(0, Seed);
-            // The start kit's items of the type go (chapter 1 starts with a bow and a dagger).
+            // The start kit's items of the type go from the belly (chapter 1's bow and dagger wait on the shelf, which
+            // counts for nothing).
             foreach (var it in new List<ItemInstance>(run.Bag.Items)) if (Bag.PassesTo(booster, it)) run.Bag.Remove(it);
-            foreach (var it in new List<ItemInstance>(run.Tray.Items)) if (Bag.PassesTo(booster, it)) run.Tray.Remove(it);
             var table = new List<string> { booster.Id, weapon.Id };
             var alone = new List<string> { booster.Id };
 
@@ -203,7 +224,7 @@ namespace Mimic.Tests
             }
 
             var owned = run.MakeItem(weapon.Id, 1);
-            Assert.IsTrue(run.AddToTray(owned) || run.AutoPlace(owned), "no room in the tray or the belly");
+            Assert.IsTrue(run.AutoPlace(owned), "no room in the belly");
             bool card = false, dropped = false;
             for (int i = 0; i < Rolls && !(card && dropped); i++)
             {

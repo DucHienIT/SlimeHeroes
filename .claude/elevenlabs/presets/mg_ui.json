@@ -1,0 +1,10 @@
+{
+  "description": "Mimic Gobble menu / popup / HUD sound. Soft squishy jelly with a little magic sparkle, dry.",
+  "kind": "sfx",
+  "style_prompt": "Mobile game UI sound for a cute fantasy slime game. Soft, squishy, bubbly jelly feel with a light magical sparkle, clean and crisp, close-mic, very short, no reverb tail, no music, no voice",
+  "duration": 0.6,
+  "prompt_influence": 0.7,
+  "out_dir": "slime/ui",
+  "prefix": "sfx",
+  "to": "wav"
+}

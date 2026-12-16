@@ -7,8 +7,8 @@ using UnityEngine;
 // - A booster (an item with a passive) held in the belly, or dragged to where it would land in it (BellyGestures.
 //   BellySpot: a good place, a belly twin it merges into, an item it swaps with), shows its zone: every open cell it
 //   reaches (Bag.ZoneCells) as a gold square, over the items. An up arrow bobs on each belly item it would boost there.
-//   Held anywhere else (in the tray, on the shelf, dragged where it would not land in the belly) it shows its whole
-//   reach (Bag.ReachCells) round it as it shows, turned with it on the shelf, over the tray and the shelf (the user's
+//   Held anywhere else (on the shelf, dragged where it would not land in the belly) it shows its whole
+//   reach (Bag.ReachCells) round it as it shows, turned with it on the shelf, over the shelf (the user's
 //   call, 2026-11-09). Not while it aims a spit.
 // - An active item dragged to where a belly booster would boost it carries the arrow itself, on the ghost.
 // - Let go in the belly (a drop, a swap: FxKind.Boost from BellyGestures), or a star up from a merge (RunManager.Merge:
@@ -28,7 +28,7 @@ public class BoostView : MonoBehaviour
     private const float ZoneInset = 6f;
     private const float ZonePulse = 0.35f;
     private const float ZonePulseSpeed = 5f;
-    // Off the belly the zone (fill, its frame one over) goes over the tray and the shelf and their items, under the
+    // Off the belly the zone (fill, its frame one over) goes over the shelf and its items, under the
     // merge lines and the held item; in the belly it keeps the prefab's order, over the belly items.
     private const int LooseZoneOrder = SortingBand.Drag - 20;
     // The arrow (Ui/stat_arrow): ArrowScale at a baked cell, its centre ArrowIn of a cell in from the top-right corner
@@ -264,9 +264,9 @@ public class BoostView : MonoBehaviour
         return it.InBag;
     }
 
-    // Where a held item that would not land in the belly shows (its grid's top-left, cell and tilt): where it lies in
-    // the tray or on the shelf until the drag begins, then the ghost, lifted under the finger or lying on the shelf.
-    // False while it aims a spit and for loot on the floor past the shelf.
+    // Where a held item that would not land in the belly shows (its grid's top-left, cell and tilt): where it lies on
+    // the shelf until the drag begins, then the ghost, lifted under the finger or lying on the shelf. False for loot on
+    // the floor past the shelf.
     private bool LoosePose(RunManager run, BellyGestures g, DragView drag, out ItemPose pose)
     {
         pose = default;
@@ -274,7 +274,6 @@ public class BoostView : MonoBehaviour
         var fr = g.Frame;
         if (g.Dragging)
         {
-            if (g.Zone == DropZone.Spit) return false;
             if (drag.GhostLifted)
             {
                 pose = drag.GhostPose;
@@ -285,16 +284,9 @@ public class BoostView : MonoBehaviour
             pose = ShelfPose(g.ShelfDrop);
             return true;
         }
-        if (it.InTray)
-        {
-            pose.X = fr.TrayX0(run.Tray) + it.Tx * fr.Cell;
-            pose.Y = fr.TrayTop + it.Ty * fr.Cell;
-            pose.Cell = fr.Cell;
-            return true;
-        }
         if (g.From != DragSource.Floor || run.Phase != RunPhase.Prep) return false;
         var floor = run.Combat.Floor;
-        int n = BellyLayout.LayShelf(fr.Cell, floor, _shelf);
+        int n = BellyLayout.LayShelf(fr, floor, _shelf);
         for (int i = 0; i < n; i++)
         {
             if (floor[i].Item != it || floor[i].State != FloorState.Floor) continue;
@@ -307,7 +299,7 @@ public class BoostView : MonoBehaviour
     private static ItemPose ShelfPose(in ShelfSpot s) =>
         new ItemPose { X = s.X - s.Bw * s.Cell / 2f, Y = s.Y - s.Bh * s.Cell / 2f, Cell = s.Cell, Tilt = s.Tilt };
 
-    // The zone in the belly's band, or off the belly over the tray and the shelf.
+    // The zone in the belly's band, or off the belly over the shelf.
     private void SetZoneOrder(bool loose)
     {
         if (loose == _zoneLoose) return;
@@ -441,7 +433,7 @@ public class BoostView : MonoBehaviour
         float tw = t.GetPreferredValues().x * LogicalFrame.PixelsPerUnit, w = IconSize + IconGap + tw;
         _iconDx[j] = (IconSize - w) / 2f;
         _textDx[j] = (w - tw) / 2f;
-        _icons[j].sprite = stat == StatKind.Dmg ? _damageIcon : _speedIcon;
+        _icons[j].sprite = stat == StatKind.Spd ? _speedIcon : _damageIcon;
     }
 
     private static float End(in Boost b)

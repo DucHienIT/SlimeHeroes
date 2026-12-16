@@ -1,47 +1,35 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// The chest the belly sits in (demo: R.buildBg's stage behind everything, R.drawMimic): wood body, wet flesh
-// that breathes, one socket or locked plank per cell, gold corners, the wood rim under the lower jaw, the red carpet
-// under it all (the stage's, per theme, cut out of the stage picture so it follows the chest). Hurt swaps
-// body and flesh for their red variants while the Mimic's hurt flash lasts. It is drawn for ItemView.BakedCell cells
-// and scaled as a whole to BellyFrame's, its first socket on the frame's top-left corner. Cells the belly grows
-// (FxKind.Grow) stay locked while the reward cards are up and unlock with CellUnlockFx once the belly is in play again.
+// The slime's jelly board the belly's grid sits in (the Mimic's wooden chest until 2026-12-15, demo: R.drawMimic):
+// a 9-sliced board sized round the grid in the prefab (BellyFrame.BoardRim on every side), one open slot or closed
+// slot per cell. The board flushes red while the slime's hurt flash lasts. It is drawn for ItemView.BakedCell cells and
+// scaled as a whole to BellyFrame's board grid, its first slot on the grid's top-left corner. At FIGHT it shrinks away
+// about its middle as the items fly out (BellyView), and grows back when the fight ends.
+// Cells the belly grows (FxKind.Grow) stay closed while the reward cards are up and unlock with CellUnlockFx once
+// the belly is in play again.
 public class ChestView : MonoBehaviour
 {
-    [SerializeField] private BellyArt _art;
-    [SerializeField] private SpriteRenderer _stage;
-    // The same picture mirrored under the 1280 frame, for screens taller than 9:16 (FrameCamera puts the spare height below).
-    [SerializeField] private SpriteRenderer _stageBelow;
-    [SerializeField] private SpriteRenderer _carpet;
-    [SerializeField] private GameObject _body;
-    [SerializeField] private GameObject _bodyHurt;
-    [SerializeField] private GameObject _flesh;
-    [SerializeField] private GameObject _fleshHurt;
-    [SerializeField] private SpriteRenderer _breathe;
+    [SerializeField] private SpriteRenderer _board;
     // Both indexed y * cols + x.
     [SerializeField] private GameObject[] _sockets;
     [SerializeField] private GameObject[] _locked;
+    // The board's tint, and while the slime is hurt (run.HurtFlash over _hurtTime).
     [SerializeField] private Color _plain;
+    [SerializeField] private Color _hurt;
+    [SerializeField] private float _hurtTime;
     [SerializeField] private CellUnlockFx _unlock;
 
-    private ChapterDef _chapter;
     private bool[] _open;
-    private int _hurt = -1;
+    private float _shownHurt = -1f;
     private int _laidOut;
+    private float _shownSize = -1f;
+    // Where Layout put it (its scale and corner), and the board's middle, local to its parent.
+    private float _k;
+    private Vector3 _at, _middle;
     // Grown cells still shown locked until their unlock clicks, and those whose unlock has not started.
     private bool[] _sealed;
     private readonly List<int> _pending = new List<int>(8);
-
-    // The stage shows the theme of the chapter being played (or the last one) whatever the phase.
-    public void TickStage(RunManager run)
-    {
-        if (run.Chapter == null || run.Chapter == _chapter) return;
-        _chapter = run.Chapter;
-        _stage.sprite = _art.Stage(_chapter.Theme);
-        _stageBelow.sprite = _stage.sprite;
-        _carpet.sprite = _art.Carpet(_chapter.Theme);
-    }
 
     // FxKind.Grow: the cells keep their lock until the next Tick in a prep or a fight (Feedback.Cells is cleared after the
     // dispatch, so they are copied out now).
@@ -66,21 +54,18 @@ public class ChestView : MonoBehaviour
         if (_sealed != null) System.Array.Clear(_sealed, 0, _sealed.Length);
     }
 
-    public void Tick(RunManager run, BellyFrame fr)
+    // size: how much of it shows (1 in prep, 0 in a fight; BellyView).
+    public void Tick(RunManager run, BellyFrame fr, float size)
     {
-        if (fr.Version != _laidOut) Layout(fr);
-        int hurt = run.HurtFlash > 0f ? 1 : 0;
-        if (hurt != _hurt)
+        if (fr.Version != _laidOut) Layout(fr, run.Bag.Cols, run.Bag.Rows);
+        if (size != _shownSize) Resize(size);
+        if (size <= 0f) return;
+        float hurt = _hurtTime > 0f ? Mathf.Clamp01(run.HurtFlash / _hurtTime) : 0f;
+        if (hurt != _shownHurt)
         {
-            _hurt = hurt;
-            _body.SetActive(hurt == 0);
-            _bodyHurt.SetActive(hurt == 1);
-            _flesh.SetActive(hurt == 0);
-            _fleshHurt.SetActive(hurt == 1);
+            _shownHurt = hurt;
+            _board.color = Color.Lerp(_plain, _hurt, hurt);
         }
-        var c = _plain;
-        c.a *= 0.5f + 0.5f * Mathf.Sin(run.Time * 1.6f);
-        _breathe.color = c;
 
         var bag = run.Bag;
         if (_open == null) _open = new bool[_sockets.Length];
@@ -118,14 +103,26 @@ public class ChestView : MonoBehaviour
         _locked[i].SetActive(false);
     }
 
-    private void Layout(BellyFrame fr)
+    private void Layout(BellyFrame fr, int cols, int rows)
     {
         // an unlock under way ends where the cells move
         _unlock.Stop();
         _laidOut = fr.Version;
-        float k = fr.ArtScale;
+        _k = fr.ArtScale;
         var corner = transform.InverseTransformPoint(_sockets[0].transform.position);
-        transform.localScale = new Vector3(k, k, 1f);
-        transform.localPosition = LogicalFrame.ToWorld(fr.X0, fr.Top) - corner * k;
+        _at = LogicalFrame.ToWorld(fr.X0, fr.Top) - corner * _k;
+        _middle = LogicalFrame.ToWorld(fr.X0 + fr.Cell * cols / 2f, fr.Top + fr.Cell * rows / 2f);
+        _shownSize = -1f;
+    }
+
+    // Shrunk to `size` about the board's middle (0: off).
+    private void Resize(float size)
+    {
+        _shownSize = size;
+        bool on = size > 0f;
+        if (gameObject.activeSelf != on) gameObject.SetActive(on);
+        if (!on) return;
+        transform.localScale = new Vector3(_k * size, _k * size, 1f);
+        transform.localPosition = _middle + (_at - _middle) * size;
     }
 }

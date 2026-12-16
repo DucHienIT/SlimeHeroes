@@ -97,7 +97,7 @@ public partial class MimicDesignerWindow
             GUILayout.Label(new GUIContent("Crowd", "How many foes \"every foe\" counts for in Best DPS."), EditorStyles.miniLabel);
             _crowd = EditorGUILayout.IntSlider(_crowd, 1, 12, GUILayout.Width(160f));
             GUILayout.FlexibleSpace();
-            GUILayout.Label("Base numbers: no talents, mutations or buffs from touching items. Click a header to sort, a row to edit.", EditorStyles.miniLabel);
+            GUILayout.Label("Base numbers: no mutations or buffs from touching items. Click a header to sort, a row to edit.", EditorStyles.miniLabel);
         }
 
         var cols = BalanceColumns();

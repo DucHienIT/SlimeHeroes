@@ -1,0 +1,9 @@
+{
+  "description": "Mimic Gobble gameplay one-shot (belly, fight, stingers). Squishy jelly slime vs cartoon adventurers.",
+  "kind": "sfx",
+  "style_prompt": "Cute cartoon fantasy mobile game sound effect, a squishy jelly slime hero fighting little adventurers in a dungeon. Bouncy, gooey, playful and toy-like, clean and tonal, punchy on phone speakers, short tail, no music, no voice",
+  "prompt_influence": 0.6,
+  "out_dir": "slime/sfx",
+  "prefix": "sfx",
+  "to": "wav"
+}

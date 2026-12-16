@@ -29,8 +29,8 @@ MonoBehaviour:
     Starter: []
     StarterTray:
     - bow
-    - dagger
-    - coin
+    - froststar
+    - clover
     Waves:
     - Name: Rookie Squad
       Boss: 

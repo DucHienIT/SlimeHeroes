@@ -1,12 +1,13 @@
 using UnityEngine;
 
-// The belly's own feedback (demo: R.drawFxBelly and the tray rings of R.drawTray): rings on an item that
+// The belly's own feedback (demo: R.drawFxBelly): rings on an item that
 // merged, evolved or shrugged a hex off, and glowing cells where a hex landed: they flash in the hex's colour and
 // fade through the stone colour, with a ring burst on the hex's centre (the demo had the stone glow only). A hex
 // broken by its caster's death flashes its cells out the same way in the spell-broken colour, and the cells an item
 // a foe took lay on flash out in the stolen colour (BellyView flies the item up to the foe). (Cells the belly grows
 // unlock with ChestView's CellUnlockFx.) A ring
-// follows its item into the tray (or shows where a shelf twin merged); it is not drawn while the item is held or gone.
+// follows its item (behind the slime in a fight, or where a shelf twin merged); it is not drawn while the item is held
+// or gone.
 public class BellyFxView : MonoBehaviour
 {
     private const int MaxCells = 30;
@@ -25,7 +26,6 @@ public class BellyFxView : MonoBehaviour
     [SerializeField] private RingBurst[] _bursts;
     [SerializeField] private SpriteRenderer[] _cellGlows;
     [SerializeField] private int _bellyOrder;
-    [SerializeField] private int _trayOrder;
     // Over the shelf's items (ShelfView: 1710 + place).
     [SerializeField] private int _shelfOrder;
 
@@ -109,8 +109,9 @@ public class BellyFxView : MonoBehaviour
             f.Life -= dt;
             if (f.Life <= 0f) { f.Item = null; continue; }
             float a = f.Life / f.Max;
-            if (f.Kind == FxKind.StoneBurst) HexCells(fr, _cells[i], f.CellCount, Color.Lerp(_stoneColor, f.Color, a * a), f.Color, a);
-            else if (f.Kind == FxKind.HexBroken || f.Kind == FxKind.Stolen) HexCells(fr, _cells[i], f.CellCount, f.Color, f.Color, a);
+            if (f.Kind == FxKind.StoneBurst) HexCells(fr, _cells[i], f.CellCount, Color.Lerp(_stoneColor, f.Color, a * a), f.Color, a, true);
+            else if (f.Kind == FxKind.HexBroken) HexCells(fr, _cells[i], f.CellCount, f.Color, f.Color, a, true);
+            else if (f.Kind == FxKind.Stolen) HexCells(fr, _cells[i], f.CellCount, f.Color, f.Color, a, false);
             else DrawRing(run, fr, f, a, stars);
         }
         for (int i = _burstsUsed; i < _bursts.Length; i++) if (_bursts[i].InUse) _bursts[i].Hide();
@@ -118,45 +119,70 @@ public class BellyFxView : MonoBehaviour
         _glowsShown = _glowsUsed;
     }
 
-    // A hex's cells glowing, and a ring burst on their centre (the warning's: the middle of their bounds).
-    private void HexCells(BellyFrame fr, Cell[] cells, int n, Color cellColor, Color ringColor, float a)
+    // A hex's cells glowing, and a ring burst on their centre (the warning's, HexView: the middle of their bounds on the
+    // grid; in a fight the middle of those that show, out on the items, or the slime's when none does and `onHero`).
+    private void HexCells(BellyFrame fr, Cell[] cells, int n, Color cellColor, Color ringColor, float a, bool onHero)
     {
-        DrawCells(fr, cells, n, cellColor, a);
+        int shown = DrawCells(fr, cells, n, cellColor, a, out float sx, out float sy);
         if (n == 0) return;
-        int minX = int.MaxValue, minY = int.MaxValue, maxX = int.MinValue, maxY = int.MinValue;
-        for (int i = 0; i < n; i++)
+        float x, y;
+        if (fr.Fight <= 0f)
         {
-            minX = Mathf.Min(minX, cells[i].X); minY = Mathf.Min(minY, cells[i].Y);
-            maxX = Mathf.Max(maxX, cells[i].X); maxY = Mathf.Max(maxY, cells[i].Y);
+            int minX = int.MaxValue, minY = int.MaxValue, maxX = int.MinValue, maxY = int.MinValue;
+            for (int i = 0; i < n; i++)
+            {
+                minX = Mathf.Min(minX, cells[i].X); minY = Mathf.Min(minY, cells[i].Y);
+                maxX = Mathf.Max(maxX, cells[i].X); maxY = Mathf.Max(maxY, cells[i].Y);
+            }
+            float cs = fr.Cell;
+            x = fr.CellX(minX) + (maxX - minX + 1) * cs / 2f;
+            y = fr.CellY(minY) + (maxY - minY + 1) * cs / 2f;
         }
-        float cs = fr.Cell;
-        float x = fr.CellX(minX) + (maxX - minX + 1) * cs / 2f, y = fr.CellY(minY) + (maxY - minY + 1) * cs / 2f;
+        else if (shown > 0)
+        {
+            x = sx / shown;
+            y = sy / shown;
+        }
+        else if (onHero)
+        {
+            x = fr.HeroX;
+            y = fr.HeroMidY;
+        }
+        else return;
         Burst(x, y, a, ringColor, _bellyOrder);
     }
 
-    private void DrawCells(BellyFrame fr, Cell[] cells, int n, Color color, float a)
+    // The cells that show, where they are drawn (BellyFrame.Spot*): how many, and the sum of their centres.
+    private int DrawCells(BellyFrame fr, Cell[] cells, int n, Color color, float a, out float sx, out float sy)
     {
         var c = color;
         c.a *= a;
-        float k = fr.ArtScale;
+        sx = sy = 0f;
+        int shown = 0;
         for (int i = 0; i < n && _glowsUsed < _cellGlows.Length; i++)
         {
+            int x = cells[i].X, y = cells[i].Y;
+            if (!fr.InGrid(x, y) || !fr.SpotOn(x, y)) continue;
+            float cell = fr.SpotCell(x, y), k = cell / ItemView.BakedCell;
             var g = _cellGlows[_glowsUsed++];
             g.enabled = true;
             g.color = c;
             g.transform.localScale = new Vector3(k, k, 1f);
-            g.transform.localPosition = LogicalFrame.ToWorld(fr.CellX(cells[i].X), fr.CellY(cells[i].Y));
+            g.transform.localPosition = LogicalFrame.ToWorld(fr.SpotX(x, y), fr.SpotY(x, y));
+            sx += fr.SpotX(x, y) + cell / 2f;
+            sy += fr.SpotY(x, y) + cell / 2f;
+            shown++;
         }
+        return shown;
     }
 
     private void DrawRing(RunManager run, BellyFrame fr, in Effect f, float a, StarRules stars)
     {
         var it = f.Item;
-        // Only merges and evolutions show in the tray, as in the demo, and on the shelf; none while it is up in the
-        // evolve banner.
+        // Only merges and evolutions show on the shelf; none while it is up in the evolve banner.
         if (it.InBanner || (!it.InBag && f.Kind == FxKind.Sparkle)) return;
-        if (!fr.Locate(it, run.Tray, run.Phase == RunPhase.Prep ? run.Combat.Floor : null, out float x, out float y)) return;
-        int order = it.InBag ? _bellyOrder : it.InTray ? _trayOrder : _shelfOrder;
+        if (!fr.Locate(it, run.Phase == RunPhase.Prep ? run.Combat.Floor : null, out float x, out float y)) return;
+        int order = it.InBag ? _bellyOrder : _shelfOrder;
         if (f.Kind == FxKind.Sparkle) Burst(x, y, a, _sparkleColor, order);
         else if (f.Kind == FxKind.MergeFx) Burst(x, y, a, _mergeColor, order);
         else if (!it.InBag) Burst(x, y, a, _evolveColor, order);

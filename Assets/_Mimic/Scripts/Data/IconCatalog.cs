@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-// Every icon under Art/Icons by key "{kind}_{id}": item, enemy, mut, talent, quest, chapter, tele, ui.
+// Every icon under Art/Icons by key "{kind}_{id}": item, enemy, mut, chapter, tele, ui.
 // Built by Tools > Mimic > Build Catalogs from the file names.
 [CreateAssetMenu(menuName = "Mimic/Icon Catalog", fileName = "IconCatalog")]
 public class IconCatalog : ScriptableObject

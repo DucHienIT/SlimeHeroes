@@ -4,7 +4,7 @@ using System.Collections.Generic;
 public enum CheckLevel { Error, Warning }
 
 // Which part of the designer an issue belongs to (the Open button goes there).
-public enum CheckArea { Items, Mutations, Rewards, StartKit, Talents, DrawPath }
+public enum CheckArea { Items, Mutations, Rewards, StartKit }
 
 public sealed class CheckIssue
 {
@@ -79,10 +79,13 @@ public static class ItemChecks
             if (ActInfo.UsesSplash(a.Type) && a.Splash > 0f && a.R <= 0f && !typedR) Add(list, CheckLevel.Warning, i, who + ": splash with no splash radius hits nobody.");
             CheckPerStar(list, d, i, who, r, edit, items);
             if (a.IsActive && d.Passive.IsPassive) Add(list, CheckLevel.Warning, i, who + ": both an act and a passive; no other item does both, check its card still reads clearly.");
-            if (!a.IsActive && !d.Passive.IsPassive && d.Armor <= 0f && d.Coins <= 0f && d.PerStarRow(ItemStat.Coins) == null && !d.Bait && !d.Booby && !d.Reveal)
-                Add(list, CheckLevel.Warning, i, who + ": does nothing in the belly (no act, passive, armor, coins, bait, booby or reveal).");
-            if ((d.Coins > 0f || d.PerStarRow(ItemStat.Coins) != null) && !d.HasTag(ItemTags.Resource))
-                Add(list, CheckLevel.Warning, i, who + ": makes coins but is not tagged Resource.");
+            if (!a.IsActive && !d.Passive.IsPassive && d.Armor <= 0f && d.Coins <= 0f && d.PerStarRow(ItemStat.Coins) == null && !d.Bait && !d.Booby && !d.Reveal
+                && d.Scorch <= 0f)
+                Add(list, CheckLevel.Warning, i, who + ": does nothing in the belly (no act, passive, armor, coins, bait, booby, reveal or scorch).");
+            if ((d.Coins > 0f || d.PerStarRow(ItemStat.Coins) != null) && !d.HasTag(ItemTags.Treasure))
+                Add(list, CheckLevel.Warning, i, who + ": makes coins but is not a Treasure item.");
+            if (d.Tags == ItemTags.None) Add(list, CheckLevel.Warning, i, who + ": no role (drawn tan, no resonance).");
+            else if (((int)d.Tags & ((int)d.Tags - 1)) != 0) Add(list, CheckLevel.Warning, i, who + ": more than one role; only the first counts.");
             if (d.Passive.IsPassive && !d.Passive.ToAll && d.Passive.ToTag == ItemTags.None)
                 Add(list, CheckLevel.Warning, i, who + ": passive with no target tag and not To All buffs nobody.");
             if (d.Booby && d.Spit <= 0f && d.PerStarRow(ItemStat.Booby) == null) Add(list, CheckLevel.Warning, i, who + ": booby trap with 0 spit damage does not hurt the thief.");
@@ -109,16 +112,16 @@ public static class ItemChecks
             if (string.IsNullOrEmpty(d.Id)) continue;
             if (data.Icon(d.Id) == null) Add(list, CheckLevel.Error, i, who + ": no icon item_" + d.Id + " in IconCatalog (menu, cards and floor loot draw it).");
             if (!data.HasBellyArt(d.Id)) Add(list, CheckLevel.Error, i, who + ": no belly art in BellyArt: the belly and the Items page throw on it. "
-                + "Bake it (docs/Mimic/designer.md, \"A new item's art\"), then Build Catalogs and Refresh Belly Art.");
+                + "Draw it (docs/Mimic/designer.md, \"A new item's art\"), then Build Catalogs and Refresh Belly Art.");
             else
             {
                 string art = data.ArtShape(d.Id), want = "shape_" + ItemStats.CanonicalKey(d.Shape);
-                if (art != null && art != want) Add(list, CheckLevel.Error, i, who + ": belly art is baked for " + art + " but the shape is now " + want + ": re-bake the items.");
+                if (art != null && art != want) Add(list, CheckLevel.Error, i, who + ": belly art is drawn for " + art + " but the shape is now " + want + ": redraw the item.");
             }
             if (data.BakedType(d.Id, out var baked) && baked != d.Type)
-                Add(list, CheckLevel.Warning, i, who + ": the belly block is baked " + (baked == ItemTags.None ? "tan" : baked.ToString())
-                    + " but the first tag is now " + (d.Type == ItemTags.None ? "none" : d.Type.ToString()) + ": give config.js (or PORT_TILE in "
-                    + "tools/mimic/bake/item_art.js) the same first tag and re-bake the items.");
+                Add(list, CheckLevel.Warning, i, who + ": the belly block is " + (baked == ItemTags.None ? "tan" : baked.ToString())
+                    + " but the role is now " + (d.Type == ItemTags.None ? "none" : d.Type.ToString()) + ": give it the block of its role in "
+                    + "Art/item_sprites.json (tools/mimic/items_art/blocks.py), then Refresh Belly Art.");
         }
 
         var ids = new HashSet<string>(seen.Keys);

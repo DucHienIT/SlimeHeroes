@@ -178,16 +178,16 @@ Hot path = mọi code chạy mỗi frame hoặc nhiều lần mỗi giây trong 
 
 ## 8. Chất lượng & quy trình
 
-- Sau mỗi lần thêm/sửa script: compile-check trước khi coi là xong (qua Unity MCP `validate_script` + `read_console` nếu có, hoặc để editor compile và đọc Console) — không được để lại compile error hoặc warning mới.
+- Sau mỗi lần thêm/sửa script: compile-check trước khi coi là xong (qua unity CLI `unity command script recompile` + `unity command console status` nếu Editor đang mở, hoặc để editor compile và đọc Console) — không được để lại compile error hoặc warning mới.
 - Không commit code chết (method/field không dùng), không để `Debug.Log` rác trong code hoàn thiện (log quan trọng thì có prefix hệ thống, ví dụ `[Combat]`, `[Save]`).
 - Magic number trong logic phải thành constant có tên hoặc field trong ScriptableObject config.
 - Nếu project có design spec: logic gameplay phải tôn trọng tuyệt đối luật và công thức trong spec — code không được "sáng tạo" thêm cơ chế; cân bằng chỉnh theo đúng các nút vặn (tuning lever) spec chỉ định. Spec của project nào nằm ở đâu do `CLAUDE.md`/README của project đó khai báo.
 
 ### 8.1. Không tự ý chiếm Unity Editor
 
-- **Không tự vào Play mode, không tự chụp màn hình/preview qua Unity MCP khi người dùng chưa yêu cầu.** Editor là chỗ làm việc của người dùng: mỗi lần vào Play là một lần scene đang mở bị reload, Console bị clear, và họ mất việc đang dở. Xong phần sửa thì báo cáo và **hỏi** trước khi chạy thử.
+- **Không tự vào Play mode, không tự chụp màn hình/preview qua unity CLI khi người dùng chưa yêu cầu.** Editor là chỗ làm việc của người dùng: mỗi lần vào Play là một lần scene đang mở bị reload, Console bị clear, và họ mất việc đang dở. Xong phần sửa thì báo cáo và **hỏi** trước khi chạy thử.
 - Cùng lý do: **không tự đổi scene đang mở**. Nếu bắt buộc phải mở scene khác (ví dụ scene CPI để quay thử), phải kiểm tra scene hiện tại `isDirty == false` trước, và **mở lại đúng scene cũ** ngay sau khi xong.
-- Khi được yêu cầu chạy thử, ưu tiên đo bằng số (đọc state qua `execute_code`, ghi ra file) hơn là chụp hàng loạt ảnh: một lần chạy trả về nhiều số liệu, còn ảnh chỉ trả về một khoảnh khắc.
+- Khi được yêu cầu chạy thử, ưu tiên đo bằng số (đọc state qua `unity command script eval` / `script run`, ghi ra file) hơn là chụp hàng loạt ảnh: một lần chạy trả về nhiều số liệu, còn ảnh chỉ trả về một khoảnh khắc.
 
 ### 8.2. Không tự ý thao tác git
 

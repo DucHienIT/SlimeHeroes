@@ -10,11 +10,11 @@ public static class UiSfx
     public const string Popup = "ui_popup";
     // Locked, not enough coins: the toast says why.
     public const string Denied = "ui_cancel";
-    // Coins paid out: a chest (chapter or daily), a collection star, the doubled run coins, the sold shelf landing.
+    // Coins paid out: a chapter chest, a collection star, the sold shelf landing.
     public const string Coins = "ui_collect_coin";
-    // Something won: a run's reward card, a revive, a daily quest's points.
+    // Something won: a run's reward card.
     public const string Upgrade = "ui_upgrade";
-    // Cards dealt: the reward cards, and again on a reroll.
+    // Cards dealt: the reward cards.
     public const string Deal = "card_shuffle";
 
     // the demo's

@@ -33,6 +33,6 @@ Material:
     - _Bob: 0
     - _Pan: 0
     m_Colors:
-    - _ClipRect: {r: -3.6, g: 0.24, b: 3.6, a: 5.56}
+    - _ClipRect: {r: -3.6, g: -11, b: 3.6, a: 5.56}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

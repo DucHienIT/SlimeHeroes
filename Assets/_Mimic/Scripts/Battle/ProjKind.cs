@@ -1,1 +1,1 @@
-public enum ProjKind { Throw, Arrow, Pierce, Fireball, Lob, Spit, EnemyArrow, EnemyBolt }
+public enum ProjKind { Throw, Arrow, Pierce, Fireball, Lob, EnemyArrow, EnemyBolt }

@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 // The Play tab (demo Menu.playHTML): Normal / Nightmare over the jaws (Nightmare locked until it is open
 // for the chapter), the chapter picture seen through the jaws, chapter carousel (arrows, swipe), the
-// chapter chests and the AFK rewards side by side, PLAY; Daily Login on the picture's left edge. Kept short on purpose: the horde, the blurb and the reward multiplier
+// chapter chests, PLAY. Kept short on purpose: the horde, the blurb and the reward multiplier
 // live in the chapter's unlock news, the wave track in the chest popup. A run an app closed mid-run left is not a
 // CONTINUE here any more: the menu offers it in a popup as it opens (OfferResume, 2026-11-11, the user's call).
 // Motion: a chapter change slides the new picture in behind the teeth (the old one out, SceneOld) and pops the
@@ -49,42 +49,6 @@ public class PlayPage : MenuPage
     [SerializeField] private GameObject _chestBadge;
     [SerializeField] private TMP_Text _chestBadgeText;
     [SerializeField] private TMP_Text _chestInfo;
-    [Header("AFK")]
-    // "Patrol", left of the chests (AfkManager, AfkDialog; 2026-12-07, the user's Figma; named after the Figma
-    // "Patrol (AFK Reward)" on 2026-12-14): gold and bobbing with a "!" while the
-    // pile can be claimed. Always there: until the feature opens (chapter 3 beaten) it is locked (the art tinted
-    // under a lock, the label muted) and a tap says how to open it.
-    [SerializeField] private Button _afk;
-    [SerializeField] private Image _afkArt;
-    [SerializeField] private GameObject _afkLock;
-    [SerializeField] private UiLoop _afkBob;
-    [SerializeField] private GameObject _afkBadge;
-    [SerializeField] private TMP_Text _afkInfo;
-    [SerializeField] private Color _lockedArt;
-    [SerializeField] private Color _lockedInfo;
-    [Header("Modes")]
-    // Beside PLAY (the user's call, 2026-12-09, after a reference's Modes button): opens the Modes list (ModesDialog), the
-    // Tower and the modes to come. Always there, as AFK's is (the user's call, 2026-12-14): until the Modes open (the Tower's
-    // gate, chapter 4 beaten) it is locked (the art tinted under a lock, the label muted) and a tap says "Unlocks after beating
-    // Chapter 4" (ModesDialog.ShutText). Open: a red "!" and a bob while a mode can be played (the Tower: open, and a ticket in store or a
-    // climb to carry on).
-    [SerializeField] private Button _modes;
-    [SerializeField] private UiLoop _modesBob;
-    [SerializeField] private GameObject _modesBadge;
-    [SerializeField] private TMP_Text _modesInfo;
-    // The button's picture: tinted while it is locked, what flies in the unlock reveal and where it lands.
-    [SerializeField] private Image _modesArt;
-    [SerializeField] private GameObject _modesLock;
-    [Header("Daily Login")]
-    // On the picture's left edge, under the Prev arrow (DailyLoginManager, DailyLoginDialog; 2026-12-07, the user's Figma):
-    // gold and bobbing with a "!" while today's claim is open; not there at all until the feature opens (the second app
-    // launch; the user's call, 2026-12-04: not dimmed).
-    [SerializeField] private Button _daily;
-    [SerializeField] private UiLoop _dailyBob;
-    [SerializeField] private GameObject _dailyBadge;
-    [SerializeField] private TMP_Text _dailyInfo;
-    // Under the label once today's is claimed: the time to the next day ("11h 59m").
-    [SerializeField] private TMP_Text _dailyTimer;
     [Header("Start")]
     [SerializeField] private Button _start;
     [SerializeField] private Image _startBg;
@@ -117,8 +81,6 @@ public class PlayPage : MenuPage
     [SerializeField] private float _popTime;
 
     private float _sceneX;
-    private Color _afkArtOpen;
-    private Color _modesArtOpen;
     private float[] _slideWithX;
     // The mode the plates showed last (null: none yet).
     private bool? _shownHard;
@@ -141,11 +103,6 @@ public class PlayPage : MenuPage
             Ctx.Toast.Show(LockText(Menu.CurrentChapter), true);
         };
         _chests.onClick.AddListener(() => { UiSfx.Play(UiSfx.Tap); Ctx.Dialogs.Chests.Show(Menu); });
-        _daily.onClick.AddListener(DailyPressed);
-        _afk.onClick.AddListener(AfkPressed);
-        _modes.onClick.AddListener(ModesPressed);
-        _afkArtOpen = _afkArt.color;
-        _modesArtOpen = _modesArt.color;
         _start.onClick.AddListener(StartPressed);
     }
 
@@ -205,136 +162,12 @@ public class PlayPage : MenuPage
         Menu.Select(Menu.Chapter, hard);
     }
 
-    private void DailyPressed()
-    {
-        UiSfx.Play(UiSfx.Tap);
-        Ctx.Dialogs.DailyLogin.Show();
-    }
-
-    private void AfkPressed()
-    {
-        if (!AfkShown)
-        {
-            // open, its unlock reveal still to land (the menu has just opened): the icon is coming, nothing to say
-            if (Ctx.Afk.IsOpen) return;
-            UiSfx.Play(UiSfx.Denied);
-            Ctx.Toast.Show(AfkShut(), true);
-            return;
-        }
-        UiSfx.Play(UiSfx.Tap);
-        Ctx.Dialogs.Afk.Show(null);
-    }
-
-    // Open and shown open: not while its unlock reveal is queued or flying (MenuScreen.AfkHeld).
-    private bool AfkShown => Ctx.Afk.IsOpen && !Menu.AfkHeld;
-
-    private string AfkShut()
-    {
-        var gate = Ctx.Afk.Gate;
-        return gate == null ? "Coming soon"
-            : "Unlocks after beating " + UiFormat.Hi(UiFormat.ChapterLabel(Ctx.Data.ChapterIndex(gate.Id)));
-    }
-
-    // Locked until the feature opens (AfkManager.IsOpen) and its unlock reveal lands, never hidden (the user's Figma,
-    // 2026-12-07).
-    private void RefreshAfk()
-    {
-        _afk.gameObject.SetActive(Ctx.Afk.Enabled);   // the feature switched off (AfkManager._enabled): no button
-        if (!Ctx.Afk.Enabled) return;
-        bool open = AfkShown;
-        bool ready = open && Ctx.Afk.Ready;
-        _afkLock.SetActive(!open);
-        _afkArt.color = open ? _afkArtOpen : _lockedArt;
-        _afkBob.Play(ready);
-        Badge(_afkBadge, ready);
-        _afkInfo.color = !open ? _lockedInfo : ready ? _chestInfoReady : _chestInfoIdle;
-    }
-
-    // A tap on the locked button says how it opens. Open, with its unlock reveal still to land (MenuScreen.ModesHeld): nothing to say.
-    private void ModesPressed()
-    {
-        if (!Ctx.Tower.ModesOpen)
-        {
-            UiSfx.Play(UiSfx.Denied);
-            Ctx.Toast.Show(ModesDialog.ShutText(Ctx.Tower.Gate, Ctx.Data), true);
-            return;
-        }
-        if (Menu.ModesHeld) return;
-        UiSfx.Play(UiSfx.Tap);
-        Ctx.Dialogs.Modes.Show();
-    }
-
-    // Locked until the Modes open (TowerManager.ModesOpen: chapter 4 beaten) and, for the win that opened them, until the unlock
-    // reveal's icon has landed on it (MenuScreen.ModesHeld), never hidden (the user's call, 2026-12-14). Lit while a mode can be played:
-    // the Tower is open, with a ticket in store or a climb that lives (TowerManager).
-    private void RefreshModes()
-    {
-        var tower = Ctx.Tower;
-        _modes.gameObject.SetActive(tower.Enabled);   // the Modes switched off (TowerManager._enabled): no button
-        if (!tower.Enabled) return;
-        bool open = tower.ModesOpen && !Menu.ModesHeld;
-        bool ready = open && (tower.HasClimb || tower.HasTicket);
-        _modesLock.SetActive(!open);
-        _modesArt.color = open ? _modesArtOpen : _lockedArt;
-        _modesBob.Play(ready);
-        Badge(_modesBadge, ready);
-        _modesInfo.color = !open ? _lockedInfo : ready ? _chestInfoReady : _chestInfoIdle;
-    }
-
-    // Off until the feature opens (DailyLoginManager.IsOpen); it sits on the picture, out of any layout.
-    private void RefreshDaily()
-    {
-        bool open = Ctx.DailyLogin.IsOpen;
-        _daily.gameObject.SetActive(open);
-        if (!open) return;
-        bool ready = Ctx.DailyLogin.CanClaim;
-        _dailyBob.Play(ready);
-        Badge(_dailyBadge, ready);
-        _dailyInfo.color = ready ? _chestInfoReady : _chestInfoIdle;
-        _dailyTimer.gameObject.SetActive(!ready);
-        TickDaily();
-    }
-
-    // The countdown under the button (a check a second, from Update); at 0 the day turns and the manager redraws the menu.
-    private void TickDaily()
-    {
-        if (!_dailyTimer.gameObject.activeSelf) return;
-        _dailyTimer.text = DailyLoginDialog.Countdown(Ctx.DailyLogin.UntilNext);
-    }
-
-    // A check a second while the page is up: the Daily Login countdown, and the AFK pile coming ready (it grows with
-    // the clock, no event says so). The AFK popup still opens by itself once a launch too (MenuScreen.GreetSteps).
-    private float _tick;
-
-    private void Update()
-    {
-        _tick -= Time.unscaledDeltaTime;
-        if (_tick > 0f) return;
-        _tick = 1f;
-        if (Ctx == null) return;
-        TickDaily();
-        RefreshAfk();
-        RefreshModes();
-    }
-
     // PLAY, for the first-run guide's hand.
     public RectTransform StartButton => (RectTransform)_start.transform;
-
-    // The Modes reveal: the picture that flies, where it lands (the button's art, under the lock until it has) and the button that hops.
-    public Sprite ModesSprite => _modesArt.sprite;
-    public RectTransform ModesIcon => _modesArt.rectTransform;
-    public RectTransform ModesButton => (RectTransform)_modes.transform;
 
     // Where the Nightmare reveal's skull lands (the lock while it is held, the skull after) and the toggle half that hops.
     public RectTransform NightmareIcon => (RectTransform)(_nightmareSkull.activeSelf ? _nightmareSkull : _nightmareLock).transform;
     public RectTransform NightmareButton => (RectTransform)_nightmare.transform;
-
-    // The AFK rewards' unlock reveal (MenuScreen.RevealAfk): the button's icon and name, where the icon lands (the art,
-    // under the lock till then) and the button that hops.
-    public Sprite AfkIcon => _afkArt.sprite;
-    public string AfkName => _afkInfo.text;
-    public RectTransform AfkArt => _afkArt.rectTransform;
-    public RectTransform AfkButton => (RectTransform)_afk.transform;
 
     private RunSave SavedRun => Ctx.Save.File.Run;
 
@@ -354,7 +187,7 @@ public class PlayPage : MenuPage
         Dive(ch, () => Ctx.Game.StartRun(chapter, hard));
     }
 
-    // The resume popup for the run an app closed mid-run left. Continue bites back into it, on its chapter and mode
+    // The resume popup for the run an app closed mid-run left. Continue hops back into it, on its chapter and mode
     // (the menu opens on them, MenuScreen.Open; a swipe meanwhile is undone); Abandon drops it, then onAbandoned runs
     // and the menu stays as it is, with PLAY.
     public void OfferResume(System.Action onAbandoned)
@@ -375,8 +208,8 @@ public class PlayPage : MenuPage
             });
     }
 
-    // Into the run with a bite on the chapter's heroes; the run starts once the screen is dark.
-    private void Dive(ChapterDef ch, System.Action start) => _dive.Play(Ctx.Art.Scene(ch.ArtId), start);
+    // Into the run with the slime's hop into the corridor (DiveCurtain); the run starts once the screen is dark.
+    private void Dive(ChapterDef ch, System.Action start) => _dive.Play(Ctx.Art.Stage(ch.ArtId), start);
 
     // Why Nightmare cannot be picked yet, for this toggle and the chest popup's tab: beating chapter 4 opens it
     // (ChapterManager.HardGate), else winning the chapter on Normal. Null when it is open and only its reveal is still to
@@ -440,9 +273,7 @@ public class PlayPage : MenuPage
         Badge(_chestBadge, ready > 0);
         if (ready > 0) _chestBadgeText.text = ready.ToString();
         _chestInfo.color = ready > 0 ? _chestInfoReady : _chestInfoIdle;
-        RefreshDaily();
-        RefreshAfk();
-        RefreshModes();
+        _chestInfo.text = "Chests\n" + opened + "/" + at.Count;
 
         // start
         _start.interactable = open;

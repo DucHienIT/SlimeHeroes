@@ -1,20 +1,40 @@
 # First-run guide (tutorial)
 
-A first-run guide (FTUE): a fixed ladder of steps that walks a new player through a guided first run, the menu's
-Equipment, a second run and the first talent draw, with **a dim with a hole cut out, a hand that taps or drags, and one
-caption**. The steps, their words and their analytics names are the designer's: **[docs/Tutorial.png](../Tutorial.png)**
+A first-run guide (FTUE): a fixed ladder of steps that walks a new player through a guided first run and into a
+second one, then opens the Encyclopedia, with **a dim with a hole cut out, a hand that taps or drags, and one
+caption**. The steps and their words are the designer's: **[docs/Tutorial.png](../Tutorial.png)**
 (2026-11-13), and LootTray from the feedback sheet (2026-11-20, below). The system is the old ColorTD / Route Raid tutorial's (`git show bd7f4d84^:docs/TutorialSystem/TUTORIAL_PORT.md`)
 ported to the Mimic on 2026-11-04 (a first ladder of 6 steps, retired on 2026-11-13 with its save, see "Save").
+Since 2026-12-15 the guided run's items are the item set's ([belly-and-input.md](belly-and-input.md) "The item set"):
+the bow below is still the Bow (`bow`), the War Crown is the Lucky Clover (`clover`, still a passive next to the
+bow, now crit chance), the dagger the Frost Star (`froststar`); `TutorialManager`'s `_waveLoot`, `_giftItem` and
+`_throwItem` on `UIRoot.prefab` name the new ids. The guided run keeps items that make coins off (`KeepsItemOff`:
+`ItemDef.Coins` > 0, the Resource tag before).
 
 | | |
 |---|---|
 | Code | `Assets/_Mimic/Scripts/Tutorial/`: `TutorialManager` (steps, the guided run's script), `TutorialOverlay` (view), `TutorialRuntime` (the door gameplay asks), `TutorialProgress` (save), `TutorialStepId` (the ladder) |
 | Prefab | `UIRoot.prefab`: `TutorialManager` on the root (beside the meta managers), the overlay at `UIRoot/Tutorial` |
 | Scene | `TutorialManager._belly` (BellyView) and `_hud` (HudView), wired on the UIRoot instance in `Gameplay.unity` |
-| Save | `MetaSave.Tutorial` (ladder steps passed), `TutorialVersion` (4), `TutorialSeen` (keys `begin`, `equipment`, `encyclopedia`, `talents`, `gift`) |
+| Save | `MetaSave.Tutorial` (ladder steps passed), `TutorialVersion` (5), `TutorialSeen` (keys `encyclopedia`, `gift`; an older save may still hold `begin`, the analytics' key, unused since 2026-12-15) |
 | Art | the pack's `UI_Etc/Tutorial_Hand` (pivot on the fingertip: 0.12, 0.96), `BaseFrame_Border_Rectangle_H60_InnerGlow` (the hole's soft edge), the HUD toast's `H50_Bg` / `_Border` plate |
-| Tests | `TutorialTests` (save, migration, runtime defaults), `TutorialPrefabTests` (prefab and scene wiring, one ASCII caption and the spec's analytics name per step, the script names real items, the guided loot ends one star under the top) |
-| Cheats | **Tools ▸ Mimic ▸ Cheats**, Tutorial tab: the ladder with a Jump on every step, Skip This Step, Back One Step, Skip All, Reset (in or out of Play mode; below, "Cheats") |
+| Tests | `TutorialTests` (save, migration, runtime defaults), `TutorialPrefabTests` (prefab and scene wiring, one ASCII caption per step, the script names real items, the guided loot ends one star under the top) |
+| Cheats | **Tools ▸ Mimic ▸ Cheats**, Tutorial tab: the ladder with a Jump on every step, Skip This Step, Back One Step, Skip All, Reset, Skip The First Run, Skip To The Encyclopedia Reveal (in or out of Play mode; below, "Cheats") |
+
+## Since 2026-12-15: the kit on the shelf, no LootTray, no throw
+
+The loot tray and every touch in a fight went (the fight behind the slime, [belly-and-input.md](belly-and-input.md)).
+The ladder and its save are unchanged (the step numbers stay), but:
+- **DragItem** walks the kit from the **shelf** (where the kit's loose items now lie, under the belly) into the belly,
+  one shelf item after another (`PickDragIn` over the shelf's first `ShelfCapacity` floor items, `_dragFloor`; the hand
+  leaves from where the item lies on the shelf, `PlacePoint`). The cutout is the belly with the shelf under it, from the
+  stats strip down (`BellyHole`). The shelf zone stays shut meanwhile (`AllowsShelf`). The words, the order (the bow, the
+  crown next to it, the dagger) and "any free spot" are as below.
+- **LootTray** passes as soon as the kit is in (no tray to light; its `_loot*` fields went).
+- **ThrowItem** passes as its fight comes (`TickFight`): nothing is held or thrown, no weapon is given (`_throwItem`,
+  `_spit*`, `_throw*`, the hold, `TutorialRuntime.IsHolding` / `AllowsSpit` went). The fights are the player's to watch.
+- The gift box opens over the middle of the shelf's well under the belly (`GiftAt(frame)`), and the copy lies there.
+What follows was written for the tray and the throw; where it says otherwise, this section holds.
 
 ## The steps
 
@@ -23,32 +43,27 @@ ported to the Mimic on 2026-11-04 (a first ladder of 6 steps, retired on 2026-11
  1 DragItem -> 2 LootTray -> 3 StartFight -> 4 RoguelikeSkill -> 5 MergeItem -> 6 MergeMaxItem -> 7 ThrowItem -> 8 FinishRun
    kit: tray->belly  the tray lit:  FIGHT       wave 1's draft      shelf bow        bow pairs; after      wave 3:      (no hand)
    one by one        what it is for             (scripted)          onto belly twin  wave 2 a gift -> top  throw it
- Menu                                                 Second run      Menu
- 9 EquipmentMenu -> 10 AutoEquip -> 11 NextMatch -> 12 FinishSecondRun -> 13 TalentMenu -> 14 TalentLearn
-   Equipment tab     Auto Equip     PLAY            (no hand)             Talents tab      DRAW
+ Menu           Second run            Menu
+ 9 NextMatch -> 10 FinishSecondRun -> 11 EncyclopediaMenu
+   PLAY           (no hand)             the tab's unlock reveal (no hand)
 ```
 
-| Step | Analytics | Cutout / hand | Passed when | Refused meanwhile |
-|---|---|---|---|---|
-| DragItem | drag_item | belly + tray; drags the bow, then the crown next to it (`_buffCaption`), then the dagger next to the crown (below) | no tray item fits the belly any more (all in) | every move but that item into the belly (any free spot, below); FIGHT |
-| LootTray | loot_tray | the loot tray (board + LOOT plaque), caption only, no hand ("Items can be stored here for later use"), `_lootDelay` after the kit is in; first DragItem's walk again while a tray item still fits the belly (below) | a tap anywhere once it has been up `_lootRead`, or by itself after `_lootTime` | every item move (but the walked one); FIGHT |
-| StartFight | start_fight | the FIGHT button; first DragItem's walk again while a tray item still fits the belly (below) | the phase becomes Fight | every item move (but the walked one) |
-| RoguelikeSkill | roguelike_skill | the dealt cards (after `_rewardDelay`), caption only, no hand (a hand on the middle card read as the one to take, the user's call, 2026-11-14) | the draft is picked (Reward -> Prep) | reroll, the eye (outside the hole) |
-| MergeItem | merge_item | from wave index 1's prep: shelf + belly + tray; drags the best `_giftItem` (bow) pair's twin onto the other | `RunStats.Merges` goes up | every move but that twin onto the other; FIGHT |
-| MergeMaxItem | merge_max_item | every bow pair left, with MergeItem's words; from `_giftWave`'s prep with no bow pair left a gift box over the whole dim, the hand tapping it ("Here's a gift for you!", below); it bursts into a copy of the best bow on the shelf, walked onto it with MergeItem's words; before that wave, once no bow pair is left, nothing: the prep is the player's (below) | no bow pair left after the copy | the same; FIGHT while a bow pair, the box or the copy waits; nothing once the prep is the player's |
-| ThrowItem | throw_item | its prep is the player's (nothing shown); then a fight with a foe in reach: the fight freezes, `_throwItem` goes into the tray (when it has room; else the cheapest tray item is used, at once) and is seen arriving (below), then the hand drags it at the foe | `RunStats.Spits` goes up | in the hold the fight's clock and every move but that item thrown |
-| FinishRun | (none) | nothing in the run | the phase becomes Over or Menu | |
-| EquipmentMenu | equipment_menu | the Equipment tab, after its unlock reveal ("Equipment unlocked!") | the Equipment page is up and settled | |
-| AutoEquip | auto_equip | the Equipment page's Auto Equip ("Wear your best gear in one tap"; the tab first) | nothing in the gear bag beats what is on (`EquipmentService.CanAutoEquip` false): Auto Equip pressed | |
-| NextMatch | next_match | nothing until the player is back on the Play tab on their own (below), then PLAY ("Try your new gear in battle!") | a run starts (Menu -> Prep) | off the Play tab nothing; on it everything but PLAY |
-| FinishSecondRun | (none) | nothing | the phase becomes Over or Menu | |
-| TalentMenu | talent_menu | the Talents tab, after the Nightmare's reveal (below), the Encyclopedia's unlock reveal and its own | the Talents page is up and settled | |
-| TalentLearn | talent_learn | DRAW (the tab while the page is not up) | the draw path moved on (after the reveal closes) | |
+| Step | Cutout / hand | Passed when | Refused meanwhile |
+|---|---|---|---|
+| DragItem | belly + tray; drags the bow, then the crown next to it (`_buffCaption`), then the dagger next to the crown (below) | no tray item fits the belly any more (all in) | every move but that item into the belly (any free spot, below); FIGHT |
+| LootTray | the loot tray (board + LOOT plaque), caption only, no hand ("Items can be stored here for later use"), `_lootDelay` after the kit is in; first DragItem's walk again while a tray item still fits the belly (below) | a tap anywhere once it has been up `_lootRead`, or by itself after `_lootTime` | every item move (but the walked one); FIGHT |
+| StartFight | the FIGHT button; first DragItem's walk again while a tray item still fits the belly (below) | the phase becomes Fight | every item move (but the walked one) |
+| RoguelikeSkill | the dealt cards (after `_rewardDelay`), caption only, no hand (a hand on the middle card read as the one to take, the user's call, 2026-11-14) | the draft is picked (Reward -> Prep) | the eye (outside the hole) |
+| MergeItem | from wave index 1's prep: shelf + belly + tray; drags the best `_giftItem` (bow) pair's twin onto the other | `RunStats.Merges` goes up | every move but that twin onto the other; FIGHT |
+| MergeMaxItem | every bow pair left, with MergeItem's words; from `_giftWave`'s prep with no bow pair left a gift box over the whole dim, the hand tapping it ("Here's a gift for you!", below); it bursts into a copy of the best bow on the shelf, walked onto it with MergeItem's words; before that wave, once no bow pair is left, nothing: the prep is the player's (below) | no bow pair left after the copy | the same; FIGHT while a bow pair, the box or the copy waits; nothing once the prep is the player's |
+| ThrowItem | its prep is the player's (nothing shown); then a fight with a foe in reach: the fight freezes, `_throwItem` goes into the tray (when it has room; else the cheapest tray item is used, at once) and is seen arriving (below), then the hand drags it at the foe | `RunStats.Spits` goes up | in the hold the fight's clock and every move but that item thrown |
+| FinishRun | nothing in the run | the phase becomes Over or Menu | |
+| NextMatch | nothing until the player is on the Play tab (below), then PLAY ("Time for another run!") | a run starts (Menu -> Prep) | off the Play tab nothing; on it everything but PLAY |
+| FinishSecondRun | nothing | the phase becomes Over or Menu | |
+| EncyclopediaMenu | no hand, no caption: the Encyclopedia tab's unlock reveal, after the Nightmare's reveal (below) | its icon lands on the tab (key `encyclopedia`) | |
 
-`tutorial_begin` goes when the first run starts on a fresh save (key `begin`), `tutorial_complete` with TalentLearn.
-They are Lion's `MissionStarted` / `MissionStep` / `MissionCompleted` of an own mission (`tutorial`, `ftue`): `step_name`
-is `ftue` (the only word the spec allows), the step's name in `additional_data.ftue_step_name` (`MimicAnalytics`). A step
-with a blank analytics name (FinishRun, FinishSecondRun) is not reported. Check the scheme against Lion's spec.
+Nothing is reported anywhere: the steps' analytics names, `tutorial_begin` and the `ftue` mission went with the
+analytics on 2026-12-15.
 
 **A lesson takes nothing but what its hand shows** (the user's call, 2026-11-13: "100%"). The manager sets a lock each
 frame from the step's state (`Guide`: None, Block, Drag, Merge, Throw), not from the dim, so it holds while the dim waits
@@ -102,25 +117,18 @@ there (`BellyLayout.ShelfDropAt`, `RunManager.GiftToShelf(it, place)`) as the di
 `_giftBeat` (0.35 s) of the bow in full light the hand walks it onto its twin. A pause before the tap takes the box down;
 it pops up again after.
 
-**The Equipment, Encyclopedia and Talents tabs are shut until their lessons** (Talents 2026-11-10, Equipment
-2026-11-13, the user's calls; the Equipment unlock replaces the Enemies' unlock news, which is gone, see ui.md; the
-Encyclopedia with the Talents since the unlock table, 2026-12-04, it was always open before): each shows its lock
-(no level; a tap toasts "Equipment opens after your first run" / "Encyclopedia opens after your second run" /
-"Talents open after your second run") while `TutorialProgress.EquipmentShut` / `EncyclopediaShut` / `TalentsShut`
-(EquipmentMenu / TalentMenu / TalentMenu not passed and the `equipment` / `encyclopedia` / `talents` key not seen;
-`MenuScreen` asks `TutorialRuntime`, so with no guide bound they are open). EquipmentMenu first plays the menu's unlock
-reveal onto its tab (`MenuScreen.RevealTab`, the tab's own icon, "Equipment unlocked!", `FeatureReveal` as for the
-unlock news, see ui.md); TalentMenu plays two, the Encyclopedia's ("Encyclopedia unlocked!") then the Talents', so
-the hand follows the reveal of the tab it points at. Each marks its key seen as the icon lands, and the hand comes
-once the dim has gone. A reveal cut short plays again; a save already past the lesson, or
-skipped, has the tab open. With no gear to put on (none at all: `CanAutoEquip` false) the Equipment steps are passed
-and the tab opens with no reveal.
-
-**One tap puts the gear on** (the user's call, 2026-12-03: cut the Equipment lesson's taps). It was three steps, the
-tab, a gear card (SelectEquipment, the item info popup) and the popup's Equip (EquipItem); it is two, the tab and the
-page's Auto Equip (`EquipmentUI.autoEquipButton`, `Button_AutoEquip` in EquipmentScreen.prefab), which puts the bag's
-best item on every slot it beats. The step is read from the gear, not from the press: it passes once nothing in the bag
-beats what is on, so gear put on some other way passes it too, and a bag with nothing better never shows the hand.
+**The Encyclopedia tab is shut until its reveal** (the unlock table, 2026-12-04; it was always open before): it shows
+its lock (no level; a tap toasts "Encyclopedia opens after your second run") while `TutorialProgress.EncyclopediaShut`
+(EncyclopediaMenu not passed and the `encyclopedia` key not seen; `MenuScreen` asks `TutorialRuntime`, so with no guide
+bound it is open). EncyclopediaMenu plays the menu's unlock reveal onto the tab (`MenuScreen.RevealTab`, the tab's own
+icon, "Encyclopedia unlocked!", `FeatureReveal` as for the unlock news, see ui.md), with no hand and no words; the key
+is marked seen as the icon lands, which passes the step. A reveal cut short plays again; a save already past the step,
+or skipped, has the tab open. The Skill Tree tab ([skill-tree.md](skill-tree.md)) opens with it: shut while the
+Encyclopedia is, its own reveal plays as soon as the Encyclopedia's lands (no hand, no step of its own). The
+coming-soon tab (Quests; ui.md) is not the guide's: it is locked for everyone. Nor is the Rune tab ([runes.md](runes.md)): it opens with chapter 2's first win, and its reveal
+waits until the guide's Encyclopedia reveal has landed (`RevealTab` then asks for the menu's next news), so a second run
+that wins chapter 2 shows both, the Encyclopedia's first. (Until 2026-12-15 the guide also taught the Equipment and the Talents, each tab shut until its
+lesson.)
 
 **The throw's weapon is seen arriving** (the user's call, 2026-11-14: it was just there in the tray, the hand already
 throwing it, and the player could miss where it came from). As the fight freezes, the dim comes with a hole round the
@@ -131,14 +139,14 @@ open up to the enemy (`TutorialOverlay._holeMoveTime` 0.35 s, `ShowDrag(..., eas
 be taken meanwhile (`Guide.Block`). The clock is the guide's own (unscaled): the fight is held, so no sim pop runs. A
 tray item used instead (the tray was full) is thrown at once.
 
-**After Auto Equip the menu is the player's** (the designer's feedback, 2026-11-14, when the lesson ended on a single
-Equip: the hand went straight to the Play tab as it was pressed, so nothing else could be put on). NextMatch shows nothing off the Play tab: the Equipment page,
-the popups and the other tabs stay live. Once the player is back on the Play tab on their own (and its page has
-settled), the menu dims round PLAY with "Try your new gear in battle!" and the hand on it, as for any lesson: the
+**NextMatch waits for the Play tab** (the designer's feedback, 2026-11-14). It shows nothing off the Play tab: the
+popups and the other tabs stay live. Once the player is on the Play tab (and its page has settled; the menu opens on
+it after a run), the menu dims round PLAY with "Time for another run!" and the hand on it, as for any lesson: the
 tabs, the chapter arrows, the mode toggle and the top bar are under the dim, so the second run has to be played (the
 user's call, 2026-12-10). From 2026-11-14 to 12-10 it was a hint (the designer's feedback, with a reference video):
 the hand alone on PLAY, no dim, no words, every tab still live, so the player could wander off again; the first cut
-(before 11-14) dimmed round PLAY as now.
+(before 11-14) dimmed round PLAY as now. Until 2026-12-15 it came after the Equipment lesson ("Try your new gear in
+battle!").
 
 A run step (DragItem to FinishRun, and FinishSecondRun) seen on the menu (the app was killed mid-run, the run was lost
 or left before its lessons) dims the menu and points at the Play tab, then PLAY, captioned "Back into the fight!"
@@ -162,7 +170,7 @@ first, as DragItem does (`WalkKit`, DragItem's caption, nothing passed or report
 nothing left in the tray fits the belly. LootTray does the same before it lights the tray.
 
 Captions, caption gaps (design px above the cutout; negative = below; the plate flips side when there is no room),
-hand offsets and analytics names are `TutorialManager._steps` on the prefab; a tab-bar tab takes `_tabHandOffset`
+and hand offsets are `TutorialManager._steps` on the prefab; a tab-bar tab takes `_tabHandOffset`
 whatever the step. Two moments have their own words at their step's gap: `_buffCaption` (DragItem's crown) and
 `_throwCaption` (ThrowItem's weapon arriving). Timings and paddings are the manager's and the overlay's fields.
 
@@ -219,19 +227,18 @@ in Mutations.asset are the designer's to keep).
 **Tools ▸ Mimic ▸ Cheats ▸ Tutorial** (`MimicCheatsWindow`, 2026-12-14) shows the ladder above with where the guide is
 (passed, current, to come), the keys seen, and a **Jump** on every step: the guide is put on that step, back or forth
 (`MimicCheats.TutorialJump`). Beside it: **Skip This Step**, **Back One Step**, **Tutorial: Skip All** (a jump past the
-end), **Tutorial: Reset** (a jump onto DragItem), **Skip The First Run** (onto EquipmentMenu) and **Skip To The Talents
-Lesson** (onto TalentMenu). Nothing is reported to analytics.
+end), **Tutorial: Reset** (a jump onto DragItem), **Skip The First Run** (onto NextMatch) and **Skip To The
+Encyclopedia Reveal** (onto EncyclopediaMenu).
 
 - **The save** (`TutorialProgress.JumpTo`): `Tutorial` = the steps before it, the current `TutorialVersion`, and the
-  keys as a save that got there has them: `equipment` only past EquipmentMenu, `encyclopedia` and `talents` only past
-  TalentMenu (a jump onto a tab's lesson plays its reveal again; a jump before it shuts the tab again), `gift` dropped
+  keys as a save that got there has them: `encyclopedia` only past EncyclopediaMenu (a jump onto it plays the reveal
+  again; a jump before it shuts the tab again), `gift` dropped
   before MergeMaxItem is passed (the box comes again), `begin` only once DragItem is passed.
 - **In Play mode** through the running guide (`TutorialManager.CheatJump`): it lets go of a hold and the dim
   (`ResetMoment`, what a phase change does), enters the new step, and the next frame finds its moment in the game's
   state, as for any step (rule 6). A step whose moment is elsewhere waits for it: a run step on the menu points at
   PLAY, MergeItem waits for wave index 1's prep. The window says so under the ladder, with a button that goes there
-  (Start Chapter 1 Run, Quit To Menu), and warns when the Equipment steps would pass at once for want of gear to put
-  on (with Give One Of Each Item). A jump onto ThrowItem and PLAY on chapter 1 goes straight to the throw in the
+  (Start Chapter 1 Run, Quit To Menu). A jump onto ThrowItem and PLAY on chapter 1 goes straight to the throw in the
   first fight with an enemy in reach; a jump onto MergeItem or MergeMaxItem gets the script's loot (until MergeMaxItem
   is passed), so the bows to merge drop as in the guided run.
 - **Outside Play mode** straight in the saved document (`SaveStore`, migrated first); the guide reads it on the next Play.
@@ -242,10 +249,10 @@ Lesson** (onto TalentMenu). Nothing is reported to analytics.
 
 1. **The save is one integer.** `MarkCompleted` only moves forward; a later step banks the ones before it.
 2. **Enum values are the save: never renumber without a migration.** A new step at the end takes the next number and
-   moves `TutorialProgress.StepCount`. A step put inside the ladder (LootTray) moves the ones after it up, one taken out
-   (SelectEquipment + EquipItem -> AutoEquip) moves them down: that, or a whole new ladder, takes a new
-   `TutorialProgress.Version` and a `Migrate` rule, and the `_steps` ids on the prefab move with them (they are stored
-   as numbers).
+   moves `TutorialProgress.StepCount`. A step put inside the ladder (LootTray) moves the ones after it up, steps taken
+   out (SelectEquipment + EquipItem -> AutoEquip; the Equipment and Talents lessons) move them down: that, or a whole
+   new ladder, takes a new `TutorialProgress.Version` and a `Migrate` rule, and the `_steps` ids on the prefab move
+   with them (they are stored as numbers).
 3. **A lesson's moment is in its state, not its number.** MergeItem waits for wave index 1's prep, ThrowItem for a fight
    with a foe in reach, the copy for `_giftWave`; before its moment a step shows nothing and gates nothing.
 4. **Gameplay never holds the manager.** It asks `TutorialRuntime`; with no manager bound (tests, bots, previews) every
@@ -254,9 +261,8 @@ Lesson** (onto TalentMenu). Nothing is reported to analytics.
    `TutorialRuntime.IsHolding`) but the belly's touches stay live; a refused pick plays `bad`, like any refusal.
 6. **Every step is resolved each frame from the state, not scripted.** A step names its goal; the hand points at what
    has to be done next from where the game really is (an item the player moved, a page mid-slide, a popup open).
-7. **Never strand the player.** No target once its moment has come (nothing fits, no pair, no gear, no talent left):
-   the step is passed (a log line). The guided talent draw tops the wallet up to its price once, so DRAW never refuses.
-8. **Analytics fire on the way out of a step** (`TutorialRuntime.StepPassed`), `tutorial_begin` on the way in.
+7. **Never strand the player.** No target once its moment has come (nothing fits, no pair): the step is passed (a
+   log line).
 
 ## How it hooks into the game
 
@@ -271,28 +277,23 @@ Lesson** (onto TalentMenu). Nothing is reported to analytics.
 | `LootManager.BeginWave` / `Roll` / `SweepFloor` | the guided waves' loot (`WaveLoot`) |
 | `RunManager.RollReward` | the guided draft (`Draft`); `GiftToShelf` for the copy |
 | `RunManager.Offered` | `KeepsItemOff`: no Resource item (the Coin Pouch, chapter 1's since 2026-11-20) on any card or drop the guided run rolls (chapter 1, FinishRun not passed): it never attacks, and the guided run stays as it was measured (`GuidedRunStaysWinnable`) |
-| `MimicAnalytics` | `Began` -> MissionStarted, `StepPassed` -> MissionStep, the last step -> MissionCompleted |
-| Equipment module | the screen's Auto Equip Button (`TutorialManager._autoEquip`, wired on the prefab to `Button_AutoEquip` of the nested EquipmentScreen) and `EquipmentService.CanAutoEquip` (`EquipmentManager.MimicId`); the module's code is untouched |
 | `HudTopBar` / `KeyboardShortcuts` | `LocksRunButtons`: in the guided run (chapter 1, FinishRun not passed) the x2 and pause buttons are off and Esc pauses nothing (the user's call, 2026-11-13); leaving the app still pauses the fight |
-| `MenuScreen` | `Locked`: the Equipment / Encyclopedia / Talents tab while `EquipmentShut` / `EncyclopediaShut` / `TalentsShut`; `RevealTab` plays a tab's unlock; `Greeting`: the popups it offers as it opens (resume, Daily Login, AFK) are still to come, the guide waits |
-| read-only getters | `HudView.FightButton/FightShown`, `BellyView.Camera/Eye/Gestures`, `RewardOverlay.Card/CardSlots/DealTime`, `MenuScreen.CurrentTab/TabRect`, `MenuPage.IsSettled`, `PlayPage.StartButton`, `TalentPage.DrawButton`, `TalentReveal.Playing`, `MenuScreen.Revealing`, `MenuScreen.NewsWaiting`, `UIManager.Game` |
+| `MenuScreen` | `Locked`: the Encyclopedia tab while `EncyclopediaShut`; `RevealTab` plays its unlock (then the next news: the Skill Tree's reveal, then the Rune tab's, wait for it); `Greeting`: the popup it offers as it opens (the resume popup) is still to come, the guide waits |
+| read-only getters | `HudView.FightButton/FightShown`, `BellyView.Camera/Eye/Gestures`, `RewardOverlay.Card/CardSlots/DealTime`, `MenuScreen.CurrentTab/TabRect`, `MenuPage.IsSettled`, `PlayPage.StartButton`, `MenuScreen.Revealing`, `MenuScreen.NewsWaiting`, `UIManager.Game` |
 
 The manager watches the phase itself (`OnPhase`): nothing in the game calls it. It waits, with nothing on screen, while
-the menu has anything else going on: the intro comic, the PLAY bite, a popup, a saved run still to offer, the talent
-reveal, unlock news still to play or playing (`MenuScreen.NewsWaiting`). A Nightmare's unlock news is held until the
+the menu has anything else going on: the intro comic, the PLAY bite, a popup, a saved run still to offer, unlock
+news still to play or playing (`MenuScreen.NewsWaiting`). A Nightmare's unlock news is held until the
 second run is played (`TutorialRuntime.HoldsNightmare`, `TutorialProgress.NightmareHeld`: FinishSecondRun not
-passed), since the guided run's win opens chapter 1's Nightmare and its reveal would land in the Equipment lesson.
+passed), since the guided run's win opens chapter 1's Nightmare and its reveal, which picks Nightmare as it lands,
+would put the second run in Nightmare.
 Since 2026-11-20 Nightmare opens only with a later chapter's win (chapter 5 since 2026-12-04, ui.md, "Nightmare opens
 after chapter 5"), so no run of the
 guide opens one and the hold waits on nothing; it matters again only with `Rules.Meta.HardChapter` 0.
-The Daily Login opens from the second app launch (the unlock table, 2026-12-04; until then it was held until the whole
-guide was done, `TutorialRuntime.HoldsDailyLogin`, gone), so its popup may come mid-guide: the guide waits, with nothing
-on screen, while the menu still has a popup to offer as it opens (`MenuScreen.Greeting` in `MenuReady`), so it never
-lands in a lesson (ui.md, "Daily Login").
 **Back on the menu after the second run** (the user's call, 2026-11-14) the order is: the Nightmare's reveal (on the
-Play tab, as the menu opens; one reveal, on chapter 2 if the second run won it too, ui.md), then the Encyclopedia's and the Talents' reveals, then TalentMenu's hand and
-TalentLearn. Before, the Nightmare waited for the whole guide and came after the talent draw (ui.md, "Nightmare's
-reveal"). A second run that opened no Nightmare goes straight to the Talents' reveal. That is the save's one Nightmare
+Play tab, as the menu opens; one reveal, on chapter 2 if the second run won it too, ui.md), then the Encyclopedia's
+reveal (EncyclopediaMenu). Before, the Nightmare waited for the whole guide and came after the talent draw of then
+(ui.md, "Nightmare's reveal"). A second run that opened no Nightmare goes straight to the Encyclopedia's reveal. That is the save's one Nightmare
 reveal: past the second run, a chapter's Nightmare opens with none once any Nightmare is open (2026-11-16, ui.md). A popup up as the news is due
 asks again a beat later (`MenuScreen.NextNews`), or the guide would wait on it for ever.
 While the game is paused the dim comes off (the pause panel is under it);
@@ -311,11 +312,15 @@ to that tooth"). The player drops by the lifted item and its drop highlight. A t
 `MetaSave.TutorialVersion` says which ladder `Tutorial` counts. `TutorialProgress.Migrate` (in `TutorialManager.Awake`)
 moves an older save once: a save of the first ladder (version 0) that had started it (`Tutorial > 0`) has played and is
 marked done (its numbers would land on other steps), its one-shot keys `spit` / `shelf` dropped; a fresh one starts at
-DragItem. A save of version 2 (this ladder before LootTray, 2026-11-13 to 11-20, every step from StartFight on one number
+DragItem. A save of version 2 (the ladder before LootTray, 2026-11-13 to 11-20, every step from StartFight on one number
 lower) past DragItem moves one number up, LootTray banked with the steps it passed; one with DragItem passed and no more
-meets LootTray. A save of version 3 (2026-11-20 to 12-03, SelectEquipment 10 and EquipItem 11 where AutoEquip 10 is now)
-at 10 or past moves one number down: one on EquipItem meets AutoEquip, one past it has AutoEquip passed. A version 2 save
-takes both moves. Reset and Skip All write the current version.
+meets LootTray. A save of version 3 (2026-11-20 to 12-03, SelectEquipment 10 and EquipItem 11 where version 4's
+AutoEquip 10 was) at 10 or past moves one number down: one on EquipItem meets AutoEquip, one past it has AutoEquip passed. A save of
+version 4 (2026-12-03 to 12-15: EquipmentMenu 9 and AutoEquip 10 before NextMatch 11 and FinishSecondRun 12, then
+TalentMenu 13 and TalentLearn 14 where EncyclopediaMenu 11 is now) on an Equipment step meets NextMatch (9 or 10
+passed: 8), one past them moves two numbers down (11, 12 passed), and one with TalentMenu passed (13 or more) has the
+guide done (its Encyclopedia was revealed with it); its `equipment` and `talents` keys are dropped. An older save
+takes each move after its version in turn. Reset and Skip All write the current version.
 
 ## The overlay
 
@@ -331,7 +336,7 @@ UIRoot/Tutorial   Canvas (override sorting, order 150 > UIRoot's 100) · Graphic
 └── Hand                           Tutorial_Hand 128 x 141, pivot on the fingertip, its own CanvasGroup (the drag fade)
 ```
 
-**The menu's lessons dim lighter than the run's** (the designer's feedback, 2026-11-20, on Equipment / Talents, with a
+**The menu's lessons dim lighter than the run's** (the designer's feedback, 2026-11-20, on the menu lessons of then, with a
 Bag Master Isekai reference: "a little dark, not pitch black"; the user kept the run's lessons as they were). The
 overlay tints the panels and Feather itself as a dim opens: `_dimColor` (navy, alpha 0.9) in a run, `_menuDimColor`
 (alpha 0.78) while `TutorialManager` says the phase is Menu (`SetMenuDim`; a run step's "Back into the fight!" on the
@@ -347,8 +352,8 @@ belly's own drop highlight does.
 such as buttons). A Show that is not easing over from another hole, with a hole of at most `_holeFocusMaxShare` (0.1)
 of the screen's area, starts it `_holeFocusScale` (2.2) times its size round its own centre and closes it onto the
 target over `_holeFocusTime` (0.5 s, `_holeFocusEase` OutBack: a little past, then back), in `TickHole` beside the
-throw's ease, unscaled. That takes every button (PLAY, the biggest, 444 x 124, ~6% of 720 x 1280; FIGHT, the tabs, the
-Auto Equip, the talent draw) and ThrowItem's weapon cell in the tray; the loot tray (~580 x 262, ~16%), the
+throw's ease, unscaled. That takes every button (PLAY, the biggest, 444 x 124, ~6% of 720 x 1280; FIGHT, the tabs) and
+ThrowItem's weapon cell in the tray; the loot tray (~580 x 262, ~16%), the
 draft's cards, the belly and the throw's column open where they are. Its words stand by where the hole ends from the
 first frame (a plate chasing the closing hole would jump sides once there was room above it). A target that moves
 meanwhile (`Move`) is closed onto where it went; the gift's point hole has none.

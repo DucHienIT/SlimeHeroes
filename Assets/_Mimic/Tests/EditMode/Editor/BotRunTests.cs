@@ -36,8 +36,6 @@ namespace Mimic.Tests
                     run.StartWave();
                 }
                 if (run.Phase == RunPhase.Reward) bot.PickReward();
-                // No ad in a test: the revive offer is turned down.
-                if (run.ReviveOpen) run.DeclineRevive();
                 run.Tick(GreedyBot.Step);
                 steps++;
                 Assert.IsFalse(float.IsNaN(run.Hp) || float.IsInfinity(run.Hp), "HP became " + run.Hp + " at wave " + (run.Wave + 1) + ", step " + steps);
@@ -52,11 +50,10 @@ namespace Mimic.Tests
         // Rules.Loot.WaveDrops: the foes of every wave drop min..max items between them, a boss's own included, with
         // Magnet at 100% (it never adds drops, it raises each one a star up to Loot.MagnetMaxStar, so no new drop is
         // star 1). Stolen items a killed thief drops come on top: a wave with them keeps the min only and may show star 1.
-        // The run's last wave drops none, whatever its band (2026-12-09: its win's Equipment comes out instead).
-        // The Mimic is healed every step so the bot (which leaves the shelf alone) gets further; a wave it cannot finish
-        // in WaveSteps (its items all stolen) ends the run there. Chapter 1 starts with three items in the tray
-        // (ChapterDef.OwnKit) and the bot takes no drops, so a thief can empty it as early as wave 2 (about a third of
-        // the seeds): one checked wave is enough.
+        // The run's last wave drops none, whatever its band (2026-12-09: the run ends with it).
+        // The Mimic is healed every step so the bot gets further; a wave it cannot finish in WaveSteps (its items all
+        // stolen) ends the run there. Chapter 1 starts with three items on the shelf (ChapterDef.OwnKit), which the bot
+        // takes into the belly between waves, so a thief can empty it early: one checked wave is enough.
         [TestCase(0)]
         [TestCase(1)]
         [TestCase(2)]
@@ -80,7 +77,8 @@ namespace Mimic.Tests
                 if (f.Item.Star == 1) starOne++;
             };
             run.NewRun(chapter, false);
-            run.Talents.Magnet = 1f;
+            // Magnet at 100% (or more) from the mutation alone.
+            SetMutation.Invoke(run, new object[] { "magnet", (int)System.Math.Ceiling(1f / data.Rules.MutVal.Magnet) });
             int steps = 0, cleared = 0, wave = -1, stolen = 0, waveStart = 0;
             var log = new System.Text.StringBuilder();
             while (run.Phase != RunPhase.Over && steps < MaxSteps && (wave < 0 || steps - waveStart < WaveSteps))
@@ -95,8 +93,6 @@ namespace Mimic.Tests
                     stolen = run.Stats.Stolen;
                 }
                 if (run.Phase == RunPhase.Reward) bot.PickReward();
-                // No ad in a test: the revive offer is turned down.
-                if (run.ReviveOpen) run.DeclineRevive();
                 if (run.Hp < run.MaxHp) HpProp.SetValue(run, run.MaxHp);
                 run.Tick(GreedyBot.Step);
                 steps++;
@@ -126,5 +122,7 @@ namespace Mimic.Tests
         // Five minutes of game time: every wave of the five chapters is over well before.
         private const int WaveSteps = 9000;
         private static readonly System.Reflection.PropertyInfo HpProp = typeof(RunManager).GetProperty("Hp");
+        private static readonly System.Reflection.MethodInfo SetMutation =
+            typeof(RunManager).GetMethod("SetMutation", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
     }
 }

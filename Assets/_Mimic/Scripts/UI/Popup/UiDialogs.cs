@@ -6,9 +6,8 @@ using UnityEngine.UI;
 
 // The popup layer (demo #overlay): a dim backdrop and one dialog at a time. Opening a dialog while
 // another is up replaces it, as the demo's modal() does. Tapping the backdrop closes it, unless it is modal.
-// OpenOver is the one exception: a popup over the one that opened it (the rewards over the popup that paid them, the
-// Endless Dungeon over the Modes list, Quick Patrol over Auto-Patrol), which stays in sight behind the backdrop and is
-// back when the top one closes. They stack (Auto-Patrol, Quick Patrol, its rewards: 2026-12-14, the user's Figma).
+// OpenOver is the one exception: a popup over the one that opened it (the rewards over the chests popup that paid them),
+// which stays in sight behind the backdrop and is back when the top one closes. They stack.
 public class UiDialogs : MonoBehaviour
 {
     [SerializeField] private CanvasGroup _group;
@@ -20,14 +19,9 @@ public class UiDialogs : MonoBehaviour
     [SerializeField] private ChestDialog _chests;
     [SerializeField] private FoeDialog _foe;
     [SerializeField] private ItemDialog _item;
-    [SerializeField] private TalentDialog _talent;
     [SerializeField] private ResumeDialog _resume;
-    [SerializeField] private AfkDialog _afk;
-    [SerializeField] private QuickPatrolDialog _quickPatrol;
-    [SerializeField] private DailyLoginDialog _dailyLogin;
     [SerializeField] private RewardsDialog _rewards;
-    [SerializeField] private ModesDialog _modes;
-    [SerializeField] private TowerDialog _tower;
+    [SerializeField] private RuneDialog _rune;
     [Header("Motion")]
     [SerializeField] private float _fadeTime;
     [SerializeField] private float _popScale;
@@ -45,14 +39,9 @@ public class UiDialogs : MonoBehaviour
     public ChestDialog Chests => _chests;
     public FoeDialog Foe => _foe;
     public ItemDialog Item => _item;
-    public TalentDialog Talent => _talent;
     public ResumeDialog Resume => _resume;
-    public AfkDialog Afk => _afk;
-    public QuickPatrolDialog QuickPatrol => _quickPatrol;
-    public DailyLoginDialog DailyLogin => _dailyLogin;
     public RewardsDialog Rewards => _rewards;
-    public ModesDialog Modes => _modes;
-    public TowerDialog Tower => _tower;
+    public RuneDialog Rune => _rune;
 
     public void Init(UiContext ctx)
     {
@@ -61,7 +50,7 @@ public class UiDialogs : MonoBehaviour
         gameObject.SetActive(false);
     }
 
-    private UiDialog[] All() => new UiDialog[] { _confirm, _settings, _level, _chests, _foe, _item, _talent, _resume, _dailyLogin, _afk, _quickPatrol, _rewards, _modes, _tower };
+    private UiDialog[] All() => new UiDialog[] { _confirm, _settings, _level, _chests, _foe, _item, _resume, _rewards, _rune };
 
     // Called by each dialog's Show once its content is filled. onClosed runs after it closes (any way).
     public void Open(UiDialog dialog, Action onClosed = null)

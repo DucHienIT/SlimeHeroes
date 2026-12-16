@@ -9,20 +9,17 @@ using UnityEngine;
 //   Items      Design (one item), Balance (all items side by side), Drops (reward and foe odds)
 //   Roguelike  Mutations (the draft between waves), Rewards & loot (cards, rarity, drops, between waves),
 //              Start kit (belly cells, growth order, starting items, tray)
-//   Talents    Talents (the cards and their levels), Draw path & economy (the DRAW order, prices, coin income)
 //   Check      every data problem, with a fix where one is obvious
 // In Play mode a field edit is live (the game holds the assets' own rows) and Give puts an item in the tray.
 // docs/Mimic/designer.md
 public partial class MimicDesignerWindow : EditorWindow
 {
-    private enum Mode { Items, Roguelike, Talents, Check }
+    private enum Mode { Items, Roguelike, Check }
     private enum ItemTab { Design, Balance, Drops }
     private enum RunTab { Mutations, Rewards, StartKit }
-    private enum TalentTab { Talents, DrawPath }
 
     private static readonly string[] ItemTabNames = { "Design", "Balance", "Drops" };
     private static readonly string[] RunTabNames = { "Mutations", "Rewards & loot", "Start kit" };
-    private static readonly string[] TalentTabNames = { "Talents", "Draw path & economy" };
     private static readonly string[] RarityNames = { "Starter", "Common", "Rare", "Epic" };
     private const float ListWidth = 250f;
     private const float RowHeight = 38f;
@@ -32,10 +29,8 @@ public partial class MimicDesignerWindow : EditorWindow
     [SerializeField] private Mode _mode;
     [SerializeField] private ItemTab _itemTab;
     [SerializeField] private RunTab _runTab;
-    [SerializeField] private TalentTab _talentTab;
     [SerializeField] private string _selectedId;
     [SerializeField] private string _selectedMutation;
-    [SerializeField] private string _selectedTalent;
     [SerializeField] private string _search = "";
     // -1 = every rarity.
     [SerializeField] private int _rarityFilter = -1;
@@ -119,7 +114,6 @@ public partial class MimicDesignerWindow : EditorWindow
         _issuesDirty = true;
         if (Selected() == null && _data.Items.Count > 0) _selectedId = _data.Items[0].Id;
         if (_data.MutationIndex(_selectedMutation) < 0 && _data.Mutations.Count > 0) _selectedMutation = _data.Mutations[0].Id;
-        if (_data.TalentIndex(_selectedTalent) < 0 && _data.Talents.Count > 0) _selectedTalent = _data.Talents[0].Id;
     }
 
     private void OnGUI()
@@ -154,11 +148,6 @@ public partial class MimicDesignerWindow : EditorWindow
                 else if (_runTab == RunTab.Rewards) DrawRewardsTab();
                 else DrawStartKitTab();
                 break;
-            case Mode.Talents:
-                _talentTab = (TalentTab)SubTabs((int)_talentTab, TalentTabNames);
-                if (_talentTab == TalentTab.Talents) DrawTalentsTab();
-                else DrawPathTab();
-                break;
             case Mode.Check:
                 DrawCheckTab();
                 break;
@@ -183,10 +172,10 @@ public partial class MimicDesignerWindow : EditorWindow
             foreach (var i in _issues) if (i.Level == CheckLevel.Error) errors++; else warnings++;
             var names = new[]
             {
-                "Items", "Roguelike", "Talents",
+                "Items", "Roguelike",
                 errors > 0 ? "Check (" + errors + " errors)" : warnings > 0 ? "Check (" + warnings + ")" : "Check",
             };
-            _mode = (Mode)GUILayout.Toolbar((int)_mode, names, EditorStyles.toolbarButton, GUILayout.Width(470f));
+            _mode = (Mode)GUILayout.Toolbar((int)_mode, names, EditorStyles.toolbarButton, GUILayout.Width(360f));
             GUILayout.FlexibleSpace();
             if (Application.isPlaying) GUILayout.Label("Play mode: edits are live and kept", EditorStyles.miniLabel);
             bool dirty = _data.AnyDirty();
@@ -198,7 +187,7 @@ public partial class MimicDesignerWindow : EditorWindow
                 _after.Add(Load);
             if (GUILayout.Button(new GUIContent("Ping", "Show this mode's asset in the Project window."), EditorStyles.toolbarButton, GUILayout.Width(40f)))
                 EditorGUIUtility.PingObject(_mode == Mode.Roguelike ? (_runTab == RunTab.Mutations ? (UnityEngine.Object)_data.MutationTable : _data.RulesAsset)
-                    : _mode == Mode.Talents ? _data.TalentTable : _data.Table);
+                    : _data.Table);
         }
     }
 
@@ -262,7 +251,7 @@ public partial class MimicDesignerWindow : EditorWindow
         return now;
     }
 
-    // A plain list of rows (mutations, talents): icon, title, sub line, a strip colour; click selects.
+    // A plain list of rows (mutations): icon, title, sub line, a strip colour; click selects.
     private string DrawRows(int count, Func<int, string> idOf, Func<int, Sprite> icon, Func<int, string> title, Func<int, string> sub,
         Func<int, Color> strip, CheckArea area, string selected)
     {

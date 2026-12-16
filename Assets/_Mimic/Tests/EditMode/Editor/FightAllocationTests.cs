@@ -111,7 +111,6 @@ namespace Mimic.Tests
             if (run.Phase == RunPhase.Over) return false;
             if (run.Phase == RunPhase.Prep) { bot.ManageBag(); run.StartWave(); }
             if (run.Phase == RunPhase.Reward) bot.PickReward();
-            if (run.ReviveOpen) run.DeclineRevive();
             return run.Phase != RunPhase.Over;
         }
 

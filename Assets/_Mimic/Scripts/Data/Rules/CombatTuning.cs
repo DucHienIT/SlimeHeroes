@@ -49,8 +49,6 @@ public class CombatTuning
 
     public float PhoenixBlastDmg;
     public float PhoenixBlastReach;
-    // The ad revive (RunManager.Revive) brings the Mimic back at this share of max HP.
-    public float ReviveHp;
     public float SummonSpread;
     public float SummonClamp;
     public float SummonBack;
@@ -62,15 +60,33 @@ public class CombatTuning
     public float TongueDelay;
     public float LootFlyTime;
     public float ClearDelay;
-    // The last wave's ClearDelay: the win's Equipment items lie on the field this long (RunManager.DropWinGear).
-    public float WinClearDelay;
     public float WaveHealFrac;
     public float ChewDelay;
     public float ChargeCapAtWaveStart;
     public float StartChargeMax;
-    // Not the demo's: seconds of the walk to the next tunnel that opens every wave after the first, before its foes come.
+    // Not the demo's: seconds of the slime's way into the fight at FIGHT (its board goes, it comes down the screen, its
+    // items fly out round it), then of the walk to the next tunnel that opens every wave after the first, before its foes
+    // come (RunManager.DeployT, WalkT).
+    public float DeployTime;
     public float WalkTime;
-    // Not the demo's: an item hit that crits deals this x its damage (x2, the GD's sheet, 2026-12-07), plus the critdmg
-    // talent, the Equipment and the Brutal Crits mutation (RunManager.CritMul).
+    // Not the demo's: an item hit that crits deals this x its damage (x2, the GD's sheet, 2026-12-07), plus the Brutal
+    // Crits mutation (RunManager.CritMul).
     public float CritBase;
+
+    // The item set of 2026-12-15 (types and their statuses, see OnHitDef and docs/Mimic/belly-and-input.md):
+    // Chills in a row (each within the last one's slow) that freeze a foe, and for how long (a boss: BossStunMul of it).
+    public int ChillToFreeze;
+    public float FreezeTime;
+    // A shocked foe takes this much more from every hit (0.25 = +25%).
+    public float ShockMul;
+    // Poison stacks a foe can carry.
+    public int PoisonMaxStacks;
+    // How far the burn of a foe that dies burning jumps to the nearest foe (0 = never).
+    public float BurnSpreadR;
+    // Damage an item gains for each touching item of its type (0.1 = +10% each).
+    public float Resonance;
+    // Seconds of burn the Lava Shell gives a melee attacker.
+    public float ScorchDur;
+    // How far from the slime's feet a shield burst (EvoFxDef.ShieldBurst) reaches.
+    public float ShieldBurstReach;
 }

@@ -1,7 +1,10 @@
 using System;
 
-// A point of the top-down world seen through the Mimic's teeth (demo: R.proj / R.unproj / R.textPos).
+// A point of the top-down world seen from behind the slime (demo: R.proj / R.textPos).
 // Screen values are in the 720x1280 logical frame, y down. camX = the eyes' sideways glance, bob = head bob.
+// drop = how far the slime has come down the screen for the fight (BellyFrame.HeroDrop, 2026-12-16, the user's call):
+// the floor is drawn that much longer, from the gate (where it stays) to the mouth line (which comes down by all of it).
+// View only: the sim's floor, its distances and its speeds are the same.
 public static class FpvProjection
 {
     // The mouth band's top: this far above the view's bottom (demo: 470, over its 616).
@@ -17,7 +20,7 @@ public static class FpvProjection
         public float K;
     }
 
-    public static Point Project(Rules r, float x, float y, float camX, float bob)
+    public static Point Project(Rules r, float x, float y, float camX, float bob, float drop = 0f)
     {
         var p = r.Fpv;
         var l = r.Layout;
@@ -26,34 +29,34 @@ public static class FpvProjection
         return new Point
         {
             X = l.W / 2f + (x - l.W / 2f - camX) * s * p.Kx,
-            Y = p.H0 + bob + p.Hgt * s,
+            Y = p.H0 + bob + p.Hgt * s + Drop(r, s, drop),
             S = s,
             K = p.K0 + (float)Math.Pow(s, p.KExp) * p.K1,
         };
     }
 
-    // Screen point -> floor point (aiming a spit), clamped to the walkable field.
-    public static void Unproject(Rules r, float sx, float sy, float camX, float bob, out float x, out float y)
+    // The fight's drop at perspective factor s: none at the gate, all of it at the mouth line and past it (the shots'
+    // start under the slime), eased in between (FpvRules.DropCurve).
+    private static float Drop(Rules r, float s, float drop)
     {
+        if (drop == 0f) return 0f;
         var p = r.Fpv;
         var l = r.Layout;
-        float sFar = p.F / (l.MouthY + p.Near - l.GateY + p.D0);
-        float s = Math.Max(sFar, (sy - p.H0 - bob) / p.Hgt);
-        float d = p.F / s - p.D0;
-        float cx = l.W / 2f + camX + (sx - l.W / 2f) / (s * p.Kx);
-        x = Math.Min(Math.Max(cx, 60f), l.W - 60f);
-        y = Math.Min(Math.Max(l.MouthY + p.Near - d, l.GateY), l.MouthY);
+        float gate = p.F / (l.MouthY + p.Near - l.GateY + p.D0);
+        float mouth = p.F / (p.Near + p.D0);
+        float u = Math.Min(1f, Math.Max(0f, (s - gate) / (mouth - gate)));
+        return drop * (float)Math.Pow(u, p.DropCurve);
     }
 
     // Where a floating text over world point (x, y) sits on screen, and its scale.
     // Texts below the mouth line (Mimic HP, shield) are placed in the mouth band instead. The demo also read a point
     // past its view bottom as a belly point; here belly floats are flagged (FxEvent.OnBelly) and placed without this.
-    public static void TextPos(Rules r, float x, float y, float camX, float bob, out float sx, out float sy, out float k)
+    public static void TextPos(Rules r, float x, float y, float camX, float bob, float drop, out float sx, out float sy, out float k)
     {
         var l = r.Layout;
         if (y <= l.MouthY)
         {
-            var pt = Project(r, x, y, camX, bob);
+            var pt = Project(r, x, y, camX, bob, drop);
             sx = pt.X;
             sy = pt.Y - 30f * pt.K;
             k = Math.Min(Math.Max(0.6f + pt.S * 0.25f, 0.75f), 1.25f);
@@ -61,6 +64,6 @@ public static class FpvProjection
         }
         sx = x;
         k = 1f;
-        sy = r.Fpv.ViewBot - MouthBandRise + (y - l.MouthY) * 0.8f;
+        sy = r.Fpv.ViewBot + drop - MouthBandRise + (y - l.MouthY) * 0.8f;
     }
 }

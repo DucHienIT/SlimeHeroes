@@ -1,8 +1,8 @@
 using TMPro;
 using UnityEngine;
 
-// Level detail (demo Menu.showLevel): XP bar, the coins per level, and what opens the Enemies and Quests: a level for
-// the Enemies, beating a chapter for the Quests (the unlock table, 2026-12-04).
+// Level detail (demo Menu.showLevel): XP bar, the coins per level, and what the level opens: the Enemies (the unlock
+// table, 2026-12-04), and once the Rune tab is open the next rune slot (RuneTableAsset's slot levels).
 public class LevelDialog : UiDialog
 {
     [SerializeField] private TMP_Text _title;
@@ -10,7 +10,7 @@ public class LevelDialog : UiDialog
     [SerializeField] private TMP_Text _xpText;
     [SerializeField] private TMP_Text _coinsLine;
     [SerializeField] private UnlockRow _bestiaryRow;
-    [SerializeField] private UnlockRow _questRow;
+    [SerializeField] private UnlockRow _runeRow;
 
     public void Show()
     {
@@ -21,11 +21,15 @@ public class LevelDialog : UiDialog
         _xpBar.Set(need > 0 ? (float)account.Xp / need : 0f);
         _xpText.text = UiFormat.N(account.Xp) + " / " + UiFormat.N(need) + " XP";
         _coinsLine.text = "Level up: " + UiFormat.Hi("+" + rules.LevelCoins + " coins");
-        // the level's own unlock first, then the chapter's
-        _bestiaryRow.transform.SetSiblingIndex(0);
         _bestiaryRow.Set("Level " + account.EnemiesLevel + ": Enemies", account.EnemiesOpen);
-        _questRow.Set(UiFormat.ChapterLabel(rules.QuestChapter - 1) + ": Quests", Ctx.Chapters.QuestsOpen);
-        _questRow.gameObject.SetActive(Ctx.Quests.Shown);
+        // The next rune slot to open, none once all are.
+        var runes = Ctx.Runes;
+        int next = -1;
+        if (runes != null && runes.Open && !runes.RevealDue)
+            for (int i = 0; i < runes.SlotCount; i++)
+                if (!runes.SlotOpen(i)) { next = i; break; }
+        _runeRow.gameObject.SetActive(next >= 0);
+        if (next >= 0) _runeRow.Set("Level " + runes.SlotLevel(next) + ": Rune Slot " + (next + 1), false);
         Ctx.Dialogs.Open(this);
     }
 }

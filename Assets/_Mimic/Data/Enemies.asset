@@ -34,8 +34,8 @@ MonoBehaviour:
     - shield
     - potion
     - whet
-    - dagger
-    - axe
+    - froststar
+    - scythe
     Boss: 0
     Ranged: 0
     Thief: 0
@@ -78,7 +78,7 @@ MonoBehaviour:
     Loot:
     - bow
     - target
-    - dagger
+    - froststar
     - trident
     Boss: 0
     Ranged: 0
@@ -120,8 +120,8 @@ MonoBehaviour:
       Range: 0
     Drop: 0.55
     Loot:
-    - dagger
-    - coin
+    - froststar
+    - clover
     - gem
     - bomb
     Boss: 0
@@ -165,7 +165,7 @@ MonoBehaviour:
     Drop: 0.5
     Loot:
     - shield
-    - axe
+    - scythe
     - trident
     - whet
     - sword
@@ -210,7 +210,7 @@ MonoBehaviour:
     Drop: 0.5
     Loot:
     - flame
-    - orb
+    - thunderring
     - tome
     - gem
     Boss: 0
@@ -272,7 +272,7 @@ MonoBehaviour:
     Loot:
     - potion
     - bell
-    - coin
+    - clover
     - shield
     Boss: 0
     Ranged: 1
@@ -314,7 +314,7 @@ MonoBehaviour:
       Range: 0
     Drop: 0.8
     Loot:
-    - axe
+    - scythe
     - bomb
     - shield
     - bell
@@ -533,11 +533,11 @@ MonoBehaviour:
       Range: 0
     Drop: 0.4
     Loot:
-    - pick
+    - boomerang
     - shield
     - whet
-    - axe
-    - coin
+    - scythe
+    - clover
     Boss: 0
     Ranged: 0
     Thief: 0
@@ -580,7 +580,7 @@ MonoBehaviour:
     Loot:
     - tnt
     - bomb
-    - coin
+    - clover
     - gem
     Boss: 0
     Ranged: 0
@@ -666,9 +666,9 @@ MonoBehaviour:
       Range: 0
     Drop: 0.5
     Loot:
-    - orb
+    - thunderring
     - gem
-    - pick
+    - boomerang
     - tome
     Boss: 0
     Ranged: 1
@@ -728,7 +728,7 @@ MonoBehaviour:
       Range: 0
     Drop: 1
     Loot:
-    - pick
+    - boomerang
     - gem
     - shield
     Boss: 1
@@ -789,7 +789,7 @@ MonoBehaviour:
       Range: 0
     Drop: 1
     Loot:
-    - pick
+    - boomerang
     - tnt
     Boss: 1
     Ranged: 0
@@ -888,7 +888,7 @@ MonoBehaviour:
       Range: 0
     Drop: 0.3
     Loot:
-    - dagger
+    - froststar
     - skull
     - sword
     - potion
@@ -932,7 +932,7 @@ MonoBehaviour:
       Range: 0
     Drop: 0.4
     Loot:
-    - orb
+    - thunderring
     - gem
     - candle
     Boss: 0
@@ -977,7 +977,7 @@ MonoBehaviour:
     Loot:
     - skull
     - tome
-    - orb
+    - thunderring
     - candle
     Boss: 0
     Ranged: 1
@@ -1083,7 +1083,7 @@ MonoBehaviour:
   - Id: lich
     Name: Ancient Lich
     Intro: Stays FAR back casting, raises skeletons, curses the belly in a cross.
-      Fangs can't reach it.
+      The War Hammer can't reach it.
     Hp: 1200
     Spd: 18
     Armor: 3
@@ -1100,7 +1100,7 @@ MonoBehaviour:
     Loot:
     - skull
     - candle
-    - orb
+    - thunderring
     Boss: 1
     Ranged: 1
     Thief: 0
@@ -1258,7 +1258,7 @@ MonoBehaviour:
       Range: 0
     Drop: 0.4
     Loot:
-    - axe
+    - scythe
     - sword
     - whet
     - scale
@@ -1347,7 +1347,7 @@ MonoBehaviour:
     Drop: 0.5
     Loot:
     - gem
-    - coin
+    - clover
     - tome
     - bell
     Boss: 0
@@ -1436,7 +1436,7 @@ MonoBehaviour:
     Loot:
     - flame
     - tnt
-    - orb
+    - thunderring
     - tome
     Boss: 0
     Ranged: 1
@@ -1675,8 +1675,8 @@ MonoBehaviour:
     Loot:
     - sword
     - shield
-    - axe
-    - dagger
+    - scythe
+    - froststar
     - icespear
     Boss: 0
     Ranged: 0
@@ -1762,10 +1762,10 @@ MonoBehaviour:
       Range: 0
     Drop: 0.4
     Loot:
-    - dagger
+    - froststar
     - bow
     - snowball
-    - coin
+    - clover
     Boss: 0
     Ranged: 0
     Thief: 0
@@ -1806,7 +1806,7 @@ MonoBehaviour:
       Range: 0
     Drop: 0.5
     Loot:
-    - orb
+    - thunderring
     - tome
     - potion
     - snowball
@@ -1869,7 +1869,7 @@ MonoBehaviour:
     Loot:
     - snowball
     - bomb
-    - coin
+    - clover
     - gem
     Boss: 0
     Ranged: 0
@@ -1974,7 +1974,7 @@ MonoBehaviour:
     Drop: 1
     Loot:
     - icespear
-    - orb
+    - thunderring
     - snowball
     Boss: 1
     Ranged: 1
@@ -2069,8 +2069,8 @@ MonoBehaviour:
     Loot:
     - sword
     - shield
-    - axe
-    - dagger
+    - scythe
+    - froststar
     - croctooth
     Boss: 0
     Ranged: 0
@@ -2115,7 +2115,7 @@ MonoBehaviour:
     - bow
     - target
     - venom
-    - dagger
+    - froststar
     Boss: 0
     Ranged: 0
     Thief: 0
@@ -2157,9 +2157,9 @@ MonoBehaviour:
     Drop: 0.45
     Loot:
     - croctooth
-    - axe
+    - scythe
     - shield
-    - pick
+    - boomerang
     Boss: 0
     Ranged: 0
     Thief: 0
@@ -2200,7 +2200,7 @@ MonoBehaviour:
       Range: 230
     Drop: 0.5
     Loot:
-    - orb
+    - thunderring
     - tome
     - potion
     - venom
@@ -2263,7 +2263,7 @@ MonoBehaviour:
     Loot:
     - venom
     - potion
-    - coin
+    - clover
     - shield
     Boss: 0
     Ranged: 0
@@ -2305,7 +2305,7 @@ MonoBehaviour:
       Range: 0
     Drop: 0.15
     Loot:
-    - coin
+    - clover
     - venom
     Boss: 0
     Ranged: 0
@@ -2410,7 +2410,7 @@ MonoBehaviour:
     Drop: 1
     Loot:
     - venom
-    - orb
+    - thunderring
     - croctooth
     Boss: 1
     Ranged: 1
@@ -2488,7 +2488,7 @@ MonoBehaviour:
     Loot:
     - sword
     - shield
-    - dagger
+    - froststar
     - thornwhip
     Boss: 0
     Ranged: 0
@@ -2573,10 +2573,10 @@ MonoBehaviour:
       Range: 0
     Drop: 0.4
     Loot:
-    - dagger
+    - froststar
     - bow
     - candle
-    - coin
+    - clover
     Boss: 0
     Ranged: 0
     Thief: 0
@@ -2617,9 +2617,9 @@ MonoBehaviour:
       Range: 0
     Drop: 0.3
     Loot:
-    - orb
+    - thunderring
     - gem
-    - coin
+    - clover
     Boss: 0
     Ranged: 0
     Thief: 0
@@ -2661,7 +2661,7 @@ MonoBehaviour:
     Drop: 0.5
     Loot:
     - shield
-    - axe
+    - scythe
     - thornwhip
     Boss: 0
     Ranged: 0
@@ -2705,7 +2705,7 @@ MonoBehaviour:
     Loot:
     - potion
     - tome
-    - orb
+    - thunderring
     - elvenbow
     Boss: 0
     Ranged: 1
@@ -2764,7 +2764,7 @@ MonoBehaviour:
       Range: 0
     Drop: 0.5
     Loot:
-    - orb
+    - thunderring
     - flame
     - tome
     - thornwhip
@@ -2906,7 +2906,7 @@ MonoBehaviour:
     Loot:
     - elvenbow
     - thornwhip
-    - orb
+    - thunderring
     Boss: 1
     Ranged: 1
     Thief: 0
@@ -3003,7 +3003,7 @@ MonoBehaviour:
     - potion
     - skull
     - holywater
-    - shovel
+    - mace
     Boss: 0
     Ranged: 0
     Thief: 0
@@ -3044,9 +3044,9 @@ MonoBehaviour:
       Range: 0
     Drop: 0.25
     Loot:
-    - coin
+    - clover
     - gem
-    - dagger
+    - froststar
     Boss: 0
     Ranged: 0
     Thief: 0
@@ -3089,7 +3089,7 @@ MonoBehaviour:
     Loot:
     - bomb
     - candle
-    - coin
+    - clover
     - holywater
     Boss: 0
     Ranged: 0
@@ -3133,7 +3133,7 @@ MonoBehaviour:
     Loot:
     - skull
     - candle
-    - orb
+    - thunderring
     Boss: 0
     Ranged: 1
     Thief: 0
@@ -3176,8 +3176,8 @@ MonoBehaviour:
     Loot:
     - skull
     - potion
-    - shovel
-    - coin
+    - mace
+    - clover
     Boss: 0
     Ranged: 0
     Thief: 0
@@ -3219,7 +3219,7 @@ MonoBehaviour:
       Range: 0
     Drop: 1
     Loot:
-    - shovel
+    - mace
     - holywater
     - skull
     Boss: 1
@@ -3298,7 +3298,7 @@ MonoBehaviour:
     Drop: 1
     Loot:
     - holywater
-    - shovel
+    - mace
     - candle
     Boss: 1
     Ranged: 1
@@ -3435,9 +3435,9 @@ MonoBehaviour:
       Range: 0
     Drop: 0.2
     Loot:
-    - coin
+    - clover
     - gem
-    - dagger
+    - froststar
     Boss: 0
     Ranged: 0
     Thief: 0
@@ -3478,7 +3478,7 @@ MonoBehaviour:
       Range: 0
     Drop: 0.35
     Loot:
-    - dagger
+    - froststar
     - potion
     - stake
     - crossbow
@@ -3522,8 +3522,8 @@ MonoBehaviour:
       Range: 0
     Drop: 0.4
     Loot:
-    - axe
-    - dagger
+    - scythe
+    - froststar
     - crossbow
     Boss: 0
     Ranged: 0
@@ -3567,7 +3567,7 @@ MonoBehaviour:
     Loot:
     - shield
     - gem
-    - pick
+    - boomerang
     Boss: 0
     Ranged: 0
     Thief: 0
@@ -3608,7 +3608,7 @@ MonoBehaviour:
       Range: 0
     Drop: 0.5
     Loot:
-    - orb
+    - thunderring
     - tome
     - potion
     - crossbow
@@ -3713,7 +3713,7 @@ MonoBehaviour:
       Range: 0
     Drop: 0.7
     Loot:
-    - axe
+    - scythe
     - shield
     - bomb
     - stake
@@ -3760,7 +3760,7 @@ MonoBehaviour:
     Loot:
     - crossbow
     - stake
-    - axe
+    - scythe
     Boss: 1
     Ranged: 0
     Thief: 0

@@ -52,10 +52,19 @@ def lighter(c, t=0.38):
 
 # ---- shape masks (hi-res, uint8 0/255); geometry in pack px, k = hi-res px per pack px ----
 class Canvas:
-    def __init__(self, w, h, scale):
+    """mul: how many sprite (pack) px make one canvas px where the prefabs show this sprite (its Images' median
+    pixelsPerUnitMultiplier, or pack size / rect size for a Simple one), so d(px) turns canvas px into pack px and
+    every outline shows at the concept's width whatever the multiplier. border: the 9-slice (l, b, r, t)."""
+
+    def __init__(self, w, h, scale, mul=1.5, border=(0, 0, 0, 0)):
         self.w, self.h, self.scale = w, h, scale
         self.k = scale * SS
         self.W, self.H = w * self.k, h * self.k
+        self.mul = mul
+        self.border = border
+
+    def d(self, px):
+        return px * self.mul
 
     def mask(self):
         return Image.new("L", (self.W, self.H), 0)
@@ -128,8 +137,10 @@ def white(cv, shape_mask):
 
 
 def jelly(cv, shape_mask, face, outline=OUTLINE, ow=3.0, lip=0.0, hl=0.0, hl_gap=1.5, hl_inset=None,
-          lipc=None, hlc=None, open_bottom=False):
-    """Coloured jelly piece: outline band, face, darker lip along the bottom, lighter band along the top."""
+          lipc=None, hlc=None, open_bottom=False, gloss=None, glossc=None, gradient=0.0):
+    """Coloured jelly piece: outline band, face, darker lip along the bottom, lighter band along the top.
+    gloss: (x0, y0, x1, y1) in pack px, a pale capsule (the concept's buttons have one at the top left).
+    gradient: the face darkens by this share toward the bottom (the concept's round buttons)."""
     a = arr(shape_mask)
     inside = a > 127
     d = dist_in(a)
@@ -138,7 +149,13 @@ def jelly(cv, shape_mask, face, outline=OUTLINE, ow=3.0, lip=0.0, hl=0.0, hl_gap
     out[inside, :3] = outline
     out[..., 3] = a
     inner = inside & (d > ow * k)
-    out[inner, :3] = face
+    if gradient > 0:
+        t = np.linspace(0.0, 1.0, cv.H)[:, None, None]
+        f = np.array(face, np.float32)[None, None, :]
+        ramp = (f * (1 - gradient * t)).round().astype(np.uint8)
+        out[..., :3] = np.where(inner[..., None], np.broadcast_to(ramp, out[..., :3].shape), out[..., :3])
+    else:
+        out[inner, :3] = face
     if lip > 0 and not open_bottom:
         lipm = inner & ~shifted(inner, -int(lip * k))
         out[lipm, :3] = lipc or darker(face)
@@ -147,7 +164,27 @@ def jelly(cv, shape_mask, face, outline=OUTLINE, ow=3.0, lip=0.0, hl=0.0, hl_gap
         core = inside & (d > inset)
         band = core & ~shifted(core, int(hl * k))
         out[band, :3] = hlc or lighter(face)
+    if gloss:
+        x0, y0, x1, y1 = gloss
+        g = arr(cv.rrect(x0, y0, x1, y1, (y1 - y0) / 2)) > 127
+        out[g & inner, :3] = glossc or lighter(face, 0.55)
     return finish(cv, out, outline)
+
+
+def white_rim(cv, shape_mask, t, gap=0.8, fade_to=None):
+    """A tinted top rim: white band t pack px wide, gap px inside the shape's edge, fading out down the sides
+    (fully on along the top, gone at fade_to px from the top, default the 9-slice top border)."""
+    a = arr(shape_mask)
+    d = dist_in(a)
+    k = cv.k
+    band = (a > 127) & (d > gap * k) & (d <= (gap + t) * k)
+    y = np.arange(cv.H)[:, None] / k
+    end = fade_to if fade_to is not None else max(cv.border[3], t * 3)
+    fade = np.clip((end - y) / max(1.0, end * 0.6), 0.0, 1.0)
+    out = np.zeros((cv.H, cv.W, 4), np.uint8)
+    out[..., :3] = 255
+    out[..., 3] = (band * fade * 255).astype(np.uint8)
+    return finish(cv, out, (255, 255, 255))
 
 
 def empty(cv):
@@ -214,8 +251,8 @@ def ribbon(cv, face, band_top, band_bot, tail_drop, notch):
         sgn = 1 if side == 0 else -1
         cv.poly([(x_in, y0), (x_out, y0), (x_out + sgn * notch, (y0 + y1) / 2), (x_out, y1), (x_in, y1)], tails)
     band = cv.rrect(tail_w * 0.6, band_top, w - tail_w * 0.6, band_bot, (band_bot - band_top) * 0.3)
-    out = jelly(cv, tails, darker(face, 0.25), ow=3, hl=0)
-    out.alpha_composite(jelly(cv, band, face, ow=3, lip=6, hl=5))
+    out = jelly(cv, tails, darker(face, 0.25), ow=cv.d(OW), hl=0)
+    out.alpha_composite(jelly(cv, band, face, ow=cv.d(OW), lip=cv.d(5), hl=cv.d(RIM), hl_gap=0))
     return out
 
 
@@ -223,17 +260,49 @@ def ribbon(cv, face, band_top, band_bot, tail_drop, notch):
 J = JELLY
 
 
-def btn(colour, lip=None, r=None):
+# Widths in canvas px (the concept, 1080 wide, measured: 5 px outlines and rims = 3.3 at 720), turned into pack px
+# per sprite by cv.d().
+OW = 3.3    # the dark outline round every piece
+RIM = 3.3   # the light band along a piece's top, just inside the outline
+
+# Buttons: face, top band, lip, gloss. Lime is sampled from the concept's CONTINUE button; the rest derived.
+BTN = {"lime": (hx("A5E63E"), hx("D3FB72"), hx("74BC27"), hx("E5FC9D"))}
+
+
+def btn_colours(colour):
+    face = J[colour]
+    return BTN.get(colour) or (face, lighter(face, 0.32), darker(face, 0.24), lighter(face, 0.55))
+
+
+def btn_layers(cv, rr):
+    """Outline, top band, lip and the top-left gloss of a button, kept inside its 9-slice corners."""
+    l, b, r_, t = cv.border
+    ow = cv.d(OW)
+    hl = max(1.0, min(cv.d(6), t - ow - 2)) if t else cv.d(6)
+    lip = max(1.0, min(cv.d(7), b - ow - 2)) if b else cv.d(7)
+    gy0 = ow + hl + cv.d(1.5)
+    gh = min(cv.d(7), (t or cv.h / 2) - gy0 - 1)
+    gloss = None
+    if gh > cv.d(2.5):
+        gx0 = ow + cv.d(6)
+        gx1 = min((l or cv.w / 2) - 1, gx0 + gh * 3.2)
+        if gx1 - gx0 > gh * 1.6:
+            gloss = (gx0, gy0, gx1, gy0 + gh)
+    return dict(ow=ow, hl=hl, lip=lip, hl_gap=0, gloss=gloss)
+
+
+def btn(colour, r=None):
     def draw(cv):
-        rr = r if r is not None else cv.w / 2 - 1.5   # as round as the 9-slice corners allow (the concept's pill buttons)
-        lp = lip if lip is not None else max(5, cv.h * 0.075)
-        return jelly(cv, full_rrect(cv, rr, inset=1), J[colour], ow=3, lip=lp, hl=max(4, cv.h * 0.06))
+        rr = r if r is not None else cv.w / 2 - 1.0   # as round as the 9-slice corners allow (the concept's pills)
+        face, band, lipc, glossc = btn_colours(colour)
+        return jelly(cv, full_rrect(cv, rr, inset=0.5), face, hlc=band, lipc=lipc, glossc=glossc, **btn_layers(cv, rr))
     return draw
 
 
-def tab(colour, hl=4):
+def tab(colour):
     def draw(cv):
-        return jelly(cv, full_rrect(cv, 13, inset=1, extend_bottom=True), J[colour], ow=3, hl=hl, open_bottom=True)
+        return jelly(cv, full_rrect(cv, 13, inset=1, extend_bottom=True), J[colour], ow=cv.d(OW), hl=cv.d(RIM),
+                     hl_gap=0, open_bottom=True)
     return draw
 
 
@@ -241,35 +310,45 @@ def w_rrect(r, inset=0.5):
     return lambda cv: white(cv, full_rrect(cv, r, inset))
 
 
-def w_ring(r, t, inset=0.5):
-    return lambda cv: white(cv, ring_of(cv, full_rrect(cv, r, inset), t))
+def w_ring(r, inset=0.5):
+    """A Border layer: now the outline (the prefabs tint it OUTLINE)."""
+    return lambda cv: white(cv, ring_of(cv, full_rrect(cv, r, inset), cv.d(OW)))
+
+
+def w_rim(r, inset=0.5):
+    """An InnerBorder layer: now the light rim along the top, inside the outline."""
+    return lambda cv: white_rim(cv, full_rrect(cv, r, inset), cv.d(RIM))
 
 
 def w_pill(inset=0.5):
     return lambda cv: white(cv, full_pill(cv, inset))
 
 
-def w_pill_ring(t, inset=0.5):
-    return lambda cv: white(cv, ring_of(cv, full_pill(cv, inset), t))
+def w_pill_ring(inset=0.5):
+    return lambda cv: white(cv, ring_of(cv, full_pill(cv, inset), cv.d(OW)))
+
+
+def w_pill_rim(inset=0.5):
+    return lambda cv: white_rim(cv, full_pill(cv, inset), cv.d(RIM))
 
 
 def w_circle(inset=0.5):
     return lambda cv: white(cv, full_circle(cv, inset))
 
 
-def w_circle_ring(t, inset=0.5):
-    return lambda cv: white(cv, ring_of(cv, full_circle(cv, inset), t))
+def w_circle_ring(inset=0.5):
+    return lambda cv: white(cv, ring_of(cv, full_circle(cv, inset), cv.d(OW)))
 
 
-def j_circle(colour, lip=6, hl=6):
-    return lambda cv: jelly(cv, full_circle(cv, 1), J[colour], ow=3, lip=lip, hl=hl)
+def j_circle(colour):
+    return lambda cv: jelly(cv, full_circle(cv, 1), J[colour], ow=cv.d(OW), lip=cv.d(4), hl=cv.d(RIM), hl_gap=0)
 
 
 def j_ring(colour, r, t):
-    """A coloured frame (thick ring with an outline on both edges)."""
+    """A coloured frame (a band t pack px wide with an outline on both edges)."""
     def draw(cv):
-        band = ring_of(cv, full_rrect(cv, r, 1), t)
-        return jelly(cv, band, J[colour], ow=2.5, hl=0)
+        band = ring_of(cv, full_rrect(cv, r, 1), max(t, cv.d(OW) * 2 + 2))
+        return jelly(cv, band, J[colour], ow=cv.d(OW) * 0.75, hl=0)
     return draw
 
 
@@ -298,12 +377,12 @@ def line_dot(dot_right):
 
 
 def bubble_bg(cv):
-    return jelly(cv, full_rrect(cv, 14, 0.5), J["white"], ow=3, hl=0)
+    return jelly(cv, full_rrect(cv, 14, 0.5), J["white"], ow=cv.d(OW), hl=0)
 
 
 def bubble_arrow(cv):
     m = cv.poly([(1, -4), (cv.w - 1, -4), (cv.w * 0.30, cv.h - 1)])
-    return jelly(cv, m, J["white"], ow=3, hl=0)
+    return jelly(cv, m, J["white"], ow=cv.d(OW), hl=0)
 
 
 def bar_fill(colour):
@@ -315,42 +394,42 @@ def bar_fill(colour):
 
 
 def switch_track(cv):
-    return jelly(cv, full_pill(cv, 1), J["track"], ow=4, hl=0)
+    return jelly(cv, full_pill(cv, 1), J["track"], ow=cv.d(OW), hl=0)
 
 
 def knob(cv):
-    return jelly(cv, full_circle(cv, 2), J["white"], ow=4, lip=8, lipc=hx("CFE3E6"), hl=0)
+    return jelly(cv, full_circle(cv, 2), J["white"], ow=cv.d(OW), lip=cv.d(4), lipc=hx("CFE3E6"), hl=0)
 
 
 def badge(colour):
-    return lambda cv: jelly(cv, full_circle(cv, 4), J[colour], ow=4, lip=6, hl=7)
+    return lambda cv: jelly(cv, full_circle(cv, 1.5), J[colour], ow=cv.d(OW * 0.8), lip=cv.d(3), hl=cv.d(2.5), hl_gap=0)
 
 
 def gem_bg(cv):
-    return jelly(cv, diamond(cv, 2), hx("7E8C92"), ow=3, hl=0)
+    return jelly(cv, diamond(cv, 2), hx("7E8C92"), ow=cv.d(2.5), hl=0)
 
 
 def gem(cv):
-    img = jelly(cv, diamond(cv, 2), J["purple"], ow=3, lip=7, hl=0)
+    img = jelly(cv, diamond(cv, 2), J["purple"], ow=cv.d(2.5), lip=cv.d(4), hl=0)
     facet = cv.poly([(cv.w / 2, 6), (cv.w / 2, cv.h / 2), (8, cv.h / 2)])  # the upper-left quarter, lighter
     img.alpha_composite(jelly(cv, facet, lighter(J["purple"], 0.45), ow=0.01, hl=0))
     return img
 
 
 def star_piece(cv):
-    return jelly(cv, star(cv, 2), J["yellow"], ow=3.5, lip=6, lipc=hx("F0A020"), hl=6, hlc=hx("FFE68A"))
+    return jelly(cv, star(cv, 2), J["yellow"], ow=cv.d(2.5), lip=cv.d(3.5), lipc=hx("F0A020"), hl=cv.d(3), hlc=hx("FFE68A"))
 
 
 def flag(colour):
-    return lambda cv: jelly(cv, banner_v(cv, 22, 34), J[colour], ow=4, lip=10, hl=8)
+    return lambda cv: jelly(cv, banner_v(cv, 22, 34), J[colour], ow=cv.d(OW), lip=cv.d(5), hl=cv.d(RIM), hl_gap=0)
 
 
 def title_flag(cv):
-    return jelly(cv, banner_v(cv, 26, 30), J["teal"], ow=4, lip=10, hl=8)
+    return jelly(cv, banner_v(cv, 26, 30), J["teal"], ow=cv.d(OW), lip=cv.d(5), hl=cv.d(RIM), hl_gap=0)
 
 
 def medal(colour):
-    return lambda cv: jelly(cv, full_circle(cv, 2), J[colour], ow=4, lip=8, hl=8)
+    return lambda cv: jelly(cv, full_circle(cv, 2), J[colour], ow=cv.d(OW), lip=cv.d(5), hl=cv.d(RIM), hl_gap=0)
 
 
 def rib(colour):
@@ -361,7 +440,7 @@ def rib(colour):
 
 
 def single_card(cv):
-    return jelly(cv, full_rrect(cv, 24, 1), J["yellow"], ow=4, lip=12, lipc=hx("F0A020"), hl=10, hlc=hx("FFE68A"))
+    return jelly(cv, full_rrect(cv, 24, 1), J["yellow"], ow=cv.d(OW), lip=cv.d(6), lipc=hx("F0A020"), hl=cv.d(5), hl_gap=0, hlc=hx("FFE68A"))
 
 
 def focus_ring(cv):
@@ -401,28 +480,28 @@ SPEC = {
     "Button/Button_01_Mian_s_Deco.png": empty,
     "Button/Button_Border_Circle_H53_White_Bg.png": w_circle(),
     "Button/Button_Border_Circle_H67_White_Bg.png": w_circle(),
-    "Button/Button_Border_Circle_H67_White_Border.png": w_circle_ring(4),
+    "Button/Button_Border_Circle_H67_White_Border.png": w_circle_ring(),
     "Button/Button_Border_Rectangle_H35_White_Bg.png": w_rrect(12),
-    "Button/Button_Border_Rectangle_H35_White_Border.png": w_ring(12, 3),
-    "Button/Button_Convex_Circle_02_Red.png": j_circle("red", lip=7, hl=8),
-    "Button/Button_Convex_Rectangle_01_Gray.png": btn("teal", lip=6, r=14),
+    "Button/Button_Border_Rectangle_H35_White_Border.png": w_ring(12),
+    "Button/Button_Convex_Circle_02_Red.png": j_circle("red"),
+    "Button/Button_Convex_Rectangle_01_Gray.png": btn("teal", r=14),
     "Button/Tab_BottomFlush_01_Single_Nomal.png": tab("teal"),
-    "Button/Tab_BottomFlush_01_Single_Select.png": tab("mint", hl=5),
+    "Button/Tab_BottomFlush_01_Single_Select.png": tab("mint"),
     "Button/Tab_Middle_02_Bg.png": w_rrect(10),
-    "Button/Tab_Middle_02_Border.png": w_ring(10, 3),
+    "Button/Tab_Middle_02_Border.png": w_ring(10),
     # frames
     "Frame/BaseFrame_Basic_Rectangle_H40_Bg.png": w_rrect(12),
     "Frame/BaseFrame_Basic_Rectangle_H50.png": w_rrect(14),
-    "Frame/BaseFrame_Border_Circle_H106.png": w_circle_ring(6),
+    "Frame/BaseFrame_Border_Circle_H106.png": w_circle_ring(),
     "Frame/BaseFrame_Border_Rectangle_H50_Bg.png": w_rrect(14),
-    "Frame/BaseFrame_Border_Rectangle_H50_Border.png": w_ring(14, 5),
+    "Frame/BaseFrame_Border_Rectangle_H50_Border.png": w_ring(14),
     "Frame/BubbleFrame_01_ArrowBg.png": bubble_arrow,
     "Frame/BubbleFrame_01_ArrowShadow.png": empty,
     "Frame/BubbleFrame_01_Bg.png": bubble_bg,
     "Frame/BubbleFrame_01_BgShadow.png": w_pill(),
     "Frame/CardFrame_Rectangle_02_Bg.png": w_rrect(18),
-    "Frame/CardFrame_Rectangle_02_Border.png": w_ring(18, 5),
-    "Frame/CardFrame_Rectangle_02_InnerBorder.png": w_ring(16, 2),
+    "Frame/CardFrame_Rectangle_02_Border.png": w_ring(18),
+    "Frame/CardFrame_Rectangle_02_InnerBorder.png": w_rim(16),
     "Frame/FlagFrame_01_Bg_Blue.png": flag("blue"),
     "Frame/FlagFrame_01_Bg_Green.png": flag("green"),
     "Frame/FlagFrame_01_Bg_Purple.png": flag("purple"),
@@ -430,11 +509,11 @@ SPEC = {
     "Frame/FlagFrame_01_InnerDeco.png": empty,
     "Frame/ItemFrame_Square_02_Single_Bg_Yellow.png": single_card,
     "Frame/ItemFrame_Square_02_White_Bg.png": w_rrect(14),
-    "Frame/ItemFrame_Square_02_White_Border.png": w_ring(16, 5),
+    "Frame/ItemFrame_Square_02_White_Border.png": w_ring(16),
     "Frame/ItemFrame_Square_02_White_InnerDeco.png": empty,
     "Frame/ListFrame_01_Bg.png": w_rrect(18),
-    "Frame/ListFrame_01_Border.png": w_ring(18, 5),
-    "Frame/ListFrame_01_InnerBorder.png": w_ring(15, 2),
+    "Frame/ListFrame_01_Border.png": w_ring(18),
+    "Frame/ListFrame_01_InnerBorder.png": w_rim(15),
     "Frame/RewardFrame_01_Advanced_Border.png": j_ring("purple", 12, 7),
     "Frame/RewardFrame_01_Advanced_BorderDeco.png": empty,
     "Frame/RewardFrame_01_Bg.png": w_rrect(12),
@@ -444,43 +523,43 @@ SPEC = {
     "Frame/RewardFrame_01_Focus_Border.png": focus_ring,
     "Frame/RewardFrame_01_Focus_BorderDeco.png": empty,
     "Frame/RewardFrame_01_InnerBg.png": w_rrect(16),
-    "Frame/RewardFrame_01_InnerBorder.png": w_ring(16, 2),
+    "Frame/RewardFrame_01_InnerBorder.png": w_rim(16),
     "Frame/RewardFrame_01_InnerDeco_s.png": empty,
     "Frame/SkillFrame_01_Bg.png": w_rrect(16),
     "Frame/SkillFrame_01_Border_Blue.png": j_ring("blue", 16, 7),
     "Frame/StageFrame_01_BorderGlow.png": glow_ring,
     "Frame/StageFrame_02_Bg.png": w_rrect(14),
-    "Frame/StageFrame_02_Border.png": w_ring(14, 4),
+    "Frame/StageFrame_02_Border.png": w_ring(14),
     # labels
     "Label/Label_Grade_Rectangle_01.png": w_rrect(10),
     "Label/Label_Grade_TaperedRight_01_Bg.png": lambda cv: white(cv, tag_right(cv)),
-    "Label/Label_Grade_TaperedRight_01_Border.png": lambda cv: white(cv, ring_of(cv, tag_right(cv), 4)),
-    "Label/Label_Grade_TaperedRight_01_InnerBorder.png": lambda cv: white(cv, ring_of(cv, tag_right(cv, 4), 2)),
+    "Label/Label_Grade_TaperedRight_01_Border.png": lambda cv: white(cv, ring_of(cv, tag_right(cv), cv.d(OW))),
+    "Label/Label_Grade_TaperedRight_01_InnerBorder.png": lambda cv: white_rim(cv, tag_right(cv), cv.d(RIM)),
     "Label/Label_Grade_Tapered_01_Bg.png": w_pill(),
-    "Label/Label_Grade_Tapered_01_Border.png": w_pill_ring(4),
-    "Label/Label_Grade_Tapered_01_InnerBorder.png": w_pill_ring(2),
+    "Label/Label_Grade_Tapered_01_Border.png": w_pill_ring(),
+    "Label/Label_Grade_Tapered_01_InnerBorder.png": w_pill_rim(),
     "Label/Label_Grade_Tapered_02_Bg.png": w_pill(),
-    "Label/Label_Grade_Tapered_02_Border.png": w_pill_ring(4),
+    "Label/Label_Grade_Tapered_02_Border.png": w_pill_ring(),
     # popup
     "Popup/Popup_Box_Bg.png": w_rrect(30),
     "Popup/Popup_Box_Bg_Bottom.png": lambda cv: white(cv, full_rrect(cv, 30, 0.5, extend_top=True)),
-    "Popup/Popup_Box_Border.png": w_ring(30, 6),
+    "Popup/Popup_Box_Border.png": w_ring(30),
     "Popup/Popup_Box_Deco1.png": empty,
     "Popup/Popup_Box_DecoLine1.png": empty,
     "Popup/Popup_Box_DecoLine2.png": empty,
     "Popup/Popup_Box_Deco_Bg.png": empty,
     "Popup/Popup_Box_Deco_Border.png": empty,
-    "Popup/Popup_Box_InnerBorder1.png": w_ring(26, 2),
+    "Popup/Popup_Box_InnerBorder1.png": w_rim(26),
     # bars
     "Slider/Slider_Border_Tapered_01_Bg.png": w_pill(),
-    "Slider/Slider_Border_Tapered_01_Border.png": w_pill_ring(4),
+    "Slider/Slider_Border_Tapered_01_Border.png": w_pill_ring(),
     "Slider/Slider_Border_Tapered_01_Fill_Green.png": bar_fill("lime"),
     "Slider/Slider_Border_Tapered_01_Fill_Red.png": bar_fill("red"),
     "Slider/Slider_Border_Tapered_01_Fill_Yellow.png": bar_fill("yellow"),
     "Slider/Slider_Wave_01_Point1_Bg.png": w_circle(2),
-    "Slider/Slider_Wave_01_Point1_Border.png": w_circle_ring(4, 2),
+    "Slider/Slider_Wave_01_Point1_Border.png": w_circle_ring(2),
     "Slider/Slider_Wave_01_bg.png": w_pill(),
-    "Slider/Slider_Wave_01_border.png": w_pill_ring(2),
+    "Slider/Slider_Wave_01_border.png": w_pill_ring(),
     # titles
     "Title/Title_Flag_01_Purple.Png": title_flag,
     "Title/Title_LineDivider_02_Left.png": line_dot(True),
@@ -502,7 +581,7 @@ SPEC = {
     "UI_Etc/ResourceBar_01_White_Bg.png": w_pill(),
     "UI_Etc/Switch_01_Bg.png": switch_track,
     "UI_Etc/Switch_01_Fill_Off.png": w_pill(1),
-    "UI_Etc/Switch_01_Fill_On_Green.png": lambda cv: jelly(cv, full_pill(cv, 1), J["lime"], ow=3, lip=6, hl=6),
+    "UI_Etc/Switch_01_Fill_On_Green.png": lambda cv: jelly(cv, full_pill(cv, 1), J["lime"], ow=cv.d(OW), lip=cv.d(4), hl=cv.d(RIM), hl_gap=0),
     "UI_Etc/Switch_01_Handle.png": knob,
 }
 # Kept from the pack on purpose (white lines / glows that take any tint):
@@ -546,6 +625,281 @@ DEMO = "../Demo/Demo_IconMisc/"
 RECOLOR = [DEMO + n for n in ("Icon_Arrow_03_Next.png", "Icon_Arrow_03_Prev.png", "Icon_Arrow_04.png", "Icon_Back.png",
                               "Icon_Home.png", "Icon_Lock_01.png", "Icon_Lock_02.png", "Icon_Setting.png",
                               "Icon_Trash.png", "Icon_help.png")]
+
+
+# ---- the Play page of the approved layout (concept: GPTImage/ui_concept/img_sl2_stage.png, 1080 wide) ----
+# Pieces with no pack twin, measured on the concept and drawn in canvas px (x2, PPU 200: a Sliced Image at multiplier
+# 1 shows them at their size). name -> (w, h, 9-slice border (l, b, r, t), painter). Colours sampled from the concept.
+C = {
+    "bar": hx("1D7F81"), "bar_rim": hx("30A6A7"), "bar_low": hx("19978E"),
+    "track": hx("176E71"), "track_rim": hx("33BCB6"), "track_low": hx("1BA095"),
+    "on": hx("3DD5BE"), "on_rim": hx("AAFFFA"), "on_lip": hx("1A978E"),
+    "round": hx("26A19B"), "round_rim": hx("3AC4BE"), "round_lip": hx("14696B"),
+    "tabs": hx("177779"), "tabs_rim": hx("37CBC4"),
+    "tab_on": hx("45D9C3"), "tab_on_rim": hx("ADF9F6"), "tab_on_lip": hx("26B1A1"),
+    "xp_track": hx("10474F"), "xp_edge": hx("0B3038"), "xp": hx("FFC93A"), "xp_rim": hx("FFE68A"), "xp_lip": hx("E9A82A"),
+}
+
+
+def m_pill(cv):
+    return jelly(cv, full_pill(cv, 0.5), C["bar"], ow=OW, hl=RIM, hl_gap=0, hlc=C["bar_rim"], lip=RIM, lipc=C["bar_low"])
+
+
+def m_xp_track(cv):
+    return jelly(cv, full_pill(cv, 0.5), C["xp_track"], outline=C["xp_edge"], ow=1.6, hl=0)
+
+
+def m_xp_fill(cv):
+    return jelly(cv, full_pill(cv, 0.5), C["xp"], ow=0.01, hl=cv.h * 0.22, hl_gap=0, hl_inset=cv.h * 0.12,
+                 hlc=C["xp_rim"], lip=cv.h * 0.2, lipc=C["xp_lip"])
+
+
+def m_toggle_track(cv):
+    return jelly(cv, full_pill(cv, 0.5), C["track"], ow=OW, hl=RIM, hl_gap=0, hlc=C["track_rim"], lip=RIM * 1.4,
+                 lipc=C["track_low"])
+
+
+def m_toggle_on(cv):
+    return jelly(cv, full_pill(cv, 0.5), C["on"], ow=OW, hl=RIM, hl_gap=0, hlc=C["on_rim"], lip=4.7, lipc=C["on_lip"])
+
+
+def m_round(cv):
+    return jelly(cv, full_circle(cv, 0.5), C["round"], ow=OW, hl=RIM * 1.2, hl_gap=0, hlc=C["round_rim"], lip=RIM,
+                 lipc=C["round_lip"], gradient=0.14)
+
+
+def m_chevron(cv):
+    """The arrow buttons' white triangle (pointing right), rounded, with a thin dark outline."""
+    m = soften(cv, cv.poly([(2.5, 2), (cv.w - 2, cv.h / 2), (2.5, cv.h - 2)]), 2.2)
+    return jelly(cv, m, J["white"], ow=1.8, hl=0, lip=2.2, lipc=hx("D5E4E8"))
+
+
+def m_tabbar(cv):
+    return jelly(cv, full_rrect(cv, 20, 0.5), C["tabs"], ow=OW, hl=4, hl_gap=0, hlc=C["tabs_rim"])
+
+
+def m_tab_on(cv):
+    return jelly(cv, full_rrect(cv, 18, 0.5), C["tab_on"], ow=OW, hl=5, hl_gap=0, hlc=C["tab_on_rim"], lip=5,
+                 lipc=C["tab_on_lip"])
+
+
+def m_line(cv):
+    return white(cv, cv.rrect(0.5, 0.5, cv.w - 0.5, cv.h - 0.5, (cv.w - 1) / 2))
+
+
+def m_play(colour):
+    """The big PLAY pill: the concept's CONTINUE button (151 px tall at 720); lime, purple for Nightmare, grey locked."""
+    def draw(cv):
+        face, band, lipc, glossc = btn_colours(colour)
+        return jelly(cv, full_pill(cv, 0.5), face, ow=OW, hl=11, hl_gap=0, hlc=band, lip=12, lipc=lipc,
+                     gloss=(14, 23, 70, 45), glossc=glossc)
+    return draw
+
+
+# ---- the basic popups (2026-12-15; concept GPTImage/ui_popup/img_pop_*.png): a darker header band holding the
+# title, a round red close button, dark inset wells for rows, chunky pill buttons. Canvas px, multiplier 1. ----
+P = {
+    "head": hx("0F7276"), "head_rim": hx("2C9E9D"), "head_gloss": hx("3DB3B0"),
+    "close": hx("FF5B5B"), "close_rim": hx("FF9C9C"), "close_lip": hx("D33A48"),
+    "well": hx("0F6E72"), "well_shade": hx("0A585C"),
+    "x": hx("FFFFFF"), "x_lip": hx("D5E4E8"),
+}
+
+
+def p_head(cv):
+    """The title band across a popup's top: the panel's own top corners (r 20) and outline, flat bottom closed by an
+    outline-coloured line, a light rim along the top and a gloss at the top left (the concept's header)."""
+    m = cv.rrect(0.5, 0.5, cv.w - 0.5, cv.h + 24, 20)
+    img = jelly(cv, m, P["head"], ow=OW, hl=RIM, hl_gap=0, hlc=P["head_rim"], gloss=(14, 10, 52, 21),
+                glossc=P["head_gloss"])
+    a = np.asarray(img).copy()
+    line = int(round(OW * cv.scale))
+    a[-line:, :, :3] = OUTLINE
+    return Image.fromarray(a, "RGBA")
+
+
+def p_close(cv):
+    return jelly(cv, full_circle(cv, 0.5), P["close"], ow=OW, hl=RIM * 1.2, hl_gap=0, hlc=P["close_rim"], lip=RIM * 1.2,
+                 lipc=P["close_lip"])
+
+
+def p_x(cv):
+    """A white X with rounded ends and the dark outline (the close button's cross)."""
+    m = cv.mask()
+    k, w = cv.k, cv.w
+    t, e = 5.6, 8.2   # half the bar's thickness, the bars' inset from the corners
+    dr = ImageDraw.Draw(m)
+    for (x0, y0, x1, y1) in ((e, e, w - e, w - e), (w - e, e, e, w - e)):
+        dr.line([(x0 * k, y0 * k), (x1 * k, y1 * k)], fill=255, width=int(2 * t * k))
+        for (x, y) in ((x0, y0), (x1, y1)):
+            dr.ellipse([(x - t) * k, (y - t) * k, (x + t) * k, (y + t) * k], fill=255)
+    return jelly(cv, m, P["x"], ow=2.8, hl=0, lip=2.4, lipc=P["x_lip"])
+
+
+def p_well(cv):
+    """A dark inset card (Settings rows, the resume line, the level's unlock rows): outline, a shade along the top."""
+    return jelly(cv, full_rrect(cv, 16, 0.5), P["well"], ow=2.8, hl=4.0, hl_gap=0, hlc=P["well_shade"])
+
+
+def p_btn(colour):
+    """A popup's chunky pill button (92 tall): the PLAY pill's look at this size."""
+    def draw(cv):
+        face, band, lipc, glossc = btn_colours(colour)
+        return jelly(cv, full_pill(cv, 0.5), face, ow=OW, hl=7, hl_gap=0, hlc=band, lip=8, lipc=lipc,
+                     gloss=(11, 14, 42, 27), glossc=glossc)
+    return draw
+
+
+# ---- the run's draft and pause (2026-12-16): a reward is a wide row card, dark inside so its words read, its rim in
+# the card's kind colour (item green, mutation blue, merge orange); a jelly slot for the icon and a pill for the kind,
+# both in that colour. Canvas px, multiplier 1. ----
+D = {"face": hx("0E5A60"), "shade": hx("0A464C")}
+
+
+def d_card(colour):
+    """A reward row: outline, a 6-px rim in the kind colour (lighter along the top, darker lip along the bottom), the
+    dark face inside with a shade under the rim's top (an inset look). The 9-slice centre is flat."""
+    def draw(cv):
+        face, band, lipc, _ = btn_colours(colour)
+        a = arr(full_rrect(cv, 22, 0.5))
+        inside = a > 127
+        d = dist_in(a)
+        k = cv.k
+        out = np.zeros((cv.H, cv.W, 4), np.uint8)
+        out[inside, :3] = OUTLINE
+        out[..., 3] = a
+        rim = inside & (d > OW * k)
+        out[rim, :3] = face
+        top = rim & ~shifted(rim, int(RIM * k))
+        out[top, :3] = band
+        inner = inside & (d > (OW + 6.5) * k)
+        lip = rim & ~inner & ~shifted(inside, -int(5 * k))
+        out[lip, :3] = lipc
+        out[inner, :3] = D["face"]
+        shade = inner & ~shifted(inner, int(5 * k))
+        out[shade, :3] = D["shade"]
+        edge = inner & ~(dist_in(inner.astype(np.uint8) * 255) > 1.4 * k)
+        out[edge, :3] = OUTLINE
+        return finish(cv, out, OUTLINE)
+    return draw
+
+
+def d_slot(colour):
+    """The icon's jelly square on a reward row (or a pause tile), in the kind colour."""
+    def draw(cv):
+        face, band, lipc, glossc = btn_colours(colour)
+        return jelly(cv, full_rrect(cv, 18, 0.5), face, ow=OW, hl=RIM, hl_gap=0, hlc=band, lip=5, lipc=lipc,
+                     gloss=(9, 9, 24, 16), glossc=glossc)
+    return draw
+
+
+def d_tag(colour):
+    """The kind's pill on a reward row (ITEM / MUTATION / MERGE)."""
+    def draw(cv):
+        face, band, lipc, _ = btn_colours(colour)
+        return jelly(cv, full_pill(cv, 0.5), darker(face, 0.12), ow=2.6, hl=2.4, hl_gap=0, hlc=face, lip=2.4,
+                     lipc=darker(face, 0.35))
+    return draw
+
+
+CUSTOM = {
+    "draft_card_green": (64, 64, (28, 28, 28, 28), d_card("green")),     # a reward row: an item
+    "draft_card_blue": (64, 64, (28, 28, 28, 28), d_card("blue")),       # a mutation
+    "draft_card_orange": (64, 64, (28, 28, 28, 28), d_card("orange")),   # an item that merges
+    "draft_slot_green": (56, 56, (24, 24, 24, 24), d_slot("green")),
+    "draft_slot_blue": (56, 56, (24, 24, 24, 24), d_slot("blue")),
+    "draft_slot_orange": (56, 56, (24, 24, 24, 24), d_slot("orange")),
+    "draft_tag_green": (40, 34, (17, 0, 17, 0), d_tag("green")),
+    "draft_tag_blue": (40, 34, (17, 0, 17, 0), d_tag("blue")),
+    "draft_tag_orange": (40, 34, (17, 0, 17, 0), d_tag("orange")),
+    "popup_head": (120, 96, (56, 0, 56, 0), p_head),           # a popup's title band (panel wide x 96)
+    "popup_close": (72, 72, (0, 0, 0, 0), p_close),           # the round red close button
+    "popup_x": (36, 36, (0, 0, 0, 0), p_x),                   # its cross
+    "popup_well": (48, 48, (20, 20, 20, 20), p_well),         # the inset rows
+    "popup_btn_red": (96, 92, (46, 0, 46, 0), p_btn("red")),  # Quit, Abandon
+    "popup_btn_green": (96, 92, (46, 0, 46, 0), p_btn("green")),   # Cancel
+    "popup_btn_lime": (96, 92, (46, 0, 46, 0), p_btn("lime")),     # Continue (the main action)
+    "menu_bar": (78, 74, (37, 37, 37, 37), m_pill),            # the top bar (650 x 74)
+    "menu_xp_track": (24, 20, (10, 10, 10, 10), m_xp_track),
+    "menu_xp_fill": (24, 20, (10, 10, 10, 10), m_xp_fill),
+    "menu_toggle_track": (68, 63, (31, 31, 31, 31), m_toggle_track),   # Normal | Nightmare (431 x 63)
+    "menu_toggle_on": (68, 63, (31, 31, 31, 31), m_toggle_on),
+    "menu_round": (152, 152, (0, 0, 0, 0), m_round),          # the arrows (64) and the Chests button (152)
+    "menu_chevron": (26, 30, (0, 0, 0, 0), m_chevron),
+    "menu_tabbar": (52, 52, (24, 24, 24, 24), m_tabbar),      # the bottom panel (674 x 130)
+    "menu_tab_on": (48, 48, (22, 22, 22, 22), m_tab_on),      # the selected tab (127 x 137)
+    "menu_line": (4, 16, (0, 6, 0, 6), m_line),               # the tab separators, tinted
+    "menu_play": (160, 151, (75, 0, 75, 0), m_play("lime")),  # PLAY (517 x 151)
+    "menu_play_hard": (160, 151, (75, 0, 75, 0), m_play("purple")),
+    "menu_play_locked": (160, 151, (75, 0, 75, 0), m_play("grey")),
+}
+
+# Icons taken from the concept (redrawn by gpt-image on transparent, GPTImage/ref_art/) or drawn in its style for tabs
+# the concept does not have: name -> canvas size of the square they are drawn for (x2 on disk).
+ICONS = {"icon_gear": 52, "icon_tab_rune": 96, "icon_tab_tree": 96}
+
+
+def install_icon(name, draft, size, out_dir=OUT_DIR):
+    """A square icon: the draft cut to its picture, padded square (4% margin), resized to size x2."""
+    os.chdir(REPO)
+    img = Image.open(draft).convert("RGBA")
+    img = img.crop(img.getbbox())
+    side = round(max(img.size) * 1.08)
+    sq = Image.new("RGBA", (side, side), (0, 0, 0, 0))
+    sq.alpha_composite(img, ((side - img.width) // 2, (side - img.height) // 2))
+    sq = sq.resize((size * 2, size * 2), Image.LANCZOS)
+    dst = os.path.join(out_dir, name + ".png").replace("\\", "/")
+    sq.save(dst)
+    write_custom_meta(name, (0, 0, 0, 0), dst)
+    print("installed", dst, sq.size)
+
+
+# Pictures for the popups (gpt-image, preset ui_slime, cut from the popup concept and redrawn on transparent;
+# drafts in GPTImage/ui_popup/): name -> the canvas box (w, h) they are fitted into (x2 on disk).
+PICTURES = {"popup_slime_worried": (240, 150), "popup_slime_happy": (240, 150)}
+
+
+def install_picture(name, draft, out_dir=OUT_DIR):
+    """A picture: the draft cut to its pixels, fitted (aspect kept, centred) into its PICTURES box at x2."""
+    os.chdir(REPO)
+    w, h = PICTURES[name]
+    img = Image.open(draft).convert("RGBA")
+    img = img.crop(img.getbbox())
+    s = min(w * 2 / img.width, h * 2 / img.height)
+    img = img.resize((round(img.width * s), round(img.height * s)), Image.LANCZOS)
+    box = Image.new("RGBA", (w * 2, h * 2), (0, 0, 0, 0))
+    box.alpha_composite(img, ((box.width - img.width) // 2, (box.height - img.height) // 2))
+    dst = os.path.join(out_dir, name + ".png").replace("\\", "/")
+    box.save(dst)
+    write_custom_meta(name, (0, 0, 0, 0), dst)
+    print("installed", dst, box.size)
+
+
+def square(draft, out):
+    """A draft cut to its picture and padded square (4% margin): what --install expects for a square pack icon."""
+    img = Image.open(draft).convert("RGBA")
+    img = img.crop(img.getbbox())
+    side = round(max(img.size) * 1.08)
+    sq = Image.new("RGBA", (side, side), (0, 0, 0, 0))
+    sq.alpha_composite(img, ((side - img.width) // 2, (side - img.height) // 2))
+    sq.save(out)
+    return out
+
+
+CUSTOM_META_FROM = PACK + "Frame/BaseFrame_Basic_Rectangle_H40_Bg.png"
+
+
+def write_custom_meta(name, border, dst):
+    """A sprite of our own: the pack's sprite meta as template, PPU 200, the given border (sprite px)."""
+    t = read_meta(CUSTOM_META_FROM)
+    guid = hashlib.md5(("mimic-skin-slime/custom/" + name).encode()).hexdigest()
+    t = re.sub(r"^guid: [0-9a-f]+", "guid: " + guid, t, flags=re.M)
+    t = re.sub(r"spriteBorder: \{[^}]*\}", "spriteBorder: {x: %d, y: %d, z: %d, w: %d}" % border, t)
+    t = re.sub(r"spritePixelsToUnits: [\d.]+", "spritePixelsToUnits: 200", t)
+    t = re.sub(r"spriteMeshType: \d", "spriteMeshType: 0", t)
+    t = re.sub(r"spriteID: [0-9a-f]+", "spriteID: " + guid[:16] + "0800000000000000", t)
+    with open(dst + ".meta", "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(t)
 
 
 def scale_for(w, h):
@@ -624,9 +978,55 @@ def write_meta(src_meta, guid, scale, dst):
         fh.write(t)
 
 
+def pack_border(src):
+    m = re.search(r"spriteBorder: \{x: ([\d.]+), y: ([\d.]+), z: ([\d.]+), w: ([\d.]+)\}", read_meta(src))
+    return tuple(float(v) for v in m.groups()) if m else (0.0, 0.0, 0.0, 0.0)
+
+
+def instance_muls():
+    """rel -> the median pack px per canvas px where the Mimic prefabs show its skin twin: an Image's
+    pixelsPerUnitMultiplier when Sliced, pack width / rect width when Simple with a fixed size. Unused: absent."""
+    import glob, statistics
+    g2rel = {guid_for(r): r for r in list(SPEC)}
+    found = {}
+    for pf in glob.glob("Assets/_Mimic/**/*.prefab", recursive=True):
+        text = open(pf, encoding="utf-8").read()
+        rts = {}
+        for m in re.finditer(r"^--- !u!224 &-?\d+[^\n]*\n(.*?)(?=^--- |\Z)", text, re.S | re.M):
+            g = re.search(r"m_GameObject: \{fileID: (-?\d+)\}", m.group(1))
+            if g:
+                rts[g.group(1)] = m.group(1)
+        for m in re.finditer(r"^--- !u!114 &-?\d+[^\n]*\n(.*?)(?=^--- |\Z)", text, re.S | re.M):
+            body = m.group(1)
+            s = re.search(r"m_Sprite: \{fileID: -?\d+, guid: ([0-9a-f]+)", body)
+            if not s or s.group(1) not in g2rel:
+                continue
+            rel = g2rel[s.group(1)]
+            typ = int(re.search(r"m_Type: (\d)", body).group(1))
+            mul = float(re.search(r"m_PixelsPerUnitMultiplier: ([\d.]+)", body).group(1))
+            if typ == 0:
+                rt = rts.get(re.search(r"m_GameObject: \{fileID: (-?\d+)\}", body).group(1), "")
+                a0 = re.search(r"m_AnchorMin: \{x: ([-\d.e]+), y: ([-\d.e]+)\}", rt)
+                a1 = re.search(r"m_AnchorMax: \{x: ([-\d.e]+), y: ([-\d.e]+)\}", rt)
+                sd = re.search(r"m_SizeDelta: \{x: ([-\d.e]+), y: ([-\d.e]+)\}", rt)
+                if not (a0 and a1 and sd and a0.groups() == a1.groups() and float(sd.group(1)) > 0):
+                    continue
+                mul = Image.open(PACK + rel).size[0] / float(sd.group(1))
+            found.setdefault(rel, []).append(mul)
+    out = {rel: min(3.0, max(0.6, statistics.median(v))) for rel, v in found.items()}
+    for rel, mul in CODE_SET_MULS.items():   # sprites only code puts on an Image: the multiplier of that Image
+        out.setdefault(rel, mul)
+    return out
+
+
+# Sprites no prefab Image starts with (code swaps them in), and the multiplier of the Image they go on.
+CODE_SET_MULS = {"Button/Button_01_Mian_l_Bg_Gary.png": 2.119}   # PauseOverlay._plateOff (the Pause toggles)
+
+
 def build(names=None, preview=None, out_dir=OUT_DIR):
     os.chdir(REPO)
     os.makedirs(out_dir, exist_ok=True)
+    muls = instance_muls()
     done = []
     for rel, draw in SPEC.items():
         if names and not any(n in rel for n in names):
@@ -634,13 +1034,23 @@ def build(names=None, preview=None, out_dir=OUT_DIR):
         src = PACK + rel
         w, h = Image.open(src).size
         scale = scale_for(w, h)
-        cv = Canvas(w, h, scale)
+        cv = Canvas(w, h, scale, mul=muls.get(rel, 1.5), border=pack_border(src))
         img = draw(cv)
         assert img.size == (w * scale, h * scale), (rel, img.size)
         dst = os.path.join(out_dir, out_name(rel)).replace("\\", "/")
         img.save(dst)
         write_meta(read_meta(src), guid_for(rel), scale, dst)
         done.append((rel, dst, scale))
+        print("drew", dst, img.size, "mul %.2f" % cv.mul)
+    for name, (w, h, border, draw) in CUSTOM.items():
+        if names and not any(n in name for n in names):
+            continue
+        cv = Canvas(w, h, 2, mul=1.0, border=border)
+        img = draw(cv)
+        dst = os.path.join(out_dir, name + ".png").replace("\\", "/")
+        img.save(dst)
+        write_custom_meta(name, tuple(int(round(v * 2)) for v in border), dst)
+        done.append((name, dst, 2))
         print("drew", dst, img.size)
     if preview:
         make_preview(done, preview)
@@ -670,8 +1080,18 @@ if __name__ == "__main__":
     ap.add_argument("--out", default=OUT_DIR, help="output folder (default the game's Art/Ui/Skin/)")
     ap.add_argument("--install", action="append", default=[], help="REL=draft.png: copy an approved painted piece in")
     ap.add_argument("--recolor", action="store_true", help="redo the RECOLOR icons")
+    ap.add_argument("--icon", action="append", default=[], help="NAME=draft.png: install one of ICONS")
+    ap.add_argument("--picture", action="append", default=[], help="NAME=draft.png: install one of PICTURES")
     a = ap.parse_args()
-    if a.install or a.recolor:
+    if a.picture:
+        for pair in a.picture:
+            name, draft = pair.split("=", 1)
+            install_picture(name, draft, a.out)
+    elif a.icon:
+        for pair in a.icon:
+            name, draft = pair.split("=", 1)
+            install_icon(name, draft, ICONS[name], a.out)
+    elif a.install or a.recolor:
         for pair in a.install:
             rel, draft = pair.split("=", 1)
             assert rel in PAINTED, rel

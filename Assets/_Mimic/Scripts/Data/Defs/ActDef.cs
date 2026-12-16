@@ -17,6 +17,9 @@ public class ActDef
     public float Amount;
     public bool Cleanse;
     public OnHitDef OnHit = new OnHitDef();
+    // Targets per charge from star 1 (Throw, Cleave, Snipe, Fireball, Bomb; the Bee Hive's 3 bees); an evolution's
+    // Shots raise it. 0 = 1.
+    public int Shots;
 
     public bool IsActive => Type != ActType.None;
     // Deals damage (every act but heal and shield).

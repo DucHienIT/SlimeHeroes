@@ -8,11 +8,8 @@ public class MimicRules
     public List<Cell> StartCells = new List<Cell>();
     public List<Cell> GrowOrder = new List<Cell>();
     public int GrowPerWave;
-    // The loot tray (TrayGrid): TrayRows x TrayMax cells, the first TrayCap columns open when a run starts (the tray
-    // talent and Forked Tongue open one more each). Not the demo's slot counts any more.
-    public int TrayCap;
-    public int TrayMax;
-    public int TrayRows;
+    // The kit's loose items: they wait on the shelf at the start, for the finger (the loot tray's, until it went on
+    // 2026-12-15; the field keeps its name so the data keeps it).
     public List<string> StarterTray = new List<string>();
     public List<StarterItem> Starter = new List<StarterItem>();
 }

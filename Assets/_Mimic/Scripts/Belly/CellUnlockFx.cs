@@ -2,12 +2,12 @@ using System;
 using DG.Tweening;
 using UnityEngine;
 
-// A closed cell coming open, in the belly (ChestView: the belly growing) or the tray (TrayView: Second Stomach): its
+// A closed cell coming open in the belly (ChestView: the belly growing; the loot tray's too, until it went): its
 // lock rattles while a glow builds, the shackle springs open on its right leg with a flash, a ring and a sound, the
 // cell opens under it, then the lock hops off and fades. Until the click the cell's renderer shows the plank without
 // its lock, and the lock is two sprites of its own (lock_shackle, lock_body), each pivoted on its point in the cell, so
-// together they redraw cell_locked. The parts are placed from the cell's own transform, whatever scales it (the tray
-// scales each cell, the chest its whole board); this object and its parent stay unscaled at the origin, as the
+// together they redraw cell_locked. The parts are placed from the cell's own transform, whatever scales it (the chest
+// scales its whole board); this object and its parent stay unscaled at the origin, as the
 // belly's other fx (RingBurst draws in the logical frame). One slot per cell that can open at once.
 public class CellUnlockFx : MonoBehaviour
 {

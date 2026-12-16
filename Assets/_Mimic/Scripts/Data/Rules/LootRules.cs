@@ -13,7 +13,7 @@ public class LootRules
     public float Star2Per;
     public float Star3From;
     public float Star3Per;
-    // Magnet (mutation, talent, gear, items) raises a drop a star with its chance, never past this; it never adds drops
+    // Magnet (mutation, items) raises a drop a star with its chance, never past this; it never adds drops
     // (LootManager.Roll; the user's call, 2026-11-09). Initialized so a reload that misses it keeps the effect on.
     public int MagnetMaxStar = 3;
     public int BossStar;

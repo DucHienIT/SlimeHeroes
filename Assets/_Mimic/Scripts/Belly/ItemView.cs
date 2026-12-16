@@ -27,10 +27,9 @@ public struct ItemPose
     public bool NoStars;
     // A "NEW" tag on the box's top-right corner: a kind the player has never had (shelf loot, RunManager.IsNewItem).
     public bool New;
-    // The Rapid Fire booster (BellyView): 0 for none, else the strength of the electric glow round a charging tile, 1
-    // while it lasts and more as it comes on; HasteFlash (0..1) the flash over the item then.
-    public float Haste;
-    public float HasteFlash;
+    // No fire flash over the tile's shape when it fires: an item floating bare behind the slime in a fight (its pop
+    // shows the shot).
+    public bool NoFlash;
 }
 
 // One item drawn out of baked layers, the demo's way (R.drawItem / drawItemInBag / drawAura / evoBadge) except
@@ -89,6 +88,28 @@ public class ItemView : MonoBehaviour
     private const int RimComets = 2;
     private const int RimArcSteps = 4;
     private const int RimMaxPoints = 160;
+    // A buff badge (DrawBuffs): a disc BuffDisc screen px across, the booster's picture BuffPicture of it (its sprite's
+    // box, whose art fills about 0.6 of it: the picture itself about 0.7 of the disc); the first BuffIn
+    // of a disc in from the box's bottom-right corner, each next BuffStep of a disc to its left. On its way the picture
+    // flies on a bow BuffBow px high at its middle, in a glow, and its disc comes in from BuffDiscFrom to BuffDiscTo of the
+    // way; it swells by BuffPop over the last stretch from BuffPopFrom. At rest the glow behind it breathes between
+    // BuffGlowRest - BuffGlowBreath and BuffGlowRest + BuffGlowBreath at BuffGlowSpeed rad/s, BuffGlow discs across.
+    private const float BuffDisc = 42f;
+    private const float BuffPicture = 1.15f;
+    private const float BuffIn = 0.3f;
+    private const float BuffStep = 0.8f;
+    private const float BuffBow = 60f;
+    private const float BuffPictureIn = 0.12f;
+    private const float BuffDiscFrom = 0.55f;
+    private const float BuffDiscTo = 0.9f;
+    private const float BuffPop = 0.3f;
+    private const float BuffPopFrom = 0.75f;
+    private const float BuffGlow = 2.2f;
+    private const float BuffGlowRest = 0.5f;
+    private const float BuffGlowBreath = 0.15f;
+    private const float BuffGlowSpeed = 3f;
+    // Ui/Skin/menu_round.png: 304 px at 200 px a unit, 152 logical px across.
+    private const float DiscSpriteSize = 152f;
 
     [SerializeField] private BellyArt _art;
     [SerializeField] private SortingGroup _group;
@@ -124,9 +145,6 @@ public class ItemView : MonoBehaviour
     [SerializeField] private SpriteRenderer _stonePill;
     [SerializeField] private TMP_Text _stoneTimer;
     [SerializeField] private SpriteRenderer _flash;
-    // The Rapid Fire booster (ItemPose.Haste): the shape's glow round the tile, flickering, in _hasteColor; its flash as it
-    // comes on is the fire flash's sprite in _hasteFlashColor.
-    [SerializeField] private SpriteRenderer _haste;
     [SerializeField] private SpriteRenderer _sick;
     [SerializeField] private SpriteRenderer[] _bubbles;
     [SerializeField] private SpriteRenderer _sickMark;
@@ -136,6 +154,11 @@ public class ItemView : MonoBehaviour
     [SerializeField] private TMP_Text _newLabel;
     [SerializeField] private Sprite _badgeStar4;
     [SerializeField] private Sprite _badgeMax;
+    // A badge each for the boosters that stay in the belly in a fight and buff this item (DrawBuffs): the glow behind it,
+    // the round disc and the booster's picture, over everything else. Only ItemView.prefab has them.
+    [SerializeField] private SpriteRenderer[] _buffGlows;
+    [SerializeField] private SpriteRenderer[] _buffDiscs;
+    [SerializeField] private SpriteRenderer[] _buffIcons;
 
     [Header("Colours")]
     [SerializeField] private Color _plain;
@@ -152,8 +175,6 @@ public class ItemView : MonoBehaviour
     // Peak alpha of the aura-coloured glow behind an evolved icon and its badge.
     [Range(0f, 1f)] [SerializeField] private float _evolveGlowAlpha;
     [SerializeField] private Color _flashColor;
-    [SerializeField] private Color _hasteColor;
-    [SerializeField] private Color _hasteFlashColor;
     // A sick item's look, by the hex that made it sick (ItemInstance.SickLook): the demo's plague (Stone), frost (Ice),
     // mud (Mud), spores (Vine), blood drops (Blood).
     [SerializeField] private SickStyle _plague;
@@ -163,6 +184,8 @@ public class ItemView : MonoBehaviour
     [SerializeField] private SickStyle _blood;
     [SerializeField] private Color _stonePillColor;
     [SerializeField] private Color _newColor;
+    // The glow behind a buff badge, on its way and at rest.
+    [SerializeField] private Color _buffGlowColor;
 
     [Header("FX_CardRimLine (top star)")]
     // Alpha of the steady rainbow bloom round the tile (the shape's glow, no pulse).
@@ -197,6 +220,8 @@ public class ItemView : MonoBehaviour
     private readonly float[] _rimAt = new float[RimMaxPoints];
     private int _rimCount;
     private float _rimLength;
+    // Buff badges drawn last frame (the rest are off).
+    private int _buffsShown;
 
     public ItemInstance Item => _item;
     public int SortingOrder { get => _group.sortingOrder; set => _group.sortingOrder = value; }
@@ -264,10 +289,9 @@ public class ItemView : MonoBehaviour
         Tint(_ring, evo && tile, aura, a);
         DrawSweep(it, evo && tile, time, a);
         DrawCharge(it, pose, time, a);
-        DrawHaste(it, pose, time, a);
         DrawPicture(it, evo, !pose.NoStars, aura, a);
         DrawStone(it, a);
-        DrawBagOverlays(it, pose.InBag, pose.HasteFlash, time, a);
+        DrawBagOverlays(it, pose.InBag, !pose.NoFlash, time, a);
         DrawNew(pose.New, a);
     }
 
@@ -282,7 +306,6 @@ public class ItemView : MonoBehaviour
         _aura.sprite = art.Glow;
         _mergeGlow.sprite = art.Glow;
         _chargeFull.sprite = art.Glow;
-        _haste.sprite = art.Glow;
         _layers = art;
         _coat = HexLook.Stone;
         _stone.sprite = art.Stone;
@@ -311,7 +334,6 @@ public class ItemView : MonoBehaviour
         Place(_aura.transform, centre, shapeTurn);
         Place(_mergeGlow.transform, centre, shapeTurn);
         Place(_chargeFull.transform, centre, shapeTurn);
-        Place(_haste.transform, centre, shapeTurn);
         Place(_block.transform, centre, shapeTurn);
         Place(_ring.transform, centre, shapeTurn);
         Place(_sweepMask.transform, centre, shapeTurn);
@@ -525,7 +547,9 @@ public class ItemView : MonoBehaviour
         bool show = pose.Charge >= 0f && it.IsActive && it.Stun <= 0f;
         bool full = show && pose.Charge >= 1f;
         bool filling = show && !full;
-        Tint(_chargeFull, full, _chargeFullColor, a * (10f + Mathf.Sin(time * 10f) * 6f) / 16f);
+        // The full charge's glow is the tile's shape: none on a bare picture (an item floating behind the slime in a fight,
+        // where it read as a box round it); its picture in full colour says it is ready.
+        Tint(_chargeFull, full && !pose.Bare, _chargeFullColor, a * (10f + Mathf.Sin(time * 10f) * 6f) / 16f);
         Tint(_iconEmpty, filling, _chargeEmptyColor, a);
         _chargeMask.enabled = filling;
         if (!filling) return;
@@ -538,17 +562,6 @@ public class ItemView : MonoBehaviour
         var t = _chargeMask.transform;
         t.localPosition = Local(_bw * BakedCell / 2f, (top + line) / 2f);
         t.localScale = new Vector3(width / SquareSpriteSize, (line - top) / SquareSpriteSize, 1f);
-    }
-
-    // The Rapid Fire booster: a charging item's tile glows electric, flickering fast, swollen while the flash passes.
-    private void DrawHaste(ItemInstance it, in ItemPose pose, float time, float a)
-    {
-        bool on = pose.Haste > 0f && it.IsActive && it.Stun <= 0f && !pose.Bare;
-        float flicker = 0.75f + 0.25f * Mathf.Sin(time * 16f + it.Uid * 1.3f);
-        Tint(_haste, on, _hasteColor, a * Mathf.Clamp01(pose.Haste * flicker));
-        if (!on) return;
-        float sc = 1.06f + 0.08f * (pose.Haste - 1f);
-        _haste.transform.localScale = new Vector3(sc, sc, 1f);
     }
 
     // The picture over the whole shape, swollen by a pop, with a drop shadow (positions are set in Bind); stars: its
@@ -596,13 +609,12 @@ public class ItemView : MonoBehaviour
         : look == HexLook.Blood ? _blood : _plague;
 
     // demo drawItemInBag: the fire flash and the plague tint with rising bubbles (or the sick hex's own look: frost,
-    // mud). The Rapid Fire booster's flash as it comes on takes the fire flash's place while it is the brighter.
-    private void DrawBagOverlays(ItemInstance it, bool inBag, float hasteFlash, float time, float a)
+    // mud).
+    private void DrawBagOverlays(ItemInstance it, bool inBag, bool flashes, float time, float a)
     {
-        bool flash = inBag && it.Flash > 0f;
+        bool flash = inBag && flashes && it.Flash > 0f;
         float fire = flash ? Mathf.Min(1f, it.Flash * 2.4f) : 0f;
-        if (inBag && hasteFlash > fire) Tint(_flash, true, _hasteFlashColor, a * hasteFlash);
-        else Tint(_flash, flash, _flashColor, a * fire);
+        Tint(_flash, flash, _flashColor, a * fire);
         bool sick = inBag && it.Sick > 0f && it.Stun <= 0f;
         var look = SickOf(it.SickLook);
         if (sick && it.SickLook != _sickShown)
@@ -636,6 +648,90 @@ public class ItemView : MonoBehaviour
         Tint(_newPill, on, _newColor, a);
         _newLabel.enabled = on;
         if (on) _newLabel.alpha = a;
+    }
+
+    // The boosters that stay in the belly in a fight (ItemInstance.BuffOnly; the user's call, 2026-12-16: "show which
+    // items it buffs with an effect flying into them, and its icon on them") on this item they buff, a badge each, as many
+    // as there are slots: a round disc with the booster's picture on the box's bottom-right corner, a soft glow breathing
+    // behind it. `show` is the fight's way out (BellyFrame.Fight): each picture flies out of its booster's cells (where
+    // the belly draws them now, shrinking away with the board) on a bow, in a glow, as this item flies to the ring, gains
+    // its disc and swells as it lands; back the same way when the fight ends. `shrink`: this item's size now over its
+    // size in the ring (a dash takes it smaller). Called after Render.
+    public void DrawBuffs(ItemInstance it, BellyFrame fr, StarRules stars, float show, float shrink, float time)
+    {
+        int n = 0, slots = BuffSlots;
+        var t = transform;
+        float k = t.localScale.x;
+        if (show > 0f && k > 0f)
+        {
+            var buffs = it.Buffs;
+            for (int b = 0; b < buffs.Count && n < slots; b++)
+            {
+                var from = buffs[b];
+                if (!from.BuffOnly || !from.InBag) continue;
+                PlaceBuff(n++, from, fr, stars, show, BuffDisc * shrink, k, t.localPosition, time);
+            }
+        }
+        HideBuffs(n);
+    }
+
+    public void HideBuffs() => HideBuffs(0);
+
+    private int BuffSlots => _buffIcons == null || _buffDiscs == null || _buffGlows == null ? 0
+        : Mathf.Min(_buffIcons.Length, Mathf.Min(_buffDiscs.Length, _buffGlows.Length));
+
+    // Badges from `shown` on off.
+    private void HideBuffs(int shown)
+    {
+        for (int i = shown; i < _buffsShown; i++)
+        {
+            _buffGlows[i].enabled = false;
+            _buffDiscs[i].enabled = false;
+            _buffIcons[i].enabled = false;
+        }
+        _buffsShown = shown;
+    }
+
+    // Badge i of booster `from`, `u` of its way from the booster to its place (0..1); `disc` screen px across at rest;
+    // `k` and `root` this item's scale and place as Render left them (no tilt in the belly).
+    private void PlaceBuff(int i, ItemInstance from, BellyFrame fr, StarRules stars, float u, float disc, float k, Vector3 root, float time)
+    {
+        // Screen px to this root's units.
+        float unit = 1f / (k * LogicalFrame.PixelsPerUnit);
+        var rest = Local(_bw * BakedCell, _bh * BakedCell) + new Vector3(-(BuffIn + i * BuffStep) * disc, BuffIn * disc, 0f) * unit;
+        fr.ItemCenter(from, out float fx, out float fy);
+        var start = (LogicalFrame.ToWorld(fx, fy) - root) / k;
+        // As big as the booster shows there (its first cell's spot, its box's longer side).
+        ShapeMath.Bounds(from.Cells, out int fbw, out int fbh);
+        var c0 = from.Cells[0];
+        int sx = from.Gx + c0.X, sy = from.Gy + c0.Y;
+        float startSize = (fr.InGrid(sx, sy) ? fr.SpotCell(sx, sy) : fr.Cell) * Mathf.Max(fbw, fbh);
+        var at = Vector3.Lerp(start, rest, u) + new Vector3(0f, BuffBow * Mathf.Sin(Mathf.PI * u) * unit, 0f);
+        float pop = u > BuffPopFrom ? 1f + BuffPop * Mathf.Sin(Mathf.PI * (u - BuffPopFrom) / (1f - BuffPopFrom)) : 1f;
+
+        var icon = _buffIcons[i];
+        var picture = _art.Item(from.Id).PictureAt(from.Star, stars.Max);
+        if (icon.sprite != picture) icon.sprite = picture;
+        var size = picture != null ? picture.bounds.size : Vector3.one;
+        float side = Mathf.Max(size.x, size.y) * LogicalFrame.PixelsPerUnit;
+        float px = Mathf.Lerp(startSize, disc * BuffPicture, u) * pop;
+        Badge(icon, at, side > 0f ? px / (side * k) : 0f, _plain, Mathf.Clamp01(u / BuffPictureIn));
+
+        float d = Mathf.Clamp01((u - BuffDiscFrom) / (BuffDiscTo - BuffDiscFrom));
+        Badge(_buffDiscs[i], at, disc * pop / (DiscSpriteSize * k), _plain, d * d * (3f - 2f * d));
+
+        float rest01 = BuffGlowRest + BuffGlowBreath * Mathf.Sin(time * BuffGlowSpeed + i * 1.3f);
+        float glow = Mathf.Max(Mathf.Sin(Mathf.PI * u), u * rest01);
+        Badge(_buffGlows[i], at, disc * BuffGlow * pop / 2f / (GlowSpriteRadius * k), _buffGlowColor, glow);
+    }
+
+    private static void Badge(SpriteRenderer sr, Vector3 at, float scale, Color c, float alpha)
+    {
+        Tint(sr, alpha > 0f, c, alpha);
+        if (alpha <= 0f) return;
+        var t = sr.transform;
+        t.localPosition = at;
+        t.localScale = new Vector3(scale, scale, 1f);
     }
 
     // The quake's shadow (see _liftShadow) at `lift` (HopLift x HopHigh; 0 hides it): back to the cells' size against

@@ -7,34 +7,29 @@ using UnityEngine;
 // scene instance, like UIManager._game).
 //
 // The ladder (TutorialStepId, one number in MetaSave.Tutorial). The first run, laid out by the guide's script below
-// (its loot and its first draft): the hand drags the start kit from the tray into the belly (DragItem), the tray it came
-// from is lit with what it is for (LootTray), and the hand taps FIGHT (StartFight); after wave 1 the draft is picked
+// (its loot and its first draft): the hand drags the start kit from the shelf into the belly (DragItem; LootTray, the
+// loot tray lit with what it was for, passes at once since the tray went on 2026-12-15), and the hand taps FIGHT
+// (StartFight); after wave 1 the draft is picked
 // (RoguelikeSkill) and the hand walks a bow off the shelf onto its belly twin (MergeItem), then the bow's other pairs (MergeMaxItem; the other items' merges are the player's); after
 // wave 2 the same, then a copy of the best bow is found on the shelf for one last merge to the top star (still
-// MergeMaxItem); the next fight freezes and the hand throws a weapon put into the tray at an enemy (ThrowItem); the run
-// is played out (FinishRun). On the menu: Equipment
-// tab, then its Auto Equip (EquipmentMenu, AutoEquip), PLAY once the player is back on the Play tab, the rest
-// of the menu shut (NextMatch; the menu is theirs until then), that run played out
-// (FinishSecondRun), then, once the menu's Nightmare reveal it held till then has played, the Talents tab, revealed
-// first (TalentMenu), and DRAW (TalentLearn).
+// MergeMaxItem); ThrowItem (the hand threw a weapon at an enemy) passes at once since nothing is touched in a fight
+// (2026-12-15); the run is played out (FinishRun). On the menu: PLAY once the player is on the Play tab, the rest of the menu shut
+// (NextMatch), that run played out (FinishSecondRun), then, once the menu's Nightmare reveal it held till then has
+// played, the Encyclopedia tab's reveal (EncyclopediaMenu).
 //
 // Every step is resolved each frame from the game's state, never scripted: it names its goal, and the hand points at
 // whatever has to be done next to reach it from where the game actually is. It passes on the frame its goal is met, and
-// a step with nothing to point at once its moment has come (no loot fits, no twins, no gear) is passed, never waited on.
+// a step with nothing to point at once its moment has come (no loot fits, no twins) is passed, never waited on.
 // A run step seen from the menu (the app killed mid-run, the run lost or left before the lesson) points back at PLAY,
 // and the next run is laid out the same way until MergeMaxItem is passed.
 //
-// The fight is held, not paused, for ThrowItem: MimicGameManager stops stepping the run while the belly's touches stay
-// live, and gameplay asks which touch through TutorialRuntime. The steps are passed through the save at once and
-// reported on the way out (TutorialRuntime.StepPassed, sent by MimicAnalytics).
+// Gameplay asks which touch a lesson takes through TutorialRuntime. The steps are passed through the save at once.
 public class TutorialManager : MonoBehaviour
 {
     [System.Serializable]
     public struct StepPresentation
     {
         public TutorialStepId id;
-        // The step name analytics gets when it is passed; blank: the step is not reported.
-        public string analyticsName;
         [TextArea] public string caption;
         // Design px between the cutout and the caption plate: above the cutout, below it when negative (the plate
         // flips side when the screen has no room there).
@@ -69,16 +64,10 @@ public class TutorialManager : MonoBehaviour
     [SerializeField] private UIManager _ui;
     [SerializeField] private MenuScreen _menu;
     [SerializeField] private PlayPage _playPage;
-    [SerializeField] private TalentPage _talentPage;
-    [SerializeField] private TalentReveal _reveal;
     [SerializeField] private UiDialogs _dialogs;
     [SerializeField] private IntroComic _intro;
     [SerializeField] private DiveCurtain _dive;
     [SerializeField] private RewardOverlay _reward;
-    [Header("Equipment (the module's screen on the Equipment page)")]
-    [SerializeField] private MenuPage _equipmentPage;
-    // The screen's Auto Equip (EquipmentUI.autoEquipButton): every slot takes the best gear in the bag in one tap.
-    [SerializeField] private UnityEngine.UI.Button _autoEquip;
     [Header("Scene (wired on the scene instance)")]
     [SerializeField] private BellyView _belly;
     [SerializeField] private HudView _hud;
@@ -97,8 +86,6 @@ public class TutorialManager : MonoBehaviour
     [SerializeField] private int _giftWave;
     // Seconds the copy lies on the shelf in full light, once the box has burst, before the hand walks it.
     [SerializeField] private float _giftBeat;
-    // ThrowItem: put into the tray (when it has room) to be thrown.
-    [SerializeField] private string _throwItem;
     // The guided run's foes, wave by wave (the user's call, 2026-11-13: the scripted loot makes the bow star 5 by wave
     // 3, and the run was won without a scratch). Measured with the greedy bot on the guided loadouts, see tutorial.md.
     [SerializeField] private WaveTuning[] _waveTuning;
@@ -110,39 +97,10 @@ public class TutorialManager : MonoBehaviour
     // DragItem's words while the hand walks a booster (the War Crown) next to an item it buffs (the designer's flow,
     // 2026-11-26: the bow first, then the crown).
     [SerializeField] private string _buffCaption;
-    [Header("Loot tray")]
-    // LootTray (the tester's feedback, 2026-11-20: the belly and the loot tray read as one): once the kit is in, the
-    // tray is lit with its words, no hand. The dim comes _lootDelay s after the last kit item has landed; a tap anywhere
-    // passes it once it has been up _lootRead s, and it passes by itself after _lootTime s up. Unscaled seconds.
-    [SerializeField] private float _lootDelay;
-    [SerializeField] private float _lootRead;
-    [SerializeField] private float _lootTime;
-    // Logical px the tray's LOOT plaque rises above the board's frame top (TrayView), and of clear space round the
-    // board and the plaque.
-    [SerializeField] private float _lootRise;
-    [SerializeField] private float _lootPad;
     [Header("Reward")]
     // Seconds after the cards are dealt before the dim comes; design px of clear space round them.
     [SerializeField] private float _rewardDelay;
     [SerializeField] private float _rewardPad;
-    [Header("Throw")]
-    // Seconds of fight with a foe in reach before the fight freezes for the lesson.
-    [SerializeField] private float _spitDelay;
-    // Logical px of clear space round the column from the loot up to the foe, which is at least _spitMinWidth wide.
-    [SerializeField] private float _spitPad;
-    [SerializeField] private float _spitMinWidth;
-    // How far above a foe's feet the column reaches, in logical px at its sprite scale (its body).
-    [SerializeField] private float _spitFoeRise;
-    // The hand lets go this far above the spit line, so the drop is a spit even when the foe stands close.
-    [SerializeField] private float _spitLineGap;
-    // The weapon put into the tray is seen arriving before the hand throws it (the user's call, 2026-11-14: it was just
-    // there, the hand already on it): the hole comes round its tray cells alone with _throwCaption, it pops in there
-    // _throwDelay s later over _throwPop s (TrayView.PopIn, a ring and a chime), and _throwLook s after the pop began
-    // the hole opens up to the enemy and the hand throws it. Unscaled seconds (the fight is held).
-    [SerializeField] private string _throwCaption;
-    [SerializeField] private float _throwDelay;
-    [SerializeField] private float _throwPop;
-    [SerializeField] private float _throwLook;
     [Header("Menu")]
     // Design px of clear space round a pointed button.
     [SerializeField] private float _uiPad;
@@ -150,31 +108,30 @@ public class TutorialManager : MonoBehaviour
     [SerializeField] private Vector2 _tabHandOffset;
 
     private readonly List<ItemInstance> _owned = new List<ItemInstance>(40);
-    // Merge candidates (belly, tray, then shelf) and their shelf places (null off the shelf).
+    // Merge candidates (belly, then shelf) and their shelf places (null off the shelf).
     private readonly List<ItemInstance> _cands = new List<ItemInstance>(48);
     private readonly List<FloorLoot> _candFloor = new List<FloorLoot>(48);
     private TutorialProgress _progress;
     private RunPhase _phase = RunPhase.Menu;
     // The ladder step the cached targets below belong to.
     private TutorialStepId _entered = TutorialStepId.None;
-    private float _boardWait, _spitWait, _rewardWait, _giftWait;
-    // LootTray: unscaled seconds since the kit was all in (the dim comes at _lootDelay).
-    private float _lootT;
+    private float _boardWait, _rewardWait, _giftWait;
     // What the overlay shows while the gift box is up (its _shownTarget).
     private static readonly object GiftBox = new object();
     // FIGHT waits for this prep's lesson (TickPrep sets it each frame).
     private bool _fightShut;
     // What the belly takes this frame (AllowsPick / AllowsDrop): anything, nothing, or the lesson's one move.
-    private enum Guide { None, Block, Drag, Merge, Throw }
+    private enum Guide { None, Block, Drag, Merge }
     private Guide _guide;
     // What the overlay shows, and for what (a RectTransform or an item), so a frame that changes nothing costs nothing.
     private TutorialStepId _shown = TutorialStepId.None;
     private object _shownTarget;
     private Rect _lastHole;
     private Vector2 _lastFrom, _lastTo;
-    // DragItem: the tray item and the belly cell the hand walks it to (a hint: any free spot is taken); whether it is a
-    // booster going next to an item it buffs (_buffCaption).
+    // DragItem: the kit item on the shelf (and its place there) and the belly cell the hand walks it to (a hint: any free
+    // spot is taken); whether it is a booster going next to an item it buffs (_buffCaption).
     private ItemInstance _dragItem;
+    private FloorLoot _dragFloor;
     private int _dragGx, _dragGy;
     private bool _dragBuffs;
     // The merges: the twin that is dragged and the one it lands on (their shelf places, or null); the run's merges
@@ -183,23 +140,8 @@ public class TutorialManager : MonoBehaviour
     private FloorLoot _pairFromFloor, _pairToFloor;
     private RunStats _mergeRun;
     private int _mergeBase;
-    // ThrowItem: the hold, the tray item and the foe it is aimed at, the run's spits when the hold began; the weapon
-    // put into the tray this fight.
-    private bool _holding;
-    private ItemInstance _spitItem;
-    private Enemy _spitFoe;
-    private RunStats _spitRun;
-    private int _spitBase;
-    private bool _throwGiven;
-    // Seconds into the weapon's arrival in the tray (see _throwCaption); below 0: none, the hand throws.
-    private float _throwT = -1f;
-    // TalentLearn: the draw path's step when the menu steps opened, and whether the wallet was topped up for it.
-    private int _drawStep;
-    private bool _topped;
-
     // For the cheats (reset / skip).
     public TutorialProgress Progress => _progress;
-    public bool IsHolding => _holding;
 
     // A lesson takes only what its hand shows (the user's call, 2026-11-13: "100%", nothing else): the one item it
     // points at, let go only where the hand goes, no turn. Set every frame from the step's state, not from the dim, so
@@ -211,13 +153,12 @@ public class TutorialManager : MonoBehaviour
             case Guide.Block: return false;
             case Guide.Drag: return item == _dragItem;
             case Guide.Merge: return item == _pairFrom;
-            case Guide.Throw: return item == _spitItem;
             default: return true;
         }
     }
 
     // DragItem: into any free belly spot (the hand's spot is a hint only: the designer's feedback, 2026-11-14); a merge:
-    // onto its twin; the throw: a throw. Anything else goes back.
+    // onto its twin. Anything else goes back.
     public bool AllowsDrop(ItemInstance item, DropZone zone, int gx, int gy, ItemInstance merge, ItemInstance swap, bool valid)
     {
         switch (_guide)
@@ -226,7 +167,6 @@ public class TutorialManager : MonoBehaviour
             case Guide.Drag:
                 return item == _dragItem && zone == DropZone.Bag && valid && merge == null && swap == null;
             case Guide.Merge: return item == _pairFrom && merge == _pairTo;
-            case Guide.Throw: return item == _spitItem && zone == DropZone.Spit;
             default: return true;
         }
     }
@@ -235,10 +175,6 @@ public class TutorialManager : MonoBehaviour
         _guide == Guide.None || (_guide == Guide.Merge && item == _pairFrom && into == _pairTo);
 
     public bool AllowsTurn => _guide == Guide.None;
-
-    public bool TalentsShut => _progress != null && _progress.TalentsShut;
-
-    public bool EquipmentShut => _progress != null && _progress.EquipmentShut;
 
     public bool EncyclopediaShut => _progress != null && _progress.EncyclopediaShut;
 
@@ -250,11 +186,11 @@ public class TutorialManager : MonoBehaviour
     private bool InGuidedRun(RunManager run) =>
         _progress != null && run != null && run.Phase != RunPhase.Menu && run.ChapterIndex == 0 && !_progress.Passed(TutorialStepId.FinishRun);
 
-    // No Resource item in the guided run (TutorialRuntime.KeepsItemOff). Asked while the run is set up too (the Gift
-    // talent's tray items, before its prep), so the run's phase is not asked.
+    // No item that makes coins (the Treasure Chest) in the guided run (TutorialRuntime.KeepsItemOff). Asked while the run is
+    // set up too, so the run's phase is not asked.
     public bool KeepsItemOff(RunManager run, ItemDef item) =>
         _progress != null && run != null && run.ChapterIndex == 0 && !_progress.Passed(TutorialStepId.FinishRun)
-        && item.HasTag(ItemTags.Resource);
+        && item.Coins > 0f;
 
     public bool Tuning(RunManager run, out float hp, out float dmg, out float pace)
     {
@@ -275,9 +211,6 @@ public class TutorialManager : MonoBehaviour
     // Not while the start kit is walked into the belly: an item put on the shelf would be sold at FIGHT. A merge may
     // land on a shelf twin.
     public bool AllowsShelf => _guide != Guide.Drag;
-
-    // The guided run throws nothing before its throw lesson.
-    public bool AllowsSpit => _progress == null || _progress.Passed(TutorialStepId.MergeMaxItem);
 
     public bool AllowsFight => !_fightShut;
 
@@ -311,9 +244,8 @@ public class TutorialManager : MonoBehaviour
 
     private void Awake()
     {
-        if (_overlay == null || _ui == null || _menu == null || _playPage == null || _talentPage == null ||
-            _reveal == null || _dialogs == null || _intro == null || _dive == null || _reward == null ||
-            _equipmentPage == null || _autoEquip == null)
+        if (_overlay == null || _ui == null || _menu == null || _playPage == null || _dialogs == null || _intro == null ||
+            _dive == null || _reward == null)
         {
             Debug.LogError("[TutorialManager] wire its parts on UIRoot; the guide stays off", this);
             enabled = false;
@@ -334,9 +266,9 @@ public class TutorialManager : MonoBehaviour
         if (run.Phase != _phase) OnPhase(run.Phase);
         var step = _progress.Current;
         if (step != _entered) Enter(step);
-        // The belly is free unless this frame's lesson says otherwise (the ticks below); a hold keeps its throw.
-        _guide = _holding ? Guide.Throw : Guide.None;
-        // The pause panel sits under this overlay: the dim comes off until it is closed. A hold stays on.
+        // The belly is free unless this frame's lesson says otherwise (the ticks below).
+        _guide = Guide.None;
+        // The pause panel sits under this overlay: the dim comes off until it is closed.
         if (game.IsPaused) { Hide(); return; }
         // The menu's lessons dim lighter than the run's (TutorialOverlay._menuDimColor).
         _overlay.SetMenuDim(run.Phase == RunPhase.Menu);
@@ -345,7 +277,7 @@ public class TutorialManager : MonoBehaviour
             case RunPhase.Menu: TickMenu(step); break;
             case RunPhase.Prep: TickPrep(game, run, step); break;
             case RunPhase.Reward: TickReward(step); break;
-            case RunPhase.Fight: TickFight(run, step); break;
+            case RunPhase.Fight: TickFight(step); break;
             default: Hide(); break;
         }
     }
@@ -356,14 +288,12 @@ public class TutorialManager : MonoBehaviour
     {
         var was = _phase;
         _phase = now;
-        // Out of the fight (back to the menu from the pause panel): never a hold over the next screen.
         ResetMoment();
         var step = _progress.Current;
         if (was == RunPhase.Menu && now == RunPhase.Prep)
         {
             // A fresh run finds MergeMaxItem's copy again; a resumed one has it in its save.
             if (!_ui.Game.Run.Resumed) _progress.Forget(TutorialProgress.GiftKey);
-            if (_progress.Completed == 0 && _progress.MarkSeen(TutorialProgress.BeganKey)) TutorialRuntime.RaiseBegan();
             if (step == TutorialStepId.NextMatch) Pass(step);
         }
         // (On LootTray too, should the wave start some other way: StartFight banks it.)
@@ -375,22 +305,18 @@ public class TutorialManager : MonoBehaviour
                  (step == TutorialStepId.FinishRun || step == TutorialStepId.FinishSecondRun)) Pass(step);
     }
 
-    // A new moment (a phase change, a cheat's jump): no hold, nothing shown, FIGHT open, every wait from its start.
+    // A new moment (a phase change, a cheat's jump): nothing shown, FIGHT open, every wait from its start.
     private void ResetMoment()
     {
-        if (_holding) ReleaseHold();
         Hide();
         _fightShut = false;
-        _throwGiven = false;
         _boardWait = _boardDelay;
-        _spitWait = _spitDelay;
         _rewardWait = _reward.DealTime + _rewardDelay;
         _giftWait = 0f;
-        _lootT = 0f;
     }
 
     // Tools > Mimic > Cheats > Tutorial: the guide is put on `step` (None: every lesson taken), backwards too, as a save
-    // on that step has it (TutorialProgress.JumpTo). Nothing is reported to analytics. Whatever the old step showed or
+    // on that step has it (TutorialProgress.JumpTo). Whatever the old step showed or
     // held is let go; the next frame finds the new step's moment in the game's state, as for any step.
     public void CheatJump(TutorialStepId step)
     {
@@ -403,19 +329,12 @@ public class TutorialManager : MonoBehaviour
     {
         _entered = step;
         _dragItem = null;
+        _dragFloor = null;
         ClearPair();
         _mergeRun = null;
-        _lootT = 0f;
-        _topped = false;
-        _drawStep = _ui.Talents.NextDraw().Step;
     }
 
-    private void Pass(TutorialStepId step)
-    {
-        if (!_progress.MarkCompleted(step)) return;
-        string name = Presentation(step).analyticsName;
-        if (!string.IsNullOrEmpty(name)) TutorialRuntime.RaiseStepPassed(step, name);
-    }
+    private void Pass(TutorialStepId step) => _progress.MarkCompleted(step);
 
     // ---- prep: the start kit, FIGHT, the merges ----
 
@@ -433,17 +352,11 @@ public class TutorialManager : MonoBehaviour
                 }
                 if (!WalkKit(game, run)) Pass(TutorialStepId.DragItem);
                 return;
-            // The kit back in the tray (see StartFight) is walked in again first.
+            // The loot tray's lesson went with the tray (2026-12-15): passed once the kit is in (walked in again first).
             case TutorialStepId.LootTray:
-                if (Gestures == null)
-                {
-                    Debug.LogWarning("[Tutorial] No BellyView to point at - LootTray is passed.", this);
-                    Pass(TutorialStepId.LootTray);
-                    return;
-                }
-                if (!WalkKit(game, run)) TickLootTray(game, run);
+                if (!WalkKit(game, run)) Pass(TutorialStepId.LootTray);
                 return;
-            // The kit can be back in the tray with DragItem passed: the app was killed after it was laid out (the run
+            // The kit can be back on the shelf with DragItem passed: the app was killed after it was laid out (the run
             // save is the prep's start), or the run was left and played again. FIGHT alone would send an empty belly
             // into the fight with every move refused, so the hand walks the kit in again first (DragItem's words).
             case TutorialStepId.StartFight:
@@ -467,8 +380,8 @@ public class TutorialManager : MonoBehaviour
         return true;
     }
 
-    // The start kit, one tray item after another (the bow, the crown next to it, the dagger: PickDragIn), each to its
-    // spot in the belly. False once nothing left in the tray fits the belly (or there is no belly to point at): the kit
+    // The start kit, one shelf item after another (the bow, the crown next to it, the dagger: PickDragIn), each to its
+    // spot in the belly. False once nothing left on the shelf fits the belly (or there is no belly to point at): the kit
     // is in.
     private bool WalkKit(MimicGameManager game, RunManager run)
     {
@@ -479,7 +392,7 @@ public class TutorialManager : MonoBehaviour
         if (!pressed && !DragInHolds(run)) PickDragIn(run);
         if (_dragItem == null)
         {
-            // The finger's own item may still land; once it has, nothing left in the tray fits.
+            // The finger's own item may still land; once it has, nothing left on the shelf fits.
             if (pressed) { Hide(); return true; }
             _fightShut = false;
             return false;
@@ -492,39 +405,9 @@ public class TutorialManager : MonoBehaviour
         if (pressed && _shown == TutorialStepId.DragItem) return true;
         var f = g.Frame;
         string caption = _dragBuffs && !string.IsNullOrEmpty(_buffCaption) ? _buffCaption : Presentation(TutorialStepId.DragItem).caption;
-        PointDrag(TutorialStepId.DragItem, _dragItem, BellyHole(f, false), PressPoint(f, run, _dragItem), BellyDropPoint(f, _dragItem, _dragGx, _dragGy), caption: caption);
+        PointDrag(TutorialStepId.DragItem, _dragItem, BellyHole(f), PlacePoint(f, run, _dragItem, _dragFloor), BellyDropPoint(f, _dragItem, _dragGx, _dragGy), caption: caption);
         _overlay.SetHandVisible(!pressed);
         return true;
-    }
-
-    // The tray lit with its words (the tester's feedback, 2026-11-20: a short lesson on what the loot tray is for, after
-    // the kit is in and before FIGHT). Nothing moves and FIGHT waits; a breath first, as the last kit item lands in full
-    // light. A tap anywhere passes it once it has been read (OnLootTapped), or it passes by itself.
-    private void TickLootTray(MimicGameManager game, RunManager run)
-    {
-        _fightShut = true;
-        _guide = Guide.Block;
-        if (!BoardReady(game, run)) return;
-        _lootT += Time.unscaledDeltaTime;
-        if (_lootT < _lootDelay) { Hide(); return; }
-        if (_lootT >= _lootDelay + _lootTime)
-        {
-            _fightShut = false;
-            Pass(TutorialStepId.LootTray);
-            return;
-        }
-        var f = Gestures.Frame;
-        f.TrayFrame(run.Tray, out float w, out float h);
-        float x0 = LogicalFrame.Width / 2f - w / 2f;
-        PointHole(TutorialStepId.LootTray, run.Tray, HoleOf(x0 - _lootPad, f.TrayY - _lootRise - _lootPad, x0 + w + _lootPad, f.TrayY + h + _lootPad),
-                  Presentation(TutorialStepId.LootTray).caption, OnLootTapped);
-    }
-
-    private void OnLootTapped()
-    {
-        if (_progress.Current != TutorialStepId.LootTray || _lootT < _lootDelay + _lootRead) return;
-        _fightShut = false;
-        Pass(TutorialStepId.LootTray);
     }
 
     // FIGHT, and nothing else (no item moves).
@@ -538,29 +421,36 @@ public class TutorialManager : MonoBehaviour
     }
 
     private bool DragInHolds(RunManager run) =>
-        _dragItem != null && _dragItem.InTray && _dragItem.Stun <= 0f && run.Bag.CanPlace(_dragItem, _dragGx, _dragGy);
+        _dragItem != null && StillAt(run, _dragItem, _dragFloor) && !_dragItem.InBag && _dragItem.Stun <= 0f &&
+        run.Bag.CanPlace(_dragItem, _dragGx, _dragGy);
 
     // The next kit item that fits the belly as it lies (the designer's flow, 2026-11-26: the bow, then the crown with
-    // "Some gear can buff items next to it"): a booster that can land next to an item it buffs first, else the tray's
+    // "Some gear can buff items next to it"): a booster that can land next to an item it buffs first, else the shelf's
     // order with the boosters last. Its spot is one where a buff touches (a booster next to an item it buffs, an item
     // next to a booster that buffs it) when there is one, the one nearest the belly's middle among them.
     private void PickDragIn(RunManager run)
     {
         _dragItem = null;
+        _dragFloor = null;
         _dragBuffs = false;
-        var tray = run.Tray.ItemList;
-        for (int i = 0; i < tray.Count && _dragItem == null; i++)
-            if (tray[i].Def.Passive.IsPassive) TryDragIn(run.Bag, tray[i], true);
-        for (int i = 0; i < tray.Count && _dragItem == null; i++)
-            if (!tray[i].Def.Passive.IsPassive) TryDragIn(run.Bag, tray[i], false);
-        for (int i = 0; i < tray.Count && _dragItem == null; i++)
-            if (tray[i].Def.Passive.IsPassive) TryDragIn(run.Bag, tray[i], false);
+        var floor = run.Combat.FloorList;
+        int n = BellyLayout.Shelved(floor.Count);
+        for (int i = 0; i < n && _dragItem == null; i++)
+            if (Loose(floor[i]) && floor[i].Item.Def.Passive.IsPassive) TryDragIn(run.Bag, floor[i], true);
+        for (int i = 0; i < n && _dragItem == null; i++)
+            if (Loose(floor[i]) && !floor[i].Item.Def.Passive.IsPassive) TryDragIn(run.Bag, floor[i], false);
+        for (int i = 0; i < n && _dragItem == null; i++)
+            if (Loose(floor[i]) && floor[i].Item.Def.Passive.IsPassive) TryDragIn(run.Bag, floor[i], false);
         _dragBuffs = _dragItem != null && _dragBuffs && _dragItem.Def.Passive.IsPassive;
     }
 
-    // `it` as the item walked in, at its best spot (see PickDragIn); with `buffOnly`, only a spot where a buff touches.
-    private void TryDragIn(Bag bag, ItemInstance it, bool buffOnly)
+    private static bool Loose(FloorLoot f) => f.State == FloorState.Floor && f.Item != null;
+
+    // The shelf item `f` as the item walked in, at its best spot (see PickDragIn); with `buffOnly`, only a spot where a
+    // buff touches.
+    private void TryDragIn(Bag bag, FloorLoot f, bool buffOnly)
     {
+        var it = f.Item;
         if (it.Stun > 0f) return;
         ShapeMath.Bounds(it.Cells, out int bw, out int bh);
         float best = float.MaxValue;
@@ -577,6 +467,7 @@ public class TutorialManager : MonoBehaviour
                 best = d;
                 bestBuffs = buffs;
                 _dragItem = it;
+                _dragFloor = f;
                 _dragGx = x;
                 _dragGy = y;
                 _dragBuffs = buffs;
@@ -654,15 +545,14 @@ public class TutorialManager : MonoBehaviour
         // MergeItem's words for every pair, the copy's too (MergeMaxItem's are the gift box's).
         if (pressed && _shown == TutorialStepId.MergeItem) return;
         var f = g.Frame;
-        bool shelf = _pairFromFloor != null || _pairToFloor != null;
-        PointDrag(TutorialStepId.MergeItem, _pairFrom, BellyHole(f, shelf), PlacePoint(f, run, _pairFrom, _pairFromFloor), PlacePoint(f, run, _pairTo, _pairToFloor));
+        PointDrag(TutorialStepId.MergeItem, _pairFrom, BellyHole(f), PlacePoint(f, run, _pairFrom, _pairFromFloor), PlacePoint(f, run, _pairTo, _pairToFloor));
         _overlay.SetHandVisible(!pressed);
     }
 
-    // The belly and the tray, from the stats bar down (or from the shelf down).
-    private Rect BellyHole(BellyFrame f, bool shelf)
+    // The belly and the shelf under it, from the stats bar down.
+    private Rect BellyHole(BellyFrame f)
     {
-        float top = shelf ? BellyLayout.ShelfTop - _boardPad : f.StatsY - BellyFrame.StatsH / 2f - _boardPad;
+        float top = f.StatsY - BellyFrame.StatsH / 2f - _boardPad;
         return HoleOf(-LogicalFrame.Width, top, 2f * LogicalFrame.Width, f.Bottom + LogicalFrame.Width);
     }
 
@@ -689,12 +579,12 @@ public class TutorialManager : MonoBehaviour
 
     private static bool StillAt(RunManager run, ItemInstance it, FloorLoot floor)
     {
-        if (floor == null) return it.InBag || it.InTray;
+        if (floor == null) return it.InBag;
         return floor.Item == it && floor.State == FloorState.Floor && run.Combat.FloorList.Contains(floor);
     }
 
-    // The _giftItem pair to walk together next: onto a belly twin first, a shelf item taken first. Belly, tray and the
-    // shelf's items (not the leftovers past it). Other items' pairs are the player's.
+    // The _giftItem pair to walk together next: onto a belly twin first, a shelf item taken first. Belly and the shelf's
+    // items (not the leftovers past it). Other items' pairs are the player's.
     private void PickPair(RunManager run)
     {
         ClearPair();
@@ -731,8 +621,7 @@ public class TutorialManager : MonoBehaviour
     }
 
     // Where the gift box opens and the copy lies: the middle of the shelf's well (logical px).
-    private const float GiftX = LogicalFrame.Width / 2f;
-    private const float GiftY = BellyLayout.ShelfTop + BellyLayout.ShelfHeight / 2f;
+    private static Vector2 GiftAt(BellyFrame f) => new Vector2(LogicalFrame.Width / 2f, f.ShelfY + f.ShelfH / 2f);
 
     // The copy's star: the best _giftItem the player keeps. 0 when there is none, or it is at the top star already
     // (nothing to merge it with).
@@ -751,7 +640,8 @@ public class TutorialManager : MonoBehaviour
     {
         if (_overlay.IsShowing && _shown == TutorialStepId.MergeMaxItem && _shownTarget == GiftBox) return;
         var p = Presentation(TutorialStepId.MergeMaxItem);
-        _overlay.ShowGift(Local(GiftX, GiftY), p.handOffset, p.caption, p.captionGap, OnGiftOpened);
+        var at = GiftAt(Gestures.Frame);
+        _overlay.ShowGift(Local(at.x, at.y), p.handOffset, p.caption, p.captionGap, OnGiftOpened);
         _shown = TutorialStepId.MergeMaxItem;
         _shownTarget = GiftBox;
     }
@@ -767,7 +657,8 @@ public class TutorialManager : MonoBehaviour
         if (star == 0) return;
         var it = run.MakeItem(_giftItem, star);
         ShapeMath.Bounds(it.Cells, out int bw, out int bh);
-        run.GiftToShelf(it, BellyLayout.ShelfDropAt(g.Frame.Cell, bw, bh, 0f, GiftX, GiftY).Place);
+        var at = GiftAt(g.Frame);
+        run.GiftToShelf(it, BellyLayout.ShelfDropAt(g.Frame, bw, bh, 0f, at.x, at.y).Place);
         _progress.MarkSeen(TutorialProgress.GiftKey);
         _giftWait = _giftBeat;
     }
@@ -795,155 +686,14 @@ public class TutorialManager : MonoBehaviour
         PointHole(step, _reward, hole);
     }
 
-    // ---- the fight: the throw lesson ----
+    // ---- the fight ----
 
-    private void TickFight(RunManager run, TutorialStepId step)
+    // Nothing to point at in a fight: the items fight on their own behind the slime (2026-12-15). ThrowItem, the lesson
+    // that held the fight and threw a weapon from the loot tray, passes as its fight comes.
+    private void TickFight(TutorialStepId step)
     {
-        if (_holding) { TickThrowHold(run); return; }
         Hide();
-        if (step != TutorialStepId.ThrowItem) return;
-        var g = Gestures;
-        if (g == null)
-        {
-            Debug.LogWarning("[Tutorial] No BellyView to point at - ThrowItem is passed.", this);
-            Pass(step);
-            return;
-        }
-        // Not on the walk to the next tunnel, nor while a finger is busy or the run stands still.
-        if (g.Pressed || run.WalkT > 0f || run.StandsStill) { _spitWait = _spitDelay; return; }
-        var foe = PickFoe(run);
-        if (foe == null) { _spitWait = _spitDelay; return; }
-        if ((_spitWait -= Time.unscaledDeltaTime) > 0f) return;
-        var item = ThrowGift(run, out bool given);
-        if (item == null) { _spitWait = _spitDelay; return; }
-        _holding = true;
-        _spitItem = item;
-        _spitFoe = foe;
-        _spitRun = run.Stats;
-        _spitBase = run.Stats.Spits;
-        // One put into the tray now is seen arriving first (hidden from this frame on); one the player already had is
-        // thrown at once.
-        _throwT = given ? 0f : -1f;
-        if (given) TickThrowArrival(run);
-    }
-
-    // The weapon the lesson throws: _throwItem put into the tray (once a fight, when the tray has room; `given`), so that
-    // nothing the player kept is thrown away; else the cheapest tray item.
-    private ItemInstance ThrowGift(RunManager run, out bool given)
-    {
-        given = false;
-        if (!_throwGiven && !string.IsNullOrEmpty(_throwItem) && run.Data.HasItem(_throwItem))
-        {
-            _throwGiven = true;
-            var it = run.MakeItem(_throwItem, 1);
-            if (run.AddToTray(it)) { given = true; return it; }
-        }
-        return PickSpitItem(run);
-    }
-
-    // The weapon arriving (see _throwCaption): the hole round its tray cells, the item hidden, then popping in with the
-    // merge's ring and chime. Nothing can be taken meanwhile. True while it is shown; then the throw's hand comes.
-    private bool TickThrowArrival(RunManager run)
-    {
-        if (!_spitItem.InTray) { _throwT = -1f; return false; }
-        _guide = Guide.Block;
-        float was = _throwT;
-        _throwT += Time.unscaledDeltaTime;
-        if (_throwT >= _throwDelay + _throwLook) { _throwT = -1f; return false; }
-        if (was < _throwDelay && _throwT >= _throwDelay)
-        {
-            run.Feedback.ItemFx(FxKind.MergeFx, _spitItem);
-            run.Feedback.Sound(Sfx.Merge);
-        }
-        _belly.PopInTray(_spitItem, (_throwT - _throwDelay) / Mathf.Max(0.01f, _throwPop));
-        var f = _belly.Gestures.Frame;
-        ShapeMath.Bounds(_spitItem.Cells, out int bw, out int bh);
-        float x0 = f.TrayX0(run.Tray) + _spitItem.Tx * f.Cell, y0 = f.TrayTop + _spitItem.Ty * f.Cell;
-        Rect hole = HoleOf(x0 - _spitPad, y0 - _spitPad, x0 + bw * f.Cell + _spitPad, y0 + bh * f.Cell + _spitPad);
-        // The tray as its target, so the throw's hand on the weapon is a new show.
-        PointHole(TutorialStepId.ThrowItem, run.Tray, hole, _throwCaption);
-        return true;
-    }
-
-    private void TickThrowHold(RunManager run)
-    {
-        if (_progress.Passed(TutorialStepId.ThrowItem) || run.Stats != _spitRun) { ReleaseHold(); return; }
-        if (run.Stats.Spits > _spitBase)
-        {
-            // Released before the step is saved, so the throw flies on a live clock.
-            ReleaseHold();
-            Pass(TutorialStepId.ThrowItem);
-            return;
-        }
-        if (_throwT >= 0f && TickThrowArrival(run)) return;
-        var g = _belly.Gestures;
-        bool pressed = g.Pressed;
-        _overlay.SetHandVisible(!pressed);
-        if (pressed && _shown == TutorialStepId.ThrowItem) return;
-        // The weapon went into the belly instead: the next one in the tray, or no lesson this time.
-        if (!_spitItem.InTray || _spitItem.Stun > 0f) _spitItem = PickSpitItem(run);
-        if (_spitFoe == null || !_spitFoe.CanBeHit) _spitFoe = PickFoe(run);
-        if (_spitItem == null || _spitFoe == null)
-        {
-            ReleaseHold();
-            _spitWait = _spitDelay;
-            return;
-        }
-        var f = g.Frame;
-        var r = run.Data.Rules;
-        var eye = _belly.Eye;
-        var p = FpvProjection.Project(r, _spitFoe.X, _spitFoe.Y, eye.CamX, eye.Bob);
-        PressCell(f, run, _spitItem, out float ix, out float iy);
-        float left = Mathf.Min(ix, p.X) - _spitPad, right = Mathf.Max(ix, p.X) + _spitPad;
-        float grow = Mathf.Max(0f, _spitMinWidth - (right - left)) / 2f;
-        Rect hole = HoleOf(left - grow, p.Y - _spitFoeRise * p.K - _spitPad, right + grow, f.Bottom + LogicalFrame.Width);
-        // Onto the foe itself (see BellyDropPoint), kept above the spit line so a hand that is copied is a throw. The hole
-        // opens out from the weapon's tray cells up to the enemy rather than jumping there.
-        PointDrag(TutorialStepId.ThrowItem, _spitItem, hole, Local(ix, iy), Local(p.X, Mathf.Min(p.Y, r.Layout.SpitLineY - _spitLineGap)), true);
-        _overlay.SetHandVisible(!pressed);
-    }
-
-    private void ReleaseHold()
-    {
-        _holding = false;
-        _throwT = -1f;
-        _spitItem = null;
-        _spitFoe = null;
-        Hide();
-    }
-
-    // The cheapest tray item (lowest star) that can be picked up.
-    private static ItemInstance PickSpitItem(RunManager run)
-    {
-        var tray = run.Tray.ItemList;
-        ItemInstance best = null;
-        for (int i = 0; i < tray.Count; i++)
-        {
-            var it = tray[i];
-            if (it.Stun > 0f || (best != null && it.Star >= best.Star)) continue;
-            best = it;
-        }
-        return best;
-    }
-
-    // The nearest foe that can be hit and stands on screen above the spit line.
-    private Enemy PickFoe(RunManager run)
-    {
-        var r = run.Data.Rules;
-        var eye = _belly.Eye;
-        var foes = run.Combat.EnemyList;
-        Enemy best = null;
-        float bestY = float.MinValue;
-        for (int i = 0; i < foes.Count; i++)
-        {
-            var e = foes[i];
-            if (!e.CanBeHit) continue;
-            var p = FpvProjection.Project(r, e.X, e.Y, eye.CamX, eye.Bob);
-            if (p.Y <= bestY || p.Y > r.Layout.SpitLineY - _spitLineGap || p.X < 0f || p.X > LogicalFrame.Width) continue;
-            best = e;
-            bestY = p.Y;
-        }
-        return best;
+        if (step == TutorialStepId.ThrowItem) Pass(step);
     }
 
     // ---- the menu ----
@@ -965,67 +715,19 @@ public class TutorialManager : MonoBehaviour
                 // A run step on the menu: back into a run.
                 PointPlay(TutorialStepId.FinishRun);
                 return;
-            case TutorialStepId.EquipmentMenu:
-                if (!GearToPutOn()) { PassGear(); return; }
-                if (OnTab(MenuScreen.Tab.Equipment, _equipmentPage)) { Pass(step); return; }
-                // The tab opens first: its icon flies onto it ("Equipment unlocked!"), then the hand comes (MenuReady
-                // waits for the reveal).
-                if (_progress.EquipmentShut)
-                {
-                    Hide();
-                    _menu.RevealTab(MenuScreen.Tab.Equipment, () => _progress.MarkSeen(TutorialProgress.EquipmentKey));
-                    return;
-                }
-                PointTab(step, MenuScreen.Tab.Equipment);
-                return;
-            // One tap puts the best gear on every slot (the user's call, 2026-12-03: a gear card, then its popup's Equip,
-            // was one step too many). Passed once nothing in the bag beats what is on: Auto Equip was pressed (or the
-            // gear went on some other way). Off the Equipment page: its tab first.
-            case TutorialStepId.AutoEquip:
-                if (!GearToPutOn()) { Pass(step); return; }
-                if (OnTab(MenuScreen.Tab.Equipment, _equipmentPage)) PointUi(step, (RectTransform)_autoEquip.transform);
-                else PointTab(step, MenuScreen.Tab.Equipment);
-                return;
             case TutorialStepId.NextMatch:
-                // The menu is the player's (more gear to look at: the designer's feedback, 2026-11-14) until they come
-                // back to the Play tab on their own; there, the dim and the hand on PLAY, and nothing else answers: the
-                // second run is not to be put off (the user's call, 2026-12-10; it was a hand alone, every tab live).
-                // No hand drags them off the Equipment page.
+                // The menu is the player's until they come back to the Play tab on their own; there, the dim and the
+                // hand on PLAY, and nothing else answers: the second run is not to be put off (the user's call,
+                // 2026-12-10; it was a hand alone, every tab live).
                 if (OnTab(MenuScreen.Tab.Play, _playPage)) PointUi(step, _playPage.StartButton);
                 else Hide();
                 return;
-            case TutorialStepId.TalentMenu:
-                if (OnTab(MenuScreen.Tab.Talents, _talentPage)) { Pass(step); return; }
-                if (!EnsureTalentDraw())
-                {
-                    Debug.LogWarning("[Tutorial] No talent left to draw - the talent steps are passed.", this);
-                    Pass(TutorialStepId.TalentMenu);
-                    Pass(TutorialStepId.TalentLearn);
-                    return;
-                }
-                // The Encyclopedia opens with the Talents (the unlock table, 2026-12-04): its reveal first, then the
-                // Talents', so the hand follows the reveal of the tab it points at.
-                if (_progress.EncyclopediaShut)
-                {
-                    Hide();
-                    _menu.RevealTab(MenuScreen.Tab.Encyclopedia, () => _progress.MarkSeen(TutorialProgress.EncyclopediaKey));
-                    return;
-                }
-                // The tab opens first: its icon flies onto it, then the hand comes (MenuReady waits for the reveal).
-                if (_progress.TalentsShut)
-                {
-                    Hide();
-                    _menu.RevealTab(MenuScreen.Tab.Talents, () => _progress.MarkSeen(TutorialProgress.TalentsKey));
-                    return;
-                }
-                PointTab(step, MenuScreen.Tab.Talents);
-                return;
-            case TutorialStepId.TalentLearn:
-                var next = _ui.Talents.NextDraw();
-                // Drawn (the reveal has played and closed), or nothing left to draw.
-                if (!next.IsValid || next.Step != _drawStep || !EnsureTalentDraw()) { Pass(step); return; }
-                if (OnTab(MenuScreen.Tab.Talents, _talentPage)) PointUi(step, _talentPage.DrawButton);
-                else PointTab(step, MenuScreen.Tab.Talents);
+            case TutorialStepId.EncyclopediaMenu:
+                // The Encyclopedia opens after the second run (the unlock table, 2026-12-04): its icon flies onto its tab
+                // ("Encyclopedia unlocked!"), and the step is passed once it has landed. No hand.
+                if (!_progress.EncyclopediaShut) { Pass(step); return; }
+                Hide();
+                _menu.RevealTab(MenuScreen.Tab.Encyclopedia, () => _progress.MarkSeen(TutorialProgress.EncyclopediaKey));
                 return;
             default:
                 Hide();
@@ -1033,14 +735,14 @@ public class TutorialManager : MonoBehaviour
         }
     }
 
-    // Nothing else on the menu wants the player: no intro, no bite into a run, no popup, no saved run still to offer, no
-    // popup the menu is still to offer as it opens (Greeting: the Daily Login may come mid-guide since it opens on the
-    // second launch), no talent reveal, no unlock news still to play or playing (the news come first; their reveal sits
-    // under this overlay). A Nightmare's news is held until the second run is played (TutorialRuntime.HoldsNightmare),
-    // so it is not one of them before that; after it, it plays first (the Play tab) and the Talents' reveal waits for it.
+    // Nothing else on the menu wants the player: no intro, no dive into a run, no popup, no saved run still to offer, no
+    // popup the menu is still to offer as it opens (Greeting), no unlock news still to play or playing (the news come
+    // first; their reveal sits under this overlay). A Nightmare's news is held until the second run is played
+    // (TutorialRuntime.HoldsNightmare), so it is not one of them before that; after it, it plays first (the Play tab) and
+    // the Encyclopedia's reveal waits for it.
     private bool MenuReady() =>
         _menu.IsOpen && !_intro.Playing && !_dive.Playing && !_dialogs.IsOpen && !_menu.ResumePending && !_menu.Greeting &&
-        !_reveal.Playing && !_menu.Revealing && !_menu.NewsWaiting;
+        !_menu.Revealing && !_menu.NewsWaiting;
 
     private bool OnTab(MenuScreen.Tab tab, MenuPage page) => _menu.CurrentTab == tab && page.IsSettled;
 
@@ -1053,34 +755,6 @@ public class TutorialManager : MonoBehaviour
 
     // A tab-bar tab, with `id`'s words and the tabs' fingertip.
     private void PointTab(TutorialStepId id, MenuScreen.Tab tab) => PointUi(id, _menu.TabRect(tab), _tabHandOffset);
-
-    // Some slot of the Mimic would take a better item from the gear bag (or an empty one any): what Auto Equip does.
-    // With none (no gear at all), the Equipment steps have nothing to show.
-    private bool GearToPutOn() => _ui.Equipment.Service.CanAutoEquip(EquipmentManager.MimicId);
-
-    private void PassGear()
-    {
-        Debug.Log("[Tutorial] No gear to put on - the Equipment steps are passed.");
-        Pass(TutorialStepId.EquipmentMenu);
-        Pass(TutorialStepId.AutoEquip);
-    }
-
-    // The guided draw must be affordable: a hand on a DRAW that refuses would teach that the button is broken, so the
-    // wallet is topped up to the first draw's price once if it is short. False only when the path is used up.
-    private bool EnsureTalentDraw()
-    {
-        var next = _ui.Talents.NextDraw();
-        if (!next.IsValid) return false;
-        int missing = next.Cost - _ui.Coins.Coins;
-        if (!_topped && missing > 0)
-        {
-            _ui.Coins.Add(missing);
-            _ui.Save.Write();
-            Debug.Log("[Tutorial] Topped the wallet up by " + missing + " coins for the guided talent draw.");
-        }
-        _topped = true;
-        return true;
-    }
 
     // ---- pointing ----
 
@@ -1165,8 +839,8 @@ public class TutorialManager : MonoBehaviour
     }
 
     // Where a finger takes the item up: the middle of its cell nearest the middle of its box (the box's middle may be
-    // an empty corner of an L), in the belly or the tray.
-    private static void PressCell(BellyFrame f, RunManager run, ItemInstance it, out float x, out float y)
+    // an empty corner of an L), in the belly.
+    private static void PressCell(BellyFrame f, ItemInstance it, out float x, out float y)
     {
         ShapeMath.Bounds(it.Cells, out int bw, out int bh);
         var cells = it.Cells;
@@ -1180,21 +854,13 @@ public class TutorialManager : MonoBehaviour
             cx = cells[i].X + 0.5f;
             cy = cells[i].Y + 0.5f;
         }
-        if (it.InBag)
-        {
-            x = f.X0 + (it.Gx + cx) * f.Cell;
-            y = f.Top + (it.Gy + cy) * f.Cell;
-        }
-        else
-        {
-            x = f.TrayX0(run.Tray) + (it.Tx + cx) * f.Cell;
-            y = f.TrayTop + (it.Ty + cy) * f.Cell;
-        }
+        x = f.X0 + (it.Gx + cx) * f.Cell;
+        y = f.Top + (it.Gy + cy) * f.Cell;
     }
 
-    private Vector2 PressPoint(BellyFrame f, RunManager run, ItemInstance it)
+    private Vector2 PressPoint(BellyFrame f, ItemInstance it)
     {
-        PressCell(f, run, it, out float x, out float y);
+        PressCell(f, it, out float x, out float y);
         return Local(x, y);
     }
 
@@ -1203,7 +869,7 @@ public class TutorialManager : MonoBehaviour
     // but a hand stopping there read as pointing at the wrong cell (the user's call, 2026-11-04: "drag from this tooth
     // to that tooth"). The player drops by the lifted item and its drop highlight, as in any drag.
     private Vector2 PlacePoint(BellyFrame f, RunManager run, ItemInstance it, FloorLoot floor) =>
-        floor != null ? Local(floor.ShelfX, floor.ShelfY) : PressPoint(f, run, it);
+        floor != null ? Local(floor.ShelfX, floor.ShelfY) : PressPoint(f, it);
 
     // A belly spot: the middle of the item's box at (gx, gy).
     private Vector2 BellyDropPoint(BellyFrame f, ItemInstance it, int gx, int gy)

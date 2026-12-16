@@ -14,6 +14,34 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _items: {fileID: 11400000, guid: 7e0ad07e8bfa9a6438e2a63c7db67946, type: 2}
   _entries:
+  - Key: rune_fury
+    Sprite: {fileID: 21300000, guid: e09805bb853c0c74fb469d657d08202f, type: 3}
+  - Key: rune_gold
+    Sprite: {fileID: 21300000, guid: c459ec2085ee52f4b9ba7cbed06a2ac6, type: 3}
+  - Key: rune_guard
+    Sprite: {fileID: 21300000, guid: 4ae98e72e23d1974c9ee3e44582dd8c4, type: 3}
+  - Key: rune_haste
+    Sprite: {fileID: 21300000, guid: 9fb18c3ad94744e46997e3a90c97e8ff, type: 3}
+  - Key: rune_life
+    Sprite: {fileID: 21300000, guid: e7b94ece8ab20d244a83d6afa8fe3422, type: 3}
+  - Key: rune_luck
+    Sprite: {fileID: 21300000, guid: 49b608cac8528bf46829e4fbb1d7f432, type: 3}
+  - Key: rune_power
+    Sprite: {fileID: 21300000, guid: 5b35644d5a2d5b34a9c7cdee1b2e2568, type: 3}
+  - Key: rune_wisdom
+    Sprite: {fileID: 21300000, guid: 7d376434118fbe84ab358722368820e1, type: 3}
+  - Key: runestone_1
+    Sprite: {fileID: 21300000, guid: 79ecb1c84dc9cba42971a8181e07b8c6, type: 3}
+  - Key: runestone_2
+    Sprite: {fileID: 21300000, guid: 2df4dc871ec2e334f80239061505a5d2, type: 3}
+  - Key: runestone_3
+    Sprite: {fileID: 21300000, guid: 507eef161d8f949448eb5212edb2eb04, type: 3}
+  - Key: runestone_4
+    Sprite: {fileID: 21300000, guid: b440bbbe01f2fe34daac7ee0f386e289, type: 3}
+  - Key: runestone_5
+    Sprite: {fileID: 21300000, guid: da11374914e01e44fbf5dc450cd49811, type: 3}
+  - Key: runestone_6
+    Sprite: {fileID: 21300000, guid: 839dadc9732db154686fb3f4e486ae45, type: 3}
   - Key: scene_castle
     Sprite: {fileID: 21300000, guid: 08f7479e116cdd246b9586dd63cbb6f2, type: 3}
   - Key: scene_crypt
@@ -32,6 +60,32 @@ MonoBehaviour:
     Sprite: {fileID: 21300000, guid: 0888bf5b33c263c40bfeca30ec80614e, type: 3}
   - Key: scene_tomb
     Sprite: {fileID: 21300000, guid: 9f9b0c726fcc9af4a98ef262379fc88c, type: 3}
+  - Key: skill_cells
+    Sprite: {fileID: 21300000, guid: 13d942bd56452f348a866ed554df62df, type: 3}
+  - Key: skill_critdmg
+    Sprite: {fileID: 21300000, guid: 6886f171afafdd0428948aee986bef57, type: 3}
+  - Key: skill_critrate
+    Sprite: {fileID: 21300000, guid: f091a94adb218294abc92afdc1c39ba3, type: 3}
+  - Key: skill_defense
+    Sprite: {fileID: 21300000, guid: 373efae102cf60e43b49e8a6bbff445f, type: 3}
+  - Key: skill_dmg
+    Sprite: {fileID: 21300000, guid: 637debbc22734bf4497fe1466c9269b0, type: 3}
+  - Key: skill_dodge
+    Sprite: {fileID: 21300000, guid: ac27cd89430aa604ba115ddf0a85bc4e, type: 3}
+  - Key: skill_gift
+    Sprite: {fileID: 21300000, guid: 6c5154f8c4982514bb761b811845fbd7, type: 3}
+  - Key: skill_hp
+    Sprite: {fileID: 21300000, guid: c582f8e57de57b24f8af0df325a2e4b6, type: 3}
+  - Key: skill_lifesteal
+    Sprite: {fileID: 21300000, guid: 40cf359cff6059546b67ff7ae31a1244, type: 3}
+  - Key: skill_magnet
+    Sprite: {fileID: 21300000, guid: a056e8009b2f69a4c98ed876aa1c4fd0, type: 3}
+  - Key: skill_purse
+    Sprite: {fileID: 21300000, guid: 342fe9562475dd34c96dca0af71c40de, type: 3}
+  - Key: skill_spd
+    Sprite: {fileID: 21300000, guid: 9244e09c474d5d548ad479bc35811bf8, type: 3}
+  - Key: skill_tray
+    Sprite: {fileID: 21300000, guid: aaae34944eb16fd448368f958f6a7bd1, type: 3}
   - Key: stage_castle
     Sprite: {fileID: 21300000, guid: 4c28b0f38f3812a489424c4687836427, type: 3}
   - Key: stage_crypt

@@ -27,9 +27,9 @@ public class ResumeDialog : UiDialog
     {
         int chapter = Ctx.Data.ChapterIndex(run.Chapter);
         int waves = Ctx.Data.Chapters[chapter].Played(run.Hard).Waves.Count;
-        // "Chapter 4 (Normal): Wave 2/10"
-        _text.text = "Your last progress:\n" + UiFormat.Hi(UiFormat.ChapterLabel(chapter) + (run.Hard ? " (Nightmare)" : " (Normal)")
-            + ": Wave " + (run.Wave + 1) + "/" + waves);
+        // "Chapter 4   Wave 2/10" ("Chapter 4 Nightmare   Wave 2/10"), on the popup's dark pill
+        _text.text = UiFormat.ChapterLabel(chapter) + (run.Hard ? " Nightmare" : "") + "<space=0.6em>"
+            + UiFormat.Hi("Wave " + (run.Wave + 1) + "/" + waves);
         _onContinue = onContinue;
         _onAbandon = onAbandon;
         Ctx.Dialogs.Open(this);

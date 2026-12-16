@@ -1,0 +1,15 @@
+{
+  "description": "The items' art since 2026-12-15 (the user's pick, option v11: the user's own reference row refs/items_v11/user_ref_row.png): glossy sticker items with a dark navy outline and a thick white die-cut border. tools/mimic/items_art/items_v11.py drives it (star 1 with gen, the top star as an edit of the star 1) and fits the results into the items' cell boxes and icons.",
+  "size": "1024x1024",
+  "background": "transparent",
+  "fit": "trim",
+  "margin": 0.0,
+  "out_dir": "items_v11",
+  "prefix": "it",
+  "refs": [
+    ".claude/gpt-image/refs/items_v11/user_ref_row.png",
+    ".claude/gpt-image/refs/items_v11/v11_shield.png",
+    ".claude/gpt-image/refs/items_v11/v11_coin.png"
+  ],
+  "system_prompt": "One game item for a casual mobile game, matching the reference item stickers EXACTLY in style: glossy cartoon rendering with soft smooth gradients and one bright glossy highlight, a dark navy outline round every part, a thick clean white die-cut border round the whole silhouette, colours true to each item's materials, which its description gives and the same moderate amount of detail: simple, chunky, readable at 40 px. No glow, no sparkles, no light rays, no text, no background shape. One item alone, centred, transparent background."
+}
