@@ -2,7 +2,7 @@ using UnityEngine;
 
 // Not in the demo: the loot the last wave left on the floor, shown big on a board under the belly between waves
 // (BellyLayout.LayShelf: no slots, the items lie in a messy pile at the belly's cell size, partly over each other, as
-// bare pictures without their tile blocks) so a finger can take it. Since 2026-12-15 (the user's call, with the loot
+// bare pictures, ItemPose.Bare) so a finger can take it. Since 2026-12-15 (the user's call, with the loot
 // tray gone) the board sits where the tray was, at the screen's bottom (BellyFrame.ShelfY), and shows whenever the belly
 // does; at FIGHT it shrinks away with the board (BellyView) and grows back when the fight ends. Its items show in prep
 // only. BellyGestures picks from the same layout; the field's LootLayer hides these floor items meanwhile. An item being

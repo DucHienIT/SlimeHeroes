@@ -1,6 +1,6 @@
 /* Icons/: every emoji the demo shows (config + UI), baked with Noto Color Emoji (OFL),
  * except the items, talents and mutations, whose icon is their cartoon picture (item_art.js, talent_art.js,
- * mutation_art.js),
+ * jobs_mutations.js),
  * except the UI icons the GUI Pro-FantasyHero pack replaces (only the ones it has no match for stay),
  * except the UI icons drawn here in the pack's style (UI_DRAWN: the spit arrow, the word EXP),
  * plus enemy portraits (the demo has no emoji for enemies; the bestiary draws them).
@@ -106,8 +106,6 @@ async function itemIcon(id) {
   (g) => { g.translate(ICON_BOX / 2, ICON_BOX / 2); g.rotate(a); g.scale(k, k); g.translate(-b.w / 2, -b.h / 2); paintItemArt(g, id); });
 }
 
-// ---- talent and mutation icons: their picture (talent_art.js, mutation_art.js) drawn in a 1 x 1 box, fitted like a
-// 1x1 item's
 async function pictureIcon(file, src, paint) {
   const o = (ICON_BOX - ICON_ART) / 2;
   return bake(file, { box: [0, 0, ICON_BOX, ICON_BOX], pivot: [ICON_BOX / 2, ICON_BOX / 2], crop: false, src,
@@ -115,13 +113,6 @@ async function pictureIcon(file, src, paint) {
   (g) => { g.translate(o, o); g.scale(ICON_ART, ICON_ART); paint(g); });
 }
 
-// their own groups, so `bake.js icons-mutation` / `icons-drawn` redo one set alone (`icons` bakes them with the rest).
-// Ids are the Unity table's (Mutations.asset); the demo's CFG list only checks that none is missing. (The talent icons,
-// `icons-talent`, went with the Talents on 2026-12-15; talent_art.js stays for its ink and pkPart.)
-job('icons-mutation', async () => {
-  for (const id of Object.keys(CFG.MUTATIONS)) if (!MUTATION_ART[id]) await fail(`mutation ${id} has no picture in mutation_art.js`);
-  for (const id of Object.keys(MUTATION_ART)) await pictureIcon(`Icons/mut_${id}.png`, 'mutation_art.js MUTATION_ART', (g) => paintMutationArt(g, id));
-});
 job('icons-drawn', async () => {
   for (const id of Object.keys(UI_DRAWN)) await pictureIcon(`Icons/ui_${id}.png`, 'jobs_icons.js UI_DRAWN', (g) => paintUiDrawn(g, id));
 });

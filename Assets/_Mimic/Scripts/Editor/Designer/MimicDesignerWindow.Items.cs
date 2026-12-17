@@ -122,7 +122,7 @@ public partial class MimicDesignerWindow
         using (new EditorGUILayout.HorizontalScope())
         {
             EditorGUILayout.PrefixLabel(new GUIContent("Role", "The item's role (one each): its colour in game (see Colour), resonance with "
-                + "touching items of the same role, a Healer's hits are holy, Treasure passives grow with Super Boost. Its status (burn, chill, "
+                + "touching items of the same role, a Healer's hits are holy, Treasure passives grow with Golden Gel. Its status (burn, chill, "
                 + "shock, poison, daze, crack) is its act's on hit. A passive limited to some roles reads these too."));
             using (new EditorGUILayout.VerticalScope())
             {

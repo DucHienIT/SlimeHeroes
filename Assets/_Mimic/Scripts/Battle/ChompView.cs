@@ -1,6 +1,7 @@
 using UnityEngine;
 
-// The small wooden bite snapping shut on its target (demo: render.js drawFx 'chomp', lifted 26 px by drawFxFP).
+// The small jelly bite snapping shut on its target (demo: render.js drawFx 'chomp', lifted 26 px by drawFxFP; the
+// Mimic's wooden lid until 2026-12-17, now the slime's blue).
 public class ChompView : MonoBehaviour
 {
     private const float DotSpriteR = 16f;

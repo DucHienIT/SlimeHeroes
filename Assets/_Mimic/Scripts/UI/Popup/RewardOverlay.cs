@@ -3,9 +3,9 @@ using TMPro;
 using UnityEngine;
 
 // After a wave (demo #reward), a basic popup since 2026-12-16 (the user's call: new UI, new UX; it was the pack's
-// Play_Choice_Skill, three flags side by side): the title band, what the wave gave on a dark pill, then the cards as
-// wide rows one under the other (a vertical layout: the rows dealt show), a tap on one takes it (no
-// select-then-confirm: the user's call).
+// Play_Choice_Skill, three flags side by side), with no box since 2026-12-17 (the user's call): the title, what the
+// wave gave on a dark pill, then the cards as wide rows one under the other (a vertical layout: the rows dealt show)
+// on the dim, a tap on one takes it (no select-then-confirm: the user's call).
 // A new set (the overlay showing) is dealt: the cards pop in one after another. A picked item card's item
 // flies onto the shelf under the belly out of the card's picture as the overlay goes (ItemInstance.StartFromCard).
 // The eye (Route Raid's peek, the user's call, 2026-11-12): while it is held the dim and the cards fade

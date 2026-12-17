@@ -14,74 +14,74 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _mutations:
   - Id: grow
-    Name: Big Belly
-    Desc: Your belly gets 2 more cells.
+    Name: Gel Pockets
+    Desc: Open up to 2 more belly cells.
     Max: 3
     NeedHurt: 0
     Chapter: 0
   - Id: hide
-    Name: Iron Skin
-    Desc: +50 max HP, and heal 50 HP.
+    Name: Jelly Heart
+    Desc: Gain 50 max HP and heal 50 HP.
     Max: 4
     NeedHurt: 0
     Chapter: 0
   - Id: nap
-    Name: Power Nap
-    Desc: Fully heals.
+    Name: Reform
+    Desc: Restore all missing HP now.
     Max: 99
     NeedHurt: 0.75
     Chapter: 0
   - Id: gut
-    Name: Hiccups
-    Desc: All items charge 10% faster.
+    Name: Gel Surge
+    Desc: All items gain 10% charge speed.
     Max: 4
     NeedHurt: 0
     Chapter: 0
   - Id: greed
-    Name: Super Boost
-    Desc: Treasure items buff 50% more.
+    Name: Golden Gel
+    Desc: Treasure buffs gain 50% strength.
     Max: 3
     NeedHurt: 0
     Chapter: 0
   - Id: shark
-    Name: Mighty Swing
-    Desc: War Hammer gets +60% damage and +40 reach.
+    Name: Gel Hammer
+    Desc: War Hammer gains +60% damage and +40 reach.
     Max: 3
     NeedHurt: 0
     Chapter: 0
   - Id: burp
-    Name: Fire Breath
-    Desc: Every 7s, burn nearby enemies, dealing 25 damage.
+    Name: Magma Pop
+    Desc: Blast nearby foes for 20 damage every 5s.
     Max: 3
     NeedHurt: 0
     Chapter: 0
   - Id: owl
-    Name: Third Eye
-    Desc: Warns 1s sooner before enemy spells hit your belly items.
+    Name: Quick Melt
+    Desc: Item hexes wear off 1s faster.
     Max: 2
     NeedHurt: 0
     Chapter: 1
   - Id: thorns
-    Name: Spiked Lid
-    Desc: Melee enemies take 6 damage if they hit you.
+    Name: Spiky Slime
+    Desc: Deal 6 damage back to melee attackers.
     Max: 3
     NeedHurt: 0
     Chapter: 0
   - Id: magnet
-    Name: Good Taste
-    Desc: 15% chance for +1 star loot.
+    Name: Star Jelly
+    Desc: Enemy drops have a 15% chance to gain 1 star.
     Max: 3
     NeedHurt: 0
     Chapter: 1
   - Id: critrate
-    Name: Lucky Hits
-    Desc: All weapons get +5% crit chance.
+    Name: Bullseye
+    Desc: Item hits gain +5% crit chance.
     Max: 4
     NeedHurt: 0
     Chapter: 0
   - Id: critdmg
-    Name: Brutal Crits
-    Desc: All weapons get +50% crit damage.
+    Name: Razor Gel
+    Desc: Critical hits gain +50% crit damage.
     Max: 3
     NeedHurt: 0
     Chapter: 0

@@ -45,7 +45,7 @@ slime and the items behind it").
   there, a bigger one's longer side that times the root of the cells it spans (a 2x2 hammer about 113 px). The ring is
   laid as the items leave and kept all fight (`ItemInstance.RingX` / `RingY` / `RingCell` / `RingLaid`: a theft moves
   no one; an item come in during the fight lays it again). The items draw over the slime (`SortingBand.Items` over
-  `Hero`) and over a foe biting it. Past halfway out they are **bare pictures** (no tile block), each bobbing
+  `Hero`) and over a foe biting it. Past halfway out they are **bare pictures** (`ItemPose.Bare`), each bobbing
   `_hoverBob` 5 px at `_hoverFreq` 2.4 rad/s at its own phase, the charge filling them from the bottom as in the belly
   (no tile flash when one fires: `ItemPose.NoFlash`; its pop shows it; and no tile-shaped gold glow at a full charge,
   which read as a box round a bare picture: the full-colour picture says it).
@@ -134,17 +134,20 @@ white `ground.png` tinted `#241D3A`, the page grounds' navy, no chapter picture)
 is hurt (`ChestView._hurt` over `_hurtTime` 0.25 s). The pieces were painted with gpt-image (preset `fight_slime`) and
 cut into sprites by `tools/mimic/slime/build_slime.py` ([art-and-audio.md](art-and-audio.md) "The slime fight's
 sprites"). The wood chest, its wet flesh and breathing, gold corners, the rim under the jaws, the red carpet and the
-chapter's stage picture went (their PNGs are still in `Art/Mimic/`, unused). The items keep their look (below).
+chapter's stage picture went (their PNGs left `Art/Mimic/` on 2026-12-17; only `stage_bg_*` and `carpet_*`, which
+`ArtTables` still lists in `BellyArt`, are left). The items keep their look (below).
 
 Until 2026-12-15 (the Mimic): since 2026-10-30 the belly had the look of the user's mock-up (an AI picture: only its style counts, the grid
 stays regular; 6x4 since 2026-11-03, see [sim.md](sim.md)): a light wooden frame with dark ink round a dark board (`chest_body`, `belly`),
 sunken tan tiles for open cells (`socket`), dark planks with a sunken lock for closed ones (`cell_locked`), and
 the tray as the same wood round a dark well holding a small grid of the same cells and a gold "LOOT" plaque
-(`Ui/ribbon_gold`, text in plain Afacad Flux, dark brown). An item is a tile block in its type's colour (since 2026-12-15 the six roles of
-"The item set" below; before, the GD's tag sheet, 2026-11-06: melee royal blue since 2026-11-09, ranged
+(`Ui/ribbon_gold`, text in plain Afacad Flux, dark brown). An item is its cartoon picture over the whole shape, turned with the item, on a tile block in its type's colour
+(`ItemView._block`, `BellyArt` `Block`; not on the shelf nor out in a fight, `ItemPose.Bare`). On 2026-12-17 the
+user dropped the blocks in the morning ("bỏ màu nền của các item đi") and brought them back the same day in new
+colours (see Roles below: no role is blue any more, it sank into the jelly). Since 2026-12-15 the colours are the six
+roles of "The item set" below; before, the GD's tag sheet, 2026-11-06: melee royal blue since 2026-11-09, ranged
 green, magic cyan, defense steel blue, boost pink (yellow until 2026-11-12), explosion orange, heal salmon, holy cream, softened from the sheet's, so the synergy
-groups read at a glance) with a
-cartoon picture over the whole shape, turned with the item. The demo's flesh, veins, gradient blocks, rarity
+groups read at a glance) under the picture. The demo's flesh, veins, gradient blocks, rarity
 line and emoji icons are gone. All of it is baked (`tools/mimic/bake/item_art.js`, `jobs_items.js`,
 `jobs_mimic.js`; see [art-and-audio.md](art-and-audio.md)).
 
@@ -161,8 +164,13 @@ plain gear at star 1, grand at the top star). The roles and the status rules bel
 chapter, rarity and the foes that drop it (`Enemies.asset` loot). Balance was not re-measured (the user's call:
 "không quan trọng cân bằng" for now).
 
-**Roles** (`ItemTags`, one an item; the block colour, `MimicPalette.ItemType`): Warrior (red), Ranger (green), Mage
-(purple), Guardian (blue), Healer (pink), Treasure (brown). A Healer's hits are holy: an undead it finishes stays down.
+**Roles** (`ItemTags`, one an item; its colour, `MimicPalette.ItemType`, on the tag pills and the info card's slot and role pill): Warrior (red `#e5483f`), Ranger (green
+`#4cb944`), Mage (purple `#9257de`), Guardian (teal `#1fa597`), Healer (pink `#ee6aa8`), Treasure (amber `#f39a2b`),
+redesigned on 2026-12-17 (the user's call, with the blocks brought back): one hue each round the wheel and none blue,
+so no block sinks into the light-blue jelly (until then Warrior `#e06666`, Ranger `#5cb848`, Mage `#9b6ad8`, Guardian
+blue `#3d85c6`, Healer `#d0559e`, Treasure a dull brown `#9c6438`). The same hexes in `MimicPalette._itemTypes`,
+`MimicCatalogBuilder.TypeHex` and `tools/mimic/items_art/blocks.py` `HEX`; the blocks follow with
+`blocks.py --recolour`. Guardian's damage-number colour went teal too (`#4fe3cc`). A Healer's hits are holy: an undead it finishes stays down.
 
 **Statuses** (`OnHitDef`, numbers in `Rules > Combat`), set by each item's own act, written in plain words in its text:
 
@@ -487,14 +495,14 @@ not when it leaves the shelf, not over the belly or the tray (where anything els
 finger above `SpitLineY`) it is in the zone `Shelf`, keeps its turn and is drawn bare where it will lie; let go, it
 lies there on top of the pile (`LootManager.Reshelve`: the last shelf place in the floor list, so a leftover past the
 shelf stays past it), and the rest stay put. Moving the top item aside is how the player digs to the ones below.
-Once its centre is under the board it is off the shelf (zone `None`, drawn with its block, as lifted): pulling it out
+Once its centre is under the board it is off the shelf (zone `None`, drawn as lifted): pulling it out
 toward the belly never drags it along the well's bottom (the user's call: with the shelf zone down to `SpitLineY`
 it stuck there, then jumped `DragLift` up, and was hard to pull out). Let go there, or anywhere it cannot go (a full
 belly, say), it goes back to its own place in the pile as it lay (`PutBack`), as does a leftover past the shelf, and a
 tray item that trades with a shelf item takes the shelf item's place as it lies.
-A shelf item is its picture alone (`ItemPose.Bare`, the user's call 2026-11-03): no tile block, and none of the
-layers drawn on the tile's shape (evolve ring, sweep, aura stroke); its shadow or evolve glow, pips and badge
-stay. It gets its block back once lifted (the drag ghost) and in the belly or the tray.
+A shelf item is its picture alone (`ItemPose.Bare`, the user's call 2026-11-03): none of the layers drawn on its
+shape (evolve ring, sweep, aura stroke); its shadow or evolve glow, pips and badge stay. It gets them back once
+lifted (the drag ghost) and in the belly or the tray.
 
 **A "NEW" tag on a kind never had** (the user's call, 2026-11-13). A shelf item wears it while
 `RunManager.IsNewItem` holds: its kind is not in the Encyclopedia (`CollectionManager.ItemBest` 0; the Encyclopedia
@@ -548,7 +556,9 @@ multiplier): into the wallet and `RunManager.Earned`, the prep save's floor empt
 once, so leaving mid-fight and resuming cannot sell the same items twice. Each one the shelf showed (the first
 `ShelfCapacity`) pushes `FxKind.Sold` with where it lay: `BellyLayout.LayShelf` keeps each laid item's centre on its
 floor entry (`FloorLoot.ShelfX` / `ShelfY`, screen px), as it keeps its toss. The HUD flies the coins up
-([hud-and-scene.md](hud-and-scene.md), `HudCoinFly`).
+([hud-and-scene.md](hud-and-scene.md), `HudCoinFly`). The run's first FIGHT press with loot on the shelf sells
+nothing: it warns, a toast and the shelf's items hopping up the screen (`RunManager.WarnShelf`, once a run; the user's
+call, 2026-12-17; [hud-and-scene.md](hud-and-scene.md) "The shelf warning").
 
 ## Merge hints (the user's calls, 2026-11-06; not in the demo)
 
@@ -586,7 +596,7 @@ evolve banner (`HudBanner`, "EVOLVED!"). The top star (`Star.Max`, 5) gets the s
 full-screen "gear maxed" moment, see [hud-and-scene.md](hud-and-scene.md)), which stops the run until it closes by itself once played (no tap skips it, the user's call, 2026-11-12).
 (The banner's flight was the top star's first; it moved to star 4 the same day, when the top star got the showcase.)
 A chapter's gift being introduced (since 2026-11-19, [sim.md](sim.md) "A chapter's gift") takes the same way down from the
-showcase's place (its own screen, `HudNewItem`, "NEW ITEM!"): `RunManager.GiveChapterGift` starts it with `StartFromBanner(true)` and a longer hold
+showcase's place (its own popup, `HudNewItem`, "New item!", once the player presses "Take it!"): `RunManager.GiveChapterGift` starts it with `StartFromBanner(true)` and a longer hold
 (`GiftWait`, 5 s) while the run walks in, then `ShowChapterGift` makes it the `Showcase`.
 
 1. **Merge.** `RunManager.Merge` calls `ItemInstance.StartFromBanner(showcase)`: `BannerHold` = `EvolveHold` (1.9 s),
@@ -722,93 +732,68 @@ Tests: `DraggedNextToABoosterItIsBoostedThere`, `DraggedBoosterShowsItsZoneAndWh
 `BoostListsMatchRecompute`; no allocation: `DragFrameAllocatesNothing` (the arrow on the ghost),
 `BoosterDragFrameAllocatesNothing`, `BoostFlightFrameAllocatesNothing`.
 
-## The item info card (the user's sketch, 2026-11-04)
+## The item info card (a basic popup since 2026-12-17)
 
-Holding an item (or dragging it, or pressing a belly item while the belly is locked in a fight) shows
-`Content/InfoCard` (`ItemInfoCard`; where it sits: see Touch, "Hold"). Let go, it does not vanish but fades out where it
-was, the last item still on it, over `FadeTime` (0.25 s of screen time, so also through a pause; the user's call,
-2026-11-05): `ItemInfoCard.Fade` multiplies the alpha of every part (the prefab's own colours read at the first fade; the
-frame, the slot and the pills are coloured every frame).
-A new press brings it back at full alpha at once. It
-was the demo's `drawInfo` text lines ("DMG 26 EVERY 0.8s BUFF ... SPIT 86" and a "Star 4: ..." line); since
-2026-11-04 it follows the user's UX sketch:
+Holding an item (or dragging it) shows `Content/InfoCard` (`ItemInfoCard`; where it sits: see Touch, "Hold"). Since
+2026-12-17 (the user's call, with a screenshot of the old card: "đổi UX ui cho popup này luôn") it is one of the basic
+popups ([ui.md](ui.md) "Basic popups"), in the look of the HUD's new-item popup, laid out from the top down:
 
-- **The type colour** (the user's call, 2026-11-05: tell the kinds of item apart): the slot is drawn in the item's
-  type (since 2026-11-10 the slot alone, the GD's feedback: the whole card tinted by type read badly, so the card
-  itself looks the same for every item), `ItemDef.Type` = its type (since 2026-12-15 its role, one of the six of "The
-  item set" above, in the colours there; one pill), through `MimicPalette.ItemType`. Until then the tags were the GD's tag sheet (2026-11-06), in this order in `ItemTags`, in the sheet's hues
-  softened the same day (the user's call: the sheet's neon green, cyan and yellow glared; Ranged is the old green
-  again; Melee is royal blue since 2026-11-09, the user's call, until then a dark brown-red `#9c4636`; on 2026-11-10
-  Melee and Defense swapped blues, the user's call: Melee takes the sheet's steel blue, Defense a light periwinkle
-  `#7d95f0`; Magic is purple since 2026-11-10, the user's call, cyan `#3fb6c8` before; Defense is teal since 2026-11-11,
-  the user's call: the periwinkle read as a second Melee blue; Boost is pink since 2026-11-12, the user's call: the
-  yellow `#e8c440` block hid the yellow star row): Melee `#3d85c6`, Ranged `#5cb848`, Magic
-  `#9b6ad8`, Defense `#2fae9a`, Boost `#d0559e`, Explosion `#f08a2e`, Heal `#e06666`, Holy `#e9e1c6` (cream); none tan. (The sheet:
-  `#a52a2a`, `#00ff00`, `#00ffff`, `#3d85c6`, `#ffff00`, `#ff9900`, `#e06666`, `#f3f3f3`.) The demo's beast and blade are both Melee (the Fang is
-  Melee, so the Anvil buffs it too), guard is Defense, gold Boost (the sheet's Resource, renamed 2026-11-09: the War Crown
-  and the Golden Pocket Watch boost their neighbours, they are no resource), boom Explosion. These are the colours the belly
-  blocks are baked in (`item_art.js` `TILE`), so the card matches the item's block; `MimicCatalogBuilder.TypeHex`
-  holds them again, keep the two in step. The slot's border takes it (the evolve aura from star 4 instead)
-  and the slot is `_slotColor` mixed `_slotTypeMix` (0.3) toward it. The card's frame is `_frameColor` (a muted
-  gold, `#d6ad61`) for every item (the evolve aura from star 4), on the plain dark `Ui/panel_fill`; the type wash over
-  the fill (`Ui/panel_wash`, 2026-11-05) was dropped with the feedback (the sprite is still baked, unused). The Designer's Colour shows this same type colour (read only).
-- **Slot** on the left, 112 px: `Ui/box_fill` + `Ui/box_frame`, with the item's picture alone in it (`Bare`: no tile
-  block, so no second frame inside the slot, the user's call 2026-11-06; nor the evolve ring, sweep or aura, the slot's
-  border takes the aura colour; `NoStars`: no pips or badge, the stars are by the name) as big as it fits (cell at
-  most 80 px, inside the slot's 14 px inset). The two boxes are
-  baked (`jobs_ui.js`, white, r 12): the pack's frames are Tight-mesh sprites, which a `SpriteRenderer` cannot 9-slice
-  (only their corners draw).
-- On its right, **the name and its stars**; under them **the numbers as icon chips**, left to right, only those the
-  item has: attack (`ItemIcon_Gear_Sword`, `ItemFiring.ItemDamage`) or heal (`ItemIcon_Skill_Health`) or shield
-  (`ItemIcon_Gear_Shield_Metal`), cooldown (`ItemIcon_Timer_Gold`, `ItemFiring.ItemCooldown`, "0.8s"), armor
-  (`ItemIcon_Skill_Defense`, as `Bag.Armor` counts it), the coins a Resource item makes after each wave
-  (`ItemIcon_Coin_Gold`, "+4", as `RunManager.PayResources` pays them; 2026-11-19), spit (`Icons/ui_spit`) and, last,
-  for an item that hits (the sword chip), **the crit chance** (`Icons/mut_critrate`, the Lucky Hits icon; the user's
-  call, 2026-12-14): `RunManager.CritChance`, Lucky Hits alone, as `DamageSystem.Hit` rolls it on every item hit,
-  so the same for every item, "0%" too. Each other
-  number at the item's star from
-  `ItemDef.At` (typed per star in the Designer, or the star rules). Sword and shield are the stats bar's icons. The
-  prefab has 5 chips (`ChipIcon0..4` / `ChipValue0..4`). A chip that would run past the card's right padding starts a
-  second row 40 px lower (`ChipRows`, `ChipRowStep`) and the description goes down with it: a buffed attack, a
-  buffed cooldown, spit and crit do not fit one row.
-  **A buff from the neighbours** (the user's calls, 2026-11-13: the band's "Buff +15% Damage" line read as the item's
-  description, and the number without the buff followed by "+15%" made the player work it out): the number it changes
-  is the one it gives, as the hits and the stats bar count it, in `_gainColor` (green), with the buff after it in
-  brackets at `BuffNoteSize` (75 %): the damage `ItemFiring.OwnDamage(it, dmgMul)` "16 (+15%)"; the cooldown `ItemCooldown(it, spdMul)` "1.9s (-15%)", how much shorter the buff makes it
-  (for +18% speed; a "+" by a timer read as slower). The buffs are the item's `DmgMul` / `SpdMul` on a hold, and while
-  dragged the ones it gets where it would land (`RunManager.HeldBuffsIf`; none over the tray, the shelf or the
-  field), so the number turns green and goes up as it nears a booster; a change refills the chips alone. Then **what it
-  does** (the evolution's text from star 4), 24 px on up to two lines, shrinking to 22 to fit. The top part is as tall as the slot
-  needs (148) or as the description's lines need (30 a line), whichever is taller. Tag pill names are 22 px.
-- **The tags** (the GD's mock-up, 2026-11-06): every tag of the item (`ItemDef.Tags`, in `ItemTags` order, so the
-  type first; the Holy Candle shows Heal and Holy) as a pill in the tag's colour, right-aligned at the bottom right of
-  the top part (`PillBottom` 10 px over its bottom, 30 px tall, 12 px in from each end, 8 px apart). A pill is
-  `Ui/box_fill` placed by `SpriteFit.ContentRect` (`Fx/pill` was tried: its slices cover its whole height, so a taller
-  pill has no middle row and shows a dark band). The name is `_tagTextDark` on a light tag (relative luminance over
-  `DarkTagTextAbove` 0.35: Ranged, Magic, Boost, Explosion, Holy) and `_tagTextLight` on a dark one (Melee,
-  Defense, Heal). When a description line would run under the pills, they go under the description instead
-  (`HeadHeight`: the top part grows to the last line + 6 + 30 + 10). The prefab has 3 pills (`TagPill0..2` /
-  `TagText0..2`); an item with more tags shows the first three.
-- **The band** (`Ui/box_fill`, white 8 %: a grey strip on the dark card, as the sketch's; black read as nothing; inset
-  10 px), only when it has
-  something to say: what a passive gives its neighbours ("Adjacent +27% Damage", "Adjacent Magic +63% Damage", the
-  star's `Star.Buff`), the "+n%" in `_gainColor` (green). The buff an active item gets from them was a second line
-  ("Buff +15% Damage +18% Speed") until 2026-11-13; it is on the chips now. With no line the band is off and the card
-  is shorter. The card keeps its bottom on the jaw, so a taller card reaches higher.
-- **A buff item names the tags it buffs in their colour** (the user's call, 2026-11-11): the tags of
-  `PassiveDef.ToTag` (Anvil: Melee, Tome: Magic, Target: Ranged) are drawn in the tag's colour (`MimicPalette.ItemType`,
-  the colour of their pill and of those items' blocks), on the band ("Adjacent **Melee** +40% Damage") and wherever the
-  description says the tag as a whole word, any case (`BuffedTagWords`). The Coin and the Gem buff every item
-  (`ToAll`) and name no tag. On the dark card a dark tag colour is brightened, hue and saturation kept, just far
-  enough to reach `_tagWordMinLuminance` (0.4; `TagWordColor`); one still too dark at full brightness gives up only
-  the saturation it must. Mixed toward white it read washed out (the user's call, 2026-11-11). Melee `#3d85c6` reads
-  as `#57afff`, Magic `#c494ff`, Heal `#ff8686`, Defense, Ranged, Explosion a little brighter; Boost and Holy as they
-  are. The pills keep the tag's own colour. The description's TMP
-  has Rich Text on for it (it was off and showed the `<color>` tags as text).
+- **The card**: `Ui/Skin/info_panel` (the popup's teal `#19ADA6`, outline, light rim, darker lip), 664 wide at x 28,
+  its height from what it holds; `soft_shadow` 8 px under it. The skin pieces are 9-sliced `SpriteRenderer`s placed by
+  `SpriteFit.Box` (no margin, pivot in the middle); the shadow keeps `SpriteFit.ContentRect`.
+- **The title band** (`Head`, `Ui/Skin/info_head`, 56 high: `popup_head`'s darker teal on the card's own top corners)
+  with **the name** in the middle (Nunito Black, dark outline, 34 auto-sized down to 26), white, in the evolve aura's
+  colour from star 4.
+- **The body**, 14 under the band: **the slot** on the left (116, `Ui/Skin/info_slot`, a light grey jelly square
+  tinted in the item's role colour, `MimicPalette.ItemType(ItemDef.Type)`; in the evolve aura's colour from star 4) with
+  the item's picture alone (`Bare`, `NoStars`; cell at most 80 px, 16 px inset). Beside it, the column:
+  - **the star track**: all five stars, 30 px, 33 apart, the ones the item has lit (`skin_Grade_Star`), the ones still
+    to come grey (`skin_ItemIcon_Star_Disable`; `StarOnFill` / `StarOffFill` even out the two sprites' margins), so the
+    player sees how far it is from star 5;
+  - **the role pills** at the row's right end (`Ui/Skin/info_pill` tinted in the tag's colour, 34 high, 14 in from
+    each end, 8 apart; every tag of `ItemDef.Tags` in `ItemTags` order, the prefab has 3; the name in the plain
+    material, `_tagTextDark` on a light tag, relative luminance over `MimicPalette.DarkTextAbove`, else
+    `_tagTextLight`);
+  - **the numbers as dark pills** under it (`popup_well`, 48 high, 8 apart; `ChipWell0..4` + `ChipIcon0..4` +
+    `ChipValue0..4`, Nunito Black 30 with the dark outline), only those the item has: attack
+    (`ItemIcon_Gear_Sword`, `ItemFiring.ItemDamage`) or heal (`ItemIcon_Skill_Health`) or shield
+    (`ItemIcon_Gear_Shield_Metal`), cooldown (`ItemIcon_Timer_Gold`, `ItemFiring.ItemCooldown`, "0.8s"), armor
+    (`ItemIcon_Skill_Defense`, as `Bag.Armor` counts it), the coins a Resource item makes after each wave
+    (`ItemIcon_Coin_Gold`, "+4", as `RunManager.PayResources` pays them), and, last, for an item that hits, **the crit
+    chance** (`Icons/mut_critrate`; the user's call, 2026-12-14): `RunManager.CritChance` + the item's `CritAdd`, as
+    `DamageSystem.Hit` rolls it, "0%" too. Each number at the item's star from `ItemDef.At`. A pill that would run past
+    the card's right padding starts a row lower (`ChipRows`) and the body grows with it (a buffed star 5 with crit).
+    **A buff from the neighbours** (the user's calls, 2026-11-13): the number it changes is the one it gives, as the
+    hits and the stats bar count it, in `_gainColor` (green), with the buff after it in brackets at `BuffNoteSize`
+    (75 %): the damage `ItemFiring.OwnDamage(it, dmgMul)` "16 (+15%)"; the cooldown `ItemCooldown(it, spdMul)`
+    "1.9s (-15%)", how much shorter the buff makes it (a "+" by a timer read as slower). The buffs are the item's
+    `DmgMul` / `SpdMul` on a hold, and while dragged the ones it gets where it would land (`RunManager.HeldBuffsIf`;
+    none over the shelf or the field), so the number turns green and goes up as it nears a booster; a change refills
+    the chips alone.
+  The column is centred on the slot's height (a booster with no number: the star row alone, beside the slot's middle).
+- **What it does**, centred across the card under the body (the evolution's text from star 4; Nunito ExtraBold with
+  the dark outline, white, 25 auto-sized down to 22, two lines, 30 px a line). **A buff item names the tags it buffs in
+  their colour** (the user's call, 2026-11-11): the tags of `PassiveDef.ToTag` (Anvil: Warrior, Spellbook: Mage,
+  Bullseye: Ranger), as whole words, any case (`BuffedTagWords`), brightened to `_tagWordMinLuminance` (0.4) if darker
+  (`TagWordColor`: hue kept, then saturation given up only if it must). The Coin and the Gem buff every item (`ToAll`)
+  and name no tag. The description's TMP has Rich Text on for it.
+- **The strip** (`Band`, `popup_well`, 50 high, 18 in from the sides), only when the item gives its neighbours
+  something: "Adjacent +27% Damage", "Adjacent Ranger +56% Speed", "Adjacent hits Burn" (the star's `Star.Buff`; the
+  "+n%" in `_gainColor`, a named tag in its colour), centred. With no line the strip is off and the card is shorter.
 
-The next evolution's line ("Star 4: ...", "FULLY EVOLVED") was dropped with the sketch. Everything is laid out from
-the constants at the top of `ItemInfoCard` (logical px); the prefab holds the sprites, fonts and colours. The numbers
-are read when the card first shows an item (or the item's star changes), as before.
+**Motion.** Coming up from nothing it pops from x0.82 to its size over `PopTime` 0.18 s (easeOutBack), about its
+middle. Let go, it does not vanish but fades out where it was, the last item still on it, over `FadeTime` (0.25 s),
+shrinking to x0.94 (both in screen time, so also through a pause; the user's call, 2026-11-05): `ItemInfoCard.Fade`
+multiplies the alpha of every part (the prefab's own colours read at the first fade; the slot, the stars and the pills
+are coloured every frame). A new press brings it back at full size and alpha at once. The card keeps its bottom over
+the slime (`OverHero`), so a taller card reaches higher. Everything is laid out from the constants at the top of
+`ItemInfoCard` (logical px); the prefab holds the sprites, fonts and colours. The numbers are read when the card first
+shows an item (or the item's star changes).
+
+History: it was the demo's `drawInfo` text lines until 2026-11-04; from then to 2026-12-17 the user's sketch (a dark
+card in a muted gold frame, the item in a dark slot on the left tinted toward its type, the name and stars, icon chips
+and the description beside it, the tag pills at the bottom right of the top part, a grey band for the booster line);
+in git before 2026-12-17.
 
 ## Hexes: from the cast to the hit (the user's call, 2026-11-11; the demo's warning alone read unclear)
 
@@ -837,7 +822,7 @@ left). Everything below is view only and runs on `Run.Time`, so it pauses and ru
 | Beat | On the belly (`BellyView`, `BellyFxView`) | On the thief (`FoeView`, [field-view.md](field-view.md)) |
 |---|---|---|
 | Taken (T = 0) | The cells it left flash in `_stolenColor` (red) and fade over `_stolenLife` 0.9 s, with a ring burst on their centre. `steal` sound and the toast, as before | The "!!" flee mark, as before; the carried item is not drawn yet |
-| Flight (`ItemFlight.StealTime` 0.55 s) | `ItemFlight.Steal`: the item (bare picture, no tile block) rises out of its cells swelling x1.2 in the first quarter, then is yanked up to the thief's hand (`FoeView.CarryPoint`), faster and faster (`v²`), shrinking to the carried picture's size (`FoeView.CarryBox`) and turning 25 degrees. It is drawn on a bag `ItemView` the bag leaves free (a theft always frees one), in `ItemFlight.Order` over the jaws | |
+| Flight (`ItemFlight.StealTime` 0.55 s) | `ItemFlight.Steal`: the item (bare picture, `ItemPose.Bare`) rises out of its cells swelling x1.2 in the first quarter, then is yanked up to the thief's hand (`FoeView.CarryPoint`), faster and faster (`v²`), shrinking to the carried picture's size (`FoeView.CarryBox`) and turning 25 degrees. It is drawn on a bag `ItemView` the bag leaves free (a theft always frees one), in `ItemFlight.Order` over the jaws | |
 | Landed | | The carried item shows with one swell, x(1 + `_carryPop` 0.45) and back over `_carryPopTime` 0.25 s; then its glow throbs up to x(1 + `_carryPulse` 0.3) at `_carryPulseFreq` 9 rad/s while it is held. Drawn bigger than the demo's (`_carryIconSize` 1.4, `_carryGlowR` 1.2) |
 
 A flight stops at once when its thief lets go of the item (killed mid-flight: the item falls on the floor; a stolen
@@ -918,10 +903,10 @@ demo), items `1300 + i` (one `SortingGroup` per item, so the order is item by it
 countdown arc and icon 1480-1483 (over the items, see Hexes), the boost zone 1490-1491
 (fill, frame: over the items), cell glows and rings 1500-1511, boost arrows 1516, boost mote glows and rings 1517,
 motes 1518, boost numbers and icons 1519, tele lines 1520, a hex's spell in flight 1525-1526 (orb, icon), shelf 1700-1729 (rings on shelf items 1730), a swap's items in flight, a top-star item coming down from the evolve banner and the items on their way to or from the fight, or dashing out, 1760 (`ItemFlight.Order`), the boost zone off the belly 1780-1781, merge lines 1790, drag 1800-1820 (the boost arrow on the ghost 1821), info card
-1849-1856 (shadow, fill, wash, band and slot, frame and slot border, item, stars and chip icons, texts), the stats
-bar's tooltip canvas 1860. Inside an item: rays, aura, merge glow and full-charge glow, block, evolve ring, the top star's rim comets (order 6), sweep
+1849-1856 (shadow, card, title band, strip and slot, item and number pills, stars, pills and chip icons, texts), the stats
+bar's tooltip canvas 1860. Inside an item: rays, aura, merge glow and full-charge glow, evolve ring, the top star's rim comets (order 6), sweep
 (`SpriteMask` from the item's `_shape`, custom range inside the group), picture (its shadow, or its evolve glow,
-behind it), the grey picture of the charge (`ChargeMask`, custom range 8-9: `IconEmpty` alone), pips / badge,
+behind it), the grey picture of the charge (`IconEmpty`, clipped in its shader), pips / badge,
 stone, flash, plague, the NEW tag (21), and in a fight the buff badges (22-24: glow, disc, picture). The stone layer wears the coat of the hex that stunned the item (`ItemInstance.StunLook`,
 `BellyArt.ItemLayers.Coat`: stone, ice, mud, roots or blood, 2026-12-08 / 2026-12-10; see [sim.md](sim.md) "Hex coats"). The plague layer (the
 shape tinted, the specks, the corner mark) is drawn in the sick hex's style (`ItemView` `_plague`, `_frost`, `_mud`, `_spore`, `_blood`:
@@ -930,12 +915,14 @@ shape tinted, the specks, the corner mark) is drawn in the sick hex's style (`It
 ## Charge
 
 In a fight an active item's picture fills with colour from the bottom up as it charges. `IconEmpty` is the
-picture again in `Mimic/SpriteGrey` (luminance x `_chargeEmptyColor`) over the coloured one, shown only inside
-`ChargeMask`: `Fx/square` stretched from above the picture's box down to the charge line, which climbs that box
-(swollen by a pop, so a shot's swell does not show colour below the line). At a full charge the grey copy and
-the mask are off and the shape's glow pulses gold behind the tile (`_chargeFull`, the merge glow's sprite). A
-petrified, passive or out-of-fight item draws neither. Each filling item costs the mask's two stencil draws
-plus the grey picture's draw.
+picture again in `Mimic/SpriteGrey` (luminance x `_chargeEmptyColor`) over the coloured one, shown only above the
+charge line, which climbs the picture's box (swollen by a pop, so a shot's swell does not show colour below the line).
+The shader clips it there: `ItemView.DrawCharge` hands it the line as `_ChargeLine` through a MaterialPropertyBlock (a
+world-space point on it and the item's up, so it turns with the item's tilt). Until 2026-12-17 a `ChargeMask`
+(`SpriteMask` of `Fx/square` over the part still grey) did it, which cost two stencil draws a filling item on top of the
+grey picture's. At a full charge the grey copy is off and the shape's glow pulses gold behind the tile (`_chargeFull`,
+the merge glow's sprite). A petrified, passive or out-of-fight item draws neither. Each filling item costs the grey
+picture's one draw.
 
 ## Differences from the demo
 
@@ -969,7 +956,7 @@ plus the grey picture's draw.
 - Dashed lines (tele lines, merge lines, spit aim) are pill sprites from a pool. The demo's dashed synergy rings and
   stars on the items a drag would team up with are gone: see Boosts. The hex borders are
   baked, so their dashes do not scroll.
-- Text is English ASCII: "MERGE" / "EVOLVE" / "SWAP" + star sprite, "SPIT! 26", "LOOT". On the info card, numbers on icon chips (a buffed number green with the buff after it: "16 (+15%)", "1.9s (-15%)") and the band's "Adjacent [Tag] +n% Damage / Speed" (see The item info card). The description shrinks to fit its two lines instead of
+- Text is English ASCII: "MERGE" / "EVOLVE" / "SWAP" + star sprite, "SPIT! 26", "LOOT". On the info card, numbers on dark pills (a buffed number green with the buff after it: "16 (+15%)", "1.9s (-15%)") and the strip's "Adjacent [Tag] +n% Damage / Speed" (see The item info card). The description shrinks to fit its two lines instead of
   running past the panel.
 - An item's `Pop` (the swell after a merge or a shot, x1.22 per unit, a merge sets 1.5) settles in every
   phase: `RunManager.Tick` settles the tray always and the belly outside a fight (`ItemFiring` does it in a

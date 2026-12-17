@@ -52,7 +52,7 @@ public class DragView : MonoBehaviour
 
     // The ghost's top edge as drawn this frame (logical y), or -1 with nothing held: ItemInfoCard keeps out of its way.
     public float GhostTop { get; private set; } = -1f;
-    // The ghost as drawn this frame, lifted with its block (BoostView puts its arrow on it); GhostLifted is false with
+    // The ghost as drawn this frame, lifted (BoostView puts its arrow on it); GhostLifted is false with
     // nothing held or with the ghost lying bare over the shelf.
     public bool GhostLifted { get; private set; }
     public ItemPose GhostPose { get; private set; }

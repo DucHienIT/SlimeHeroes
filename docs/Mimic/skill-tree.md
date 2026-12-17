@@ -81,9 +81,9 @@ the tab opens as it lands (`SkillTreeManager.MarkShown`). A save that already re
 be paid for (`HasNews`).
 
 Once it has landed the first-run guide's **Skill Tree lesson** plays (tutorial.md "Feature lessons"): the hand on the
-tab ("You beat Chapter 1! / Skills make you stronger in every run."), then on UNLOCK with the first node picked
-(`SkillTreePage.PickNext`; "Spend coins to unlock your first skill!"), done once a node is unlocked. A wallet short of
-the first node's 20 coins gets a talk instead ("Earn coins in runs, then unlock skills here."). A tree with a node
+tab ("Chapter 1 cleared! I knew you could do it. / Skills learned here stay with you forever."), then on UNLOCK with the first node picked
+(`SkillTreePage.PickNext`; "Tap Unlock to learn your first skill!"), done once a node is unlocked. A wallet short of
+the first node's 20 coins gets a talk instead ("Not enough coins yet. Come back after a run!"). A tree with a node
 already unlocked needs no lesson.
 
 ## The page

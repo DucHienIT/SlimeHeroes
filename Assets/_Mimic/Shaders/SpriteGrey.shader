@@ -1,5 +1,8 @@
 // Unlit sprite in greys: the texture's luminance x renderer colour, normal blend. The part of an item's picture
-// still to charge (ItemView). Works on SpriteRenderer (flip, colour, SpriteMask stencil).
+// still to charge (ItemView): drawn only on the far side of the charge line, _ChargeLine (a world-space point in xy and
+// the normal toward the grey part in zw, set per renderer through a MaterialPropertyBlock; zero shows it all). A clip in
+// the shader rather than a SpriteMask, which cost two stencil draws an item (2026-12-17). Works on SpriteRenderer (flip,
+// colour).
 Shader "Mimic/SpriteGrey"
 {
     Properties
@@ -36,6 +39,7 @@ Shader "Mimic/SpriteGrey"
                 float4 positionCS : SV_POSITION;
                 half4 color : COLOR;
                 float2 uv : TEXCOORD0;
+                float2 positionWS : TEXCOORD1;
                 UNITY_VERTEX_OUTPUT_STEREO
             };
 
@@ -45,6 +49,9 @@ Shader "Mimic/SpriteGrey"
             CBUFFER_START(UnityPerMaterial)
             CBUFFER_END
 
+            // Per renderer (MaterialPropertyBlock), so outside the material's buffer.
+            float4 _ChargeLine;
+
             Varyings Vert(Attributes v)
             {
                 Varyings o = (Varyings)0;
@@ -52,7 +59,9 @@ Shader "Mimic/SpriteGrey"
                 UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
                 SetUpSpriteInstanceProperties();
                 v.positionOS = UnityFlipSprite(v.positionOS, unity_SpriteProps.xy);
-                o.positionCS = TransformObjectToHClip(v.positionOS);
+                float3 positionWS = TransformObjectToWorld(v.positionOS);
+                o.positionCS = TransformWorldToHClip(positionWS);
+                o.positionWS = positionWS.xy;
                 o.uv = v.uv;
                 o.color = v.color * unity_SpriteColor;
                 return o;
@@ -60,6 +69,7 @@ Shader "Mimic/SpriteGrey"
 
             half4 Frag(Varyings i) : SV_Target
             {
+                clip(dot(i.positionWS - _ChargeLine.xy, _ChargeLine.zw));
                 half4 t = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, i.uv);
                 // Rec. 709 weights: the project works in linear colour.
                 half grey = dot(t.rgb, half3(0.2126, 0.7152, 0.0722));

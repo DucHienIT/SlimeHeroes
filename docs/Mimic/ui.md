@@ -187,7 +187,7 @@ went, 2026-12-15.)
   cards). Items and enemies are trading cards, on the pages (`ItemCard`, `BookTile`) and in the big card that shows
   one (`ItemDialog`, `FoeDialog`, both `CardDialog`s). A card's rim (`card_frame`, sliced) and art window
   (`card_window`, a grey spotlight, simple) are drawn in greys and tinted: an item in its type colour
-  (`MimicPalette.ItemType(def.Type)`, the belly's block colours), an enemy slate `#7FA3BC`, a boss gold `#F2B53A`; the
+  (`MimicPalette.ItemType(def.Type)`, the item type colours), an enemy slate `#7FA3BC`, a boss gold `#F2B53A`; the
   window is that colour washed toward white (`_windowWash`, `_windowMix`: items 0.5, enemies 0.3) so the picture
   stands out. The name sits on a dark pill on the card's foot (`card_banner`). A card not found / met yet lies **face
   down** (`card_back`: the skin's teal, a lattice, a round seal with a lock or a "?"). The sprites are drawn by
@@ -226,7 +226,7 @@ went, 2026-12-15.)
   padding 130 as there). The tile's NEW tag went, and BOSS moved to its top-left corner to leave the "!" its place.
   `FoeCoins` is the port's own too (not in the demo, not in `export_config.js`).
 - **Play tab.** The chapter picture is its stage (`stage_{chapter}`, "Play tab: the stage" below; the old corridor
-  pictures `menu_{chapter}` under `menu_jaws` were removed on 2026-12-16), with a dim layer when locked. Swipe or the arrows change chapter, **between open chapters
+  pictures `menu_{chapter}` under `menu_jaws` were removed on 2026-12-16, the hidden `Jaws` and `menu_jaws` itself on 2026-12-17), with a dim layer when locked. Swipe or the arrows change chapter, **between open chapters
   only** (2026-11-10, the user's call): an arrow or a swipe toward a locked chapter toasts how to open it
   (`PlayPage.Go`), so the locked view (dim, lock box, LOCKED) is only a fallback. The arrows (`Prev` / `Next`, a
   96x110 hit area at x 2 / 622, centre y 451): `Plate`, `Button_Border_Circle_H67_White_Bg` 76x80 in `#151428`
@@ -304,7 +304,7 @@ went, 2026-12-15.)
     (`tools/mimic/road/simple_art.py stage`, [art-and-audio.md](art-and-audio.md) "the simple maps").
     (Before, from 2026-12-15: an indoor corridor per chapter, the concept's own for chapter 1.) `ArtTables ▸ Refresh UiArt` lists them as `stage_{chapter}`;
     every chapter needs one (the `menu_{chapter}` fallback was removed on 2026-12-16; `UiArt.Stage` warns). `LockedDim` covers the whole page.
-  - **Off:** `Jaws` (no mouth any more: the view is third person, behind the slime), `TopBand`, `Below` and `Lower`
+  - **Off:** `TopBand`, `Below` and `Lower`
     (its layout groups; its buttons moved out, see next).
   - **The slime** (`Slime`, `Art/Menu/hero_slime_back.png`, the concept's dome with its ground shadow, 760x456 =
     2x): 380x228, bottom-centred 203 over the page's foot, 6 left of centre, under `LockedDim`.
@@ -321,11 +321,12 @@ went, 2026-12-15.)
     chest 80x66 near its top, the red count on the chest's corner, and "Chests" over "opened/3" (`PlayPage` writes the
     chapter's opened count). The concept's other round buttons (Daily Login, AFK Rewards / Patrol, Modes) went with
     those features (2026-12-15).
-  - **Top bar** (`Frame/TopBar`, every menu page): one pill, 258x74, centred, 21 down, `menu_bar` (outline, light
-    rim top and bottom). In it: `Coins` (coin 42, the count), a `Divider` (`menu_line`), `Settings` (the concept's
-    gear on its dark disc, `icon_gear`, 50). `Coins` keeps its button, with no plate. (The `Level` badge, crown and
-    XP bar on `menu_xp_track` / `menu_xp_fill`, went with the account level on 2026-12-16: the pill was 650 wide,
-    35 in from the left, until then.)
+  - **Top bar** (`Frame/TopBar`, every menu page): a strip the frame's width, 24 in from each side, 74 high, 21 down,
+    no plate of its own (2026-12-17, the user's call: coins top left, settings top right). `Coins` sits on the left:
+    its own `menu_bar` pill (outline, light rim top and bottom), 170x74, the coin 42 at 12 in, the count centred in
+    the rest. `Settings` sits on the right: the concept's gear on its dark disc (`icon_gear`), 74. (Until then both
+    shared one centred 258-wide `menu_bar` pill with a `Divider` between them; before 2026-12-16 the `Level` badge,
+    crown and XP bar were in it too, 650 wide, 35 in from the left.)
   - **Tab bar** (`Menu/TabBar`, 150 tall, so `FrameRect._bottomGap` 150): an inset panel, `Bg` = `menu_tabbar` 23 in
     from the sides and 17 up, with four `Sep` lines (`menu_line`, `#0E4B52`) between the five tabs. A tab has no plate
     of its own; the selected one's `OnFrame` is the raised mint tile `menu_tab_on`, 4 in from each side and 6 above the
@@ -364,41 +365,48 @@ went, 2026-12-15.)
     18 count it was too small and "122" overflowed its red; the pack's bigger `Badge_Value_01_Red` star, tried the
     same day, was too big); the open-chest art once the shown chapter's own are all opened; no card frame and no
     "Chests 1/3" pill since the wireframe; the wave track and the counts are in the chest popup).
-- **Chapter chests popup** (`ChestDialog`; 2026-11-26, the user's call: redone after Route Raid's stage chest
-  popup, `StageChestPopupUI` in git before `bd7f4d84`, so that it shows **every chapter's chests**, not the shown
-  chapter's alone; Route Raid's layout and flow, the FantasyHero art kept). Top to bottom in the auto-sized
-  `Panel`: "Chapter Chests", the **mode tabs** (`Mode/Toggle`, a copy of the Play page's toggle: lit half,
-  skull or lock, the red "!" on the other mode's tab while it has a chest ready), and the **list** (`List`, a
-  `ScrollRect`: `Viewport` with a `RectMask2D`, `Content` a vertical layout, 12 apart, 6
-  of padding for the glow). One row (`ChestRow`, copies of the authored `Row`, `UiRows`) per chapter that has
-  one in that mode: Normal, every open chapter; Nightmare, every open chapter whose Nightmare is open and shown
-  open (not while its reveal is still to land, `MenuScreen.HardHeld`). Locked chapters have no row. The list is
-  as tall as its rows between `_minListHeight` (one row) and `_maxListHeight` (two and a half: the half row
-  says it scrolls), `ChestDialog.FitList` setting the `List`'s `LayoutElement`.
+- **Chapter chests popup** (`ChestDialog`). It shows **every chapter's chests**, not the shown chapter's alone
+  (2026-11-26, the user's call, after Route Raid's stage chest popup, `StageChestPopupUI` in git before `bd7f4d84`).
+  **A basic popup since 2026-12-17** (the user's call, with a screenshot: "sửa luôn UX cho popup này"; until then
+  Route Raid's layout in the FantasyHero box: chapter rows of three chests, each over a "Wave N" line and its own
+  yellow OPEN / coins / Claimed button, on a tapered bar with diamond markers). `Dialogs/Chests/Panel` is a clone of
+  the Confirm popup's panel, 640 wide (padding 24 / 96 + 16 / 28, spacing 14), centred. Top to bottom:
+  - the title band "Chapter Chests" and its red X (`Close`, a clone of Settings');
+  - the **mode toggle** (`Mode/Toggle`, a clone of the Play page's `Mode`: `menu_toggle_track`, the lit half
+    `menu_toggle_on`, skull or lock; its labels take the Play page's colours), with the red "!" (`Badge`) on the other
+    mode's half while it has a chest ready;
+  - the **list** (`List`, a `ScrollRect`: `Viewport` with a `RectMask2D`, `Content` a vertical layout, 12 apart, 6 of
+    padding for the glow). One row (`ChestRow`, copies of the authored `Row`, `UiRows`) per chapter that has one in that
+    mode: Normal, every open chapter; Nightmare, every open chapter whose Nightmare is open and shown open (not while its
+    reveal is still to land, `MenuScreen.HardHeld`). Locked chapters have no row. The list is as tall as its rows
+    between `_minListHeight` 208 (one row) and `_maxListHeight` 520 (two and a half: the half row says it scrolls),
+    `ChestDialog.FitList` setting the `List`'s `LayoutElement`;
+  - **Open all** (`Buttons/OpenAll`, a 400-wide pill): lime "Open all (N)" while N chests of the mode are ready, in any
+    chapter; grey (`popup_btn_grey`, not pressable) "Open all" while none is.
   - **It opens** on the Play page's mode, or the other one when only that one has a chest ready, and scrolls
     (instantly, the row centred as near as the ends allow) to the Play page's chapter when it has a chest
     ready, else to the first chapter that has one, else to the Play page's chapter (the latest row when that
     one has none in the mode). A tab switches the list and scrolls the same way; a tap on a locked Nightmare
     tab toasts how to open it (`PlayPage.NightmareShut`, the toggle's words).
-  - **A row** (284 tall): a card frame (`Fill`, `SkinInner`, `Ring`, `ListFrame_01`), its gold `Glow`
-    while a chest of the chapter is ready, "Chapter N - Name" (26, auto-sized down to 20; gold while one is
-    ready), and the chests' `Track`.
-  - **Any OPEN opens every ready chest of its chapter** (2026-11-26, the user's call, as Route Raid's
-    `TryClaimAll`: three taps to clear one chapter were too many). `ChestManager.TryOpenAll` pays them together
-    (one wallet add, one save); the opened chests pop in turn (`_openPop` 0.28 s, the Play page's `_popTime`,
-    `_openStagger` 0.08 s apart, from 0.8), the row and the tabs' badges redraw, and the **rewards popup** shows all
-    the coins over this one ("Rewards popup" below; 2026-12-07, the user's call: the coins burst from
-    the chest tapped before, `CoinBurst`, now gone with the nodes' `BurstAnchor`). Other chapters' chests stay as
-    they are.
-  - **A row's chests** (one `ChestNode` per chest, at `ChestManager.ChestWave`: the rules'
-    3 / 6 / 10, or the same shares of a shorter chapter's waves, 1 / 3 / 5 on chapter 1's 5 waves). The chests
-    stand in equal columns (`Track/Columns`, a horizontal layout): chest art, "Wave N", and the button.
-    The button is the yellow OPEN (pulsing, notches on) only while the chest is ready; otherwise its art
-    is hidden and the `Idle` pill shows (a navy `Button_Border_Rectangle_H35` fill and ring) with the coins or a green
-    Claimed. Under the chests runs a tapered bar (the XP bar's look) with a diamond marker under each
-    chest, gold once its wave is reached. The bar is drawn to the columns, not to wave scale
-    (`ChestRow.TrackFill`): wave 0 at the left end, each chest's wave under that chest, the last
-    wave at the right end, so the fill always meets the chest it has reached.
+  - **A row** (196 tall): a dark card (`Fill`, `popup_well`), its gold `Glow` while a chest of the chapter is ready,
+    "Chapter N - Name" on its top left (26, auto-sized down to 20; gold while one is ready), and the `Track`: a jelly
+    bar (`Bar`, `menu_xp_track`, its `Fill` `menu_xp_fill` in an `Area` inset 3 px) with **the chests standing on it**,
+    one per chest (`ChestNode`, at `ChestManager.ChestWave`: the rules' 3 / 6 / 10, or the same shares of a shorter
+    chapter's waves, 1 / 3 / 5 on chapter 1's 5 waves) in equal columns (`Track/Columns`, a horizontal layout), each
+    with its label under the bar. The bar is drawn to the columns, not to wave scale (`ChestRow.TrackFill`): wave 0 at
+    the left end, each chest's wave under that chest, the last wave at the right end, so the fill always meets the
+    chest it has reached.
+  - **A chest is its own button** (the column: a see-through `Image`, a `Button` and `UiPress`; no OPEN button under
+    it). **Ready**: the gold chest (`Chest_Gold_Effect`) bobs on a gold glow (`glow_torch`) and its label says "Open!"
+    in gold; a tap opens **every ready chest of its chapter** (2026-11-26, the user's call, as Route Raid's
+    `TryClaimAll`: three taps to clear one chapter were too many). **Locked**: the wooden chest and "Wave N"; a tap
+    toasts "Clear wave N to open" (`_lockedWords`, the denied sound). **Opened**: the open chest at 55 % with a check
+    on its corner and "Wave N"; a tap does nothing. The coins a chest holds are no longer written on it.
+  - **Opening** (a ready chest or Open all): `ChestManager.TryOpenAll` pays each chapter's ready chests together (one
+    wallet add, one save); the opened chests pop in turn (`_openPop` 0.28 s, the Play page's `_popTime`,
+    `_openStagger` 0.08 s apart, from 0.8), the rows, the tabs' badges and Open all redraw, and the **rewards popup**
+    shows all the coins of that tap over this one ("Rewards popup" below; 2026-12-07, the user's call: the coins burst
+    from the chest tapped before, `CoinBurst`, now gone with the nodes' `BurstAnchor`).
 - **Rewards popup** (`RewardsDialog`, `Dialogs/Rewards`; 2026-12-02, the user's call: a claim closed at once and
   the player could not tell what came in; laid out after the pack's `PopupDimmed_RewardItems`): no box, over the
   shared dim (its own `Dim`, no raycast, was alpha 0.7 from 2026-12-03, when the user found the shared one too light
@@ -413,12 +421,6 @@ went, 2026-12-15.)
   itself after `_hold` (no TAP TO CONTINUE). Its CanvasGroup lets taps on the tiles through to the backdrop.
   (The Daily Login, the AFK rewards and the daily quests' chests showed it too, with Equipment and blueprint tiles,
   until 2026-12-15.)
-- **`TipBubble`** (2026-12-14, the user's call: a tap on a reward says what it is; the name only, for now): a
-  speech-bubble look (frame, `Shade`, `Tail`, `TailShadow`, its own override `Canvas` at 101, above the menu's 100,
-  under the tutorial's 150) around one line of text, `Show(text, target, bounds)`: it stands `_gap` over the target's
-  top, kept `_edge` inside `bounds`' sides with the arrow sliding to stay over the target, pops from the arrow's tip,
-  and closes after `_hold` s, on a second tap on the same target, and when its host goes inactive (a dialog closing).
-  The game-over panel's tiles use it (`GameOver/Panel/Tip`, below).
 - **Top bar** (`MenuTopBar`): the coins show the wallet and open nothing (runes and skills are what they buy, on their
   pages); the settings button opens the Settings popup. (The level badge opened the Level popup, `LevelDialog`, until
   the account level went on 2026-12-16.)
@@ -571,43 +573,45 @@ menu, went on 2026-12-15.)
 
 - `UiOverlay` is the shared base: a dim layer, a centred 660-wide panel that sizes to its content,
   and a fade/pop on show.
-- **Game over** (`GameOverOverlay`, 2026-10-30, the user's call: the boxed popup did not read as a
-  result screen) is laid out as the pack's `Play_Result_Victory` / `_Defeat`, with no popup box: the
-  `Panel` is a bare 720-wide vertical layout on an opaque dark dim (2026-11-04, the user's call: at 96 %
-  the fight still showed through; see "Look" on dims in linear space). `Emblem` holds `Win` (`Title_Result_Victory`
-  on a gold `Image_Glow_Circle_03` and the `Effect_Lihgt_02` rays) and `Lose` (`Title_Result_Defeat` on
-  a grey glow); the script shows one, and the ribbon text ("VICTORY" / "DEFEATED", 2026-11-04) lives in
-  the prefab. Then one line of where (a loss adds "Fell on wave N / 10" above it), a REWARDS head
-  (`Title_LineDivider_03`), the reward tiles, a STATS head, the eight run numbers in `StatsBox` (the
-  menu rows' `ListFrame_01` frame: frameless numbers over the fight did not read) and the `Buttons` column.
-  Every text that sits straight on the dim uses an `_OutlineDark` font.
-  **Buttons** (2026-11-05, the user's call; MENU / PLAY AGAIN are gone): `Home` alone (orange, 440x100, text 42,
-  cloned from the pause popup's), there from the start (the user's call, 2026-12-03: HOME no longer waits 2 s), centred
-  by the column's layout. The x2 COINS button over it (a rewarded ad that paid the run's coins once more) went with the
-  ads on 2026-12-15. A reward tile (`GainChip`) is the pack's
-  `ItemFrame_Square_02` at 120 px (`GainChip.Look`): coins yellow, the Nightmare unlock purple; the amount or name
-  over the icon's foot, and a `Label_Grade_TaperedRight_01` corner tag on the Nightmare unlock ("NEW"; a new chapter
-  gets no tile). `Gains/Viewport/Content` is a 5-column grid: five tiles fill the 640 content width exactly, and a
-  run shows two at most (coins, Nightmare; the XP and level-up tiles went with the account level on 2026-12-16, the
-  Equipment's gear and blueprint tiles on 2026-12-15). `Gains` is a `ScrollRect` at most two
-  rows tall (2026-12-10, the user's call: a big win pushed HOME below the screen): `FitGains` sets its
-  `LayoutElement` to the grid's height, up to `_maxGainsHeight` (258 = two rows), as `ChestDialog.FitList`
-  does; a third row scrolls, and the list starts on its first row at each show. **A tap on a tile names it**
-  (2026-12-14, the user's call): "Coins", "Nightmare", in the `TipBubble` over the tile (`GameOver/Panel/Tip`, bounds the panel;
-  a second tap on the tile, 2 s or the overlay closing closes it). The tile's pictures are not raycast targets, so the chip root carries a
-  see-through `Image` and a `Button` (`GainChip._tap`, no transition); `GainChip.Named(name, onTap)` is set by `GameOverOverlay.Refresh` on every
-  tile it fills (`Tile`; a pooled tile keeps the last name it had, so it is set each time). The rewards popup's
-  `GainChip`s have no button. (Its tests were in `TowerTests`, deleted with the Tower.) The `Viewport`'s `RectMask2D`
-  is padded 8 px out left, right and top, so the corner tags and the tiles' pop are not cut. On show the emblem
-  lands from 0.6, the rays turn (24 s a turn, win only) and the tiles pop one by one; it plays once
-  per show, not on every `Refresh`.
+- **Game over** (`GameOverOverlay`): **a basic popup with the slime on it since 2026-12-17** (the user's call, with a
+  screenshot: "sửa luôn UX cho popup này", it read as the old game). Until then (2026-10-30 to 2026-12-17) it was the
+  pack's `Play_Result_Victory` / `_Defeat` with no box (a crown ribbon emblem on gold rays, a REWARDS head over reward
+  tiles that named themselves on a tap in a `TipBubble`, a STATS head over a 4 x 2 icon grid, an orange HOME), because a
+  boxed popup "did not read as a result screen" (the user, 2026-10-30): the slime sitting on the box and the numbers
+  counting up are what make this one read as a result. `GameOver/Panel` is a clone of the Confirm popup's panel, 620
+  wide (padding 28 / 96 + 18 / 30, spacing 16), centred 84 below the middle (room for the slime over it), on an
+  opaque dim (`#050D10` 0.97: at 96 % the fight still showed through, 2026-11-04). The box's own picture is its first
+  child (`Bg`) so that `Glow` can draw under it. Top to bottom:
+  - **the slime** (`Hero`, 336 x 210, its foot 18 px into the title band): `popup_slime_happy` on a win,
+    `popup_slime_worried` on a loss (`_winSlime` / `_loseSlime`), on a soft breathing light under the box (`Glow`,
+    `glow_torch` 560, `_winGlow` gold / `_loseGlow` grey-blue);
+  - the title band, "Victory!" or "Defeated" (`_winTitle` / `_loseTitle`);
+  - where the run ended on a dark pill (`Info`, `popup_well`, the text auto-sized 20-28): "Chapter 1 - Ancient Dungeon"
+    on a win, "Chapter 1 - Wave 3/10" on a loss (" - Nightmare" after the chapter in Nightmare);
+  - what it earned, as **labelled rows** (no tap needed to say what a tile is): `Coins` (a dark row, the coin 72 and
+    "+81" in gold, Nunito Black 58), and `Nightmare` ("Nightmare unlocked!" by the skull, purple) when this win opened
+    Nightmare (`RunManager.AnnouncesHard`). A chapter opened by this run gets no row (2026-12-07: the fight's toast
+    says it);
+  - the run's numbers in a dark card (`Stats`, a two-column grid of 255 x 48 rows): the icon, the name (24, muted) and
+    the number on the right (Nunito Black 30). In `_statValues` order: Kills, Looted (`RunStats.Eaten`, the dropped
+    items picked up; `ItemIcon_Bag`), Damage (`RunStats.Dmg`, auto-size 20-30; `ItemIcon_Skill_Damage`), Bosses,
+    Merges, Evolves, Stolen, Lost. Until 2026-12-17 the second and third were the Mimic's "Gobbled" (meat) and
+    "Spits" (0 since spitting went);
+  - **Home** (`Buttons/Home`, a lime pill 380 wide), alone (2026-11-05, the user's call; MENU / PLAY AGAIN are gone),
+    there from the start (2026-12-03, the user's call: it no longer waits 2 s). The x2 COINS button went with the ads.
+  On show (once per show, not on every `Refresh`) the slime lands from x0.5 (`_heroFrom`, OutBack over `_popTime`
+  0.35 s), its light breathes (x1.08 over `_glowBreathe` 1.6 s), and the coins and then each number count up from 0
+  (`_countTime` 0.8 s, the coins `_countDelay` 0.25 s in, each number `_statStep` 0.05 s after the one before). Its
+  sound is the run's own `win` / `lose`.
 - **Reward** (`RewardOverlay`): **a basic popup since 2026-12-16** (the user's call: "Ui roguelike đang lỗi", then "đổi
   UI là phải đổi cả UX cho khác game cũ"; from 2026-11-02 it was the pack's `Play_Choice_Skill`, three `FlagFrame_01`
   flags side by side, whose narrow tag broke "MUTATION" in two and whose white text on the yellow MERGE flag did not
-  read). `Reward/Panel` is a clone of the Confirm popup's panel, 660 wide (padding 24 / 96 + 18 / 30, spacing 16), centred:
-  the title band ("Burp... so full!"), what the wave gave on a dark pill (`Info/Pill`, `popup_well`; `_sub`: "Wave 1
+  read). `Reward/Panel` is a clone of the Confirm popup's panel, 660 wide (padding 24 / 96 + 18 / 30, spacing 16), centred,
+  **with no box since 2026-12-17** (the user's call: "không cần frame to đùng phía sau"; the box's image, its three skin
+  layers and the title band's image are gone, so the rows sit on the dim): the title ("Pick a reward!", Nunito Black
+  `OutlineDark` 52, still in the 96-high `Head`; the Mimic's "Burp... so full!" until 2026-12-17), what the wave gave on a dark pill (`Info/Pill`, `popup_well`; `_sub`: "Wave 1
   cleared! +1 belly cell, +10% HP", 26), then `Cards`, a vertical layout of the three cards as **wide rows** (612 x 150,
-  spacing 16; a set of fewer than three just shows fewer rows), and the eye under the panel. The dim is `#050D10` at 0.9.
+  spacing 16; a set of fewer than three just shows fewer rows), and the eye under them. The dim is `#050D10` at 0.9.
   A card (`RewardCardView`): `Body/Card` (`draft_card_<kind>`: a dark face inside a rim in the kind's colour), `Slot` at
   the left (`draft_slot_<kind>`, a jelly square 118, the icon 92 on it, an item's stars 36 or a mutation's level gems or
   "Lv N" on its foot), the name (Nunito Black 32, auto down to 22, one line) and what it does (ExtraBold 24, auto down to
@@ -678,9 +682,13 @@ menu, went on 2026-12-15.)
     confirm puts its red OK left of Cancel, a plain one its lime OK right of it (`ConfirmDialog.Show` moves `Ok`);
     the buttons share the row by their flexible width (same base width), the resume's Continue 1.35x.
   (The Level popup, a fourth basic popup, went with the account level on 2026-12-16.)
-  The run's reward draft and pause share this look too (2026-12-16, above), and the Encyclopedia's
-  big cards borrow its X and dark wells ("Collectible cards"). The other content popups (Chests, Rune, Rewards) keep
-  their own layout and the menu-teal box.
+  The run's reward draft and pause share this look too (2026-12-16, above; the draft lost its box and band on
+  2026-12-17 and keeps the title, pill and rows), and the Encyclopedia's
+  big cards borrow its X and dark wells ("Collectible cards"). The chapter chests and the game over joined them on
+  2026-12-17 (above), and the HUD's new-item popup (`HudNewItem`, [hud-and-scene.md](hud-and-scene.md)) is one too,
+  as is the item info card a held item shows in a run (the same day; world sprites, its own `info_*` skin pieces:
+  [belly-and-input.md](belly-and-input.md) "The item info card").
+  The other content popups (Rune, Rewards) keep their own layout and the menu-teal box.
 - **Every tween** is `SetUpdate(true)` (MimicGameManager sets `Time.timeScale = 0` while paused) and
   `SetLink(gameObject)`.
 
@@ -723,7 +731,7 @@ prefab.
   `_dealTime` 0.34 s. A picked item card's item flies from the card into its place (0.6 s, a bow, a pop as it lands;
   [belly-and-input.md](belly-and-input.md)).
 - Already there before: the popups' fade and pop (`UiDialogs`, `UiOverlay`), the tab's raise, `UiPress`, the
-  chest bob and OPEN pulse (`UiLoop`), the coin burst, the game-over emblem and tiles, the PLAY
+  chest bob and OPEN pulse (`UiLoop`), the coin burst, the game-over slime and count-up, the PLAY
   dive, the menu toast.
 
 ## Layout
@@ -781,7 +789,7 @@ size and 9-slice border, `Art/Ui/Skin/skin_<pack name>.png`, and the references 
   - `restyle.py` also moved the fonts (Afacad Flux → Nunito ExtraBold, Germania One → Nunito Black, see "Where things
     are") and turned the titles' yellow and cream white. Every text in a button is Nunito Black `_OutlineDark`
     white, a pictogram on a button `#12303A`; popup faces `#1D7F81` (the concept's bar teal, was `#216971`).
-  - **No orange** (not in the concept's palette): GameOver's Home is lime (`_Yellow`). (Pause's lime Resume and mint
+  - **No orange** (not in the concept's palette): GameOver's Home is lime (`popup_btn_lime` since 2026-12-17). (Pause's lime Resume and mint
     toggle plates went on 2026-12-16, when the pause became a basic popup.)
 - **Button colours** keep their pack names: `_Yellow` is the lime main button, `_Green` a mint green
   (`#35C98F`), `_Mint` aqua, `_Gary` / `_Gray` grey (disabled only), the rest as named. Button labels are white
@@ -817,7 +825,6 @@ inside. The table below names the pack sprite each piece was built on; the skin'
 | Top bar | one `menu_bar` pill (see "Play tab: the stage"); the pack's `ResourceBar_01_White_Bg` pills are gone from it |
 | Page titles, section ribbons | `Title_Ribbon_02_Purple` |
 | Bars | thin: `Slider_Wave_01_bg` / `_border`; thick: `Slider_Border_Tapered_01_Bg` / `_Fill_*` / `_Border` (`SkinBorder` over the fill). The fill sits in a `Clip` child (the track sprite with a `Mask`, graphic hidden), as the pack's `Bg_Mask`: the fill's square left end must be cut to the tapered cap or it pokes out of it. The clip is inset 3 / 2 px (sides / top-bottom) inside the border ring: the stencil counts the track's soft outer edge as inside, so a full-size clip still bleeds fill past the outline. Border, text and ticks stay outside the clip |
-| Chest-bar markers (chest popup) | `Slider_Wave_01_Point1_Bg` / `_Border` |
 | Switch | the pack's `Switch_01` at x0.6: `Switch_01_Bg`, then an `ON` face (`Switch_01_Fill_On_Green`, "ON", knob right) and an `OFF` face (`Switch_01_Fill_Off` dark, "OFF", knob left). `UiSwitch` shows one face and slides its knob in from the other side; the knob is the face's last child so it covers the word while it slides |
 | Chapter chests | `Icon_Chest/128/Chest_Wood`, `Chest_Gold_Effect` (ready), `Chest_Wood_Open` |
 | Page grounds | flat navy (`#2A2342`, Play `#241D3A`), no pattern (the pack's icon pattern was dropped as clutter) |
@@ -833,7 +840,7 @@ inside. The table below names the pack sprite each piece was built on; the skin'
   bars (`Pause/Icon/BarL`, `BarR`) instead of the pause emoji.
 - **Dims are blended in linear space** (the project is Linear): a black layer at alpha 0.9 still leaves
   the fight at about a third of its brightness, which reads as a weak dim. Even 0.96 leaves the bright
-  parts of the fight visible, so the game-over screen (no panel box) is fully opaque; a dim under an
+  parts of the fight visible, so the game-over dim is near opaque (0.97); a dim under an
   opaque popup can stay lighter. A preview over a flat
   colour hides this: check a dim over a busy picture.
 - **Colours** (2026-12-15, the slime skin; `recolor.py` moved every navy / lavender tint of the pack to teal,
@@ -855,7 +862,7 @@ inside. The table below names the pack sprite each piece was built on; the skin'
   tags (NEW, BOSS, rarity) 16-18, auto-sized names never under 16 (both 20 since 2026-12-03, "Nothing under 20 px"
   below). Raised again on 2026-11-10 (the user: "many
   texts are a bit small"): every popup line (item star rows and foot, enemy traits and foot, level / news /
-  confirm text) 24, stat labels under a number (enemy popup, game over) 22, reward card descriptions 20-24 (24 fits
+  confirm text) 24, stat labels under a number (enemy popup) 22, the game over's stat names 24, reward card descriptions 20-24 (24 fits
   every text), the bestiary names 18-24, the HUD boss bar 24; in the belly, the
   item info card's description 24 (22 at the least). An enemy card is portrait + name (+ BOSS, the red "!"; the kill count is on the big card's back); the big card shows its drops' pictures,
   the item popup its chapter.
@@ -886,5 +893,5 @@ first scaffolded the prefab (and the stretched frame, the page fade) was retired
 The demo's Vietnamese UI text was translated here. Content strings (names, descriptions, blurbs,
 wave names) come from the data assets (`tools/mimic/strings_en.json`). A few words were chosen on
 purpose: "Nightmare" (Ac Mong), "Chapter Chests" (Ruong Chang), "Enemies" (So Quai; "Bestiary" until
-2026-11-04), "Encyclopedia" (Tu Dien), "Items" (Bao Vat), "Quests" (Nhiem Vu), "Burp... so full!" (reward title),
+2026-11-04), "Encyclopedia" (Tu Dien), "Items" (Bao Vat), "Quests" (Nhiem Vu), "Pick a reward!" (reward title; "Burp... so full!" until 2026-12-17),
 "VICTORY" / "DEFEATED" (win / lose; "CHAPTER GOBBLED!" / "GUTTED..." until 2026-11-04).

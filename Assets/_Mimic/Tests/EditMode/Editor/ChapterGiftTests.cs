@@ -4,7 +4,7 @@ namespace Mimic.Tests
 {
     // Every run of a chapter from chapter 2 on brings the item its round names (ChapterDef.Gifts; the user's calls,
     // 2026-11-19 and 2026-11-20): in its place at once. The first time an item is given it is introduced: up unseen until
-    // the HUD shows it ("NEW ITEM!"), then down into its place; every later gift of it comes in silently. Each loop of a
+    // the HUD shows it ("New item!"), then down into its place; every later gift of it comes in silently. Each loop of a
     // chapter is a round of its own (its next gift). Either mode; never in chapter 1.
     public class ChapterGiftTests
     {

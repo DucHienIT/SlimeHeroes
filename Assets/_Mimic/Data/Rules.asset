@@ -210,8 +210,8 @@ MonoBehaviour:
       Greed: 0.5
       SharkDmg: 0.6
       SharkRange: 40
-      BurpCd: 7
-      BurpDmg: 25
+      BurpCd: 5
+      BurpDmg: 20
       BurpReach: 150
       Owl: 1
       Thorns: 6

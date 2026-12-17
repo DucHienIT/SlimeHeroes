@@ -109,15 +109,16 @@ public class HexManager : UnityEngine.MonoBehaviour
         if (_best.Count == 0 || _bestValue < 0) return;
 
         var hexRules = _c.R.Hex;
-        float owl = _c.Run.Mut(MutationId.Owl) * _c.R.MutVal.Owl;
+        float durationReduction = _c.Run.Mut(MutationId.Owl) * _c.R.MutVal.Owl;
         var h = _c.NewHex();
         var data = _c.Run.Data;
         h.Tele = data.TeleOf(s.Tele);
         h.TeleIndex = data.Tele.IndexOf(h.Tele);
         h.Cells.AddRange(_best);
         h.T = 0f;
-        h.Dur = (s.Warn > 0 ? s.Warn : hexRules.Warn) + owl;
-        h.Stun = s.Stun > 0 ? s.Stun : hexRules.Stun;
+        h.Dur = s.Warn > 0 ? s.Warn : hexRules.Warn;
+        float duration = s.Stun > 0 ? s.Stun : hexRules.Stun;
+        h.Stun = Math.Max(0f, duration - durationReduction);
         h.Caster = e;
         h.Breakable = !e.Def.Boss;
         h.Burn = s.Burn > 0 ? s.Burn * e.DmgK : 0f;

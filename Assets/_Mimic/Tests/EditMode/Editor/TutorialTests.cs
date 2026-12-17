@@ -362,7 +362,7 @@ namespace Mimic.Tests
                 }
                 if (found != 1) problems.Add(id + " has " + found + " presentations");
             }
-            foreach (var name in new[] { "_buff", "_backToRun", "_skillTab", "_skillUnlock", "_skillShort", "_runeTab", "_runeCell", "_runeEquip" })
+            foreach (var name in new[] { "_backToRun", "_skillTab", "_skillUnlock", "_skillShort", "_runeTab", "_runeCell", "_runeEquip" })
                 CheckLines(so.FindProperty(name), "TutorialManager." + name, problems);
 
             // The guided run's script names real items and mutations.

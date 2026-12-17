@@ -94,7 +94,7 @@ public static class MimicCheats
         return "The belly grew";
     }
 
-    // The running chapter's gift (else any item), introduced at once ("NEW ITEM!"; RunManager.ChapterGift).
+    // The running chapter's gift (else any item), introduced at once ("New item!"; RunManager.ChapterGift).
     public static string ShowChapterGift()
     {
         Game.Run.CheatChapterGift();

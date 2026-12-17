@@ -68,9 +68,9 @@ public static class MutationInfos
         },
         new MutationInfo
         {
-            Id = MutationId.Nap, Does = "Heals the Mimic to full. Usually offered only when hurt (Offered at HP).", Code = "RunManager.ApplyMutation",
+            Id = MutationId.Nap, Does = "Heals the slime to full. Usually offered only when hurt (Offered at HP).", Code = "RunManager.ApplyMutation",
             AtLevel = (r, l) => "full heal",
-            Suggest = d => "Take a nap and heal to full HP.",
+            Suggest = d => "Restore all missing HP now.",
         },
         new MutationInfo
         {
@@ -81,7 +81,7 @@ public static class MutationInfos
         },
         new MutationInfo
         {
-            Id = MutationId.Greed, Does = "Passives of Treasure items buff more.", Code = "Bag.BuffValue",
+            Id = MutationId.Greed, Does = "Passives of Treasure items buff more.", Offer = "Requires a Treasure item with a positive buff.", Code = "Bag.BuffValue",
             Values = new[] { new MutValue("Treasure buff per pick", "Treasure passives x (1 + this x level).", v => v.Greed, (v, x) => v.Greed = x, percent: true) },
             AtLevel = (r, l) => "Treasure passives x" + Fmt.Value(1f + l * r.MutVal.Greed, false),
             Suggest = d =>
@@ -94,7 +94,7 @@ public static class MutationInfos
         },
         new MutationInfo
         {
-            Id = MutationId.Shark, Does = "The War Hammer hits harder and reaches farther (Mighty Swing).", Code = "ItemFiring.ItemDamage / Bite",
+            Id = MutationId.Shark, Does = "The War Hammer hits harder and reaches farther (Gel Hammer).", Code = "ItemFiring.ItemDamage / Bite",
             Values = new[]
             {
                 new MutValue("Hammer damage per pick", "War Hammer damage x (1 + this x level).", v => v.SharkDmg, (v, x) => v.SharkDmg = x, percent: true),
@@ -113,18 +113,18 @@ public static class MutationInfos
                 new MutValue("Reach (px)", "How far up from the mouth it burns.", v => v.BurpReach, (v, x) => v.BurpReach = x, inDesc: false),
             },
             AtLevel = (r, l) => Fmt.Value(l * r.MutVal.BurpDmg, false) + " every " + Fmt.Value(r.MutVal.BurpCd, false) + "s",
-            Suggest = d => "Every " + Fmt.Value(d.Rules.MutVal.BurpCd, false) + "s, burp fire at close enemies for " + Fmt.Value(d.Rules.MutVal.BurpDmg, false) + " damage.",
+            Suggest = d => "Every " + Fmt.Value(d.Rules.MutVal.BurpCd, false) + "s, blast nearby foes for " + Fmt.Value(d.Rules.MutVal.BurpDmg, false) + " damage.",
         },
         new MutationInfo
         {
-            Id = MutationId.Owl, Does = "Belly hexes show their warning earlier.", Code = "HexManager",
-            Values = new[] { new MutValue("Earlier per pick", "Seconds of extra warning each pick.", v => v.Owl, (v, x) => v.Owl = x, unit: "s") },
-            AtLevel = (r, l) => "hexes warn " + Fmt.Value(l * r.MutVal.Owl, false) + "s earlier",
-            Suggest = d => "Spot attacks on your belly " + Fmt.Value(d.Rules.MutVal.Owl, false) + "s sooner.",
+            Id = MutationId.Owl, Does = "Shortens item stuns and sickness from hexes.", Code = "HexManager",
+            Values = new[] { new MutValue("Duration reduction", "Seconds removed from item debuffs per pick.", v => v.Owl, (v, x) => v.Owl = x, unit: "s") },
+            AtLevel = (r, l) => "Item hexes wear off " + Fmt.Value(l * r.MutVal.Owl, false) + "s faster",
+            Suggest = d => "Item hexes wear off " + Fmt.Value(d.Rules.MutVal.Owl, false) + "s faster.",
         },
         new MutationInfo
         {
-            Id = MutationId.Thorns, Does = "Melee foes that hit the Mimic take damage back (ignores armor).", Code = "DamageSystem.HurtMimic",
+            Id = MutationId.Thorns, Does = "Melee foes that hit the slime take damage back (ignores armor).", Code = "DamageSystem.HurtMimic",
             Values = new[] { new MutValue("Damage per pick", "Per melee hit = this x level.", v => v.Thorns, (v, x) => v.Thorns = x) },
             AtLevel = (r, l) => Fmt.Value(l * r.MutVal.Thorns, false) + " per melee hit",
             Suggest = d => "Enemies that hit you up close take " + Fmt.Value(d.Rules.MutVal.Thorns, false) + " damage.",
@@ -142,16 +142,16 @@ public static class MutationInfos
             Code = "RunManager.CritChance, DamageSystem.Hit",
             Values = new[] { new MutValue("Crit chance per pick", "Crit chance = this x level.", v => v.CritRate, (v, x) => v.CritRate = x, percent: true) },
             AtLevel = (r, l) => "+" + Fmt.Value(l * r.MutVal.CritRate, true) + " crit chance",
-            Suggest = d => "All weapons get +" + Fmt.Value(d.Rules.MutVal.CritRate, true) + " crit chance.",
+            Suggest = d => "Item hits gain +" + Fmt.Value(d.Rules.MutVal.CritRate, true) + " crit chance.",
         },
         new MutationInfo
         {
             Id = MutationId.CritDmg, Does = "Crits hit harder: added to Combat > CritBase (x2).",
-            Offer = "Not offered while nothing can crit (no Lucky Hits yet).",
+            Offer = "Not offered while nothing can crit (no Bullseye yet).",
             Code = "RunManager.CritMul, DamageSystem.Hit",
             Values = new[] { new MutValue("Crit damage per pick", "A crit deals (CritBase + this x level) x the hit.", v => v.CritDmg, (v, x) => v.CritDmg = x, percent: true) },
             AtLevel = (r, l) => "crits x" + Fmt.Value(r.Combat.CritBase + l * r.MutVal.CritDmg, false),
-            Suggest = d => "All weapons get +" + Fmt.Value(d.Rules.MutVal.CritDmg, true) + " crit damage.",
+            Suggest = d => "Item hits gain +" + Fmt.Value(d.Rules.MutVal.CritDmg, true) + " crit damage.",
         },
     };
 

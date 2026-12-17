@@ -16,7 +16,7 @@ public class DesignData
     // Item ids the code itself names; the reason is shown in the Check tab.
     public static readonly Dictionary<string, string> CodeIds = new Dictionary<string, string>
     {
-        { "hammer", "the Mighty Swing mutation and the bestiary notes (ItemFiring.FistId, FoeNotes)" },
+        { "hammer", "the Gel Hammer mutation and the bestiary notes (ItemFiring.FistId, FoeNotes)" },
     };
 
     public MimicDatabase Db { get; private set; }

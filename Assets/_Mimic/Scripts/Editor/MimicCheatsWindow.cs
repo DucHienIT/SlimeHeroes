@@ -51,7 +51,7 @@ public class MimicCheatsWindow : EditorWindow
         "The guided run's first prep (chapter 1, Normal): the speaker's hello, tapped through line by line. Jumping here is a reset.",
         "The hand drags the start kit from the shelf into the belly, one item after another.",
         "The hand on FIGHT; passed when the wave starts.",
-        "The first reward draft after wave 1: Iron Skin, Hiccups, then new items. Pick one.",
+        "The first reward draft after wave 1: Jelly Heart, Gel Surge, then new items. Pick one.",
         "Waits for wave index 1's prep of the guided run (from the menu: PLAY chapter 1; wave 1 drops the scripted bow): a talk over the shelf.",
         "The hand walks the shelf bow onto the belly's bow; passed on the merge.",
         "A talk over the belly and the shelf; then the run is the player's.",
@@ -134,7 +134,7 @@ public class MimicCheatsWindow : EditorWindow
         Add(tab, group, "Jump To Boss Wave 5", Need.Prep, "The prep jumps to wave 5 (a boss).", () => MimicCheats.JumpToWave(5));
         Add(tab, group, "Jump To Final Boss Wave 10", Need.Prep, "The prep jumps to wave 10 (the final boss).", () => MimicCheats.JumpToWave(10));
         Add(tab, group, "Grow The Belly", Need.Prep, "The belly grows as a wave's end grows it (its unlock plays).", MimicCheats.GrowBelly);
-        Add(tab, group, "Show A Chapter Gift", Need.Prep, "This round's chapter gift (else any item) given now and introduced (NEW ITEM!).", MimicCheats.ShowChapterGift);
+        Add(tab, group, "Show A Chapter Gift", Need.Prep, "This round's chapter gift (else any item) given now and introduced (New item!).", MimicCheats.ShowChapterGift);
         Add(tab, group, "Give A Random Star-5 Item", Need.Prep, "Any item at random taken to the top star through its evolution " +
             "(the showcase, the flight down, the stomp). Counts as a merge.", MimicCheats.RandomTopStar);
 

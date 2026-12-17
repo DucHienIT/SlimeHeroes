@@ -30,7 +30,7 @@ def md5(s):
 def sprite_meta(guid, pivot_y, sprite_id):
     m = TEMPLATE.replace("guid: 49ed7059ee8bfd48607dc6f862d48866", f"guid: {guid}")
     for a, b in [("  spritePivot: {x: 0.5, y: 1}", f"  spritePivot: {{x: 0.5, y: {pivot_y:.4f}}}"),
-                 ("  spritePixelsToUnits: 150", "  spritePixelsToUnits: 100"), ("  spriteMeshType: 1", "  spriteMeshType: 0"),
+                 ("  spritePixelsToUnits: 150", "  spritePixelsToUnits: 100"),
                  ("    spriteID: 5e97eb03825dee720800000000000000", f"    spriteID: {sprite_id}")]:
         assert m.count(a) == 1, a
         m = m.replace(a, b)

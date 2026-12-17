@@ -58,7 +58,7 @@ function orphans() {
 
 function finish(code) {
   console.log(`\n${saved} files written, ${errors} errors, ${((Date.now() - started) / 1000).toFixed(1)} s`);
-  if (code === 0) orphans();
+  if (code === 0 && filter !== 'icons-mutation') orphans();
   if (chrome) chrome.kill();
   server.close();
   process.exit(code);

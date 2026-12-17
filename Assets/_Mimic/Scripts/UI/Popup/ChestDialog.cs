@@ -3,11 +3,13 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Chapter chests (demo Menu.showChests), laid out as Route Raid's stage chest popup (StageChestPopupUI; 2026-11-26,
-// the user's call): every open chapter's chests in one scrolled list, a row per chapter (ChestRow), Normal or
-// Nightmare by the tabs on top. It opens on the Play page's mode and scrolls to its chapter, unless the chests waiting
-// are elsewhere: then on the mode and the first chapter that has one. Any OPEN opens all the chapter's ready chests:
-// it pays out, redraws its row, and the rewards popup shows the coins over this one.
+// Chapter chests (demo Menu.showChests): every open chapter's chests in one scrolled list, a row per chapter (ChestRow),
+// Normal or Nightmare by the tabs on top (2026-11-26, the user's call, after Route Raid's stage chest popup). Since
+// 2026-12-17 (the user's call: "sửa luôn UX cho popup này") a basic popup: a chest is its own button (a ready one opens
+// all the chapter's ready chests, a locked one says the wave that opens it), and "Open all" under the list opens every
+// ready chest of the mode at once (grey while there is none). It opens on the Play page's mode and scrolls to its
+// chapter, unless the chests waiting are elsewhere: then on the mode and the first chapter that has one. An open pays
+// out, redraws the rows, and the rewards popup shows the coins over this one.
 public class ChestDialog : UiDialog
 {
     [Header("Mode")]
@@ -31,7 +33,16 @@ public class ChestDialog : UiDialog
     [SerializeField] private float _minListHeight;
     [SerializeField] private float _maxListHeight;
     [SerializeField] private ChestRow _rowTemplate;
-    // The chests OPEN opens pop, _openStagger apart.
+    [Header("Open all")]
+    [SerializeField] private Button _openAll;
+    [SerializeField] private Image _openAllBg;
+    [SerializeField] private TMP_Text _openAllLabel;
+    [SerializeField] private Sprite _openAllOn;
+    [SerializeField] private Sprite _openAllOff;
+    [SerializeField] private string _openAllWord = "Open all";
+    // A locked chest's tap: "Clear wave {0} to open".
+    [SerializeField] private string _lockedWords = "Clear wave {0} to open";
+    // The chests an open opens pop, _openStagger apart.
     [SerializeField] private float _openPop;
     [SerializeField] private float _openStagger;
     [Header("Look")]
@@ -54,6 +65,7 @@ public class ChestDialog : UiDialog
         _rows = new UiRows<ChestRow>(_rowTemplate);
         _normal.onClick.AddListener(() => SetMode(false));
         _nightmare.onClick.AddListener(() => SetMode(true));
+        _openAll.onClick.AddListener(OpenAll);
     }
 
     public void Show(MenuScreen menu)
@@ -93,7 +105,7 @@ public class ChestDialog : UiDialog
         var all = Ctx.Data.Chapters;
         _shown.Clear();
         for (int i = 0; i < all.Count; i++) if (Listed(all[i], _hard)) _shown.Add(i);
-        for (int i = 0; i < _shown.Count; i++) _rows.Get(i).Bind(Ctx, _shown[i], _hard, OpenChest);
+        for (int i = 0; i < _shown.Count; i++) _rows.Get(i).Bind(Ctx, _shown[i], _hard, Tapped);
         _rows.Trim(_shown.Count);
         DrawMode();
     }
@@ -109,6 +121,10 @@ public class ChestDialog : UiDialog
         _nightmareLabel.color = _hard ? _modeOnHardLabel : _modeOffLabel;
         _normalBadge.SetActive(_hard && ReadyIn(false) > 0);
         _nightmareBadge.SetActive(!_hard && ReadyIn(true) > 0);
+        int ready = ReadyIn(_hard);
+        _openAll.interactable = ready > 0;
+        _openAllBg.sprite = ready > 0 ? _openAllOn : _openAllOff;
+        _openAllLabel.text = ready > 0 ? _openAllWord + " (" + ready + ")" : _openAllWord;
     }
 
     private void SetMode(bool hard)
@@ -167,10 +183,39 @@ public class ChestDialog : UiDialog
         _scroll.verticalNormalizedPosition = 1f - Mathf.Clamp01(fromTop / scrollable);
     }
 
-    // Any OPEN opens every ready chest of its chapter (Route Raid's TryClaimAll, 2026-11-26, the user's call: three taps
-    // for one chapter were too many). They pop in turn, and the rewards popup shows the coins, all of them, over this
-    // one (2026-12-07, the user's call; a coin burst from the chest tapped before).
-    private void OpenChest(ChestRow row, int chest)
+    // A chest's tap. Ready: every ready chest of its chapter opens (Route Raid's TryClaimAll, 2026-11-26, the user's call:
+    // three taps for one chapter were too many). Locked: a toast says the wave that opens it. Opened: nothing.
+    private void Tapped(ChestRow row, int chest)
+    {
+        var node = row.Node(chest);
+        if (node.State == ChestState.Locked)
+        {
+            UiSfx.Play(UiSfx.Denied);
+            Ctx.Toast.Show(string.Format(_lockedWords, node.Wave), true);
+            return;
+        }
+        if (node.State != ChestState.Ready) return;
+        int coins = Open(row);
+        DrawMode();
+        if (coins > 0) Ctx.Dialogs.Rewards.ShowOver(coins);
+    }
+
+    // "Open all": every ready chest of the mode, every chapter, at once; one rewards popup for all their coins.
+    private void OpenAll()
+    {
+        int coins = 0;
+        for (int i = 0; i < _shown.Count; i++)
+        {
+            var row = _rows.Get(i);
+            if (row.Ready > 0) coins += Open(row);
+        }
+        DrawMode();
+        if (coins > 0) Ctx.Dialogs.Rewards.ShowOver(coins);
+    }
+
+    // Opens the row's ready chests: they pay out together (ChestManager.TryOpenAll: one wallet add, one save), the row
+    // redraws and the chests just opened pop in turn. The coins it paid.
+    private int Open(ChestRow row)
     {
         var ch = Ctx.Data.Chapters[row.Chapter];
         // read before the open writes them: afterwards they look like chests opened long ago
@@ -178,10 +223,9 @@ public class ChestDialog : UiDialog
         for (int i = 0; i < Ctx.Chests.Count; i++)
             if (Ctx.Chests.StateOf(ch, _hard, i) == ChestState.Ready) _opening.Add(i);
         int coins = Ctx.Chests.TryOpenAll(ch, _hard);
-        if (coins <= 0) return;
-        row.Bind(Ctx, row.Chapter, _hard, OpenChest);
+        if (coins <= 0) return 0;
+        row.Bind(Ctx, row.Chapter, _hard, Tapped);
         for (int k = 0; k < _opening.Count; k++) row.PopArt(_opening[k], _openPop, k * _openStagger);
-        DrawMode();
-        Ctx.Dialogs.Rewards.ShowOver(coins);
+        return coins;
     }
 }

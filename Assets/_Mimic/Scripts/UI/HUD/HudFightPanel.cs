@@ -5,11 +5,12 @@ using UnityEngine;
 // info in the empty space under the slime"): its HP bar (a HudHp; the one on the stats strip goes away with the strip, HudView), its
 // three numbers (attack, DEF, heal: RunManager.BellyStats, what the stats strip over the board shows between waves; the
 // strip shrinks away with the board) and the damage ranking: the belly's items that hit foes (and any other that dealt
-// damage), by the damage they have dealt this wave (ItemInstance.Dealt), best first, one HudRankRow each.
+// damage), by the damage they have dealt this wave (ItemInstance.Dealt), best first, one HudRankRow card each: left to
+// right, _perLine a line, each line centred (2026-12-17: standing cards with a big icon in place of the rows' bars).
 // It fades in as the slime lands (BellyFrame.Fight from _inFrom to 1) and out as the items fly home, rising _rise px into
-// place; its top hangs _gap under the slime's feet in the fight (BellyFrame.FightFeetY). It shows as many rows as there
-// is room for down to the screen's bottom (3 on 9:16, more on a taller screen), at most its rows', and is as tall as the
-// rows it shows. Nothing in it takes a touch. HudView ticks it.
+// place; its top hangs _gap under the slime's feet in the fight (BellyFrame.FightFeetY). It shows as many lines of cards
+// as there is room for down to the screen's bottom (1 on 9:16, 2 on a taller screen), at most its cards', and is as tall
+// as the lines it shows. Nothing in it takes a touch. HudView ticks it.
 public class HudFightPanel : MonoBehaviour
 {
     [SerializeField] private CanvasGroup _group;
@@ -19,18 +20,22 @@ public class HudFightPanel : MonoBehaviour
     [SerializeField] private TMP_Text _heal;
     // The ranking's title line, off while no row shows.
     [SerializeField] private GameObject _title;
-    // Top to bottom, _rowHeight apart.
+    // The cards, best first (pivot top-left): _perLine a line, _cardWidth apart, the first line's top _rowsTop under the
+    // panel's, the lines _lineHeight apart.
     [SerializeField] private HudRankRow[] _rows;
+    [SerializeField] private int _perLine;
+    [SerializeField] private float _cardWidth;
+    [SerializeField] private float _rowsTop;
+    [SerializeField] private float _lineHeight;
     // The first three places': gold, silver, bronze.
     [SerializeField] private Sprite[] _medals;
     // Logical px: under the slime's feet, the way it rises in, and kept free over the screen's bottom.
     [SerializeField] private float _gap;
     [SerializeField] private float _rise;
     [SerializeField] private float _bottomMargin;
-    // The card's height with no row (its rims, the HP line, the title) and with the title off, and one row's.
+    // The panel's height with no card (its rims, the HP line, the title) and with the title off.
     [SerializeField] private float _baseHeight;
     [SerializeField] private float _bareHeight;
-    [SerializeField] private float _rowHeight;
     // How far the fight has come in (BellyFrame.Fight) when it starts fading in.
     [SerializeField] private float _inFrom;
 
@@ -58,8 +63,9 @@ public class HudFightPanel : MonoBehaviour
         if (!on) return 0f;
         _group.alpha = t;
         float top = fr.FightFeetY + _gap;
-        int room = Mathf.Clamp(Mathf.FloorToInt((fr.Bottom - _bottomMargin - top - _baseHeight) / _rowHeight), 1, _rows.Length);
-        int rows = Rank(run, room);
+        int maxLines = (_rows.Length + _perLine - 1) / _perLine;
+        int lines = Mathf.Clamp(Mathf.FloorToInt((fr.Bottom - _bottomMargin - top - _baseHeight) / _lineHeight), 1, maxLines);
+        int rows = Rank(run, Mathf.Min(lines * _perLine, _rows.Length));
         Lay(top + (1f - t) * _rise, rows);
         _hp.Tick(run, dt);
         Stats(run);
@@ -85,18 +91,17 @@ public class HudFightPanel : MonoBehaviour
             _order[j] = it;
         }
         int rows = Mathf.Min(n, room);
-        float best = n > 0 ? _order[0].Dealt : 0f;
         for (int i = 0; i < _rows.Length; i++)
         {
             bool shown = i < rows;
             if (_rows[i].gameObject.activeSelf != shown) _rows[i].gameObject.SetActive(shown);
-            if (shown) _rows[i].Show(_order[i], i, best, _medals, _icons, _palette, _maxStar);
+            if (shown) _rows[i].Show(_order[i], i, _medals, _icons, _palette, _maxStar);
         }
         for (int i = 0; i < n; i++) _order[i] = null;
         return rows;
     }
 
-    // The card's top at logical y (the frame's, y down), as tall as `rows` rows need.
+    // The panel's top at logical y (the frame's, y down), as tall as `rows` cards need; the cards in their lines.
     private void Lay(float y, int rows)
     {
         var rt = (RectTransform)transform;
@@ -104,7 +109,15 @@ public class HudFightPanel : MonoBehaviour
         {
             _shownRows = rows;
             _title.SetActive(rows > 0);
-            rt.sizeDelta = new Vector2(rt.sizeDelta.x, rows > 0 ? _baseHeight + rows * _rowHeight : _bareHeight);
+            int lines = (rows + _perLine - 1) / _perLine;
+            rt.sizeDelta = new Vector2(rt.sizeDelta.x, rows > 0 ? _baseHeight + lines * _lineHeight : _bareHeight);
+            for (int i = 0; i < rows; i++)
+            {
+                int line = i / _perLine, col = i % _perLine;
+                int inLine = Mathf.Min(_perLine, rows - line * _perLine);
+                float x = (rt.sizeDelta.x - inLine * _cardWidth) / 2f + col * _cardWidth;
+                ((RectTransform)_rows[i].transform).anchoredPosition = new Vector2(x, -(_rowsTop + line * _lineHeight));
+            }
         }
         if (y == _shownY) return;
         _shownY = y;

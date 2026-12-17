@@ -325,7 +325,7 @@ public partial class MimicDesignerWindow
                 int closed = r.Mimic.GrowOrder.Count;
                 int full = r.Mimic.GrowPerWave > 0 ? Mathf.CeilToInt((float)closed / r.Mimic.GrowPerWave) : 0;
                 GUILayout.Label(r.Mimic.GrowPerWave > 0
-                    ? "The " + closed + " closed belly cells are all open after wave " + full + " (sooner with Big Belly and Belly Slot)."
+                    ? "The " + closed + " closed belly cells are all open after wave " + full + " (sooner with Gel Pockets and Belly Slot)."
                     : "The belly never grows by itself.", DesignerStyle.MiniWrap);
             });
 
@@ -496,7 +496,7 @@ public partial class MimicDesignerWindow
                     using (new EditorGUILayout.VerticalScope(EditorStyles.helpBox))
                     {
                         GUILayout.Label("Every run of a chapter is given its round's item: I is the chapter, II its first loop, and so on; "
-                            + "past the end the list starts over. The first time an item is given it is introduced (NEW ITEM!), "
+                            + "past the end the list starts over. The first time an item is given it is introduced (New item!), "
                             + "after that it comes in silently. Chapter 1's round I gives nothing (the tutorial).", DesignerStyle.MiniWrap);
                         for (int c = 0; c < _data.ChapterAssets.Count; c++) DrawChapterGifts(c);
                     }
@@ -515,7 +515,7 @@ public partial class MimicDesignerWindow
             case 0: return "Click a cell to open or close it at the start. A closed cell goes to the end of the growth order.";
             case 1:
                 if (_recording == null) return "Numbers: the order closed cells open in; w = after which wave (" + r.Mimic.GrowPerWave
-                    + " a wave, before Big Belly and Belly Slot). Press Record, then click every closed cell in order.";
+                    + " a wave, before Gel Pockets and Belly Slot). Press Record, then click every closed cell in order.";
                 return "Recording: click the closed cells in the order they should open (" + _recording.Count + " / " + CountClosed(r) + ").";
             default:
                 var starters = r.Mimic.Starter;

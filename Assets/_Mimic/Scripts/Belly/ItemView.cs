@@ -16,12 +16,12 @@ public struct ItemPose
     // Charge progress 0..1 (the picture fills with colour from the bottom), or below 0 for none (demo: o.charge,
     // shown in the belly during a fight).
     public float Charge;
-    // Gold glow round the block: the item a drag would merge into (demo: o.glow).
+    // Gold glow round the shape: the item a drag would merge into (demo: o.glow).
     public bool MergeGlow;
     // Flash and plague overlays, drawn only in the belly (demo: drawItemInBag).
     public bool InBag;
-    // The picture alone, without its tile block or what is drawn on the tile's shape (evolve ring, sweep, aura):
-    // loot lying loose on the shelf.
+    // The picture alone, without its tile block or what is drawn on the shape (evolve ring, sweep, aura): loot lying
+    // loose on the shelf, an item floating behind the slime in a fight.
     public bool Bare;
     // No star pips or evolve badge: the info card shows the stars by the item's name.
     public bool NoStars;
@@ -33,9 +33,10 @@ public struct ItemPose
 }
 
 // One item drawn out of baked layers, the demo's way (R.drawItem / drawItemInBag / drawAura / evoBadge) except
-// the icon: a tile block in the item's tag colour and the item's picture over the whole shape (Art/Items;
-// every layer is baked once and turned with the item), and the charge, which fills the picture with colour
-// from the bottom up instead of the demo's ring round it. The art is baked at cs = 88 and the root is scaled by
+// the icon: a tile block in the colour of the item's type (its role) and the item's picture over the whole shape
+// (Art/Items; every layer is baked once and turned with the item; the block was dropped and brought back on 2026-12-17,
+// the user's calls, in new colours: tools/mimic/items_art/blocks.py), and the charge, which fills the picture with colour from the bottom up instead of the demo's ring round it. The art is
+// baked at cs = 88 and the root is scaled by
 // cs / 88; the root sits on the top-left of the item's cell grid and every child is placed in 88-px cell
 // units. Everything is recomputed from the item each frame, so the bag, the tray, the drag ghost and the
 // info card can each show any item.
@@ -61,9 +62,8 @@ public class ItemView : MonoBehaviour
     private const float StarSpriteRadius = 12f;
     private const float DotSpriteRadius = 16f;
     private const float GlowSpriteRadius = 64f;
-    // Fx/square's side, and how far the charge mask reaches past the picture's box (ink that spills over).
-    private const float SquareSpriteSize = 8f;
-    private const float ChargeMaskMargin = 0.25f;
+    // Mimic/SpriteGrey's charge line (per renderer): the grey copy shows only above it.
+    private static readonly int ChargeLineId = Shader.PropertyToID("_ChargeLine");
     // A pop (merge, landing) swells the picture by this share; its shadow drops this share of a cell.
     private const float PopSwell = 0.22f;
     // The top of a merge's bounce, in cells.
@@ -81,7 +81,7 @@ public class ItemView : MonoBehaviour
     // off the corner).
     private const float NewTagIn = 0.2f;
     private const float NewTagDown = 0.12f;
-    // FX_CardRimLine (the top star): the shape's edge as the block draws it (bake TILE_PAD / TILE_RAD, 88-px cells),
+    // FX_CardRimLine (the top star): the shape's edge as the ring draws it (bake TILE_PAD / TILE_RAD, 88-px cells),
     // the comets running round it, the points one rounded corner is cut into, and the most points an outline can have.
     private const float RimPad = 4f;
     private const float RimRadius = 11f;
@@ -134,10 +134,9 @@ public class ItemView : MonoBehaviour
     [SerializeField] private SpriteRenderer _iconGlow;
     [SerializeField] private SpriteRenderer _iconShadow;
     [SerializeField] private SpriteRenderer _icon;
-    // The picture in greys (Mimic/SpriteGrey) over the coloured one, shown only inside _chargeMask: the part
-    // still to charge (custom range: _iconEmpty's order alone).
+    // The picture in greys (Mimic/SpriteGrey) over the coloured one, shown only above the charge line (the shader clips
+    // it there): the part still to charge.
     [SerializeField] private SpriteRenderer _iconEmpty;
-    [SerializeField] private SpriteMask _chargeMask;
     [SerializeField] private SpriteRenderer[] _pips;
     [SerializeField] private SpriteRenderer _badgeGlow;
     [SerializeField] private SpriteRenderer _badge;
@@ -222,6 +221,8 @@ public class ItemView : MonoBehaviour
     private float _rimLength;
     // Buff badges drawn last frame (the rest are off).
     private int _buffsShown;
+    // _iconEmpty's charge line (made on the first Bind).
+    private MaterialPropertyBlock _chargeLine;
 
     public ItemInstance Item => _item;
     public int SortingOrder { get => _group.sortingOrder; set => _group.sortingOrder = value; }
@@ -297,6 +298,7 @@ public class ItemView : MonoBehaviour
 
     private void Bind(ItemInstance it, StarRules stars)
     {
+        if (_chargeLine == null) _chargeLine = new MaterialPropertyBlock();
         _item = it;
         _rot = it.Rot;
         _star = it.Star;
@@ -383,7 +385,7 @@ public class ItemView : MonoBehaviour
         BuildRim(it);
     }
 
-    // The block's outline (the demo's shapePath: each cell inset by TILE_PAD, convex corners rounded by TILE_RAD, the
+    // The shape's outline (the demo's shapePath: each cell inset by TILE_PAD, convex corners rounded by TILE_RAD, the
     // inside corners sharp) as a closed polyline: the cells' border walked clockwise, every corner pushed in by the pad.
     private void BuildRim(ItemInstance it)
     {
@@ -540,8 +542,8 @@ public class ItemView : MonoBehaviour
     }
 
     // The picture fills with colour from the bottom up as the item charges (demo: a ring round the icon): the
-    // grey copy over it shows only inside the mask, which reaches from above the picture down to the charge
-    // line. A full charge glows gold round the tile.
+    // grey copy over it shows only above the charge line (Mimic/SpriteGrey clips it there, in world space: the line's
+    // point and the item's up, which turns with its tilt). A full charge glows gold round the tile.
     private void DrawCharge(ItemInstance it, in ItemPose pose, float time, float a)
     {
         bool show = pose.Charge >= 0f && it.IsActive && it.Stun <= 0f;
@@ -551,17 +553,17 @@ public class ItemView : MonoBehaviour
         // where it read as a box round it); its picture in full colour says it is ready.
         Tint(_chargeFull, full && !pose.Bare, _chargeFullColor, a * (10f + Mathf.Sin(time * 10f) * 6f) / 16f);
         Tint(_iconEmpty, filling, _chargeEmptyColor, a);
-        _chargeMask.enabled = filling;
         if (!filling) return;
         // The picture's box swells with a pop about its centre; the line climbs that swollen box.
         float sc = 1f + it.Pop * PopSwell;
         _iconEmpty.transform.localScale = new Vector3(sc, sc, 1f);
-        float half = _bh * BakedCell * sc / 2f, mid = _bh * BakedCell / 2f, margin = BakedCell * ChargeMaskMargin;
-        float line = mid + half - 2f * half * pose.Charge, top = mid - half - margin;
-        float width = _bw * BakedCell * sc + 2f * margin;
-        var t = _chargeMask.transform;
-        t.localPosition = Local(_bw * BakedCell / 2f, (top + line) / 2f);
-        t.localScale = new Vector3(width / SquareSpriteSize, (line - top) / SquareSpriteSize, 1f);
+        float half = _bh * BakedCell * sc / 2f, mid = _bh * BakedCell / 2f;
+        float line = mid + half - 2f * half * pose.Charge;
+        var root = transform;
+        Vector3 at = root.TransformPoint(Local(_bw * BakedCell / 2f, line));
+        Vector3 up = root.TransformDirection(Vector3.up);
+        _chargeLine.SetVector(ChargeLineId, new Vector4(at.x, at.y, up.x, up.y));
+        _iconEmpty.SetPropertyBlock(_chargeLine);
     }
 
     // The picture over the whole shape, swollen by a pop, with a drop shadow (positions are set in Bind); stars: its

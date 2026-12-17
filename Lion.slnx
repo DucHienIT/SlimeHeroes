@@ -1,6 +1,6 @@
 ﻿<Solution>
-  <Project Path="Assembly-CSharp.csproj" />
   <Project Path="Micosmo.SensorToolkit.csproj" />
+  <Project Path="Assembly-CSharp.csproj" />
   <Project Path="BuildReportTool.csproj" />
   <Project Path="ToonyColorsPro.Editor.csproj" />
   <Project Path="ToonyColorsPro2.Demo.csproj" />

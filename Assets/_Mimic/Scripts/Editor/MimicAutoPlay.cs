@@ -245,7 +245,7 @@ public static class MimicAutoPlay
         Debug.Log("[Mimic] Auto Play run " + _runs + ": " + Label(run.ChapterIndex, run.Hard) + " "
             + (run.Win ? "won" : "lost at wave " + (run.Wave + 1) + "/" + run.WaveCount)
             + " in " + (run.Time / 60f).ToString("0.0") + " min of game time, kills " + s.Kills + ", merges " + s.Merges
-            + ", evolves " + s.Evolves + ", spits " + s.Spits + ", +" + run.Earned.Coins + " coins. " + Summary());
+            + ", evolves " + s.Evolves + ", +" + run.Earned.Coins + " coins. " + Summary());
     }
 
     private static string Summary()

@@ -622,9 +622,9 @@ public class BellyView : MonoBehaviour
         {
             float dmg = 1f, spd = 1f;
             if (g.BellyLanding(out var drop)) run.HeldBuffsIf(g.Item, drop, out dmg, out spd);
-            _info.Show(run, g.Item, dmg, spd, _drag.GhostTop, time);
+            _info.Show(run, g.Item, dmg, spd, _drag.GhostTop, time, Time.unscaledDeltaTime);
         }
-        else if (g != null && g.Info != null) _info.Show(run, g.Info, g.Info.DmgMul, g.Info.SpdMul, -1f, time);
+        else if (g != null && g.Info != null) _info.Show(run, g.Info, g.Info.DmgMul, g.Info.SpdMul, -1f, time, Time.unscaledDeltaTime);
         else _info.Fade(run, time, Time.unscaledDeltaTime);
     }
 }

@@ -22,7 +22,8 @@ using UnityEngine.U2D;
 // MaxSizeFor): the source PNGs stay as the bake draws them. The atlases pack the downsized sources.
 //
 // MimicArtPostprocessor calls Apply on every import under Art/; Apply Texture Overrides re-applies the
-// table to what is already imported (after changing the table, or after adding a sprite to an atlas).
+// table to what is already imported (after changing the table, or after adding a sprite to an atlas), after
+// RoadPropAtlases has packed each road map's props into its own atlas.
 public static class TextureOverrides
 {
     private static readonly string[] Platforms = { "Android", "WebGL" };
@@ -53,13 +54,23 @@ public static class TextureOverrides
         new KeyValuePair<string, int>(PackSprites + "Components/UI_Etc/ToastMessage_01_Line.png", 512),      // 920x36, sliced
     };
 
-    private static readonly KeyValuePair<string, TextureImporterFormat>[] Atlases =
+    private static readonly KeyValuePair<string, TextureImporterFormat>[] MainAtlases =
     {
         new KeyValuePair<string, TextureImporterFormat>("Field", TextureImporterFormat.ASTC_6x6),
         new KeyValuePair<string, TextureImporterFormat>("Belly", TextureImporterFormat.ASTC_6x6),
         new KeyValuePair<string, TextureImporterFormat>("Icons", TextureImporterFormat.ASTC_6x6),
         new KeyValuePair<string, TextureImporterFormat>("UI", TextureImporterFormat.ASTC_4x4),
     };
+
+    // The four above, then a Props_<theme> per road map (RoadPropAtlases), at 6x6 like the field they are drawn in.
+    private static List<KeyValuePair<string, TextureImporterFormat>> Atlases()
+    {
+        var list = new List<KeyValuePair<string, TextureImporterFormat>>(MainAtlases);
+        if (!Directory.Exists(AtlasFolder)) return list;
+        foreach (string file in Directory.GetFiles(AtlasFolder, RoadPropAtlases.Prefix + "*.spriteatlasv2"))
+            list.Add(new KeyValuePair<string, TextureImporterFormat>(Path.GetFileNameWithoutExtension(file), TextureImporterFormat.ASTC_6x6));
+        return list;
+    }
 
     private static TextureImporterFormat FormatFor(string path)
     {
@@ -187,6 +198,8 @@ public static class TextureOverrides
     [MenuItem("Tools/Mimic/Build/Apply Texture Overrides", false, 30)]
     private static void ApplyAll()
     {
+        // The road props' atlases and sizes first: the formats below follow what is packed.
+        RoadPropAtlases.Sync();
         _packed = null;
         int textures = 0;
         AssetDatabase.StartAssetEditing();
@@ -220,7 +233,7 @@ public static class TextureOverrides
         }
 
         int atlases = 0;
-        foreach (KeyValuePair<string, TextureImporterFormat> atlas in Atlases)
+        foreach (KeyValuePair<string, TextureImporterFormat> atlas in Atlases())
             if (ApplyAtlas(AtlasFolder + atlas.Key + ".spriteatlasv2", atlas.Value)) atlases++;
 
         Debug.Log("[Textures] Overrides written: " + textures + " texture(s), " + atlases + " atlas(es).");
@@ -284,25 +297,27 @@ public static class TextureOverrides
         ps.crunchedCompression = false;
     }
 
-    // What the four atlases pack, read from their files rather than loaded: this runs inside texture
+    // What the atlases pack, read from their files rather than loaded: this runs inside texture
     // imports. An entry ending in '/' is a packed folder (everything under it).
     private static List<string> _packed;
     private static DateTime _packedStamp;
+    private static int _packedAtlases;
     private static readonly Regex GuidRef = new Regex("guid: ([0-9a-f]{32})");
 
     private static bool IsPacked(string path)
     {
+        var atlases = Atlases();
         DateTime stamp = DateTime.MinValue;
-        foreach (KeyValuePair<string, TextureImporterFormat> atlas in Atlases)
+        foreach (KeyValuePair<string, TextureImporterFormat> atlas in atlases)
         {
             string file = AtlasFolder + atlas.Key + ".spriteatlasv2";
             if (File.Exists(file) && File.GetLastWriteTimeUtc(file) > stamp) stamp = File.GetLastWriteTimeUtc(file);
         }
 
-        if (_packed == null || stamp != _packedStamp)
+        if (_packed == null || stamp != _packedStamp || atlases.Count != _packedAtlases)
         {
             _packed = new List<string>();
-            foreach (KeyValuePair<string, TextureImporterFormat> atlas in Atlases)
+            foreach (KeyValuePair<string, TextureImporterFormat> atlas in atlases)
             {
                 string file = AtlasFolder + atlas.Key + ".spriteatlasv2";
                 if (!File.Exists(file)) continue;
@@ -314,6 +329,7 @@ public static class TextureOverrides
                 }
             }
             _packedStamp = stamp;
+            _packedAtlases = atlases.Count;
         }
 
         foreach (string packable in _packed)
@@ -338,7 +354,7 @@ public static class TextureOverrides
                 roots.Add(path);
 
         var atlases = new List<SpriteAtlas>();
-        foreach (KeyValuePair<string, TextureImporterFormat> entry in Atlases)
+        foreach (KeyValuePair<string, TextureImporterFormat> entry in Atlases())
             atlases.Add(AssetDatabase.LoadAssetAtPath<SpriteAtlas>(AtlasFolder + entry.Key + ".spriteatlasv2"));
 
         var report = new StringBuilder();
@@ -390,7 +406,7 @@ public static class TextureOverrides
             }
         }
 
-        foreach (KeyValuePair<string, TextureImporterFormat> entry in Atlases)
+        foreach (KeyValuePair<string, TextureImporterFormat> entry in Atlases())
         {
             string path = AtlasFolder + entry.Key + ".spriteatlasv2";
             var importer = AssetImporter.GetAtPath(path) as SpriteAtlasImporter;

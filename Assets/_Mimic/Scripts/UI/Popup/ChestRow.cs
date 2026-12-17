@@ -2,52 +2,50 @@ using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
-// One chapter in the chest popup's list (Route Raid's StageChestChapterRowUI): the chapter's name over one column per
-// chest (ChestManager.ChestWave), each locked (its coins), ready (OPEN) or opened, on a bar filled to the best wave
-// reached with a marker under each chest. The rows are copies of one authored row, made as the list grows (UiRows).
+// One chapter in the chest popup's list (2026-12-17: a dark card): the chapter's name over its track, a jelly bar filled
+// to the best wave reached with the chests standing on it, one per chest (ChestManager.ChestWave). The rows are copies of
+// one authored row, made as the list grows (UiRows).
 public class ChestRow : MonoBehaviour
 {
     // the gold glow round the card while a chest of the chapter is ready
     [SerializeField] private GameObject _glow;
     [SerializeField] private TMP_Text _title;
     [SerializeField] private UiBar _bar;
-    [SerializeField] private Image _tickTemplate;
     [SerializeField] private ChestNode[] _nodes;
     [Header("Look")]
     // the name turns gold while a chest of the chapter is ready
     [SerializeField] private Color _titleIdle;
     [SerializeField] private Color _titleReady;
-    [SerializeField] private Color _tickOn;
-    [SerializeField] private Color _tickOff;
 
-    private UiRows<Image> _ticks;
     // The chapter's chest waves (ChestManager.ChestWave).
     private readonly List<int> _at = new List<int>();
-    private Action<ChestRow, int> _onOpen;
+    private Action<ChestRow, int> _onTap;
+    private bool _wired;
 
     public int Chapter { get; private set; }
     // Chests ready in the row as last drawn.
     public int Ready { get; private set; }
     public RectTransform Rect => (RectTransform)transform;
 
-    // A chest just opened pops (the popup's OPEN opens them all, one after another).
+    public ChestNode Node(int chest) => _nodes[chest];
+
+    // A chest just opened pops (an open opens all the chapter's ready chests, one after another).
     public void PopArt(int chest, float time, float delay) => UiTween.Pop(_nodes[chest].Art, time, delay, 0.8f);
 
-    // onOpen gets the row and the chest tapped: opening is the popup's (it pays, bursts and redraws).
-    public void Bind(UiContext ctx, int chapter, bool hard, Action<ChestRow, int> onOpen)
+    // onTap gets the row and the chest tapped: what a tap does is the popup's (it opens, or says how to).
+    public void Bind(UiContext ctx, int chapter, bool hard, Action<ChestRow, int> onTap)
     {
-        if (_ticks == null)
+        if (!_wired)
         {
-            _ticks = new UiRows<Image>(_tickTemplate);
+            _wired = true;
             for (int i = 0; i < _nodes.Length; i++)
             {
                 int index = i;
-                _nodes[i].Button.onClick.AddListener(() => _onOpen?.Invoke(this, index));
+                _nodes[i].Button.onClick.AddListener(() => _onTap?.Invoke(this, index));
             }
         }
-        _onOpen = onOpen;
+        _onTap = onTap;
         Chapter = chapter;
 
         var ch = ctx.Data.Chapters[chapter];
@@ -56,16 +54,7 @@ public class ChestRow : MonoBehaviour
         int count = Mathf.Min(chests.Count, _nodes.Length);
         _at.Clear();
         for (int i = 0; i < count; i++) _at.Add(chests.ChestWave(ch, hard, i));
-        float width = ((RectTransform)_bar.transform).rect.width;
-
         _bar.Set(TrackFill(best, _at, count, ch.Played(hard).Waves.Count));
-        for (int i = 0; i < count; i++)
-        {
-            var tick = _ticks.Get(i);
-            tick.rectTransform.anchoredPosition = new Vector2(width * Knot(i, count), tick.rectTransform.anchoredPosition.y);
-            tick.color = best >= _at[i] ? _tickOn : _tickOff;
-        }
-        _ticks.Trim(count);
 
         Ready = 0;
         for (int i = 0; i < _nodes.Length; i++)
@@ -83,7 +72,7 @@ public class ChestRow : MonoBehaviour
         _title.color = Ready > 0 ? _titleReady : _titleIdle;
     }
 
-    // The chests stand in equal columns, so chest i's marker sits in the middle of its column.
+    // The chests stand in equal columns over the bar, so chest i sits over the middle of its column.
     private static float Knot(int i, int count) => (i + 0.5f) / count;
 
     // The bar is drawn to the columns, not to wave scale: wave 0 at its left end, each chest's wave

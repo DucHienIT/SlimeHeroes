@@ -247,7 +247,7 @@ public class Bag : UnityEngine.MonoBehaviour
     // ---- boosts from a spot (not in the demo): the boost zone, its arrows and its motes (BoostView) ----
 
     // The buff a passive of `def` gives every item it reaches at `star`: x waves cleared for a PerWave one (the Golden
-    // Seed), and a Treasure item's grows with Super Boost (Greed).
+    // Seed), and a Treasure item's grows with Golden Gel (Greed).
     public float BuffValue(ItemDef def, int star, int greedLevel)
     {
         float val = def.At(ItemStat.Buff, star, _rules);

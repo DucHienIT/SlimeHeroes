@@ -11,13 +11,13 @@ public static class FoeNotes
         string fang = ItemName(data, ItemFiring.FistId);
         if (e.Boss) into.Add("BOSS: fixed HP, not scaled by wave or chapter");
         if (!e.StopAtMouth) into.Add("Stays back in the rear ranks - " + fang + " cannot reach it, bring ranged items");
-        if (e.Armor > 0) into.Add("Armor " + UiFormat.Num(e.Armor) + ": taken off every hit (some items, lightning and spit ignore armor)");
+        if (e.Armor > 0) into.Add("Armor " + UiFormat.Num(e.Armor) + ": taken off every hit (some items and lightning ignore armor)");
         if (e.Thief) into.Add("Steals an item from your belly and runs for the gate - kill it to get the item back");
         // under the ground (the miner) or the water (chapter 6's crocs): the same rule, so the line names neither
-        if (e.Burrow > 0) into.Add("Moves out of sight (cannot be hit) and surfaces " + (e.Burrow > 0.5f ? "close to your mouth" : "halfway"));
+        if (e.Burrow > 0) into.Add("Moves out of sight (cannot be hit) and surfaces " + (e.Burrow > 0.5f ? "right next to you" : "halfway"));
         if (e.Dodge > 0) into.Add("Dodges " + UiFormat.Pct(e.Dodge) + " of item hits (blasts always hit)");
         if (e.Lifesteal > 0) into.Add("Drinks your blood: heals " + UiFormat.Pct(e.Lifesteal) + " of the damage it deals you");
-        if (e.Sapper) into.Add("BLOWS UP at the mouth (" + UiFormat.Num(e.Atk.Dmg) + " damage). Killed on the way, its bomb hits its own side");
+        if (e.Sapper) into.Add("BLOWS UP when it reaches you (" + UiFormat.Num(e.Atk.Dmg) + " damage). Killed on the way, its bomb hits its own side");
         if (e.Revive > 0) into.Add("Gets back up once with " + UiFormat.Pct(e.Revive) + " HP, unless a Healer item finishes it");
         if (e.SplitN > 0 && !string.IsNullOrEmpty(e.SplitType))
         {
@@ -48,7 +48,7 @@ public static class FoeNotes
                     var t = data.TeleOf(s.Tele);
                     float stun = s.Stun > 0 ? s.Stun : rules.Hex.Stun;
                     string eff = t.Eff == TeleEffect.Sick ? Sickens(t.Look) + " (charge " + UiFormat.Pct(1f - rules.Hex.SickSlow) + " slower) for " + UiFormat.Num(s.Stun) + "s"
-                        : t.Eff == TeleEffect.Burn ? Coats(t.Look) + " for " + UiFormat.Num(stun) + "s and burns the Mimic for each item hit"
+                        : t.Eff == TeleEffect.Burn ? Coats(t.Look) + " for " + UiFormat.Num(stun) + "s and burns you for each item hit"
                         : Coats(t.Look) + " for " + UiFormat.Num(stun) + "s";
                     into.Add(t.Name + " on " + ShapeText(s) + " of the belly every ~" + cd + "s: " + eff + (e.Boss ? "" : " - kill the caster to break it"));
                     break;
@@ -57,7 +57,7 @@ public static class FoeNotes
                     into.Add("Every " + cd + "s calls " + s.N + " " + data.Enemy(s.SummonType).Name);
                     break;
                 case SkillKind.Rob:
-                    into.Add("At the mouth it ROBS your highest-star item");
+                    into.Add("When it reaches you, it ROBS your highest-star item");
                     break;
                 case SkillKind.Party:
                 {

@@ -11,7 +11,7 @@ const S = 2;
 const ONLY = new URLSearchParams(location.search).get('only') || '';
 const DEMO = '/mimic-gobble-fpv/js/';
 const DEMO_FILES = ['config', 'util', 'audio', 'bag', 'combat', 'meta', 'game', 'scenery', 'render', 'menu'];
-const JOB_FILES = ['split', 'item_art', 'talent_art', 'mutation_art', 'soldier_art', 'jobs_fx', 'jobs_icons', 'jobs_items', 'jobs_enemies', 'jobs_mimic', 'jobs_corridor', 'jobs_menu', 'jobs_ui'];
+const JOB_FILES = ['split', 'item_art', 'talent_art', 'jobs_mutations', 'soldier_art', 'jobs_fx', 'jobs_icons', 'jobs_items', 'jobs_enemies', 'jobs_mimic', 'jobs_corridor', 'jobs_menu', 'jobs_ui'];
 const JOBS = [];          // { group, run }
 const MANIFEST = [];      // one row per written file
 const TABLES = {};        // instance / palette tables written next to the manifest
@@ -159,6 +159,13 @@ function job(group, run) { JOBS.push({ group, run }); }
 // ---------------------------------------------------------------- boot
 (async () => {
   try {
+    // Fixed-size replacement sprites need neither the legacy demo nor a rewrite of shared pivots.
+    if (ONLY === 'icons-mutation') {
+      injectScript(await (await fetch('jobs_mutations.js')).text(), 'jobs_mutations.js');
+      CURRENT_GROUP = ONLY;
+      await JOBS.find(j => j.group === ONLY).run();
+      return await post('/done', '');
+    }
     for (const f of DEMO_FILES) {
       let src = await (await fetch(DEMO + f + '.js')).text();
       if (f === 'render') src = patchFonts(src);

@@ -128,21 +128,21 @@
   },
 
   "mutations": {
-    "grow":   { "name": "Big Belly", "desc": "Your belly gets 3 more cells." },
-    "hide":   { "name": "Iron Skin", "desc": "+50 max HP, and heal 50 HP." },
-    "nap":    { "name": "Power Nap", "desc": "Fully heals." },
+    "grow":   { "name": "Gel Pockets", "desc": "Open up to 2 more belly cells." },
+    "hide":   { "name": "Jelly Heart", "desc": "Gain 50 max HP and heal 50 HP." },
+    "nap":    { "name": "Reform", "desc": "Restore all missing HP now." },
     "acid":   { "name": "Acid Spit", "desc": "Thrown items deal +50% damage." },
-    "gut":    { "name": "Hiccups", "desc": "All items charge 10% faster." },
-    "greed":  { "name": "Super Boost", "desc": "Boost items buff 50% more." },
+    "gut":    { "name": "Gel Surge", "desc": "All items gain 10% charge speed." },
+    "greed":  { "name": "Golden Gel", "desc": "Treasure buffs gain 50% strength." },
     "tongue": { "name": "Second Stomach", "desc": "Your loot tray gets 2 more slots." },
-    "shark":  { "name": "Long Fangs", "desc": "Fang gets +60% damage and +40 reach." },
-    "burp":   { "name": "Fire Breath", "desc": "Every 7s, burn nearby enemies, dealing 25 damage." },
-    "owl":    { "name": "Third Eye", "desc": "Warns 1s sooner before enemy spells hit your belly items." },
-    "thorns": { "name": "Spiked Lid", "desc": "Melee enemies take 6 damage if they hit you." },
+    "shark":  { "name": "Gel Hammer", "desc": "War Hammer gains +60% damage and +40 reach." },
+    "burp":   { "name": "Magma Pop", "desc": "Blast nearby foes for 20 damage every 5s." },
+    "owl":    { "name": "Quick Melt", "desc": "Item hexes wear off 1s faster." },
+    "thorns": { "name": "Spiky Slime", "desc": "Deal 6 damage back to melee attackers." },
     "chew":   { "name": "Leftovers", "desc": "Thrown items have a 35% chance to return." },
-    "magnet": { "name": "Good Taste", "desc": "15% chance for +1 star loot." },
-    "critrate": { "name": "Lucky Hits", "desc": "All weapons get +5% crit chance." },
-    "critdmg": { "name": "Brutal Crits", "desc": "All weapons get +50% crit damage." }
+    "magnet": { "name": "Star Jelly", "desc": "Enemy drops have a 15% chance to gain 1 star." },
+    "critrate": { "name": "Bullseye", "desc": "Item hits gain +5% crit chance." },
+    "critdmg": { "name": "Razor Gel", "desc": "Critical hits gain +50% crit damage." }
   },
 
   "talents": {

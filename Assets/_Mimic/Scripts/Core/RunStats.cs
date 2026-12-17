@@ -7,7 +7,6 @@ public class RunStats
     public int Kills;
     public float Dmg;
     public int Taken;
-    public int Spits;
     public int Merges;
     public int Evolves;
     public int Bosses;

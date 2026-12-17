@@ -12,7 +12,7 @@ public class ItemFiring : UnityEngine.MonoBehaviour
     private readonly OnHitDef _onHit = new OnHitDef();
     private readonly float[] _score = new float[128];
 
-    // The War Hammer, the item Mighty Swing (MutationId.Shark) boosts.
+    // The War Hammer, the item Gel Hammer (MutationId.Shark) boosts.
     public const string FistId = "hammer";
 
     // Called by BattleManager.Init before the first fight.

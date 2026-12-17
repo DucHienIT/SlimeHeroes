@@ -911,6 +911,42 @@ def c_flip(cv):
     return jelly(cv, m, (255, 255, 255), ow=1.8, hl=0, lip=0)
 
 
+
+# ---- the item info card (2026-12-17): the basic popup's teal face on the world-space card a held item shows; its slot
+# and its role pill are light jelly the card tints in the item's role colour (MimicPalette.ItemType), so one sprite
+# serves the six roles. Canvas px, multiplier 1. ----
+I = {"face": hx("19ADA6"), "rim": hx("6ADCD4"), "lip": hx("12898A"), "tint": hx("DADADA")}
+
+
+def i_panel(cv):
+    """The card: the popup panel's teal, outline, a light rim along the top, a darker lip along the bottom."""
+    return jelly(cv, full_rrect(cv, 22, 0.5), I["face"], ow=OW, hl=RIM, hl_gap=0, hlc=I["rim"], lip=5, lipc=I["lip"])
+
+
+def i_head(cv):
+    """The card's title band: the popup's band (p_head) on the card's own top corners (r 22), any height."""
+    m = cv.rrect(0.5, 0.5, cv.w - 0.5, cv.h + 26, 22)
+    img = jelly(cv, m, P["head"], ow=OW, hl=RIM, hl_gap=0, hlc=P["head_rim"], gloss=(9, 8, 27, 16),
+                glossc=P["head_gloss"])
+    a = np.asarray(img).copy()
+    line = int(round(OW * cv.scale))
+    a[-line:, :, :3] = OUTLINE
+    return Image.fromarray(a, "RGBA")
+
+
+def i_slot(cv):
+    """The item's jelly square, light grey so a tint gives the role colour (white rim and gloss stay lighter)."""
+    face = I["tint"]
+    return jelly(cv, full_rrect(cv, 18, 0.5), face, ow=OW, hl=RIM, hl_gap=0, hlc=(255, 255, 255), lip=5,
+                 lipc=darker(face, 0.22), gloss=(9, 9, 24, 16), glossc=(255, 255, 255))
+
+
+def i_pill(cv):
+    """The role's pill, light grey for the same tint."""
+    face = I["tint"]
+    return jelly(cv, full_pill(cv, 0.5), face, ow=2.6, hl=2.4, hl_gap=0, hlc=(255, 255, 255), lip=2.4,
+                 lipc=darker(face, 0.2))
+
 CUSTOM = {
     "card_frame": (64, 64, (28, 28, 28, 28), c_frame),          # a card's tinted rim (sliced)
     "card_window": (120, 120, (0, 0, 0, 0), c_window),          # its art window (simple, tinted)
@@ -933,6 +969,11 @@ CUSTOM = {
     "popup_btn_red": (96, 92, (46, 0, 46, 0), p_btn("red")),  # Quit, Abandon
     "popup_btn_green": (96, 92, (46, 0, 46, 0), p_btn("green")),   # Cancel
     "popup_btn_lime": (96, 92, (46, 0, 46, 0), p_btn("lime")),     # Continue (the main action)
+    "popup_btn_grey": (96, 92, (46, 0, 46, 0), p_btn("grey")),     # a main action that can't be taken yet (Open all)
+    "info_panel": (64, 64, (28, 28, 28, 28), i_panel),         # the item info card (tinted nothing)
+    "info_head": (64, 56, (28, 0, 28, 0), i_head),             # its title band (the name)
+    "info_slot": (56, 56, (24, 24, 24, 24), i_slot),           # its item slot (tinted in the role colour)
+    "info_pill": (40, 34, (17, 0, 17, 0), i_pill),             # its role pill (tinted)
     "menu_bar": (78, 74, (37, 37, 37, 37), m_pill),            # the top bar (650 x 74)
     "menu_xp_track": (24, 20, (10, 10, 10, 10), m_xp_track),
     "menu_xp_fill": (24, 20, (10, 10, 10, 10), m_xp_fill),

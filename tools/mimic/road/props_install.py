@@ -32,7 +32,6 @@ def meta(guid, pivot_y, sprite_id):
     m = TEMPLATE.replace("guid: 49ed7059ee8bfd48607dc6f862d48866", f"guid: {guid}")
     m = m.replace("  spritePivot: {x: 0.5, y: 1}", f"  spritePivot: {{x: 0.5, y: {pivot_y:.4f}}}")
     m = m.replace("  spritePixelsToUnits: 150", "  spritePixelsToUnits: 100")
-    m = m.replace("  spriteMeshType: 1", "  spriteMeshType: 0")
     m = m.replace("    spriteID: 5e97eb03825dee720800000000000000", f"    spriteID: {sprite_id}")
     assert m.count(guid) == 1 and "y: 1}" not in m.split("spritePivot")[1][:20]
     return m

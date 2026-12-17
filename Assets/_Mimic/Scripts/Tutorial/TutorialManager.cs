@@ -78,8 +78,6 @@ public class TutorialManager : MonoBehaviour
     [Header("Words")]
     // One per ladder step that shows anything (FinishSecondRun and EncyclopediaMenu show none).
     [SerializeField] private Say[] _steps;
-    // DragItem's words while the hand walks a booster next to an item it buffs (the kit's clover next to the bow).
-    [SerializeField] private Say _buff;
     // A run step seen on the menu: the Play tab, then PLAY.
     [SerializeField] private Say _backToRun;
     [Header("Feature lessons")]
@@ -139,11 +137,10 @@ public class TutorialManager : MonoBehaviour
     private Rect _lastHole;
     private Vector2 _lastFrom, _lastTo;
     // DragItem: the kit item on the shelf (and its place there) and the belly cell the hand walks it to (a hint: any free
-    // spot is taken); whether it is a booster going next to an item it buffs (_buff's words).
+    // spot is taken).
     private ItemInstance _dragItem;
     private FloorLoot _dragFloor;
     private int _dragGx, _dragGy;
-    private bool _dragBuffs;
     // MergeItem: the twin that is dragged and the one it lands on (their shelf places, or null); the run's merges when
     // the step was first seen.
     private ItemInstance _pairFrom, _pairTo;
@@ -423,9 +420,8 @@ public class TutorialManager : MonoBehaviour
         Talk(say, hole, done);
     }
 
-    // The start kit, one shelf item after another (the bow, the clover next to it, the star: PickDragIn), each to its
-    // spot in the belly. False once nothing left on the shelf fits the belly (or there is no belly to point at): the kit
-    // is in.
+    // The start kit, one shelf item after another in the shelf's order (PickDragIn), each to its spot in the belly. False
+    // once nothing left on the shelf fits the belly (or there is no belly to point at): the kit is in.
     private bool WalkKit(MimicGameManager game, RunManager run)
     {
         var g = Gestures;
@@ -443,7 +439,7 @@ public class TutorialManager : MonoBehaviour
         _fightShut = true;
         _guide = Guide.Drag;
         if (!BoardReady(game, run)) return true;
-        var say = _dragBuffs && _buff != null && _buff.lines != null && _buff.lines.Length > 0 ? _buff : Presentation(TutorialStepId.DragItem);
+        var say = Presentation(TutorialStepId.DragItem);
         // The player's own finger is doing it: the hand steps aside, the dim stays as it was.
         _overlay.SetHandVisible(!pressed);
         if (pressed && _shown == say) return true;
@@ -467,31 +463,24 @@ public class TutorialManager : MonoBehaviour
         _dragItem != null && StillAt(run, _dragItem, _dragFloor) && !_dragItem.InBag && _dragItem.Stun <= 0f &&
         run.Bag.CanPlace(_dragItem, _dragGx, _dragGy);
 
-    // The next kit item that fits the belly as it lies (the designer's flow, 2026-11-26: the bow, then the booster with
-    // _buff's words): a booster that can land next to an item it buffs first, else the shelf's order with the boosters
-    // last. Its spot is one where a buff touches (a booster next to an item it buffs, an item next to a booster that
-    // buffs it) when there is one, the one nearest the belly's middle among them.
+    // The next kit item that fits the belly as it lies, in the shelf's order: no lesson on boosters (the user's call,
+    // 2026-12-17: "drop the buff item's lesson"; it had the clover come second next to the bow, with words of its own).
+    // Its spot is still one where a buff touches (a booster next to an item it buffs, an item next to a booster that
+    // buffs it) when there is one, the one nearest the belly's middle among them: a good spot, shown without a word.
     private void PickDragIn(RunManager run)
     {
         _dragItem = null;
         _dragFloor = null;
-        _dragBuffs = false;
         var floor = run.Combat.FloorList;
         int n = BellyLayout.Shelved(floor.Count);
         for (int i = 0; i < n && _dragItem == null; i++)
-            if (Loose(floor[i]) && floor[i].Item.Def.Passive.IsPassive) TryDragIn(run.Bag, floor[i], true);
-        for (int i = 0; i < n && _dragItem == null; i++)
-            if (Loose(floor[i]) && !floor[i].Item.Def.Passive.IsPassive) TryDragIn(run.Bag, floor[i], false);
-        for (int i = 0; i < n && _dragItem == null; i++)
-            if (Loose(floor[i]) && floor[i].Item.Def.Passive.IsPassive) TryDragIn(run.Bag, floor[i], false);
-        _dragBuffs = _dragItem != null && _dragBuffs && _dragItem.Def.Passive.IsPassive;
+            if (Loose(floor[i])) TryDragIn(run.Bag, floor[i]);
     }
 
     private static bool Loose(FloorLoot f) => f.State == FloorState.Floor && f.Item != null;
 
-    // The shelf item `f` as the item walked in, at its best spot (see PickDragIn); with `buffOnly`, only a spot where a
-    // buff touches.
-    private void TryDragIn(Bag bag, FloorLoot f, bool buffOnly)
+    // The shelf item `f` as the item walked in, at its best spot (see PickDragIn).
+    private void TryDragIn(Bag bag, FloorLoot f)
     {
         var it = f.Item;
         if (it.Stun > 0f) return;
@@ -503,7 +492,7 @@ public class TutorialManager : MonoBehaviour
             {
                 if (!bag.CanPlace(it, x, y)) continue;
                 bool buffs = BuffTouches(bag, it, x, y);
-                if ((buffOnly || bestBuffs) && !buffs) continue;
+                if (bestBuffs && !buffs) continue;
                 float dx = x + bw / 2f - bag.Cols / 2f, dy = y + bh / 2f - bag.Rows / 2f;
                 float d = dx * dx + dy * dy;
                 if (buffs == bestBuffs && d >= best) continue;
@@ -513,7 +502,6 @@ public class TutorialManager : MonoBehaviour
                 _dragFloor = f;
                 _dragGx = x;
                 _dragGy = y;
-                _dragBuffs = buffs;
             }
     }
 

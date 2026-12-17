@@ -4,7 +4,7 @@ using NUnit.Framework;
 namespace Mimic.Tests
 {
     // Crit for every weapon (the GD's sheet, 2026-12-07): an item hit has no crit chance of its own and a crit deals x2;
-    // Lucky Hits (critrate) and Brutal Crits (critdmg) give the crit, and Brutal Crits is not offered while nothing can
+    // Bullseye (critrate) and Razor Gel (critdmg) give the crit, and Razor Gel is not offered while nothing can
     // crit.
     public class CritTests
     {
@@ -59,7 +59,7 @@ namespace Mimic.Tests
             {
                 RollRewardMethod.Invoke(run, null);
                 foreach (var c in run.Rewards)
-                    Assert.IsFalse(c.Kind == RewardKind.Mutation && c.Id == "critdmg", "Brutal Crits offered with no crit chance");
+                    Assert.IsFalse(c.Kind == RewardKind.Mutation && c.Id == "critdmg", "Razor Gel offered with no crit chance");
             }
             SetMutationMethod.Invoke(run, new object[] { "critrate", 1 });
             bool seen = false;
@@ -68,7 +68,7 @@ namespace Mimic.Tests
                 RollRewardMethod.Invoke(run, null);
                 foreach (var c in run.Rewards) seen |= c.Kind == RewardKind.Mutation && c.Id == "critdmg";
             }
-            Assert.IsTrue(seen, "Brutal Crits never offered once Lucky Hits was taken");
+            Assert.IsTrue(seen, "Razor Gel never offered once Bullseye was taken");
         }
     }
 }

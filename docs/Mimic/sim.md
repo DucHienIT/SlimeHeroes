@@ -75,14 +75,15 @@ loot tray (`TrayGrid`) and the spit went ([belly-and-input.md](belly-and-input.m
   (`PickReward`, flying in from its card), the kit's loose items (`ChapterDef.KitTray`: `Rules.Mimic.StarterTray`, the
   bow; chapter 1's own kit, the bow, the Frost Star and the Lucky Clover) and the Start Items skill's at `Setup`, an old
   save's tray items (`RunSave.Tray`, read only) at `LoadRun`. `own` (`FloorLoot.Own`): taking it back is no pick-up
-  (`RunStats.Eaten`). Like any shelf item they are **sold at FIGHT** if left there (the FIGHT button's "Recycle &
-  Fight" flip warns first). A chapter's gift and `CheatTopStar` go into the belly (`AutoPlace`), else the shelf; a thief's
+  (`RunStats.Eaten`). Like any shelf item they are **sold at FIGHT** if left there (the run's first FIGHT press
+  with loot there only warns: `RunManager.WarnShelf`). A chapter's gift and `CheatTopStar` go into the belly (`AutoPlace`), else the shelf; a thief's
   loot given back on the last wave only into the belly. `CheatGive` (cheats, the Designer): prep the shelf, else the
   belly. `Detach` takes an item out of the belly only.
 - **No spit**: `RunManager.Spit`, `ProjectileManager.Spit`, `ProjKind.Spit`, `Projectile.SpatItem` and the chew-backs
   went. The mutations Acid Spit, Second Stomach and Leftovers left `Mutations.asset` (`MutationId` keeps Acid, Tongue,
   Chew so old saves parse); `MutationValues.Acid` / `Chew` and `ItemStat.Spit` stay in the data (the spit radius still
-  sizes a stolen bomb's booby trap). `RunStats.Spits` stays 0.
+  sizes a stolen bomb's booby trap). `RunStats.Spits` went on 2026-12-17 (it stayed 0), and with it the toasts `Spat`,
+  `ChewedBack` and `SpitFightOnly`, which nothing raised any more.
 - **The items' shots know their item** (`Projectile.From`, `Away`; `ItemInstance.Thrown`, `Dash*`): presentation only,
   the sim's way of a shot is the same (from under the slime, `MouthGapY`).
 - **The greedy bot** (`GreedyBot`): `ManageBag` is `TakeShelf` (between waves: merge into a belly twin, else the first
@@ -693,7 +694,8 @@ Chapter gifts** (a rename or a delete of an item follows them; Check flags an un
 - **The introduction**: it waits up in the showcase unseen (`ItemInstance.InBanner`, `RunManager.ChapterGift`) while
   the run walks into its tunnel; once `MimicGameManager.Arriving` is off, `HudView` calls `ShowChapterGift`:
   `Showcase` is set (the run stands still) and `FxKind.Banner` `BannerKind.NewItem`; `HudNewItem`, its own screen,
-  plays "NEW ITEM!" with its own sounds ([hud-and-scene.md](hud-and-scene.md), `HudNewItem`), then it flies down into
+  shows the "New item!" popup with its own sounds ([hud-and-scene.md](hud-and-scene.md), `HudNewItem`); when the player
+  presses its "Take it!" (since 2026-12-17; it closed itself after 2.5 s before) it flies down into
   its place as a top star's item does ([belly-and-input.md](belly-and-input.md), "Evolutions"). With no HUD (a bot
   run, a test) it comes down by itself after `GiftWait` (5 s).
 - **Bot Lab**: `RunManager.ChapterGiftsOff` (set in `BotLab.Awake`): no gift, as the chapters were tuned. The gift

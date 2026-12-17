@@ -54,10 +54,10 @@ written from the numbers. Keep them in step with the code they describe:
 | hide | HideHp | `RunManager.ApplyMutation` |
 | nap | - | `RunManager.ApplyMutation` (full heal; the row's Offered at HP keeps it for hurt Mimics) |
 | gut | Gut | `ItemFiring.Tick` |
-| greed | Greed | `Bag.BuffValue` (Treasure passives) |
-| shark | SharkDmg, SharkRange | `ItemFiring.ItemDamage / Bite` (the War Hammer, `ItemFiring.FistId`; "Mighty Swing") |
+| greed | Greed | `Bag.BuffValue` (requires a positive Treasure buff in the belly) |
+| shark | SharkDmg, SharkRange | `ItemFiring.ItemDamage / Bite` (the War Hammer, `ItemFiring.FistId`; "Gel Hammer") |
 | burp | BurpCd, BurpDmg, BurpReach | `ItemFiring.TickBurp` |
-| owl | Owl | `HexManager` |
+| owl | Owl | `HexManager` reduces item stun and sickness duration by Owl seconds per level |
 | thorns | Thorns | `DamageSystem.HurtMimic` |
 | magnet | Magnet | `LootManager.Roll` (a star more, up to Loot `MagnetMaxStar`; never more drops) |
 | critrate | CritRate | `RunManager.CritChance`, `DamageSystem.Hit` (the only crit chance there is) |

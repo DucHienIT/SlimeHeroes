@@ -82,9 +82,9 @@ unlock news (`NextNews`), and **not while the first-run guide still has the Ency
 (`TutorialRuntime.EncyclopediaShut`): both open after the second run, and the guide's Encyclopedia reveal goes first;
 when it lands, `RevealTab` asks `NextNews` again and the Rune reveal follows. `NewsWaiting` counts it, so the guide
 waits for it too. Cut short (a run starts), it plays again next time. Once it has landed the guide's **Rune lesson**
-plays (tutorial.md "Feature lessons"): the hand on the tab ("Runes make you stronger in every run. / Here's one for
-you!"), on the gift rune in the bag ("Tap your new rune."), then on EQUIP in its popup ("Equip it to use it in every
-run!"); done once a rune is slotted.
+plays (tutorial.md "Feature lessons"): the hand on the tab ("Runes hold old magic that powers you up. / I left a rune
+for you. Take a look!"), on the gift rune in the bag ("Tap it to see what it does."), then on EQUIP in its popup ("Tap Equip so it
+helps you in every run!"); done once a rune is slotted.
 
 ## The page
 

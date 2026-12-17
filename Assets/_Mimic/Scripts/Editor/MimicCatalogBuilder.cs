@@ -81,7 +81,7 @@ public static class MimicCatalogBuilder
     private static readonly string[] ToastHex =
     {
         "#ffe08a", "#ffe08a", "#ffe08a", "#ffe08a", "#b6f07a", "#9fffe0", "#ff8a6a", "#ff8a8a",
-        "#c8ffb0", "#ffe08a", "#ffb36b", "#ffcf6b", "#ffcf6b", "#b6f07a", "#99ff99", "#cccccc", "#ffcf4a", "#b6f07a",
+        "#c8ffb0", "#ffe08a", "#ffb36b", "#ffcf6b", "#ffcf6b", "#ffcf4a", "#b6f07a", "#ff8a6a",
     };
 
     // Item role colours, in ItemTags order (None, Warrior, Ranger, Mage, Guardian, Healer, Treasure): the item set of
@@ -91,12 +91,12 @@ public static class MimicCatalogBuilder
     // tools/mimic/items_art/blocks.py). Keep the two in step.
     private static readonly string[] TypeHex =
     {
-        "#c9a679", "#e06666", "#5cb848", "#9b6ad8", "#3d85c6", "#d0559e", "#9c6438",
+        "#c9a679", "#e5483f", "#4cb944", "#9257de", "#1fa597", "#ee6aa8", "#f39a2b",
     };
     // Each type's damage-number colour (MimicPalette._itemTypeTexts), in the same order: lighter than its blocks.
     private static readonly string[] TypeTextHex =
     {
-        "#fff3e0", "#ff6b5e", "#7dea4f", "#c08cff", "#5cc2ff", "#ff74c4", "#ffc04a",
+        "#fff3e0", "#ff6b5e", "#7dea4f", "#c08cff", "#4fe3cc", "#ff74c4", "#ffc04a",
     };
 
     [MenuItem("Tools/Mimic/Build Catalogs")]

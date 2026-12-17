@@ -4,7 +4,7 @@ using System;
 // six roles, in place of the old Melee / Ranged / Magic / Defense / Boost / Explosion / Heal / Holy / Resource tags).
 // Every item has exactly one; it picks the colour it is drawn in (MimicPalette.ItemType, the belly block) and which
 // touching items resonate with it (Bag.Recompute: an item of the same role next to it). A Healer's hits are holy, a
-// Treasure passive grows with Super Boost. The status an item leaves (burn, chill, ...) is its act's own on-hit.
+// Treasure passive grows with Golden Gel. The status an item leaves (burn, chill, ...) is its act's own on-hit.
 // Flags, so a passive can still be limited to several roles (PassiveDef.ToTag). Serialized as int in assets
 // (Items.asset: Tags, Passive.ToTag): append only, or remap those ints.
 [Flags]

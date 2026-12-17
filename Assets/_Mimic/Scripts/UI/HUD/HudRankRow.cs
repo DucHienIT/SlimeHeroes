@@ -2,36 +2,31 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// One row of the fight's damage ranking (HudFightPanel): the item's place (a medal for the first three, else its number),
-// its picture on a tile in its role's colour (MimicPalette.ItemType, the belly's block colour), its bar (its damage
-// against the best one's, which fills it), its damage this wave and the boosters buffing it from the belly
-// (ItemInstance.Buffs, the BuffOnly ones: their pictures on round discs under the bar, as the ring's badges). Laid out in
-// the prefab; it rewrites only what changed.
+// One card of the fight's damage ranking (HudFightPanel), standing up: the item's picture big on a tile in its role's
+// colour (MimicPalette.ItemType, the belly's block colour), its place on the tile's top-left corner (a medal for the
+// first three, else its number), the boosters buffing it from the belly down the tile's right edge (ItemInstance.Buffs,
+// the BuffOnly ones: their pictures on round discs, as the ring's badges) and under the tile its damage this wave, as
+// text only (the user's call, 2026-12-17: "the icon bigger, only the text"). Laid out in the prefab; it rewrites only
+// what changed.
 public class HudRankRow : MonoBehaviour
 {
     [SerializeField] private Image _medal;
     [SerializeField] private TMP_Text _place;
     [SerializeField] private Image _tile;
     [SerializeField] private Image _picture;
-    // The bar's fill, pivot on its left end: _barWidth at the best one's damage, at least _minFill while it has dealt any
-    // (the sliced fill's ends).
-    [SerializeField] private RectTransform _fill;
-    [SerializeField] private float _barWidth;
-    [SerializeField] private float _minFill;
     [SerializeField] private TMP_Text _damage;
-    // The boosters' discs, left to right, and the picture on each.
+    // The boosters' discs, top to bottom, and the picture on each.
     [SerializeField] private GameObject[] _badges;
     [SerializeField] private Image[] _badgeIcons;
 
     private int _shownPlace = -1, _shownDamage = -1, _shownStar = -1;
     private ItemDef _shownDef;
-    private float _shownFill = -1f;
     // Each disc's booster and its star as shown (its top star has its own picture).
     private ItemInstance[] _shownBuffs;
     private int[] _shownBuffStars;
 
-    // place: 0 for the best. best: the best one's damage (the full bar). medals: gold, silver, bronze.
-    public void Show(ItemInstance it, int place, float best, Sprite[] medals, IconCatalog icons, MimicPalette palette, int maxStar)
+    // place: 0 for the best. medals: gold, silver, bronze.
+    public void Show(ItemInstance it, int place, Sprite[] medals, IconCatalog icons, MimicPalette palette, int maxStar)
     {
         if (place != _shownPlace)
         {
@@ -48,13 +43,6 @@ public class HudRankRow : MonoBehaviour
             _shownStar = it.Star;
             _tile.color = palette.ItemType(it.Def.Type);
             _picture.sprite = icons.Item(it.Def.Id, it.Star, maxStar);
-        }
-        float w = best > 0f && it.Dealt > 0f ? Mathf.Max(_minFill, _barWidth * it.Dealt / best) : 0f;
-        if (!Mathf.Approximately(w, _shownFill))
-        {
-            _shownFill = w;
-            _fill.gameObject.SetActive(w > 0f);
-            _fill.sizeDelta = new Vector2(w, _fill.sizeDelta.y);
         }
         ShowDamage(it.Dealt);
         ShowBuffs(it, icons, maxStar);

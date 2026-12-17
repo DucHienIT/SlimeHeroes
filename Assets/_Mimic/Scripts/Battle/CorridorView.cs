@@ -443,14 +443,18 @@ public class CorridorView : MonoBehaviour
         float far, Color tint)
     {
         float w = f.R.Layout.W;
+        // The sprite's own size (logical px at scale 1): its rect over its pixels per unit, which a prop shipped smaller
+        // than drawn keeps (Unity shrinks both together; the small props pack at 256-512 in their chapter's atlas).
+        float spriteW = sprite.rect.width / sprite.pixelsPerUnit * LogicalFrame.PixelsPerUnit;
+        float spriteH = sprite.rect.height / sprite.pixelsPerUnit * LogicalFrame.PixelsPerUnit;
         // Logical px a sim unit across at that depth (the sim's s * Kx where the floor is at that row).
         float across = c.Depth / (z * c.Hc);
-        float k2 = height * across / f.R.Fpv.Kx / sprite.rect.height;
+        float k2 = height * across / f.R.Fpv.Kx / spriteH;
         float x = w / 2f + (lateral - f.CamX) * across;
-        float half = sprite.rect.width * k2 / 2f;
+        float half = spriteW * k2 / 2f;
         if (x + half < -40f || x - half > w + 40f) return false;
         bool beyond = z > c.CrestZ;
-        float y = beyond ? c.Crest + (z - c.CrestZ) / _riseDepth * sprite.rect.height * k2 : c.Horizon + c.Depth / z;
+        float y = beyond ? c.Crest + (z - c.CrestZ) / _riseDepth * spriteH * k2 : c.Horizon + c.Depth / z;
         var r = _props[slot];
         FieldSpace.Show(r, true);
         FieldSpace.Use(r, sprite);
@@ -466,7 +470,7 @@ public class CorridorView : MonoBehaviour
         if (!beyond)
         {
             sh.transform.localPosition = FieldSpace.Screen(x, y);
-            sh.transform.localScale = FieldSpace.Scale(sprite.rect.width * k2 * _propShadowWidth / ShadowSpriteWidth);
+            sh.transform.localScale = FieldSpace.Scale(spriteW * k2 * _propShadowWidth / ShadowSpriteWidth);
             FieldSpace.Tint(sh, tint, _propShadowAlpha);
         }
         return true;

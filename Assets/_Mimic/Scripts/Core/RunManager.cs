@@ -73,11 +73,11 @@ public class RunManager : UnityEngine.MonoBehaviour
     public WaveDef CurrentWave => Chapter == null || Wave >= WaveCount ? null : Chapter.Waves[Wave];
     public float Hp { get; internal set; }
     public float MaxHp { get; private set; }
-    // Every item hit's chance to crit (DamageSystem.Hit): none of its own, only the Lucky Hits mutation (the GD's sheet,
+    // Every item hit's chance to crit (DamageSystem.Hit): none of its own, only the Bullseye mutation (the GD's sheet,
     // 2026-12-07: weapons start at 0%).
     // Luck runes and the Crit Chance skill add to it (Runes, Skills).
     public float CritChance => Runes.CritChance + Skills.CritChance + Mut(MutationId.CritRate) * R.MutVal.CritRate;
-    // A crit deals this x the hit: Combat.CritBase (x2), plus Fury runes, the Crit Damage skill and Brutal Crits.
+    // A crit deals this x the hit: Combat.CritBase (x2), plus Fury runes, the Crit Damage skill and Razor Gel.
     public float CritMul => R.Combat.CritBase + Runes.CritDamage + Skills.CritDamage + Mut(MutationId.CritDmg) * R.MutVal.CritDmg;
     // What the slotted runes give this run (RuneManager.Bonus): taken as it starts, kept in its save.
     public RuneBonus Runes { get; private set; } = new RuneBonus();
@@ -141,6 +141,8 @@ public class RunManager : UnityEngine.MonoBehaviour
     public event Action PersistRequested;
     // This run was continued from the save (an app closed mid-run), not started fresh.
     public bool Resumed { get; private set; }
+    // This run's FIGHT press has already warned that the shelf's loot is sold with it (WarnShelf): once a run.
+    public bool ShelfWarned { get; private set; }
 
     // The foes this wave sends (summons not counted), for the top bar's wave progress.
     public int WaveFoes => SpawnQueue.Count;
@@ -156,7 +158,14 @@ public class RunManager : UnityEngine.MonoBehaviour
         }
     }
 
-    // A passive in the belly that gives crit chance (the Lucky Clover): Brutal Crits has something to do.
+    private bool HoldsTreasureBuff()
+    {
+        foreach (var item in _bag.ItemList)
+            if (item.Def.HasTag(ItemTags.Treasure) && item.Def.Passive.Val > 0f) return true;
+        return false;
+    }
+
+    // A passive in the belly that gives crit chance (the Lucky Clover): Razor Gel has something to do.
     private bool HoldsCrit()
     {
         var bag = _bag.ItemList;
@@ -244,6 +253,7 @@ public class RunManager : UnityEngine.MonoBehaviour
         Time = 0f;
         Win = false;
         Resumed = false;
+        ShelfWarned = false;
         AnnouncesHard = false;
         _banked.Take(Stats);
         // The chapter's own start kit on Normal, else the rules' (ChapterDef.OwnKit: chapter 1's, 2026-11-13; its
@@ -423,6 +433,31 @@ public class RunManager : UnityEngine.MonoBehaviour
         StateChanged?.Invoke();
     }
 
+    // The FIGHT button's first press in a run while loot still lies on the shelf (it is sold with the press: SellFloor)
+    // starts nothing; it warns (the user's call, 2026-12-17, in place of the button's "Recycle & Fight" flip): a toast
+    // (ToastKind.ShelfSold), and the shelf's items hop straight up the screen (a merge's bounce, ShelfWarnHop high), left
+    // to right over ShelfWarnRipple seconds. Once a run (Setup clears it, a continued run too): any later press starts
+    // the wave. False when it did not warn.
+    public const float ShelfWarnHop = 1f;
+    public const float ShelfWarnRipple = 0.12f;
+
+    public bool WarnShelf()
+    {
+        var floor = Combat.FloorList;
+        if (Phase != RunPhase.Prep || ShelfWarned || floor.Count == 0) return false;
+        ShelfWarned = true;
+        int shown = BellyLayout.Shelved(floor.Count);
+        for (int i = 0; i < shown; i++)
+        {
+            var it = floor[i].Item;
+            if (it == null || it.InBanner || it.FromBanner) continue;
+            float across = Math.Max(0f, Math.Min(1f, floor[i].ShelfX / LogicalFrame.Width));
+            it.StartHop(across * ShelfWarnRipple, ShelfWarnHop, false);
+        }
+        Feedback.Toast(ToastKind.ShelfSold);
+        return true;
+    }
+
     // Each floor item still lying there at the FIGHT press turns into Loot.ShelfPrice(star) coins (the user's call,
     // 2026-11-04: the demo lost them). The ones the shelf showed fly their coins up from where they lay (FxKind.Sold,
     // HudCoinFly). The prep save forgets them and is written with the coins, so leaving mid-fight cannot sell them twice.
@@ -585,9 +620,10 @@ public class RunManager : UnityEngine.MonoBehaviour
             if (MutationLevel(m.Id) >= m.Max) continue;
             if (m.NeedHurt > 0 && Hp / MaxHp > m.NeedHurt) continue;
             if (m.Id == "grow" && Bag.Full) continue;
-            // Mighty Swing boosts the War Hammer alone, which a chapter 1 Normal run starts without (ChapterDef.OwnKit, 2026-11-13).
+            if (m.Id == "greed" && !HoldsTreasureBuff()) continue;
+            // Gel Hammer boosts the War Hammer alone, which a chapter 1 Normal run starts without (ChapterDef.OwnKit, 2026-11-13).
             if (m.Id == "shark" && !Holds(ItemFiring.FistId, false)) continue;
-            // Brutal Crits does nothing while no hit can crit (no Lucky Hits and no Lucky Clover yet).
+            // Razor Gel does nothing while no hit can crit (no Bullseye and no Lucky Clover yet).
             if (m.Id == "critdmg" && CritChance <= 0f && !HoldsCrit()) continue;
             _pool.Add(m.Id);
         }

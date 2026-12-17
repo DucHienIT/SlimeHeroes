@@ -37,15 +37,15 @@ bd7f4d84^:docs/TutorialSystem/TUTORIAL_PORT.md`), ported on 2026-11-04; the ladd
 
 | Step | What shows | Passed when | Refused meanwhile |
 |---|---|---|---|
-| Welcome | the run's first prep, once the field has walked in: a talk over the whole dim ("Hi, little slime! I'm Lumi." / "Enemies are coming for you. Let's get you ready!") | its last line is tapped away | every touch; FIGHT |
-| DragItem | belly + shelf; the hand drags the bow, then the clover next to it (`_buff`: "Some gear powers up the gear next to it!"), then the frost star ("Drag your gear into your belly.") | no shelf item fits the belly any more (all in) | every move but that item into the belly (any free spot); FIGHT |
-| StartFight | the FIGHT button ("Your gear fights on its own. Tap FIGHT!"); first DragItem's walk again while a shelf item still fits the belly | the phase becomes Fight | every item move |
-| PickPower | the dealt cards (after `_rewardDelay`), words only, no hand ("Pick a power for this run.") | the draft is picked (Reward -> Prep) | the eye (outside the hole) |
-| Loot | wave index 1's prep: a talk with the shelf lit ("Enemies drop gear. It lands on your shelf.") | its line is tapped away | every touch; FIGHT |
-| MergeItem | belly + shelf; the hand drags the shelf's `_mergeItem` (the bow wave 1 dropped) onto the belly's ("Drop gear on its twin to merge them!") | `RunStats.Merges` goes up | every move but that twin onto the other; FIGHT |
-| Shelf | a talk over the belly and the shelf ("Merged gear is stronger." / "Tap gear in your belly to turn it." / "Gear left on the shelf is sold when you FIGHT.") | its last line is tapped away | every touch; FIGHT |
+| Welcome | the run's first prep, once the field has walked in: a talk over the whole dim ("Wake up, little slime! I'm Lumi, your guardian." / "Enemies are marching down the road. Let's get ready!") | its last line is tapped away | every touch; FIGHT |
+| DragItem | belly + shelf; the hand drags the kit in, one shelf item after another (the bow, the frost star, the clover), each with "Pull it into your jelly to absorb it." | no shelf item fits the belly any more (all in) | every move but that item into the belly (any free spot); FIGHT |
+| StartFight | the FIGHT button ("Tap FIGHT! Everything you absorbed battles for you."); first DragItem's walk again while a shelf item still fits the belly | the phase becomes Fight | every item move |
+| PickPower | the dealt cards (after `_rewardDelay`), words only, no hand ("A blessing from me! Choose the one you like.") | the draft is picked (Reward -> Prep) | the eye (outside the hole) |
+| Loot | wave index 1's prep: a talk with the shelf lit ("Beaten enemies drop treasure. It lands down here!") | its line is tapped away | every touch; FIGHT |
+| MergeItem | belly + shelf; the hand drags the shelf's `_mergeItem` (the bow wave 1 dropped) onto the belly's ("Two of a kind! Drop one on the other to fuse them.") | `RunStats.Merges` goes up | every move but that twin onto the other; FIGHT |
+| Shelf | a talk over the belly and the shelf ("Fused items gain a star and grow stronger." / "Tap an item in your jelly to rotate it." / "Treasure you don't absorb turns into coins at FIGHT.") | its last line is tapped away | every touch; FIGHT |
 | FinishRun | nothing: the rest of the run is the player's | the phase becomes Over or Menu | |
-| NextMatch | nothing until the player is on the Play tab (right after a feature lesson the hand shows the way back to it), then PLAY ("Time for another run!") | a run starts (Menu -> Prep) | off the Play tab nothing; on it everything but PLAY |
+| NextMatch | nothing until the player is on the Play tab (right after a feature lesson the hand shows the way back to it), then PLAY ("Ready for your next adventure? Tap PLAY!") | a run starts (Menu -> Prep) | off the Play tab nothing; on it everything but PLAY |
 | FinishSecondRun | nothing | the phase becomes Over or Menu | |
 | EncyclopediaMenu | no hand, no words: the Encyclopedia tab's unlock reveal | its icon lands on the tab (key `encyclopedia`) | |
 
@@ -60,9 +60,10 @@ player's: no dim, no hand, every move and merge, FIGHT open (`Guide.None`).
 
 **DragItem takes any free belly spot** (the designer's feedback, 2026-11-14). The hand and the target show the spot
 nearest the middle as a hint; the pointed item let go on any free cells of the belly lands there, and the hand then
-walks the next shelf item. **The clover comes second, next to the bow** (the designer's flow, 2026-11-26):
-`PickDragIn` takes first a booster (a passive item) that can land next to an item it buffs, else the shelf's order
-with the boosters last; each hint spot is one where a buff touches, the one nearest the middle among them. The shelf
+walks the next shelf item, in the shelf's order (`PickDragIn`). **Boosters get no lesson** (the user's call,
+2026-12-17: "drop the buff item's lesson"): from 2026-11-26 the clover came second, next to the bow, with words of its
+own (`_buff`, removed). Each hint spot is still one where a buff touches when there is one (a booster next to an item
+it buffs, an item next to a booster that buffs it), the one nearest the middle among them: a good spot, no word on it. The shelf
 zone stays shut while the kit is walked (`AllowsShelf`: an item put back on the shelf would be sold at FIGHT).
 
 **The kit walked in again on StartFight** (bug, 2026-11-13). The run is saved at the start of a prep only, but a lesson
@@ -87,8 +88,8 @@ run has to be played (the user's call, 2026-12-10). Right after a feature lesson
 won chapter 1) the hand points at the Play tab first (`_backToPlay`), since the lesson left the player on its tab.
 
 A run step (Welcome to FinishRun, and FinishSecondRun) seen on the menu (the app was killed mid-run, the run was lost or
-left before its lessons) dims the menu and points at the Play tab, then PLAY, with `_backToRun`'s words ("Back into the
-fight!"). After a kill the menu first offers the saved run in the resume popup (ui.md); the guide waits for it
+left before its lessons) dims the menu and points at the Play tab, then PLAY, with `_backToRun`'s words ("Your run is
+still waiting. Hop back in!"). After a kill the menu first offers the saved run in the resume popup (ui.md); the guide waits for it
 (`MenuScreen.ResumePending`). Every run until FinishRun is passed is the guided run again.
 
 ## Feature lessons
@@ -99,8 +100,8 @@ Rune lesson's own popup excepted). Done, a lesson marks its key, and NextMatch t
 
 | Lesson | When | What shows | Done when |
 |---|---|---|---|
-| Skill Tree (`skilltree`) | chapter 1 won (the guided run's win for a new player) and the "Skill Tree unlocked!" reveal landed | the hand on the Skill Tree tab (`_skillTab`: "You beat Chapter 1!" / "Skills make you stronger in every run."); on the page, the next node picked (`SkillTreePage.PickNext`) and the hand on UNLOCK (`_skillUnlock`: "Spend coins to unlock your first skill!"); a wallet short of it gets a talk instead (`_skillShort`: "Earn coins in runs, then unlock skills here.") | a node is unlocked (or the talk tapped away); a tree with a node already needs none |
-| Rune (`rune`) | the second run played and the "Rune unlocked!" reveal landed (its gift rune in the bag) | the hand on the Rune tab (`_runeTab`: "Runes make you stronger in every run." / "Here's one for you!"); on the page the hand on the bag's first rune (`RunePage.FirstCell`, `_runeCell`: "Tap your new rune."); in its popup the hand on EQUIP (`RuneDialog.EquipButton`, `_runeEquip`: "Equip it to use it in every run!") | a rune is slotted; an empty bag needs none |
+| Skill Tree (`skilltree`) | chapter 1 won (the guided run's win for a new player) and the "Skill Tree unlocked!" reveal landed | the hand on the Skill Tree tab (`_skillTab`: "Chapter 1 cleared! I knew you could do it." / "Skills learned here stay with you forever."); on the page, the next node picked (`SkillTreePage.PickNext`) and the hand on UNLOCK (`_skillUnlock`: "Tap Unlock to learn your first skill!"); a wallet short of it gets a talk instead (`_skillShort`: "Not enough coins yet. Come back after a run!") | a node is unlocked (or the talk tapped away); a tree with a node already needs none |
+| Rune (`rune`) | the second run played and the "Rune unlocked!" reveal landed (its gift rune in the bag) | the hand on the Rune tab (`_runeTab`: "Runes hold old magic that powers you up." / "I left a rune for you. Take a look!"); on the page the hand on the bag's first rune (`RunePage.FirstCell`, `_runeCell`: "Tap it to see what it does."); in its popup the hand on EQUIP (`RuneDialog.EquipButton`, `_runeEquip`: "Tap Equip so it helps you in every run!") | a rune is slotted; an empty bag needs none |
 
 A save from before the lessons with the tab already used (a node unlocked, a rune slotted) gets none. The cheat
 **Feature Lessons: Play Again** forgets both keys (`TutorialProgress.ForgetLessons`).
@@ -152,9 +153,13 @@ UIRoot/Tutorial   Canvas (override sorting, order 150 > UIRoot's 100) · Graphic
   spot** (2026-11-14): the hand alone shows where the item goes; while the finger drags, the belly's own highlight does.
 
 Words and fingertips are `TutorialManager`'s on the prefab: `_steps` (a `Say` per ladder step that shows any: `id`,
-`lines`, `handOffset`), and the moments of their own, `_buff`, `_backToRun`, `_skillTab`, `_skillUnlock`,
+`lines`, `handOffset`), and the moments of their own, `_backToRun`, `_skillTab`, `_skillUnlock`,
 `_skillShort`, `_runeTab`, `_runeCell`, `_runeEquip`; a tab-bar tab takes `_tabHandOffset` whatever the step. The words
 follow designer.md "Writing the texts" (short, friendly, "enemy" not "foe") and are ASCII (`TutorialPrefabTests`).
+**They are not the old Mimic's words** (the user's call, 2026-12-17: "the tutorial's text must not be like the
+old Mimic game's"): Lumi speaks to a slime, so items are pulled into its **jelly** and **absorbed**, a pair is
+**fused**, what drops is **treasure**, the draft is her **blessing**; none of the old captions' "gear", "belly",
+"shelf", "merge", "buff", "Back into the fight!", "Time for another run!" or "Here's a gift for you!".
 
 ## The guided run's script
 
@@ -232,7 +237,7 @@ Again** (the Skill Tree's and the Rune tab's lessons forgotten).
 | `LootManager.BeginWave` / `Roll` / `SweepFloor` | the guided wave's loot (`WaveLoot`) |
 | `RunManager.RollReward` | the guided draft (`Draft`) |
 | `RunManager.Offered` | `KeepsItemOff`: no item that makes coins (the Coin Pouch) on any card or drop the guided run rolls |
-| `HudTopBar` / `KeyboardShortcuts` | `LocksRunButtons`: in the guided run (chapter 1, FinishRun not passed) the x2 and pause buttons are off and Esc pauses nothing (the user's call, 2026-11-13); leaving the app still pauses the fight |
+| `HudTopBar` / `KeyboardShortcuts` | `LocksRunButtons`: in the guided run (chapter 1, FinishRun not passed) the x2 and pause buttons are off and Esc pauses nothing (the user's call, 2026-11-13); sending the app to the background still pauses the fight, a lost focus does not |
 | `MenuScreen` | `Locked`: the Encyclopedia tab while `EncyclopediaShut`; `RevealTab` plays its unlock (then the next news: the Rune tab's reveal waits for it); `Greeting`: the popup it offers as it opens (the resume popup) is still to come, the guide waits |
 | read-only getters | `HudView.FightButton/FightShown`, `BellyView.Camera/Eye/Gestures`, `RewardOverlay.Card/CardSlots/DealTime`, `MenuScreen.CurrentTab/TabRect/PageOf`, `MenuPage.IsSettled`, `PlayPage.StartButton`, `SkillTreePage.UnlockButton` (+ `PickNext`), `RunePage.FirstCell`, `RuneDialog.EquipButton`, `UiDialogs.Shows`, `MenuScreen.Revealing`, `MenuScreen.NewsWaiting`, `UIManager.Game` |
 

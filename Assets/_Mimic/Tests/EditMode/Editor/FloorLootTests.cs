@@ -186,6 +186,55 @@ namespace Mimic.Tests
             Assert.AreEqual(2, sold, "a sold leftover told the HUD nothing");
         }
 
+        // The run's first FIGHT press with loot on the shelf only warns (the user's call, 2026-12-17): nothing is sold and
+        // the wave waits, a toast goes up and every item there hops straight up the screen, then settles. Once a run: the
+        // next press starts the wave and sells, a later prep's press does not warn, a new run warns again.
+        [Test]
+        public void OnlyTheRunsFirstFightPressWithLootOnTheShelfWarns()
+        {
+            var kit = MimicTestData.FloorItems(_run);
+            Assert.Greater(kit.Count, 0, "the run starts with nothing on the shelf");
+            int wallet = _meta.Coins.Coins;
+            _run.Feedback.Enabled = true;
+            _run.Feedback.Clear();
+            Assert.IsTrue(_run.WarnShelf(), "the first press with loot on the shelf did not warn");
+            Assert.AreEqual(RunPhase.Prep, _run.Phase, "the warning started the wave");
+            Assert.AreEqual(kit.Count, _run.Combat.Floor.Count, "the warning sold the shelf");
+            Assert.AreEqual(wallet, _meta.Coins.Coins, "the warning paid for the shelf");
+            bool toast = false;
+            for (int i = 0; i < _run.Feedback.Count; i++)
+                toast |= _run.Feedback[i].Kind == FxKind.Toast && _run.Feedback[i].Code == (int)ToastKind.ShelfSold;
+            Assert.IsTrue(toast, "no toast warned");
+            foreach (var it in kit)
+            {
+                Assert.Greater(it.Hop, 0f, it.Id + " did not hop");
+                Assert.IsFalse(it.HopToCamera, it.Id + " hopped at the camera, not up the screen");
+            }
+            Tick(RunManager.ShelfWarnRipple + ItemInstance.HopTime + 0.1f);
+            foreach (var it in kit) Assert.AreEqual(0f, it.HopLift, it.Id + " is still up");
+
+            Assert.IsFalse(_run.WarnShelf(), "the second press warned again");
+            ClearWaveWithLeftovers(2);
+            TakeAMutation();
+            Assert.AreEqual(2, _run.Combat.Floor.Count);
+            Assert.IsFalse(_run.WarnShelf(), "a later prep warned again in the same run");
+
+            _run.NewRun(0, false);
+            Assert.Greater(_run.Combat.Floor.Count, 0, "the new run starts with nothing on the shelf");
+            Assert.IsTrue(_run.WarnShelf(), "a new run did not warn");
+        }
+
+        // With nothing on the shelf the press warns of nothing, and the run's warning is still to come.
+        [Test]
+        public void AnEmptyShelfWarnsOfNothing()
+        {
+            MimicTestData.EmptyShelf(_run);
+            Assert.IsFalse(_run.WarnShelf(), "an empty shelf warned");
+            Assert.IsFalse(_run.ShelfWarned);
+            Assert.IsTrue(_run.CheatGive(_run.MakeItem("clover", 1)), "no clover on the shelf");
+            Assert.IsTrue(_run.WarnShelf(), "the run's first press with loot on the shelf did not warn");
+        }
+
         // ShelfView's "NEW" tag: a kind never in the Encyclopedia with no copy in the belly. A copy on the shelf (a
         // leftover, the kit's loose items) does not end it; one in the belly, or the Encyclopedia having the kind, does.
         [Test]

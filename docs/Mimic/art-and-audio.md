@@ -26,8 +26,8 @@ adds to the demo's tables only what a job reads (a theme's palette in `THEMES`, 
 a foe's size, look and casts in `CFG.ENEMIES` (its casts give the hexes' rect warnings), an item's shape and type in
 `CFG.ITEMS`, a chapter's icon and theme in `CFG.CHAPTERS`). The Unity assets stay the
 source of truth for every number. The corridor job bakes only the themes in `CORRIDOR_THEMES` (a theme whose painted
-corridor is not in `source/corridor/` yet is left out); the menu job bakes only `menu_jaws` since the chapter pictures
-went (2026-12-16). A
+corridor is not in `source/corridor/` yet is left out); the menu job baked only `menu_jaws` since the chapter pictures
+went (2026-12-16), and `menu_jaws` left the game on 2026-12-17 (do not copy it back after a bake). A
 theme's stage and carpet (`Mimic/stage_bg_{theme}`, `carpet_{theme}`) also need it in `ArtTables.Themes`.
 `jobs_*.js` say what to draw. `split.js` holds copies of `drawCorridor` and the mine/lair scenery
 with the time-driven lines taken out (see *Corridor* in the manifest). If the demo's corridor code
@@ -105,7 +105,8 @@ pocket watch** and id `whet` as an **anvil**, not the demo's money bag, cut gem 
 the effect (all adjacent items +damage / +speed, adjacent blades +damage). The ids, shapes and tags stay the demo's.
 
 ⚠️ **Some baked sprites were replaced by hand afterwards**: `Items/item_fang_art` + `Icons/item_fang` (34c6b21e),
-`Icons/ui_spit` (1076dc4c). The `items`, `icons` and `icons-drawn` jobs overwrite them: after a bake, `git checkout` those files (and `art_pivots.json` /
+`Icons/ui_spit` (1076dc4c; deleted 2026-12-17, nothing shows spit any more), `Fx/chomp_upper` + `chomp_lower` (2026-12-17:
+the baked wooden lid recoloured to the slime's blue jelly and navy ink, teeth kept). The `items`, `icons` and `icons-drawn` jobs overwrite them: after a bake, `git checkout` those files (and `art_pivots.json` /
 `out/manifest.json` if only those entries changed). Today: 22 pictures, 16 blocks,
 6 shapes x 4 layers, 2 evo badges (64 files, 530 before 2026-11-02), and 6 shapes x 3 coats (job `coats`). A block colour has a name
 (`TILE_COLOR`): its type (`block_melee_1x1_1`, ...; until 2026-11-06 a colour, `block_blue_*`).
@@ -218,7 +219,7 @@ the user's call: follow the pack's icons, `Icon_ItemIcons/ItemIcon_*`); the draw
 - **Flat bright colours cut into two-tone facets**: the lit half up and to the left, the shaded half down and to the
   right (`leftOf`, `upLeftOf`, `side`), a shaded band of thickness along the bottom-right edge, a small white spot.
 - **The pack's thick navy ink** (`PK_INK` #151428) round the whole picture, navy only where one part must stand off
-  another (`PK_LINE`). Every mutation gets the same navy ink round it (see below).
+  another (`PK_LINE`).
 - **The pack's own symbol for a stat** where it has one (sword = damage, as the stats bar's `ItemIcon_Gear_Sword`;
   sword and red slash = crit; red burst = crit damage; steel-and-blue shield = defense), otherwise a thing of the
   game's world. ⚠️ Keep them simple (one object, two only when the second is the point) and check them at ~72-100 px.
@@ -230,12 +231,12 @@ Magnet brought a shark and a magnet (now Long Fangs and Good Taste), and a drums
 were redrawn.
 
 The talent and quest icons went with those features on 2026-12-15 (`Icons/talent_*`, `Icons/quest_*` deleted, and
-their jobs out of `jobs_icons.js`). `talent_art.js` and `source/talents/` stay: the mutation pictures and `UI_DRAWN`
-take its navy ink and `pkPart`.
+their jobs out of `jobs_icons.js`). `talent_art.js` and `source/talents/` stay: `UI_DRAWN`
+takes its navy ink and `pkPart`.
 
 **A `ui_*` icon that neither the pack nor a fitting emoji covers is drawn in the same style** (`jobs_icons.js`
 `UI_DRAWN`, job `icons-drawn`, fitted in a 1 x 1 box and outlined in the pack's navy ink). Two so far:
-- **spit** (`ui_spit`, the item card's spit chip and the game-over Spits line) is a green curved arrow thrown up and
+- **spit** (`ui_spit`; deleted 2026-12-17 with the game-over Spits line, `ui_lips` and `ui_yum` with it) was a green curved arrow thrown up and
   over and down to the right, a thin swoosh under its tail (2026-11-13, the user's call and shape: the vomiting face 🤮
   went). The file in the repo is a hand-made redraw (1076dc4c): `git checkout` it after the job.
 - **xp** (`ui_xp`, the game-over XP tile; unused since the account level went, 2026-12-16) is the word **EXP** in the UI font's black weight (Nunito Black), yellow like
@@ -243,49 +244,14 @@ take its navy ink and `pkPart`.
   sparkles ✨ did not read as XP). The word is 1.06 boxes wide (`XP_WIDTH`), wider than the 1 x 1 box, so it
   still reads in the 84-unit tile.
 
-**Mutation icons are painted** (`mutation_art.js`, job `icons-mutation`). They were drawn on the item painter on
-2026-11-09 (one thing plus a corner badge: green chevrons, a plus, a red splat, a loop, a curse skull), and painted on
-2026-11-10 (the user's call: still hard to read). The mutations were renamed on 2026-11-09 so no name echoes a talent
-(Ironwood Hide / Ironwood Shell, Long / Stretchy Tongue, Treasure Magnet / Treasure Nose before) and none brings in an
-outside thing; ids, numbers and the effect half of each description are unchanged.
+**Slime mutation icons (2026-12-17)**
 
-**A mutation icon is a small scene of the Mimic doing what the card gives**, or the item that gets stronger with a
-green up arrow. Green arrow up = more / stronger, green plus = added. ChatGPT drew them in the style of the painted
-talent icons of then, from a sheet of those and of the items they name (War Crown, Golden Pocket Watch, Fang, Bomb),
-in two images (3x3 and 2x2) on white. Each was cut off the white ground, **stripped of its own outer ink**, and kept
-in `tools/mimic/bake/source/mutations/{id}.png`; the bake puts the pack-style navy outline (`PK_EDGE`, `PK_INK`)
-round it. ⚠️ A new painted source must lose its outer ink the same way (find the ink's width from the outside in,
-rings while most pixels are dark, plus one ring for the blend), or it gets a double outline. Thin dark parts that
-stand alone (a speed line) go with it. No numbers on the art: the values are retuned in `Rules > MutVal`.
-
-| Mutation | Was | Picture |
-|---|---|---|
-| `grow` Big Belly | Bloated Belly | the open chest, its belly of tan cells with a row of new green cells, a green plus |
-| `hide` Iron Skin | Ironwood Hide | the chest grown over with bark and leaves, a red heart, a green up arrow |
-| `nap` Power Nap | Nap Time | the shut chest asleep, a sleep bubble, a red heart over it |
-| `acid` Acid Spit | Acid Drool | the open chest spitting a bomb dripping with lime acid |
-| `gut` Hiccups | Fast Digestion | the chest jumping with a hiccup, cheeks puffed, a lightning bolt |
-| `greed` Super Boost | Greed | the War Crown and the Golden Pocket Watch, a green up arrow |
-| `tongue` Second Stomach | Long Tongue | the open chest, its belly one tray row: a coin, a gem and two new green slots, a green plus |
-| `shark` Long Fangs | Shark Jaw | the Fang, long and sharp, a green up arrow |
-| `burp` Fire Breath | Fire Burp | the open chest belching a fireball |
-| `owl` Third Eye | Owl Eyes | the shut chest with a violet third eye on its lid, a curse skull before it |
-| `thorns` Spiked Lid | (kept) | the chest with steel spikes along its lid, a sword snapping on them |
-| `chew` Leftovers | Chew Again | the open chest spitting a bomb along a green arrow that loops back into its mouth |
-| `magnet` Good Taste | Treasure Magnet | the open chest's tongue out, a gold star resting on it, a green up arrow |
-| `critrate` Lucky Hits | (new, 2026-12-07) | the Dagger on the diagonal, a small gold crit burst at its tip, a green up arrow |
-| `critdmg` Brutal Crits | (new, 2026-12-07) | a big gold crit burst, the Dagger driven into it from the lower left, a green up arrow |
-
-Lucky Hits and Brutal Crits are **stand-in art** (2026-12-07): not drawn by ChatGPT but composed from the game's own
-pieces (the Dagger's icon with its outer ink peeled, a gold crit burst painted in Python, Long Fangs' green arrow)
-into `source/mutations/critrate.png` / `critdmg.png`, and baked with the same navy ink as the rest. Redraw them in
-the painted style when there is time; the bake picks up a new source picture as it is.
-
-A new mutation needs an entry in `MUTATION_ART` and a source picture (the job fails for a demo mutation that has none).
-
-The new names and descriptions are in `Mutations.asset` (the source of truth), in `strings_en.json` and in
-`RunDesignInfo`'s `Suggest` lines (the Designer's Check offers those). `config.json` was left as it was: it had
-drifted from `strings_en.json` before, and nothing reads its tables any more (Import Config was removed on 2026-12-08).
+Run `node tools/mimic/bake/bake.js icons-mutation` to rebuild the 12 active sprites from
+`tools/mimic/bake/slime_mutations.png`, a transparent 4 by 3 sheet generated with gpt-image.
+`jobs_mutations.js` maps cells to stable save IDs in row order, trims transparent edges and centers
+each symbol in a 256 px square. Keep the existing sprite GUIDs and center pivots.
+This job runs independently of the demo and leaves shared pivot data unchanged.
+Names and descriptions live in `Mutations.asset` and are mirrored in `tools/mimic/strings_en.json`.
 
 The other emoji icons (chapters, tele, UI) stay bare Noto glyphs (until 2026-11-09 the mutation and talent
 emoji had one ink outline round them).
@@ -316,7 +282,7 @@ python tools/mimic/items_art/items_v11.py gen1 [id ...]    # star 1 drafts -> GP
 python tools/mimic/items_art/items_v11.py gen5 [id ...]    # the top star: an edit of the star 1 draft, same silhouette
 python tools/mimic/items_art/items_v11.py install [id ...] # overwrite the game's files (sizes, .meta, GUIDs kept)
 python tools/mimic/items_art/items_v11.py sheet            # GPTImage/items_v11/_sheet.png: each item on its block
-python tools/mimic/items_art/blocks.py                     # the type blocks, and item_sprites.json
+python tools/mimic/items_art/blocks.py                     # the type blocks, and item_sprites.json (--recolour: new colours)
 ```
 
 `ITEMS` in the script says what each item is (footprint word, star 1, top star); `FIT` words each footprint (an L or
@@ -330,7 +296,8 @@ first). `install` writes `Art/Items/item_<id>_art.png` (the belly picture, 18 px
 thin: their prompts ask for a CHUNKY, THICK item as wide as the picture. Keep faces off plants (a flower once came out
 like a famous game's fire flower).
 
-**Blocks**: `block_<role>_<footprint>` in the role's colour (`MimicCatalogBuilder.TypeHex`). The roles took colours
+**Blocks**: `block_<role>_<footprint>` in the role's colour (`MimicCatalogBuilder.TypeHex`, `blocks.py` `HEX`; new
+colours on 2026-12-17, put on the blocks in place by `blocks.py --recolour`, GUIDs kept). The roles took colours
 blocks already had, so `blocks.py` renamed the blocks of that colour (GUID kept) and recoloured another colour's block
 of the same footprint for the ones it lacked (hue moved, shading kept; a `.meta` copied with a new GUID;
 `art_pivots.json` rows added). Blocks no item uses are still in `Art/Items/` (`block_crystal_*`, `block_fire_*`,
@@ -553,11 +520,13 @@ an iron fence were drawn too and dropped: cluttered next to the reference). The 
 far bases and tiles are in `tools/mimic/road/chapters.py` (`SPEC`), installed by `tools/mimic/road/chapter_install.py <theme> <base>
 <side darkness>` (side tiles at 0.85, mine 0.72 so its dirt path reads on its dirt, glacier 0.95). The install script (`tools/mimic/road/props_install.py`, castle; `chapter_install.py` the others) crops each to the
 object + 4 px, scales it to at most 512 px, writes `Art/Corridor/Props/{theme}/prop_{theme}_{name}.png` with its own
-.meta (PPU 100, pivot on the base's middle, tight mesh, GUID = md5 of `Art/Corridor/Props/{theme}/prop_{theme}_{name}`;
+.meta (PPU 100, pivot on the base's middle, tight mesh (the scripts wrote FullRect until 2026-12-17, read as "tight" by
+mistake: `RoadPropAtlases` turns a packed prop tight), GUID = md5 of `Art/Corridor/Props/{theme}/prop_{theme}_{name}`;
 `MimicArtPostprocessor.PropsRoot` leaves them alone) and the theme's `_props` rows: `Height` and `Lane` per prop by
 eye (castle: trees 290-360 lane 1, out 320-800; bushes 40-60 lane 0, out 30-300). Each is kept up to
-1024 px (512 was too few: a tree sliding out at the side is about 600 logical px tall). Not in an atlas yet (one draw
-per prop texture on screen).
+1024 px (512 was too few: a tree sliding out at the side is about 600 logical px tall). Since 2026-12-17 each theme's
+props pack into an atlas of their own, `Props_{theme}` ("Sprite atlases and batching"), the small ones shipped at
+256-512.
 
 **The ground tiles** (`Art/Corridor/Ground/{theme}_road.png` / `_side.png`, 1024 x 1024, preset `ground_tile`: top-down,
 the chapter's road picture as `--ref`): the road's with big stones (castle: about three across, so a tile covers only
@@ -610,28 +579,38 @@ with a few sparse marks), `props_simple` (one object on transparent). All three 
 
 ## Sprite atlases and batching
 
-Sprites are packed into four Sprite Atlas V2 assets in `Assets/_Mimic/Atlases/` (Editor Settings: Sprite
-Packer = Sprite Atlas V2, enabled). Each atlas holds what is drawn one after another, so the whole run of
-sprites shares one texture and batches. Settings: no rotation, no tight packing, alpha dilation, padding 4,
-no mips, bilinear, max page 2048, Android / WebGL rows from *Texture compression* below. Pages as measured on
-2026-11-04 after *Shipped size* below (before it: Field 4096² + 2048², Belly and Icons 4096×2048 each):
+Sprites are packed into four Sprite Atlas V2 assets in `Assets/_Mimic/Atlases/`, plus one per road map (Editor
+Settings: Sprite Packer = Sprite Atlas V2, enabled). Each atlas holds what is drawn one after another, so the whole run
+of sprites shares one texture and batches. Settings: no rotation, no tight packing (the props' atlases allow both),
+alpha dilation, padding 4, no mips, bilinear, max page 2048, Android / WebGL rows from *Texture compression* below.
+Pages as measured on 2026-12-17 (on 2026-11-04, after *Shipped size* below: Field 2 × 2048² + 2048×1024, Belly
+2048², Icons 2048² + 512²; before it: Field 4096² + 2048², Belly and Icons 4096×2048 each):
 
 | Atlas | Packs | Pages |
 |---|---|---|
-| `Field` | folders `Art/Enemies`, `Art/Fx` (Tele included); nothing listed since 2026-12-16 (`Corridor/torch_flame_*` until the road maps; the Mimic's jaws, rim, tongue and vignette until the slime, 2026-12-15) | 2 × 2048² + 1 × 2048×1024 (it needs ~8.6 MP, just over two pages; the foes are 46 % of it). Each page boundary breaks the field's batch |
-| `Belly` | folders `Art/Items`, `Art/Ui`; listed: `Slime/` cell_open, cell_closed, cell_locked, lock_shackle, lock_body (the Mimic's cell_locked, socket, corner, tray_slot, tray_slot_hot until 2026-12-15) | 1 × 2048² |
-| `Icons` | folder `Art/Icons` (the field, the reward cards and the menu all draw them) | 1 × 2048² + 1 × 512² |
-| `UI` | listed: the GUI Pro-FantasyHero sprites that `Prefabs/UI` and `Data` use (the pack's art is not edited; 32 more added 2026-11-04 that had been left loose: buttons Main_l/s, PictoIcons, `Title_LineTopBottom_03_*`, Switch_01, ...) | 1 × 1024×2048 |
+| `Field` | folders `Art/Enemies`, `Art/Fx` (Tele included); nothing listed since 2026-12-16 (`Corridor/torch_flame_*` until the road maps; the Mimic's jaws, rim, tongue and vignette until the slime, 2026-12-15) | 9 × 2048²: the foes' gpt-image pictures (4x, 2026-12-17) fill eight, the Fx and Tele the ninth. Each page boundary breaks the field's batch: a fight draws about one batch per foe page on screen |
+| `Belly` | folders `Art/Items`, `Art/Ui`; listed: `Slime/` cell_open, cell_closed, cell_locked, lock_shackle, lock_body (the Mimic's cell_locked, socket, corner, tray_slot, tray_slot_hot until 2026-12-15) | 3 × 2048² + 1 × 2048×1024 |
+| `Icons` | folder `Art/Icons` (the field, the reward cards and the menu all draw them) | 1 × 2048² + 1 × 2048×1024 |
+| `UI` | listed: the GUI Pro-FantasyHero sprites that `Prefabs/UI` and `Data` use (the pack's art is not edited; 32 more added 2026-11-04 that had been left loose: buttons Main_l/s, PictoIcons, `Title_LineTopBottom_03_*`, Switch_01, ...); 121 `Ui/Skin` sprites listed one by one | 1 × 2048² + 1 × 1024×2048 |
+| `Props_{theme}` (9) | listed by `RoadPropAtlases`: the theme's roadside props (`CorridorTheme.Props`) and fence post, nothing else from its folder (the dropped props stay loose and unused); rotation and tight packing on | 1 page each: 2048², 2048×1024 or 1024×2048 |
 
 - **New art in a packed folder is packed automatically.** A new file elsewhere (a belly
   tile in `Art/Mimic`, a pack sprite the UI starts using) has to be added to its atlas by hand. If it is
   not added, it still draws, but as a draw call of its own.
 - **Left out on purpose:** the corridor pictures `Corridor/corridor_*` (they go to `CorridorView` as raw
   `Texture2D`, so packing them would ship them twice), `Art/Menu`, and the big one-off backgrounds in
-  `Art/Mimic` (stage_bg_*, carpet_*, chest_body*, belly*, tray, chest_shadow). Each of those is one draw either way.
+  `Art/Mimic` (stage_bg_*, carpet_*; the Mimic's chest_body*, belly*, tray, chest_shadow and the rest of its parts
+  were deleted on 2026-12-17). Each of those is one draw either way.
 - A sprite lives in one atlas only. `dot`, `pill`, `star` and `glow_linear` (Fx) are shared by the field
   and the belly. They sit in `Field`, so where the belly draws them, the batch breaks.
-- In Play mode and builds, `sprite.texture` is the atlas page. No runtime code reads it. Keep it that way.
+- ⚠️ **The `Ui/Skin` sprites are in two atlases** (found 2026-12-17, not fixed): `UI` lists 121 of them and `Belly` packs
+  the whole `Art/Ui` folder, skin included. Unity warns "matches more than one built-in atlases" and binds each to the
+  first it finds, so the skin ships twice and the HUD draws it from `Belly`'s four pages (the fight's HUD switches
+  between them: about 25-40 batches). One home for the skin is the fix: `Belly` packing `Art/Ui`'s own files and not
+  `Skin/`, or `UI` dropping its list.
+- `sprite.texture` is the atlas page in Play mode and builds, **and in the editor too once the sprite is packed**. No
+  runtime code reads it. An editor script that wants the sprite's own file takes `AssetDatabase.GetAssetPath(sprite)`
+  (`RoadPropAtlases` read `sprite.texture` at first, found the atlas instead of the PNG and wrote empty atlases).
 - **Pack Preview is greyed out unless the inspector has unapplied changes.** That is how V2 works: the
   atlas is packed when it is imported. The pages show in the inspector's preview pane. To repack, use
   **Reimport** on the atlas.
@@ -644,9 +623,31 @@ one draw call, atlas or not. With it off, the sprites of one atlas page batch dy
 mesh, which is the case the SRP Batcher is built for. The renderer's default SSAO feature was also
 removed: four full-screen passes that darkened nothing in an unlit game.
 
-What still breaks the belly: each charging item's fill is a `SpriteMask` (two stencil draws) and a grey copy of
-the picture in its own material (~3 draws per item while it charges; none when full or out of a fight). The
-Fx sprites the belly borrows from `Field` break it too.
+What still breaks the belly: each charging item's grey copy is in its own material (`Mimic/SpriteGrey`, one draw an
+item while it charges; none when full or out of a fight; its `SpriteMask`, two more stencil draws an item, was replaced
+by a clip in the shader on 2026-12-17, [belly-and-input.md](belly-and-input.md) "Charge"). Each item is a
+`SortingGroup`, so its layers draw together and its picture's page (one of `Belly`'s four) changes from item to item.
+The Fx sprites the belly borrows from `Field` break it too.
+
+### The road props' atlases (`RoadPropAtlases`, 2026-12-17)
+
+Loose, each roadside prop was a draw call of its own: about 60 a frame on a road, in the menu and the fight alike
+(sorted by depth, two props in a row almost never share a texture). `Editor/RoadPropAtlases.cs` packs each theme's
+props and fence post (from `CorridorView._themes`) into `Atlases/Props_{theme}`, so the props behind the crest draw as
+one batch and the props on the ground as one more. It runs first in **Tools ▸ Mimic ▸ Build ▸ Apply Texture
+Overrides**: run that after adding a prop to a theme, changing its `Height` or `Out`, or adding a theme.
+
+- **A theme fits one 2048 page because each prop ships at the size it is drawn at**: the smallest power-of-two max size
+  (the texture's Default row, which `TextureOverrides` copies into Android / WebGL) that still gives the picture 1.5
+  texels a logical px at the biggest `CorridorView.Stand` ever draws it (its nearest depth still on the screen, from
+  `_propNear`, `_groundDepth` and the theme's `Out.x`). The trees stay as drawn (1024; the nearest want ~1100-1350), the
+  bushes, rocks and posts go to 256-512, a skull or a flower to 128. Checked 1:1 at 1080×1920 (chapters 1 and 9).
+- `CorridorView.Stand` sizes a prop by `rect / pixelsPerUnit`, not by its rect: Unity shrinks both together for a
+  texture shipped smaller, so the world size stays.
+- A packed prop gets a tight mesh, and its atlas rotation and tight packing (props are SpriteRenderers only): the
+  dungeon's three 1024-tall trees overflow a 2048 page upright (two rows of 1024 and the padding), and a tight tree
+  no longer draws its transparent box.
+- The props of the dropped first road maps (still in the theme folders, unused) are not packed and not in the build.
 
 ## Texture compression (Android, WebGL)
 
@@ -666,7 +667,7 @@ and any other target keep their own settings. The table is in `Scripts/Editor/Te
 - **An atlas source is never compressed.** A packed sprite ships as its atlas page, and V2 packs the pixels the
   source was imported with: from an ASTC source the page carries two compressions' loss (Unity warns `Source
   Texture ... is using compressed format`). The source itself never ships, so RGBA32 costs only `Library/`.
-  `TextureOverrides` reads which textures are packed from the four `.spriteatlasv2` files (a folder packs
+  `TextureOverrides` reads which textures are packed from the `.spriteatlasv2` files (a folder packs
   everything under it).
 - What ships loose is the ~50 textures left out of the atlases on purpose (above), the intro comic, the splash
   logo and TMP's `EmojiOne`.
@@ -835,7 +836,7 @@ The menu, the popups and the HUD's buttons play the `mg_ui` clips; the belly and
 
 Nightmare plays `hex`, the dive `chomp`. Where the moment already has a sound, its overlay plays none of its own
 (`OpenSfx` null): the game over (the run's `win` or `lose`) and the reward (the deal). The sequences name their sounds in the
-Inspector: `FeatureReveal` (`reward_appear`, `ui_upgrade`), `HudShowcase`, `HudNewItem` (`card_revealed`, ...) and
+Inspector: `FeatureReveal` (`reward_appear`, `ui_upgrade`), `HudShowcase`, `HudNewItem` (`reward_appear`, `card_revealed`, `place`) and
 the intro's panels. Nothing plays `card_flip` or `talent_card_merge` since the talents' reveal went (2026-12-15).
 
 `SoundTests` checks that every `Sfx`, every `UiSfx` and every `...Sfx` string field in the prefabs names a clip on

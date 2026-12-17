@@ -26,11 +26,9 @@ MonoBehaviour:
   - A thief grabbed the bomb!
   - '{enemy} took the {item}! Kill it to get it back'
   - '{enemy} stole the {item}! Kill him to get it back'
-  - PTOO! {item}
-  - Chewed the {item} back!
-  - You can only spit during a fight
   - '{enemy} appears!'
   - '{enemy} defeated!'
+  - Leftover treasure turns into coins!
   _nightmareSuffix: ' - NIGHTMARE'
   _speech:
   - Options:
@@ -40,11 +38,11 @@ MonoBehaviour:
     - So hungry...
     - More snacks incoming!
   - Options:
-    - Burp... getting stronger!
+    - Wobble... getting stronger!
   - Options:
     - PEAK POWER!
   - Options:
-    - Burp... I feel weird...
+    - Wobble... I feel weird...
   - Options:
     - I AM A GOD!!!
   - Options:
@@ -57,9 +55,8 @@ MonoBehaviour:
   - EVOLVED!
   - ULTIMATE EVOLUTION!
   - REBORN!
-  - NEW ITEM!
+  - New item!
   _wave: Wave {n}/{count}
   _waveRibbon: WAVE {n} / {count}
   _fight: FIGHT!
   _fightSub: wave {n}
-  _recycleFight: Recycle & Fight

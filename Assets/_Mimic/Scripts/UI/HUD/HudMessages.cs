@@ -24,14 +24,11 @@ public class HudMessages : ScriptableObject
     [SerializeField] private string _waveRibbon;
     [SerializeField] private string _fight;
     [SerializeField] private string _fightSub;
-    // FIGHT's other side, flipped up by a press while loot still lies on the shelf (HudWavePreview).
-    [SerializeField] private string _recycleFight;
 
     public string Wave(int wave, int count) => _wave.Replace("{n}", wave.ToString()).Replace("{count}", count.ToString());
     public string WaveRibbon(int wave, int count) => _waveRibbon.Replace("{n}", wave.ToString()).Replace("{count}", count.ToString());
     public string Fight => _fight;
     public string FightSub(int wave) => _fightSub.Replace("{n}", wave.ToString());
-    public string RecycleFight => _recycleFight;
     public string NightmareSuffix => _nightmareSuffix;
     public string BannerTitle(BannerKind k) => _bannerTitles[(int)k];
 

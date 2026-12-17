@@ -3,82 +3,94 @@ using System.Text;
 using TMPro;
 using UnityEngine;
 
-// The info card of a held or dragged item, laid out from the user's UX sketch (2026-11-04; it was the demo's
-// R.drawInfo text lines): the item in a slot on the left; on its right the name and stars, the numbers as icon chips
-// (attack, heal or shield, cooldown, armor, coins a wave, spit; only those the item has; a number a buff from its
-// neighbours changes in green, the buff after it) and what it does. Under them, on a darker band, what a booster gives its neighbours. It sits
-// just over the slime, near the belly the finger is on, and goes down over the belly while a dragged item reaches
-// up to it. Let go, it fades out where it was. The card itself keeps one look for every item (a neutral frame on the
-// dark panel; the GD's feedback, 2026-11-10: a card tinted whole by type read badly); only the slot with the item, its
-// picture alone, takes the item's type colour (ItemDef.Type, the colour of its block in the belly). Its tags
-// (2026-11-06, the GD's mock-up) are pills in their own colours at the bottom right of the top part.
+// The info card of a held or dragged item. Since 2026-12-17 (the user's call, with a screenshot of the old card: "đổi
+// UX ui cho popup này luôn") it is one of the basic popups (docs/Mimic/ui.md "Basic popups"), as the HUD's new-item
+// popup is: the popup's teal card with the item's name in its title band; under the band the item on a jelly slot in
+// its role colour (the evolve aura from star 4) and, beside the slot, the star track (all five, the ones still to come
+// grey) with the role pills on its right and the numbers under it as dark pills (attack, heal or shield, cooldown,
+// armor, coins a wave, crit; only those the item has; a number a buff from its neighbours changes in green, the buff
+// after it); what it does across the card, centred; and on a dark strip at the bottom, what a booster gives its
+// neighbours. It pops up just over the slime as the finger holds an item and goes down over the belly while a dragged
+// item reaches up to it. Let go, it fades out where it was, shrinking a little. (From 2026-11-04 to 2026-12-17 it was
+// the user's sketch: a dark card in a gold frame, the item in a dark slot on the left, the name, stars, chips and
+// description beside it, the tag pills at its bottom right; in git before that day.)
 public class ItemInfoCard : MonoBehaviour
 {
     // Once nothing holds it up, the card fades out over this long (s, screen time: not the fight's x2, and on through a
-    // pause; the user's call, 2026-11-05: it went at once).
+    // pause; the user's call, 2026-11-05: it went at once), shrinking to FadeScale.
     private const float FadeTime = 0.25f;
+    private const float FadeScale = 0.94f;
+    // Coming up from nothing it pops from PopFrom to its size over PopTime (screen time), with an overshoot.
+    private const float PopTime = 0.18f;
+    private const float PopFrom = 0.82f;
     private const float Left = 28f;
     private const float Width = 664f;
     // Its bottom this far over Fpv.ViewBot, clear of the slime standing on that line (about 95 px tall, SlimeView).
     private const float OverHero = 100f;
     private const float TopLow = 924f;
     private const float ShadowDrop = 8f;
-    // The top part: the slot on the left; the name, the chips and the description on the right. It is as tall as the
-    // slot needs, or as the description's lines (DescLine each) need, whichever is taller.
-    private const float HeadMin = 148f;
-    private const float DescLine = 30f;
-    private const float DescPad = 14f;
-    private const float Pad = 16f;
-    private const float SlotSize = 112f;
-    private const float SlotInset = 14f;
+    // The title band (Ui/Skin/info_head, drawn this tall) with the name in it.
+    private const float HeadHeight = 56f;
+    private const float Pad = 18f;
+    // The body under the band: the slot on the left; the column beside it (the star row, the number pills under it);
+    // the shorter of the two centred on the taller.
+    private const float BodyGap = 14f;
+    private const float SlotSize = 116f;
+    private const float SlotInset = 16f;
     private const float ItemMaxCell = 80f;
-    private const float TextLeft = Pad + SlotSize + 18f;
-    private const float NameY = 32f;
-    private const float ChipsY = 70f;
-    private const float DescTop = 92f;
-    private const float StarGap = 16f;
-    private const float StarStep = 24f;
-    private const float StarRadius = 11f;
-    private const float StarSpriteRadius = 12f;
-    // A chip: its icon (the GUI pack's 128-px icons) this big, its number after it, the next chip a gap further.
-    private const float ChipIcon = 36f;
+    private const float ColLeft = Pad + SlotSize + 16f;
+    private const float RowHeight = 34f;
+    private const float RowGap = 10f;
+    // The star track: five stars this far apart, each sprite as wide as this over the share of its width its star
+    // fills (lit: _starOn, skin_Grade_Star; still to come: _starOff, skin_ItemIcon_Star_Disable), so both draw a star
+    // this big.
+    private const float StarSize = 30f;
+    private const float StarOnFill = 0.85f;
+    private const float StarOffFill = 0.93f;
+    private const float StarStep = 33f;
+    // A number pill (Ui/Skin/popup_well, this tall): the icon (the GUI pack's 128-px icons) this big and this far in,
+    // the number after it, this much room after the number; the next pill a gap further. A pill that would run past
+    // the card's right padding starts a row lower, and the body grows with it.
+    private const float ChipHeight = 48f;
+    private const float ChipIcon = 34f;
     private const float IconSpriteSize = 128f;
-    private const float ChipIconGap = 5f;
-    private const float ChipGap = 24f;
-    // A chip that would run past the card's right padding starts a row this much lower, and the description goes down
-    // with it (buffed numbers and the crit chip do not fit one row).
-    private const float ChipRowStep = 40f;
+    private const float ChipPadLeft = 8f;
+    private const float ChipIconGap = 6f;
+    private const float ChipPadRight = 12f;
+    private const float ChipGap = 8f;
+    private const float ChipRowGap = 8f;
     // A buff's "(+15%)" after a chip's number is this % of the number's size.
     private const int BuffNoteSize = 75;
-    // The band under the head, inset in the card: a line for what the item gives its neighbours.
-    private const float BandInset = 10f;
-    private const float BandPadY = 7f;
-    private const float BandLine = 30f;
-    private const float BandTextLeft = 14f;
-    // The tag pills, right-aligned at the top part's bottom: this tall, the name this far in from each end, this far
-    // apart, their bottom this far over the top part's. A description line that would run under them puts them under
-    // the description, this far below its last line.
-    private const float PillHeight = 30f;
-    private const float PillPadX = 12f;
+    // What it does, under the body: DescLine a line, centred.
+    private const float DescGap = 10f;
+    private const float DescLine = 30f;
+    // The strip (Ui/Skin/popup_well) with what the item gives its neighbours, when it gives them something.
+    private const float BandGap = 8f;
+    private const float BandHeight = 50f;
+    private const float BottomPad = 16f;
+    // The role pills (Ui/Skin/info_pill, tinted), right-aligned on the star row: this tall, the name this far in
+    // from each end, this far apart.
+    private const float PillHeight = 34f;
+    private const float PillPadX = 14f;
     private const float PillGap = 8f;
-    private const float PillBottom = 10f;
-    private const float PillUnderDesc = 6f;
 
     [SerializeField] private SpriteRenderer _shadow;
     [SerializeField] private SpriteRenderer _fill;
-    [SerializeField] private SpriteRenderer _frame;
+    [SerializeField] private SpriteRenderer _head;
+    // The jelly slot (Ui/Skin/info_slot, light grey), tinted in the item's role colour.
     [SerializeField] private SpriteRenderer _slot;
-    [SerializeField] private SpriteRenderer _slotBorder;
     [SerializeField] private ItemView _item;
     [SerializeField] private TMP_Text _name;
     [SerializeField] private SpriteRenderer[] _stars;
+    [SerializeField] private Sprite _starOn;
+    [SerializeField] private Sprite _starOff;
     [SerializeField] private TMP_Text _desc;
+    [SerializeField] private SpriteRenderer[] _chipWells;
     [SerializeField] private SpriteRenderer[] _chipIcons;
     [SerializeField] private TMP_Text[] _chipValues;
     [SerializeField] private SpriteRenderer _band;
     [SerializeField] private TMP_Text _bandText;
-    // One pill a tag (Ui/box_fill, sliced, placed by its content rect like the band; Fx/pill has no middle row to stretch)
-    // and its name, in ItemTags order; an item with more tags shows the first ones.
+    // One pill a tag and its name, in ItemTags order; an item with more tags shows the first ones.
     [SerializeField] private SpriteRenderer[] _tagPills;
     [SerializeField] private TMP_Text[] _tagTexts;
     [SerializeField] private MimicPalette _palette;
@@ -91,19 +103,15 @@ public class ItemInfoCard : MonoBehaviour
     [SerializeField] private Sprite _armorIcon;
     // The coins a Resource item makes after each wave.
     [SerializeField] private Sprite _coinIcon;
-    // The crit chance of an item's hits (the Lucky Hits icon).
+    // The crit chance of an item's hits (the Bullseye icon).
     [SerializeField] private Sprite _critIcon;
 
     [Header("Colours")]
+    // The stars' tint.
     [SerializeField] private Color _plain;
     [SerializeField] private Color _nameColor;
-    // A gain: the "+xx%" on the band, a buff after a chip's number.
+    // A gain: the "+xx%" on the strip, a buff after a chip's number.
     [SerializeField] private Color _gainColor;
-    // The card's frame, the same for every item (the evolve aura from star 4 instead).
-    [SerializeField] private Color _frameColor;
-    // The slot under the item: this dark colour, mixed this far toward the type colour; its border in the type colour.
-    [SerializeField] private Color _slotColor;
-    [Range(0f, 1f)] [SerializeField] private float _slotTypeMix;
     // A tag's name on a dark pill, and on a light one (MimicPalette.DarkTextAbove).
     [SerializeField] private Color _tagTextLight;
     [SerializeField] private Color _tagTextDark;
@@ -112,19 +120,17 @@ public class ItemInfoCard : MonoBehaviour
 
     private readonly StringBuilder _sb = new StringBuilder(128);
     private ItemInstance _shown;
-    // The shown item's type colour, and its slot's colour.
+    // The shown item's role colour.
     private Color _type;
-    private Color _slotTint;
     private int _shownStar = -1;
     // The neighbours' buffs the chips show (ItemInstance.DmgMul / SpdMul, or where a dragged item would land).
     private float _dmgMul = 1f;
     private float _spdMul = 1f;
     private float _top = -1f;
     private float _height;
-    private float _head = HeadMin;
-    private float _nameWidth;
-    // The chip rows (ChipRows); the description starts under the last.
+    // The chip rows (ChipRows), the description's lines, the strip's lines (0 or 1).
     private int _chipRows = 1;
+    private int _descLines = 1;
     private int _bandLines;
     // The shown tags: how many have a pill, each pill's width and colours, and the row's width.
     private int _tagCount;
@@ -136,6 +142,8 @@ public class ItemInfoCard : MonoBehaviour
     // 1 while the card is held up, down to 0 as it fades out; and the alpha the prefab-coloured parts were last given.
     private float _alpha = 1f;
     private float _tinted = 1f;
+    // 0 as the card comes up from nothing, 1 once it has popped.
+    private float _pop = 1f;
     // The prefab's own colours of the parts the code does not colour, read at the first fade.
     private SpriteRenderer[] _fadeSprites;
     private Color[] _spriteColors;
@@ -152,9 +160,13 @@ public class ItemInfoCard : MonoBehaviour
     }
 
     // dmgMul / spdMul: the buffs its neighbours give it (1: none). heldTop: the dragged item's top edge as drawn
-    // (DragView.GhostTop), or below 0 when the card is up from a hold.
-    public void Show(RunManager run, ItemInstance it, float dmgMul, float spdMul, float heldTop, float time)
+    // (DragView.GhostTop), or below 0 when the card is up from a hold. dt: screen time.
+    public void Show(RunManager run, ItemInstance it, float dmgMul, float spdMul, float heldTop, float time, float dt)
     {
+        // From nothing it pops; fading out, a new press brings it back at full size and alpha at once.
+        if (_shown == null || !gameObject.activeSelf) _pop = 0f;
+        else if (_alpha < 1f) _pop = 1f;
+        _pop = Mathf.Min(1f, _pop + dt / PopTime);
         _alpha = 1f;
         _heldTop = heldTop;
         Draw(run, it, dmgMul, spdMul, time);
@@ -182,25 +194,19 @@ public class ItemInfoCard : MonoBehaviour
             // A dragged item over another spot: only the chips change, laid out again (a second chip row makes the card
             // taller).
             FillChips(run, it);
-            _head = HeadHeight();
             _top = -1f;
         }
-        float height = _head + (_bandLines > 0 ? _bandLines * BandLine + 2f * BandPadY + BandInset : 0f);
+        float height = CardHeight;
         float top = run.Data.Rules.Fpv.ViewBot - OverHero - height;
         if (_heldTop >= 0f && _heldTop < top + height + ShadowDrop) top = TopLow;
         if (top != _top || height != _height) Layout(top, height);
+        Scale(top, height);
 
         float a = _alpha;
         if (a != _tinted) Tint(a);
         bool evo = it.Star >= stars.EvolveAt;
         var aura = _item.AuraColor(it.Star, stars.Max, time);
-        var frame = evo ? aura : _frameColor;
-        frame.a *= a;
-        _frame.color = frame;
-        var border = evo ? aura : _type;
-        border.a *= a;
-        _slotBorder.color = border;
-        var slot = _slotTint;
+        var slot = evo ? aura : _type;
         slot.a *= a;
         _slot.color = slot;
         var name = evo ? aura : _nameColor;
@@ -219,17 +225,34 @@ public class ItemInfoCard : MonoBehaviour
             _tagTexts[i].color = text;
         }
 
-        // The item's picture alone (Bare: no block in the slot; the user's call, 2026-11-06), as big as the slot holds it.
+        // The item's picture alone (Bare: no block on the slot; the user's call, 2026-11-06), as big as the slot holds it.
         ShapeMath.Bounds(it.Cells, out int bw, out int bh);
         float room = SlotSize - 2f * SlotInset;
         float cs = Mathf.Min(ItemMaxCell, room / Mathf.Max(bw, bh));
-        float slotTop = top + (_head - SlotSize) / 2f;
+        float slotTop = top + SlotTop;
         var pose = new ItemPose
         {
             X = Left + Pad + (SlotSize - bw * cs) / 2f, Y = slotTop + (SlotSize - bh * cs) / 2f, Cell = cs, Alpha = a, Charge = -1f,
             Bare = true, NoStars = true,
         };
         _item.Render(it, stars, time, pose);
+    }
+
+    // The card grows about its middle: popping up (easeOutBack from PopFrom), shrinking to FadeScale as it fades out.
+    private void Scale(float top, float height)
+    {
+        float s;
+        if (_alpha < 1f) s = Mathf.Lerp(FadeScale, 1f, _alpha);
+        else if (_pop < 1f)
+        {
+            const float c1 = 1.70158f, c3 = c1 + 1f;
+            float u = _pop - 1f;
+            s = Mathf.LerpUnclamped(PopFrom, 1f, 1f + c3 * u * u * u + c1 * u * u);
+        }
+        else s = 1f;
+        var mid = LogicalFrame.ToWorld(Left + Width / 2f, top + height / 2f);
+        transform.localScale = new Vector3(s, s, 1f);
+        transform.localPosition = new Vector3(mid.x * (1f - s), mid.y * (1f - s), 0f);
     }
 
     // The parts the prefab colours (the card, the band, the chips and the texts), at the fade's alpha.
@@ -253,11 +276,13 @@ public class ItemInfoCard : MonoBehaviour
 
     private void ReadColors()
     {
-        _fadeSprites = new SpriteRenderer[3 + _chipIcons.Length];
+        _fadeSprites = new SpriteRenderer[4 + _chipWells.Length + _chipIcons.Length];
         _fadeSprites[0] = _shadow;
         _fadeSprites[1] = _fill;
-        _fadeSprites[2] = _band;
-        _chipIcons.CopyTo(_fadeSprites, 3);
+        _fadeSprites[2] = _head;
+        _fadeSprites[3] = _band;
+        _chipWells.CopyTo(_fadeSprites, 4);
+        _chipIcons.CopyTo(_fadeSprites, 4 + _chipWells.Length);
         _spriteColors = new Color[_fadeSprites.Length];
         for (int i = 0; i < _fadeSprites.Length; i++) _spriteColors[i] = _fadeSprites[i].color;
         _fadeTexts = new TMP_Text[2 + _chipValues.Length];
@@ -268,18 +293,28 @@ public class ItemInfoCard : MonoBehaviour
         for (int i = 0; i < _fadeTexts.Length; i++) _textColors[i] = _fadeTexts[i].color;
     }
 
+    // The column beside the slot: the star row, then the chip rows (none for a booster with no number).
+    private float ColumnHeight =>
+        _chipRows == 0 ? RowHeight : RowHeight + RowGap + _chipRows * ChipHeight + (_chipRows - 1) * ChipRowGap;
+    private float BodyHeight => Mathf.Max(SlotSize, ColumnHeight);
+    private const float BodyTop = HeadHeight + BodyGap;
+    // Under the card's top.
+    private float SlotTop => BodyTop + (BodyHeight - SlotSize) / 2f;
+    private float ColTop => BodyTop + (BodyHeight - ColumnHeight) / 2f;
+    private float DescTop => BodyTop + BodyHeight + DescGap;
+    private float BandTop => DescTop + _descLines * DescLine + BandGap;
+    private float CardHeight => DescTop + _descLines * DescLine + (_bandLines > 0 ? BandGap + BandHeight : 0f) + BottomPad;
+
     private void Layout(float top, float height)
     {
         _top = top;
         _height = height;
-        SpriteFit.ContentRect(_fill, Left, top, Width, height);
-        SpriteFit.ContentRect(_frame, Left, top, Width, height);
         SpriteFit.ContentRect(_shadow, Left, top + ShadowDrop, Width, height);
-        float slotTop = top + (_head - SlotSize) / 2f;
-        SpriteFit.ContentRect(_slot, Left + Pad, slotTop, SlotSize, SlotSize);
-        SpriteFit.ContentRect(_slotBorder, Left + Pad, slotTop, SlotSize, SlotSize);
-        _name.transform.localPosition = LogicalFrame.ToWorld(Left + TextLeft, top + NameY);
-        _desc.transform.localPosition = LogicalFrame.ToWorld(Left + TextLeft, top + DescY);
+        SpriteFit.Box(_fill, Left, top, Width, height);
+        SpriteFit.Box(_head, Left, top, Width, HeadHeight);
+        SpriteFit.Box(_slot, Left + Pad, top + SlotTop, SlotSize, SlotSize);
+        _name.transform.localPosition = LogicalFrame.ToWorld(Left + Width / 2f, top + HeadHeight / 2f);
+        _desc.transform.localPosition = LogicalFrame.ToWorld(Left + Width / 2f, top + DescTop);
         PlaceStars();
         PlaceChips();
         PlaceTags();
@@ -287,9 +322,9 @@ public class ItemInfoCard : MonoBehaviour
         _band.enabled = band;
         _bandText.enabled = band;
         if (!band) return;
-        float bandTop = top + _head, bandHeight = _bandLines * BandLine + 2f * BandPadY;
-        SpriteFit.ContentRect(_band, Left + BandInset, bandTop, Width - 2f * BandInset, bandHeight);
-        _bandText.transform.localPosition = LogicalFrame.ToWorld(Left + BandInset + BandTextLeft, bandTop + bandHeight / 2f);
+        float bandTop = top + BandTop;
+        SpriteFit.Box(_band, Left + Pad, bandTop, Width - 2f * Pad, BandHeight);
+        _bandText.transform.localPosition = LogicalFrame.ToWorld(Left + Width / 2f, bandTop + BandHeight / 2f);
     }
 
     private void Fill(RunManager run, ItemInstance it)
@@ -299,15 +334,17 @@ public class ItemInfoCard : MonoBehaviour
         var r = run.Data.Rules;
         bool evo = it.Star >= r.Star.EvolveAt;
         _type = _palette.ItemType(it.Def.Type);
-        _slotTint = Color.Lerp(_slotColor, _type, _slotTypeMix);
         _name.text = it.Name;
-        _nameWidth = _name.GetPreferredValues(it.Name).x * LogicalFrame.PixelsPerUnit;
         _desc.text = BuffedTagWords(evo && it.Evo != null ? it.Evo.Desc : it.Def.Desc, it.Def.Passive);
         _desc.ForceMeshUpdate();
+        _descLines = Mathf.Max(1, _desc.textInfo.lineCount);
         FillTags(it.Def.Tags);
         FillChips(run, it);
-        _head = HeadHeight();
-        for (int i = 0; i < _stars.Length; i++) _stars[i].enabled = i < it.Star;
+        for (int i = 0; i < _stars.Length; i++)
+        {
+            _stars[i].enabled = true;
+            _stars[i].sprite = i < it.Star ? _starOn : _starOff;
+        }
         FillBand(r, it);
         // A new item may change the card's height: lay it out again.
         _top = -1f;
@@ -344,38 +381,14 @@ public class ItemInfoCard : MonoBehaviour
         }
     }
 
-    // The description's top, under the last chip row.
-    private float DescY => DescTop + (_chipRows - 1) * ChipRowStep;
-
-    // The top part: as tall as the slot needs, or as the description's lines need, whichever is taller; taller still
-    // when a description line would run under the tag pills (at its bottom right), which then go under the description.
-    private float HeadHeight()
-    {
-        var info = _desc.textInfo;
-        int lines = Mathf.Max(1, info.lineCount);
-        float descY = DescY;
-        float head = Mathf.Max(HeadMin, descY + lines * DescLine + DescPad);
-        if (_tagCount == 0) return head;
-        float pillTop = head - PillBottom - PillHeight;
-        // The pills' left end, from the description's left edge.
-        float pillsLeft = Width - Pad - _tagsWidth - TextLeft;
-        for (int i = 0; i < info.lineCount; i++)
-        {
-            if (descY + (i + 1) * DescLine <= pillTop) continue;
-            if (info.lineInfo[i].lineExtents.max.x * LogicalFrame.PixelsPerUnit <= pillsLeft - PillGap) continue;
-            return descY + lines * DescLine + PillUnderDesc + PillHeight + PillBottom;
-        }
-        return head;
-    }
-
-    // Left to right, the row's right end on the card's right padding.
+    // Left to right on the star row, the row's right end on the card's right padding.
     private void PlaceTags()
     {
-        float x = Left + Width - Pad - _tagsWidth, y = _top + _head - PillBottom - PillHeight;
+        float x = Left + Width - Pad - _tagsWidth, y = _top + ColTop + (RowHeight - PillHeight) / 2f;
         for (int i = 0; i < _tagCount; i++)
         {
             float w = _pillWidth[i];
-            SpriteFit.ContentRect(_tagPills[i], x, y, w, PillHeight);
+            SpriteFit.Box(_tagPills[i], x, y, w, PillHeight);
             _tagTexts[i].transform.localPosition = LogicalFrame.ToWorld(x + w / 2f, y + PillHeight / 2f);
             x += w + PillGap;
         }
@@ -423,11 +436,12 @@ public class ItemInfoCard : MonoBehaviour
         // As RunManager.PayResources pays it after each wave.
         int coins = JsMath.Round(it.Def.At(ItemStat.Coins, it.Star, r));
         if (coins > 0) SetChip(n++, _coinIcon, "+" + coins.ToString(CultureInfo.InvariantCulture));
-        // RunManager.CritChance, as DamageSystem.Hit rolls it on every item hit (Lucky Hits), plus a Lucky Clover's next to
+        // RunManager.CritChance, as DamageSystem.Hit rolls it on every item hit (Bullseye), plus a Lucky Clover's next to
         // it: 0% too.
         if (hits) SetChip(n++, _critIcon, ((run.CritChance + it.CritAdd) * 100f).ToString("0.#", CultureInfo.InvariantCulture) + "%");
         for (int i = n; i < _chipIcons.Length; i++)
         {
+            _chipWells[i].enabled = false;
             _chipIcons[i].enabled = false;
             _chipValues[i].enabled = false;
         }
@@ -444,6 +458,7 @@ public class ItemInfoCard : MonoBehaviour
     private void SetChip(int i, Sprite icon, string value)
     {
         if (i >= _chipIcons.Length) return;
+        _chipWells[i].enabled = true;
         _chipIcons[i].enabled = true;
         _chipIcons[i].sprite = icon;
         _chipValues[i].enabled = true;
@@ -518,7 +533,7 @@ public class ItemInfoCard : MonoBehaviour
 
     private string TagColorOpen(ItemTags tag) => "<color=#" + ColorUtility.ToHtmlStringRGBA(TagWordColor(tag)) + ">";
 
-    // A tag named in the text (description, band) sits on the dark card, not on its pill: its colour brightened, hue and
+    // A tag named in the text (description, strip) sits on the card, not on its pill: its colour brightened, hue and
     // saturation kept, just far enough to reach _tagWordMinLuminance; one still too dark at full brightness gives up
     // only the saturation it must (the user's calls, 2026-11-11: Melee's blue read badly there, and mixed toward white
     // it looked washed out). A tag already that light keeps its own colour.
@@ -577,43 +592,50 @@ public class ItemInfoCard : MonoBehaviour
         return sb.ToString();
     }
 
+    // The five stars after the slot, lit up to the item's star.
     private void PlaceStars()
     {
-        float s = StarRadius / StarSpriteRadius;
+        float y = _top + ColTop + RowHeight / 2f;
         for (int i = 0; i < _stars.Length; i++)
         {
-            _stars[i].transform.localPosition = LogicalFrame.ToWorld(Left + TextLeft + _nameWidth + StarGap + i * StarStep, _top + NameY - 1f);
-            _stars[i].transform.localScale = new Vector3(s, s, 1f);
+            var sr = _stars[i];
+            float fill = sr.sprite == _starOn ? StarOnFill : StarOffFill;
+            float k = StarSize / fill / (sr.sprite.rect.width / sr.sprite.pixelsPerUnit * LogicalFrame.PixelsPerUnit);
+            sr.transform.localPosition = LogicalFrame.ToWorld(Left + ColLeft + StarSize / 2f + i * StarStep, y);
+            sr.transform.localScale = new Vector3(k, k, 1f);
         }
     }
 
     private void PlaceChips() => ChipRows(true);
 
-    // Left to right after the name's column: icon, number, gap; a chip that would run past the card's right padding
-    // starts the next row, ChipRowStep lower. Returns the rows; place: put them there, under the card's top (_top).
+    // Left to right under the star row: pill, icon, number; a pill that would run past the card's right padding
+    // starts the next row. Returns the rows (0: no chip); place: put them there, under the card's top (_top).
     private int ChipRows(bool place)
     {
-        float x = Left + TextLeft, right = Left + Width - Pad, k = ChipIcon / IconSpriteSize;
-        int rows = 1;
+        float x = Left + ColLeft, right = Left + Width - Pad, k = ChipIcon / IconSpriteSize;
+        int rows = 0;
         bool first = true;
         for (int i = 0; i < _chipIcons.Length; i++)
         {
             if (!_chipIcons[i].enabled) continue;
             float value = _chipValues[i].GetPreferredValues(_chipValues[i].text).x * LogicalFrame.PixelsPerUnit;
-            if (!first && x + ChipIcon + ChipIconGap + value > right)
+            float w = ChipPadLeft + ChipIcon + ChipIconGap + value + ChipPadRight;
+            if (first) rows = 1;
+            else if (x + w > right)
             {
-                x = Left + TextLeft;
+                x = Left + ColLeft;
                 rows++;
             }
             first = false;
             if (place)
             {
-                float y = _top + ChipsY + (rows - 1) * ChipRowStep;
-                _chipIcons[i].transform.localPosition = LogicalFrame.ToWorld(x + ChipIcon / 2f, y);
+                float y = _top + ColTop + RowHeight + RowGap + (rows - 1) * (ChipHeight + ChipRowGap);
+                SpriteFit.Box(_chipWells[i], x, y, w, ChipHeight);
+                _chipIcons[i].transform.localPosition = LogicalFrame.ToWorld(x + ChipPadLeft + ChipIcon / 2f, y + ChipHeight / 2f);
                 _chipIcons[i].transform.localScale = new Vector3(k, k, 1f);
-                _chipValues[i].transform.localPosition = LogicalFrame.ToWorld(x + ChipIcon + ChipIconGap, y);
+                _chipValues[i].transform.localPosition = LogicalFrame.ToWorld(x + ChipPadLeft + ChipIcon + ChipIconGap, y + ChipHeight / 2f);
             }
-            x += ChipIcon + ChipIconGap + value + ChipGap;
+            x += w + ChipGap;
         }
         return rows;
     }

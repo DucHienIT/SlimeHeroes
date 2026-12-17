@@ -26,7 +26,7 @@ public class MetaSave
     public int Tutorial;
     public int TutorialVersion;
     public HashSet<string> TutorialSeen = new HashSet<string>();
-    // Items whose chapter gift was introduced ("NEW ITEM!", HudNewItem): once each, later gifts of it come in silently
+    // Items whose chapter gift was introduced ("New item!", HudNewItem): once each, later gifts of it come in silently
     // (RunManager.GiveChapterGift).
     public HashSet<string> GiftsShown = new HashSet<string>();
     // The Play tab's chapter by id (ChapterManager.Selected; 2026-12-08). Empty: a save from before, whose

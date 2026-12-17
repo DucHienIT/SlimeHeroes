@@ -68,15 +68,11 @@ public class MimicGameManager : MonoBehaviour
         }
     }
 
-    // Leaving the app mid-fight pauses it, as the demo does on blur.
+    // Sending the app to the background mid-fight pauses it. A lost focus alone (a click outside the Game
+    // view, a pulled-down notification shade) pauses nothing: the user's call, 2026-12-17.
     private void OnApplicationPause(bool paused)
     {
         if (paused && Phase == RunPhase.Fight) Pause();
-    }
-
-    private void OnApplicationFocus(bool focused)
-    {
-        if (!focused && Phase == RunPhase.Fight) Pause();
     }
 
     // ---- run flow ----
@@ -109,6 +105,10 @@ public class MimicGameManager : MonoBehaviour
         if (!TutorialRuntime.AllowsFight) return;
         Run.StartWave();
     }
+
+    // The FIGHT button's press, before StartWave: the run's first with loot on the shelf only warns that it is sold
+    // (RunManager.WarnShelf). True when it warned (the press starts nothing). The Space key does not ask.
+    public bool WarnShelf() => TutorialRuntime.AllowsFight && Run.WarnShelf();
     // The reward overlay's tap: an item card's item flies in from the card's picture (`from` its centre, `box` its
     // longer side, logical px).
     public void PickReward(int cardIndex, Vector2 from, float box) => Run.PickReward(cardIndex, from.x, from.y, box);

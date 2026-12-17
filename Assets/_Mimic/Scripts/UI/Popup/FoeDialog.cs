@@ -90,7 +90,7 @@ public class FoeDialog : CardDialog
         _armor.text = UiFormat.Num(e.Armor);
 
         FoeNotes.Traits(data, e, _lines);
-        if (_lines.Count == 0) _lines.Add("Nothing special - just bite it");
+        if (_lines.Count == 0) _lines.Add("Nothing special - just squash it");
         for (int i = 0; i < _lines.Count; i++) _traits.Get(i).Set(_lines[i]);
         _traits.Trim(_lines.Count);
 

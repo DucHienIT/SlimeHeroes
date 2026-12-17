@@ -17,6 +17,14 @@ public static class SpriteFit
         sr.transform.localPosition = corner + new Vector3(nx * width, -(1f - ny) * height, 0f);
     }
 
+    // A sliced sprite with no margin, pivoted on its middle (the skin's jelly pieces, Ui/Skin): sized to w x h logical
+    // px, its top-left corner on (left, top).
+    public static void Box(SpriteRenderer sr, float left, float top, float w, float h)
+    {
+        sr.size = new Vector2(LogicalFrame.Units(w), LogicalFrame.Units(h));
+        sr.transform.localPosition = LogicalFrame.ToWorld(left + w / 2f, top + h / 2f);
+    }
+
     // A horizontally sliced sprite centred on its pivot (ribbons): only the width changes.
     public static void Width(SpriteRenderer sr, float w) => sr.size = new Vector2(LogicalFrame.Units(w), sr.size.y);
 

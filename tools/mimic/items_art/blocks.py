@@ -1,6 +1,7 @@
 """The belly blocks of the item set of 2026-12-15: one per role (type) and footprint, in the role's colour.
 
-    python tools/mimic/items_art/blocks.py
+    python tools/mimic/items_art/blocks.py             # a block for every item that lacks one
+    python tools/mimic/items_art/blocks.py --recolour  # every role's blocks again in HEX, in place (GUIDs kept)
 
 Art/Items/block_<role>_<footprint>.png, <role> the item's type (ItemTags) in lower case. The roles took colours blocks
 already had (MimicCatalogBuilder.TypeHex), so a block already in that colour (OLD_TAG: its name before) is renamed in
@@ -27,8 +28,12 @@ TYPES = ["warrior", "ranger", "mage", "guardian", "healer", "treasure"]
 # The names the blocks of each role's colour had before (tried in order), and the colour (MimicCatalogBuilder.TypeHex).
 OLD_TAG = {"warrior": ["heal"], "ranger": ["toxic", "ranged"], "mage": ["storm", "magic"], "guardian": ["ice", "melee"],
            "healer": ["goo", "boost"], "treasure": ["gold", "resource"]}
-HEX = {"warrior": "#e06666", "ranger": "#5cb848", "mage": "#9b6ad8", "guardian": "#3d85c6", "healer": "#d0559e",
-       "treasure": "#9c6438"}
+# Redesigned on 2026-12-17 (the user's call, with the blocks brought back): one hue each round the wheel, none blue so
+# no block sinks into the slime's light-blue jelly (guardian was #3d85c6), and treasure an amber, not a dull brown
+# (#9c6438). Before: warrior #e06666, ranger #5cb848, mage #9b6ad8, healer #d0559e. Keep MimicPalette._itemTypes and
+# MimicCatalogBuilder.TypeHex in step.
+HEX = {"warrior": "#e5483f", "ranger": "#4cb944", "mage": "#9257de", "guardian": "#1fa597", "healer": "#ee6aa8",
+       "treasure": "#f39a2b"}
 
 
 def rgb(h):
@@ -87,6 +92,23 @@ def new_meta(src_meta, dst_meta, name):
     open(dst_meta, "w", encoding="utf-8", newline="").write(s)
 
 
+def recolour_all():
+    """Every block_<role>_*.png recoloured to its role's HEX where it is in it, its .meta untouched."""
+    n = 0
+    for f in sorted(os.listdir(ITEMS)):
+        m = re.match(r"block_([a-z]+)_.*\.png$", f)
+        if not m or m.group(1) not in HEX:
+            continue
+        path = os.path.join(ITEMS, f)
+        target = tuple(round(c * 255) for c in rgb(HEX[m.group(1)]))
+        if base_colour(Image.open(path).convert("RGBA")) == target:
+            continue
+        recolour(path, HEX[m.group(1)]).save(path)
+        n += 1
+        print("recoloured", f, HEX[m.group(1)])
+    print(n, "blocks recoloured")
+
+
 def main():
     types = item_types()
     sprites_path = os.path.join(ART, "item_sprites.json")
@@ -121,4 +143,5 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    recolour_all() if "--recolour" in sys.argv else main()

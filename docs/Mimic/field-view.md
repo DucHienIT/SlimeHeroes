@@ -237,7 +237,10 @@ dark ground).
       (preset `props_simple`): two or three tall kinds and three to five small ones a chapter, the small ones outside
       the fence (`Out` 90..320), the tall ones past them. A lane picks evenly by the hash, so a kind that should be
       seen more is listed more than once in `_props` (the dungeon's green tree 4 times to one orange and one yellow,
-      as in the pick; most chapters' main tree twice).
+      as in the pick; most chapters' main tree twice). A theme's props pack into its own atlas, `Props_{theme}`, the
+      small ones shipped at 128-512 ([art-and-audio.md](art-and-audio.md) "The road props' atlases"): the ~60 props on
+      screen draw in two batches, behind the crest and on the ground. A new prop in `_props` needs **Apply Texture
+      Overrides** to be packed (else it is a draw call of its own); `Stand` sizes it by `rect / pixelsPerUnit`.
     - **The fence** (the simple maps, 2026-12-16) runs along both sides of the path, `CorridorTheme._fenceOut` 60 sim
       units outside its edge. Its posts (`_fencePost`, one sprite a chapter, `_fencePostHeight` like a prop's Height)
       are a lane of their own in `DrawProps`: every `_fenceGap` 120 exactly, never mirrored, rising at the crest and
@@ -330,7 +333,7 @@ dark ground).
   `ItemFiring.HitOptsOf` and so by every shot, chain, bite, ring and blast of it, the Shield Burst's and the Phoenix
   Tear's too), and `DamageSystem.Hit` floats its number with `Tint.ItemType` and the item (`Feedback.Float(.., item)`,
   `FxEvent.ItemDef`), which `MimicPalette.Resolve` turns into `ItemTypeText(type)`: `_itemTypeTexts`, one per type in
-  `ItemTags` order, lighter than the type's block colour so it reads over the floor and the foes (Warrior red
+  `ItemTags` order, lighter than the type's colour (`MimicPalette.ItemType`) so it reads over the floor and the foes (Warrior red
   `#ff6b5e`, Ranger green `#7dea4f`, Mage purple `#c08cff`, Guardian blue `#5cc2ff`, Healer pink `#ff74c4`, Treasure
   gold `#ffc04a`; `MimicCatalogBuilder.TypeTextHex`). A crit is in its item's colour too, only bigger (Crit 36 / 46;
   gold before). Numbers no item dealt (thorns, a reflect, the fire belch, a sapper's blast) and the burn and poison
