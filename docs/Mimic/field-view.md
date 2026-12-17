@@ -282,7 +282,7 @@ dark ground).
     and the slime hops in with
     the walk's hops (until 2026-12-15 the jaws started shut here and opened by 0.45 of it). Leaving Prep before it
     ends (a quick FIGHT) cuts it short. The hops are the walk's. Meanwhile `MimicGameManager.Arriving` is
-    true, and the HUD's wave preview and FIGHT wait for it ([hud-and-scene.md](hud-and-scene.md)).
+    true, and the HUD's FIGHT waits for it ([hud-and-scene.md](hud-and-scene.md)).
   - New corridor art for a theme needs its `_gate` set (and its menu stage picture painted again,
     [art-and-audio.md](art-and-audio.md)). Real variety beyond the mirror needs more painted pictures per chapter
     (same spots).

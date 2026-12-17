@@ -123,8 +123,8 @@ MonoBehaviour:
         N: 1
         Gap: 0
         HpMul: 1
-    - Name: 'BOSS: Dragon Huntress'
-      Boss: huntress
+    - Name: 'BOSS: Ancient Lich'
+      Boss: lich
       Spawns:
       - T: 1
         Type: berserker
@@ -132,10 +132,10 @@ MonoBehaviour:
         Gap: 2.5
         HpMul: 1
       - T: 6
-        Type: huntress
+        Type: lich
         N: 1
         Gap: 0
-        HpMul: 1
+        HpMul: 0.833
       - T: 12
         Type: rider
         N: 3
@@ -263,8 +263,8 @@ MonoBehaviour:
         N: 4
         Gap: 3
         HpMul: 1
-    - Name: 'BOSS: Dragonslayer'
-      Boss: slayer
+    - Name: 'BOSS: Dragon Huntress'
+      Boss: huntress
       Spawns:
       - T: 1
         Type: berserker
@@ -277,10 +277,10 @@ MonoBehaviour:
         Gap: 3
         HpMul: 1
       - T: 8
-        Type: slayer
+        Type: huntress
         N: 1
         Gap: 0
-        HpMul: 1
+        HpMul: 4.8
       - T: 14
         Type: pyro
         N: 2

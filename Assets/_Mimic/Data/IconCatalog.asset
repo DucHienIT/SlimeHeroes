@@ -31,12 +31,8 @@ MonoBehaviour:
     Sprite: {fileID: 21300000, guid: 462185e037615304aa2bc42d146457ff, type: 3}
   - Key: chapter_tomb
     Sprite: {fileID: 21300000, guid: 34ffad8b500174d469491cf28896cd03, type: 3}
-  - Key: enemy_alpha
-    Sprite: {fileID: 21300000, guid: ddbc16006c6aaef459209ba28e8d4805, type: 3}
   - Key: enemy_archer
     Sprite: {fileID: 21300000, guid: 6ae25e1e96ea57642a65fe48d6958c6e, type: 3}
-  - Key: enemy_banshee
-    Sprite: {fileID: 21300000, guid: bb8b7a56499c4b97b79676cf29b5c278, type: 3}
   - Key: enemy_bard
     Sprite: {fileID: 21300000, guid: f37c59a87e85d0546997efa12ac403df, type: 3}
   - Key: enemy_bat
@@ -45,50 +41,20 @@ MonoBehaviour:
     Sprite: {fileID: 21300000, guid: 18d15379cf2c37c4b90bfc897848d4bc, type: 3}
   - Key: enemy_bloat
     Sprite: {fileID: 21300000, guid: 59becbf595df4ebf9276bf7002e3791d, type: 3}
-  - Key: enemy_bloodmage
-    Sprite: {fileID: 21300000, guid: b3e6d23b0bbe83741a822576334bf297, type: 3}
-  - Key: enemy_blowgun
-    Sprite: {fileID: 21300000, guid: e0f785b7cb91f8b41a4db782e181aa14, type: 3}
-  - Key: enemy_bogwitch
-    Sprite: {fileID: 21300000, guid: 86c6be9e963fef04987e707fdae137d4, type: 3}
-  - Key: enemy_bride
-    Sprite: {fileID: 21300000, guid: fc79623b9cdf2984f8566690e0e275b9, type: 3}
-  - Key: enemy_brute
-    Sprite: {fileID: 21300000, guid: 1a8ea245c6b2432886fff03b7316eb47, type: 3}
   - Key: enemy_cleric
     Sprite: {fileID: 21300000, guid: 5028f07a4a7b1b44d9f018fb1daefad5, type: 3}
-  - Key: enemy_croc
-    Sprite: {fileID: 21300000, guid: 8fa25d9732f09c040a548de0d9938695, type: 3}
-  - Key: enemy_crow
-    Sprite: {fileID: 21300000, guid: 204a253cbf2277c4c8589419ba75282b, type: 3}
-  - Key: enemy_deathknight
-    Sprite: {fileID: 21300000, guid: 090cde8308623744282cfc0c36b5b709, type: 3}
   - Key: enemy_driller
     Sprite: {fileID: 21300000, guid: cec6eff71a9a2c34c94ecdda74ecec8d, type: 3}
-  - Key: enemy_druid
-    Sprite: {fileID: 21300000, guid: a03c74b4dd2d34348af255c70bd97580, type: 3}
-  - Key: enemy_dryad
-    Sprite: {fileID: 21300000, guid: 11b70f41e8dd15448b8452fa121d8277, type: 3}
-  - Key: enemy_dwarfking
-    Sprite: {fileID: 21300000, guid: e88f27bfacf7e1642841cd5e8cb9c761, type: 3}
   - Key: enemy_eldertree
     Sprite: {fileID: 21300000, guid: 4bf15a070b0cb72499677bebbcd3e725, type: 3}
-  - Key: enemy_elfarcher
-    Sprite: {fileID: 21300000, guid: aab974a9b1d7d0d4c8a615dd711d5719, type: 3}
-  - Key: enemy_elfqueen
-    Sprite: {fileID: 21300000, guid: 28566e02abf52ad43802564520af2ff8, type: 3}
   - Key: enemy_fledgling
     Sprite: {fileID: 21300000, guid: 2997ca39c124c8c4dbdcae15e7ebc933, type: 3}
   - Key: enemy_froglet
     Sprite: {fileID: 21300000, guid: 3220af5139b1a234ab95e89e03b6cc8c, type: 3}
-  - Key: enemy_frogshaman
-    Sprite: {fileID: 21300000, guid: 7e77929ad70cc8542910b29c26c150e5, type: 3}
   - Key: enemy_gargoyle
     Sprite: {fileID: 21300000, guid: 9ec2b03095e51e543b625a032ca01d48, type: 3}
   - Key: enemy_ghost
     Sprite: {fileID: 21300000, guid: 654f0a71205008e42bf21af407cb8b6e, type: 3}
-  - Key: enemy_ghoulking
-    Sprite: {fileID: 21300000, guid: d996adf6841518247a8d094c7d60b3e1, type: 3}
   - Key: enemy_golem
     Sprite: {fileID: 21300000, guid: c63fe15cc2050654dafa80527c0f9796, type: 3}
   - Key: enemy_gunner
@@ -99,8 +65,6 @@ MonoBehaviour:
     Sprite: {fileID: 21300000, guid: 95fc4be1b43e8b14381af3f175d87fe2, type: 3}
   - Key: enemy_huntress
     Sprite: {fileID: 21300000, guid: fa0f9a029348a9341a461c87e4bfbed6, type: 3}
-  - Key: enemy_icearcher
-    Sprite: {fileID: 21300000, guid: ebb7aba3a0aa3874bae8362c9aa6f887, type: 3}
   - Key: enemy_kingcroc
     Sprite: {fileID: 21300000, guid: f83fc91f337154b4ebf8dfe777819025, type: 3}
   - Key: enemy_knight
@@ -123,50 +87,32 @@ MonoBehaviour:
     Sprite: {fileID: 21300000, guid: 6958e10a5e6a9074195505db9aa31e2f, type: 3}
   - Key: enemy_plague
     Sprite: {fileID: 21300000, guid: 29214424f5a7d614588d0a26bf625c69, type: 3}
-  - Key: enemy_pumpkin
-    Sprite: {fileID: 21300000, guid: 41ae6b9379871e144ba3bda95f733f20, type: 3}
   - Key: enemy_pyro
     Sprite: {fileID: 21300000, guid: 13ed4a8ed059f8042be1b8836d286912, type: 3}
   - Key: enemy_queen
     Sprite: {fileID: 21300000, guid: dd0b0b6b5005b1e44947eefdd1e5b24e, type: 3}
-  - Key: enemy_raider
-    Sprite: {fileID: 21300000, guid: 90bf600537ba19344a3ac3f7c61edc3e, type: 3}
   - Key: enemy_rider
     Sprite: {fileID: 21300000, guid: cc042e23a39306f42b4d3e4e9f4769e3, type: 3}
   - Key: enemy_sapper
     Sprite: {fileID: 21300000, guid: 3b27efd93c1ddcf49acc4c96cbfd9451, type: 3}
-  - Key: enemy_scout
-    Sprite: {fileID: 21300000, guid: ce8f62c20172ad240b04bb62454b18df, type: 3}
-  - Key: enemy_shaman
-    Sprite: {fileID: 21300000, guid: 1352e11cd8cb6ea45af6aa890f9f2347, type: 3}
   - Key: enemy_shieldbearer
     Sprite: {fileID: 21300000, guid: 7b2d8066214fb9244aa14d0b1ec2f8d7, type: 3}
   - Key: enemy_skeleton
     Sprite: {fileID: 21300000, guid: 6761c191ebdec104f86da0286f535602, type: 3}
-  - Key: enemy_slayer
-    Sprite: {fileID: 21300000, guid: 3711cfd39152ced4da59288343f45009, type: 3}
   - Key: enemy_snowman
     Sprite: {fileID: 21300000, guid: c24f401dddd305d438a4f379779a73ed, type: 3}
   - Key: enemy_thief
     Sprite: {fileID: 21300000, guid: 477d54b592e87dd45a680ecd05c306a7, type: 3}
-  - Key: enemy_thrall
-    Sprite: {fileID: 21300000, guid: 59754132932964e4bab64f0a5251527a, type: 3}
   - Key: enemy_toad
     Sprite: {fileID: 21300000, guid: 8b35870434b440a448ef430806b083d1, type: 3}
-  - Key: enemy_treant
-    Sprite: {fileID: 21300000, guid: 7fac11ea5f9dfde478980bb8027cfc75, type: 3}
   - Key: enemy_vampirelord
     Sprite: {fileID: 21300000, guid: 7b396aabbff4ce743a9c4c0dd0ae005b, type: 3}
   - Key: enemy_warden
     Sprite: {fileID: 21300000, guid: 9e8bbf2984c8b0746a240143261adc4d, type: 3}
   - Key: enemy_warrior
     Sprite: {fileID: 21300000, guid: 437ceb3eeff8b7949b19346c52351ba6, type: 3}
-  - Key: enemy_werewolf
-    Sprite: {fileID: 21300000, guid: 5bc9a9018556f514b84d9935205e0b47, type: 3}
   - Key: enemy_wolfrider
     Sprite: {fileID: 21300000, guid: 978f2c0e43dfd0045bee5f0f74dc8e54, type: 3}
-  - Key: enemy_yeti
-    Sprite: {fileID: 21300000, guid: 5843ed47722c1754bb02f354d716780f, type: 3}
   - Key: enemy_zombie
     Sprite: {fileID: 21300000, guid: a4b0f1cd4969cfc47b5af4bdfeb4cc4e, type: 3}
   - Key: item_bell

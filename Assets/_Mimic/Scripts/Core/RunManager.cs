@@ -194,7 +194,11 @@ public class RunManager : UnityEngine.MonoBehaviour
     // unlocks (rarity > 0), not a booster with nothing to boost, not one the guided run keeps off (the Coin Pouch,
     // TutorialRuntime.KeepsItemOff). It allocates nothing.
     private bool Offered(ItemDef d) =>
-        d.Rarity > 0 && d.Chapter <= ItemChapter && !BoostsNothing(d) && !TutorialRuntime.KeepsItemOff(this, d);
+        d.Rarity > 0 && Reached(d) && !BoostsNothing(d) && !TutorialRuntime.KeepsItemOff(this, d);
+
+    // An item this run's chapter has brought in (ItemDef.Chapter <= ItemChapter). A foe's loot table holds the items of
+    // every chapter it walks in (2026-12-17); it drops only these (LootManager.Roll).
+    internal bool Reached(ItemDef d) => d.Chapter <= ItemChapter;
 
     // The chapter whose items (ItemDef.Chapter) this run brings in: its own, but chapter 1's Nightmare takes chapter 5's,
     // its first loop (the user's call, 2026-11-25: chapter 1's Nightmare has the items chapter 5's Nightmare has).
@@ -948,7 +952,7 @@ public class RunManager : UnityEngine.MonoBehaviour
         if (id == null && cheat)
         {
             _pool.Clear();
-            foreach (var d in Data.Items) if (d.Rarity > 0 && d.Chapter <= ItemChapter) _pool.Add(d.Id);
+            foreach (var d in Data.Items) if (d.Rarity > 0 && Reached(d)) _pool.Add(d.Id);
             if (_pool.Count > 0) id = Rng.Pick(_pool);
         }
         if (id == null) return false;

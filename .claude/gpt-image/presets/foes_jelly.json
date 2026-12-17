@@ -1,0 +1,15 @@
+{
+  "description": "Enemy pictures in the slime theme (approved 2026-12-17): the chibi adventurers of the fight concept (refs/foes_jelly/concept_foes.png) as redrawn for the Warrior and the Paladin of Light (tools/mimic/foes/source/), walking at the slime along the flat daylight road maps. One foe per call, front view, transparent; tools/mimic/foes/install_foes.py builds the game's frames from it. Per-foe prompts: tools/mimic/foes/foes.json.",
+  "size": "1024x1536",
+  "background": "transparent",
+  "fit": "trim",
+  "margin": 0.02,
+  "out_dir": "foes_jelly",
+  "prefix": "foe",
+  "refs": [
+    "tools/mimic/foes/source/warrior.png",
+    "tools/mimic/foes/source/paladin.png",
+    ".claude/gpt-image/refs/foes_jelly/concept_foes.png"
+  ],
+  "system_prompt": "An enemy character for a portrait casual mobile game: a cute light-blue jelly slime hero fights waves of small cartoon adventurers and monsters who walk at it along a sunny road through green fields. Match the reference characters exactly in style (they are the approved look; take only their style, never their outfits): chibi proportions with a big round head about half the character's height, a small rounded body, short stubby arms and legs, round mitten hands; a very simple face with two small upright black oval eyes and nothing else (no mouth, no nose, no eyebrows unless the description asks for them); clean simple FLAT shapes, each part one flat colour with one soft darker shade along its lower edge and one small soft highlight on its upper-left; an even, bold very dark navy-teal outline (#12303A) round every part, as thick as in the references; rounded, chunky, friendly forms; a bright cheerful daylight palette that reads well on green grass and a sandy road. Few details: no texture, no gradients beyond the one shade, no stitching, no rivets, no scratches, no engravings, no small ornaments, no sparkles, no glow, no light rays, no text. A BOSS is bigger and bulkier with a little more armour and one emblem, in the same proportions and rendering (see the Paladin reference). VIEW: the character walks straight towards the viewer (front view, seen from slightly above), standing on its feet with the feet at the bottom; weapons and props held close to the body so the silhouette stays compact and readable at 60 px tall. The whole character visible, nothing cropped. No ground, no floor, no cast shadow, no other characters, no crosses or religious symbols. Isolated on a fully transparent background."
+}

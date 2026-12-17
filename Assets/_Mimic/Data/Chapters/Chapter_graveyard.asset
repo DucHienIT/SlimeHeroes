@@ -42,7 +42,7 @@ MonoBehaviour:
         N: 3
         Gap: 3
         HpMul: 1
-    - Name: A Murder of Crows
+    - Name: A Cloud of Bats
       Boss: 
       Spawns:
       - T: 1
@@ -51,10 +51,10 @@ MonoBehaviour:
         Gap: 2.2
         HpMul: 1
       - T: 4
-        Type: crow
+        Type: bat
         N: 6
         Gap: 1.6
-        HpMul: 1
+        HpMul: 1.2
       - T: 9
         Type: skeleton
         N: 2
@@ -74,15 +74,15 @@ MonoBehaviour:
         Gap: 3
         HpMul: 1
       - T: 7
-        Type: banshee
+        Type: bard
         N: 1
         Gap: 0
-        HpMul: 1
+        HpMul: 1.06
       - T: 10
-        Type: crow
+        Type: bat
         N: 2
         Gap: 3
-        HpMul: 1
+        HpMul: 1.2
     - Name: The Raiser
       Boss: 
       Spawns:
@@ -97,17 +97,17 @@ MonoBehaviour:
         Gap: 0
         HpMul: 1
       - T: 6
-        Type: pumpkin
+        Type: sapper
         N: 3
         Gap: 3
-        HpMul: 1
+        HpMul: 1.13
       - T: 9
         Type: skeleton
         N: 3
         Gap: 3
         HpMul: 1
-    - Name: 'BOSS: The Ghoul King'
-      Boss: ghoulking
+    - Name: 'BOSS: The Elder Treant'
+      Boss: eldertree
       Spawns:
       - T: 1
         Type: zombie
@@ -115,15 +115,15 @@ MonoBehaviour:
         Gap: 2.5
         HpMul: 1
       - T: 6
-        Type: ghoulking
+        Type: eldertree
         N: 1
         Gap: 0
-        HpMul: 1
+        HpMul: 0.769
       - T: 12
-        Type: crow
+        Type: bat
         N: 3
         Gap: 3
-        HpMul: 1
+        HpMul: 1.2
       - T: 16
         Type: skeleton
         N: 2
@@ -143,28 +143,28 @@ MonoBehaviour:
         Gap: 8
         HpMul: 1
       - T: 6
-        Type: crow
+        Type: bat
         N: 4
         Gap: 2.5
-        HpMul: 1
+        HpMul: 1.2
       - T: 10
-        Type: pumpkin
+        Type: sapper
         N: 2
         Gap: 4
-        HpMul: 1
+        HpMul: 1.13
       - T: 12
         Type: bloat
         N: 1
         Gap: 0
         HpMul: 1
-    - Name: Pumpkin Patch
+    - Name: Lit Fuses
       Boss: 
       Spawns:
       - T: 1
-        Type: pumpkin
+        Type: sapper
         N: 5
         Gap: 2.5
-        HpMul: 1
+        HpMul: 1.13
       - T: 2
         Type: zombie
         N: 6
@@ -199,15 +199,15 @@ MonoBehaviour:
         Gap: 3
         HpMul: 1
       - T: 8
-        Type: crow
+        Type: bat
         N: 4
         Gap: 2.5
-        HpMul: 1
+        HpMul: 1.2
       - T: 11
-        Type: banshee
+        Type: bard
         N: 1
         Gap: 0
-        HpMul: 1
+        HpMul: 1.06
     - Name: The Dead Rise
       Boss: 
       Spawns:
@@ -222,20 +222,20 @@ MonoBehaviour:
         Gap: 3
         HpMul: 1
       - T: 5
-        Type: crow
+        Type: bat
         N: 6
         Gap: 2.5
-        HpMul: 1
+        HpMul: 1.2
       - T: 7
         Type: ghost
         N: 3
         Gap: 4
         HpMul: 1
       - T: 9
-        Type: banshee
+        Type: bard
         N: 2
         Gap: 4
-        HpMul: 1
+        HpMul: 1.06
       - T: 11
         Type: plague
         N: 2
@@ -265,15 +265,15 @@ MonoBehaviour:
         Gap: 0
         HpMul: 1
       - T: 12
-        Type: crow
+        Type: bat
         N: 4
         Gap: 3
-        HpMul: 1
+        HpMul: 1.2
       - T: 14
-        Type: banshee
+        Type: bard
         N: 1
         Gap: 0
-        HpMul: 1
+        HpMul: 1.06
       - T: 16
         Type: bloat
         N: 1

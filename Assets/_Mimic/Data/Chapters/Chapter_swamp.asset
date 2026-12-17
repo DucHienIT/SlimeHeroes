@@ -38,11 +38,11 @@ MonoBehaviour:
         Gap: 2.2
         HpMul: 1
       - T: 6
-        Type: blowgun
+        Type: archer
         N: 2
         Gap: 4
-        HpMul: 1
-    - Name: Darts in the Reeds
+        HpMul: 0.95
+    - Name: Arrows in the Reeds
       Boss: 
       Spawns:
       - T: 1
@@ -51,10 +51,10 @@ MonoBehaviour:
         Gap: 2.2
         HpMul: 1
       - T: 5
-        Type: blowgun
+        Type: archer
         N: 4
         Gap: 3
-        HpMul: 1
+        HpMul: 0.95
       - T: 10
         Type: thief
         N: 2
@@ -64,21 +64,21 @@ MonoBehaviour:
       Boss: 
       Spawns:
       - T: 1
-        Type: croc
+        Type: miner
         N: 3
         Gap: 4
-        HpMul: 1
+        HpMul: 1.36
       - T: 3
         Type: lizard
         N: 6
         Gap: 2
         HpMul: 1
       - T: 8
-        Type: blowgun
+        Type: archer
         N: 2
         Gap: 4
-        HpMul: 1
-    - Name: Frog Magic
+        HpMul: 0.95
+    - Name: Swamp Healers
       Boss: 
       Spawns:
       - T: 1
@@ -87,22 +87,22 @@ MonoBehaviour:
         Gap: 1.8
         HpMul: 1
       - T: 4
-        Type: blowgun
+        Type: archer
         N: 3
         Gap: 3
-        HpMul: 1
+        HpMul: 0.95
       - T: 6
-        Type: frogshaman
+        Type: cleric
         N: 1
         Gap: 0
-        HpMul: 1
+        HpMul: 1.08
       - T: 8
-        Type: croc
+        Type: miner
         N: 2
         Gap: 5
-        HpMul: 1
-    - Name: 'BOSS: King Croc'
-      Boss: kingcroc
+        HpMul: 1.36
+    - Name: 'BOSS: The Ice Queen'
+      Boss: queen
       Spawns:
       - T: 1
         Type: lizard
@@ -110,20 +110,20 @@ MonoBehaviour:
         Gap: 2.5
         HpMul: 1
       - T: 6
-        Type: kingcroc
+        Type: queen
         N: 1
         Gap: 0
-        HpMul: 1
+        HpMul: 0.15
       - T: 12
-        Type: blowgun
+        Type: archer
         N: 3
         Gap: 4
-        HpMul: 1
+        HpMul: 0.95
       - T: 16
-        Type: frogshaman
+        Type: cleric
         N: 1
         Gap: 0
-        HpMul: 1
+        HpMul: 1.08
     - Name: Big Toads
       Boss: 
       Spawns:
@@ -138,28 +138,28 @@ MonoBehaviour:
         Gap: 1.8
         HpMul: 1
       - T: 6
-        Type: blowgun
+        Type: archer
         N: 3
         Gap: 3
-        HpMul: 1
+        HpMul: 0.95
       - T: 10
-        Type: croc
+        Type: miner
         N: 2
         Gap: 5
-        HpMul: 1
+        HpMul: 1.36
     - Name: Mud Season
       Boss: 
       Spawns:
       - T: 1
-        Type: frogshaman
+        Type: cleric
         N: 2
         Gap: 8
-        HpMul: 1
+        HpMul: 1.08
       - T: 2
-        Type: croc
+        Type: miner
         N: 4
         Gap: 4
-        HpMul: 1
+        HpMul: 1.36
       - T: 3
         Type: lizard
         N: 8
@@ -174,15 +174,15 @@ MonoBehaviour:
       Boss: 
       Spawns:
       - T: 1
-        Type: blowgun
+        Type: archer
         N: 6
         Gap: 2.5
-        HpMul: 1
+        HpMul: 0.95
       - T: 4
-        Type: croc
+        Type: miner
         N: 4
         Gap: 4
-        HpMul: 1
+        HpMul: 1.36
       - T: 8
         Type: toad
         N: 3
@@ -202,32 +202,32 @@ MonoBehaviour:
       Boss: 
       Spawns:
       - T: 1
-        Type: croc
+        Type: miner
         N: 5
         Gap: 4
-        HpMul: 1
+        HpMul: 1.36
       - T: 2
         Type: lizard
         N: 12
         Gap: 1.4
         HpMul: 1
       - T: 6
-        Type: blowgun
+        Type: archer
         N: 4
         Gap: 4
-        HpMul: 1
+        HpMul: 0.95
       - T: 8
         Type: toad
         N: 3
         Gap: 5
         HpMul: 1
       - T: 10
-        Type: frogshaman
+        Type: cleric
         N: 2
         Gap: 8
-        HpMul: 1
-    - Name: 'BOSS: The Bog Witch'
-      Boss: bogwitch
+        HpMul: 1.08
+    - Name: 'BOSS: King Croc'
+      Boss: kingcroc
       Spawns:
       - T: 1
         Type: lizard
@@ -235,25 +235,25 @@ MonoBehaviour:
         Gap: 1.6
         HpMul: 1
       - T: 4
-        Type: croc
+        Type: miner
         N: 3
         Gap: 4
-        HpMul: 1
+        HpMul: 1.36
       - T: 8
-        Type: bogwitch
+        Type: kingcroc
         N: 1
         Gap: 0
-        HpMul: 1
+        HpMul: 5.833
       - T: 12
         Type: toad
         N: 2
         Gap: 6
         HpMul: 1
       - T: 16
-        Type: frogshaman
+        Type: cleric
         N: 1
         Gap: 0
-        HpMul: 1
+        HpMul: 1.08
     Gifts:
     - croctooth
     - venom

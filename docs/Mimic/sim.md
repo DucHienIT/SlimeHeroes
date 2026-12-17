@@ -537,6 +537,63 @@ Where the 427 losses of the 640 runs are now: wave 9 (The Night Court) 120, wave
 wave 10 (the Vampire Lord, left at about 29% HP) 56, waves 1-3 33, waves 6-7 45. The most foes on the field at once: 23,
 at wave 9. Wins end at about 81% HP.
 
+### 42 foes, met again from chapter to chapter (2026-12-17)
+
+The user's call (2026-12-17): too many new foes in each chapter; cut them by half and let the rest come back in later
+chapters, keeping one or two small foes of its own in each chapter. 69 foes became **42 (32 + 10 bosses)**. Chapters
+1-4 keep theirs (the shared ones come from there); chapter 5 keeps the Wolf Rider and the Living Snowman, 6 the Lizard
+Warrior and the Bloated Toad (with its Froglets), 7 the Elf Warden and the Pixie, 8 the Zombie and the Carrion Bloat
+(the Vampire Bat comes in here, for the Grave Crow), 9 the Fledgling Vampire and the Gargoyle. The 27 cut foes were taken out of `Enemies.asset`, `FoeArt.asset`,
+`IconCatalog.asset` and `MimicPalette.asset`, and their pictures deleted.
+
+- **A cut foe's spawn lines** spawn the foe that took it over, with `SpawnDef.HpMul` = its HP over the new foe's, so
+  each line keeps its HP (two decimals). Everything else is the new foe's: damage, speed, armour, skills.
+
+  | Cut foe (chapter) | Now | `HpMul` |
+  |---|---|---|
+  | Frost Raider (5) | Berserker | 0.64 (it hits 13 where the Raider hit 7, armour 1) |
+  | Ice Archer (5), Blowgun Hunter (6), Elf Archer (7) | Archer | 1 / 0.95 / 1 (no dodge any more) |
+  | Frost Shaman (5), Dryad (7), Blood Mage (9) | Plague Doctor | 0.91 |
+  | Croc Brute (6) | Dwarf Miner (burrows like the Croc swam) | 1.36 |
+  | Frog Shaman (6), Vampire Bride (9) | Cleric | 1.08 / 1.04 |
+  | Elf Scout (7) | Ghost | 1.11 |
+  | Treant (7), Stitched Brute (9) | Ogre Mercenary | 0.52 / 0.73 |
+  | Elf Druid (7) | Mage | 1.09 |
+  | Grave Crow (8) | Vampire Bat (the Bloat now splits into Bats, the Horseman calls Bats) | 1.2 |
+  | Pumpkin Head (8) | Bomb Goblin | 1.13 |
+  | Banshee (8) | Wandering Bard | 1.06 |
+  | Blood Thrall (9) | Skeleton | 1.58 |
+  | Werewolf (9) | Berserker | 0.91 |
+
+- **Bosses chain**: a chapter's wave 5 boss is the last chapter's wave 10 boss. `HpMul` = the HP of the boss it
+  replaced over its own, so each boss wave keeps its HP (a boss ignores the wave's and the chapter's multipliers,
+  not its spawn line's). Its damage and skills are its own: the Lair's wave 10 is the Dragon Huntress at 4800 HP with
+  her 7-damage arrows, where the Dragonslayer hit 30.
+
+  | Chapter | Wave 5 | Wave 10 |
+  |---|---|---|
+  | 1 Crypt | Paladin of Light | Legendary Hero |
+  | 2 Mine | Legendary Hero x0.567 (was the Crystal Golem) | Crystal Golem x2.059 (the Drill King) |
+  | 3 Necropolis | Crystal Golem x1.176 (the Ancient Lich) | Ancient Lich x1.833 (the Death Knight) |
+  | 4 Lair | Ancient Lich x0.833 (the Dragon Huntress) | Dragon Huntress x4.8 (the Dragonslayer) |
+  | 5 Frostfang | Dragon Huntress x1.1 (the Great Yeti) | The Ice Queen |
+  | 6 Swamp | The Ice Queen x0.15 (King Croc) | King Croc x5.833 (the Bog Witch) |
+  | 7 Elderwood | King Croc x1.083 (the Elder Treant) | The Elder Treant x6.154 (the Elf Queen) |
+  | 8 Gravemoor | The Elder Treant x0.769 (the Ghoul King) | The Headless Horseman |
+  | 9 Castle | The Headless Horseman x0.065 (the Werewolf Alpha) | The Vampire Lord |
+
+  The boss wave takes the boss's own wave name (`'BOSS: Crystal Golem'`). The Encyclopedia shows a boss's HP without
+  the spawn line's `HpMul`, the HP of the chapter it was made for.
+- **Loot**: each cut foe's loot table was added to the one that took it over (a cut boss's to the boss that took its
+  wave). `LootManager.Roll` drops only the items the chapter has reached (`RunManager.Reached`, `ItemDef.Chapter`), so
+  the Archer of chapter 1 does not drop the Elven Bow it brings to chapter 7.
+- **Wave names** that named a cut foe: Swamp *Darts in the Reeds* → *Arrows in the Reeds*, *Frog Magic* → *Swamp
+  Healers*; Elderwood *Living Bark* → *Heavy Steps*; Gravemoor *A Murder of Crows* → *A Cloud of Bats*, *Pumpkin Patch*
+  → *Lit Fuses*; Castle *The Brides* → *Dark Chapel*.
+- **Old saves**: a foe met that the game no longer has counts for nothing (`CollectionManager.FoesMet` / `UnpaidFoes`:
+  no card, no coins). Lifetime kills still count it.
+- **Not re-measured**: the win rates above are from before the cut.
+
 ## Where it leaves the demo: chapter 1 is 5 waves, then the chapters loop
 
 Since 2026-11-12 (the user's call: a new player should win chapter 1 sooner, and the game should not end after

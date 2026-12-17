@@ -115,13 +115,45 @@ the effect (all adjacent items +damage / +speed, adjacent blades +damage). The i
 those with their `.meta`, then run the Art Tables refresh, and grep the prefabs for their GUIDs (a
 prefab can hold one as a placeholder sprite).
 
-**Chapters 5 to 7's foes are ChatGPT pictures since 2026-12-09** (the user's call): three concept lineups drawn from
+**42 foes since 2026-12-17** (the roster cut, [sim.md](sim.md) "42 foes, met again from chapter to chapter"): `FoeArt`,
+`IconCatalog` and `MimicPalette` list only those. The 27 cut foes' pictures (Frost Raider, Great Yeti, Croc Brute, Elf
+Queen, Werewolf Alpha...: 135 sprites in `Art/Enemies/`, 27 portraits in `Art/Icons/`) and their `art_pivots.json`
+entries were deleted the same day (the user's call).
+
+### The foes' art in the slime theme (2026-12-17, `tools/mimic/foes/`)
+
+The user's call (2026-12-17): the foes look like the chibi adventurers of the approved fight concept
+(`GPTImage/ui_concept`), not the old Mimic's: a big round head, two black oval eyes and nothing else on the face
+(a skull, a goblin's grin, a toad's mouth where the foe needs one), flat colours with one shade and one highlight, the
+UI's dark teal outline `#12303A`. A first try with other body shapes and more detail (bean, 3-heads hero, brawler) was
+turned down for this one. Every foe, its enraged / broken form, bone piles, coffin and wings is a gpt-image picture,
+drawn by preset `foes_jelly` (`.claude/gpt-image/presets/`; its refs are the two the user picked, the Warrior and the
+Paladin of Light, and the concept's three foes).
+
+- `foes.json`: what each picture shows (the preset carries the style); a variant redraws its foe's picture (`edit`)
+  or refers to it (`ref`).
+- `gen_foes.py [names] [--jobs 8]`: draws what has no picture in `source/` yet into `GPTImage/foes_jelly/foe_v3_*`;
+  `--keep names` copies the drafts that passed into `source/` (trimmed).
+- `source/{name}.png`: the pictures the game is built from, full size.
+- `install_foes.py [ids] [--sheet]`: writes the game's sprites under their old names (the `.meta`, `FoeArt` and every
+  reference stay) and their `art_pivots.json` entries: idle with the pivot on the feet, `_flash` (everything lighter
+  than the ink turns white), `_stepA` / `_stepB` for the foes that walk (the old bake's leg band: the bottom 0.3r cut at
+  the gap between the feet, each half stretched / shrunk by 0.15r), the enraged / broken forms with theirs, the bone
+  piles and coffin, the wings (pivot on the root), and the Encyclopedia portrait `Icons/enemy_{id}.png` (256, wings
+  on, a soft shadow). Each sprite keeps the logical size its old one had (content height; a pile's or wing's width),
+  read from the PNG and its ppu, so it can run again; a flyer keeps the 34 px hover gap under its body. The burrow
+  mounds (miner, King Croc, zombie) are still the bake's.
+- **4 texture px a logical px** (PPU 400): a foe is drawn x2.25 (`FoeView._size`) and up to K 1.43 at the mouth
+  (`Rules.Fpv`), ~4.8 screen px a logical px on a 1080-wide phone; the old bake's 2 (shipped at 1.5) was blown up
+  ~2.5x there. `TextureOverrides` ships `Enemies/` above 2x as drawn. The Field atlas grows to several 2048 pages.
+
+*History, replaced by the section above on 2026-12-17:* **Chapters 5 to 7's foes were ChatGPT pictures from 2026-12-09** (the user's call): three concept lineups drawn from
 a sheet of chapters 1-4's foes, cut apart and fitted into the old sprites by a local script (same height and feet, wider
 canvas where needed, so `art_pivots.json`'s pivot x moved); flash, stepA / stepB and the enraged frames (Yeti, King
 Croc) and the bestiary icons were rebuilt from them the way the bake builds them. The crocs' `burrow` ripples are
 unchanged (their pale rings were cut out later, see below). The rest of the paragraph below describes how they were first made.
 
-**Chapters 5 to 9's art is drawn in code for now** (2026-12-08, the user's call: no image service, "gen tạm"; for
+*History:* **Chapters 5 to 9's art was drawn in code at first** (2026-12-08, the user's call: no image service, "gen tạm"; for
 chapter 7, code first and painted pictures later): their foes and the bosses' enraged forms (`source/soldiers/`:
 chapter 5's seven and the Great Yeti's, chapter 6's eight and King Croc's, chapter 7's nine, chapter 8's five with the
 Ghoul King's and the Horseman's and the Zombie lying in its grave, `zombie_bones`, chapter 9's nine with the Werewolf's,

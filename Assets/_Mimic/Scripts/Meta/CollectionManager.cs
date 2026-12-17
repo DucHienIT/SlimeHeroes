@@ -16,7 +16,19 @@ public class CollectionManager : MonoBehaviour
     private int StarCoins => _database.Data.Rules.Meta.ItemStarCoins;
     public int FoeCoins => _database.Data.Rules.Meta.FoeCoins;
 
-    public int FoesMet => P.Foes.Count;
+    // Foes met that the game still has: a save from before the roster cut (2026-12-17, 69 foes to 42) keeps the ones
+    // since gone, and they count for nothing (no card, no coins).
+    public int FoesMet
+    {
+        get
+        {
+            var data = _database.Data;
+            int n = 0;
+            foreach (var type in P.Foes.Keys) if (data.HasEnemy(type)) n++;
+            return n;
+        }
+    }
+
     public bool FoeSeen(string type) => P.Foes.ContainsKey(type);
     public int FoeKills(string type) => P.Foes.TryGetValue(type, out int k) ? k : 0;
 
@@ -112,13 +124,14 @@ public class CollectionManager : MonoBehaviour
     // Met and not paid yet (a save from before foes paid owes every foe it has met).
     public bool FoeUnpaid(string type) => P.Foes.ContainsKey(type) && !P.FoesPaid.Contains(type);
 
-    // Foes with coins waiting (the Enemies tab's count).
+    // Foes with coins waiting (the Enemies tab's count); a foe since removed from the game waits for nothing (FoesMet).
     public int UnpaidFoes
     {
         get
         {
+            var data = _database.Data;
             int n = 0;
-            foreach (var kv in P.Foes) if (!P.FoesPaid.Contains(kv.Key)) n++;
+            foreach (var kv in P.Foes) if (!P.FoesPaid.Contains(kv.Key) && data.HasEnemy(kv.Key)) n++;
             return n;
         }
     }

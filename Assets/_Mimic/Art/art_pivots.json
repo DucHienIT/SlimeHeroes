@@ -127,124 +127,12 @@
    ]
   },
   {
-   "file": "Enemies/alpha/enemy_alpha_enraged_flash.png",
-   "pivot": [
-    0.502,
-    0.0061
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/alpha/enemy_alpha_enraged_stepA.png",
-   "pivot": [
-    0.502,
-    0.053
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/alpha/enemy_alpha_enraged_stepB.png",
-   "pivot": [
-    0.502,
-    0.053
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/alpha/enemy_alpha_enraged.png",
-   "pivot": [
-    0.502,
-    0.0061
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/alpha/enemy_alpha_flash.png",
-   "pivot": [
-    0.4992,
-    0.0061
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/alpha/enemy_alpha_stepA.png",
-   "pivot": [
-    0.4992,
-    0.053
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/alpha/enemy_alpha_stepB.png",
-   "pivot": [
-    0.4992,
-    0.053
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/alpha/enemy_alpha.png",
-   "pivot": [
-    0.4992,
-    0.0061
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
    "file": "Enemies/archer/enemy_archer_flash.png",
    "pivot": [
-    0.563,
-    0.0225
+    0.4649,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -255,10 +143,10 @@
   {
    "file": "Enemies/archer/enemy_archer_stepA.png",
    "pivot": [
-    0.569,
-    0.0671
+    0.4649,
+    0.0547
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -269,10 +157,10 @@
   {
    "file": "Enemies/archer/enemy_archer_stepB.png",
    "pivot": [
-    0.569,
-    0.0671
+    0.4649,
+    0.0547
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -283,10 +171,10 @@
   {
    "file": "Enemies/archer/enemy_archer.png",
    "pivot": [
-    0.569,
-    0.0149
+    0.4649,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -297,10 +185,10 @@
   {
    "file": "Enemies/bard/enemy_bard_flash.png",
    "pivot": [
-    0.4759,
-    0.014
+    0.4692,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -311,10 +199,10 @@
   {
    "file": "Enemies/bard/enemy_bard_stepA.png",
    "pivot": [
-    0.4754,
-    0.0633
+    0.4692,
+    0.0515
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -325,10 +213,10 @@
   {
    "file": "Enemies/bard/enemy_bard_stepB.png",
    "pivot": [
-    0.4754,
-    0.0633
+    0.4692,
+    0.0515
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -339,10 +227,10 @@
   {
    "file": "Enemies/bard/enemy_bard.png",
    "pivot": [
-    0.4754,
-    0.014
+    0.4692,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -353,10 +241,10 @@
   {
    "file": "Enemies/bat/enemy_bat_flash.png",
    "pivot": [
-    0.5,
-    0.0037
+    0.4819,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -367,10 +255,10 @@
   {
    "file": "Enemies/bat/enemy_bat_stepA.png",
    "pivot": [
-    0.5,
-    0.0037
+    0.4819,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -381,10 +269,10 @@
   {
    "file": "Enemies/bat/enemy_bat_stepB.png",
    "pivot": [
-    0.5,
-    0.0037
+    0.4819,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -395,10 +283,10 @@
   {
    "file": "Enemies/bat/enemy_bat_wing_flash.png",
    "pivot": [
-    0.0417,
-    0.2714
+    0,
+    0.3818
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -409,10 +297,10 @@
   {
    "file": "Enemies/bat/enemy_bat_wing.png",
    "pivot": [
-    0.0417,
-    0.2714
+    0,
+    0.3818
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -423,10 +311,10 @@
   {
    "file": "Enemies/bat/enemy_bat.png",
    "pivot": [
-    0.5,
-    0.0037
+    0.4819,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -437,10 +325,10 @@
   {
    "file": "Enemies/berserker/enemy_berserker_enraged_flash.png",
    "pivot": [
-    0.4869,
-    0.0177
+    0.496,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -451,10 +339,10 @@
   {
    "file": "Enemies/berserker/enemy_berserker_enraged_stepA.png",
    "pivot": [
-    0.4869,
-    0.0598
+    0.496,
+    0.0492
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -465,10 +353,10 @@
   {
    "file": "Enemies/berserker/enemy_berserker_enraged_stepB.png",
    "pivot": [
-    0.4869,
-    0.0598
+    0.496,
+    0.0492
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -479,10 +367,10 @@
   {
    "file": "Enemies/berserker/enemy_berserker_enraged.png",
    "pivot": [
-    0.4869,
-    0.0122
+    0.496,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -493,10 +381,10 @@
   {
    "file": "Enemies/berserker/enemy_berserker_flash.png",
    "pivot": [
-    0.4997,
-    0.0201
+    0.4879,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -507,10 +395,10 @@
   {
    "file": "Enemies/berserker/enemy_berserker_stepA.png",
    "pivot": [
-    0.4963,
-    0.0678
+    0.4879,
+    0.0559
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -521,10 +409,10 @@
   {
    "file": "Enemies/berserker/enemy_berserker_stepB.png",
    "pivot": [
-    0.4963,
-    0.0678
+    0.4879,
+    0.0559
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -535,234 +423,10 @@
   {
    "file": "Enemies/berserker/enemy_berserker.png",
    "pivot": [
-    0.4963,
-    0.014
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
+    0.4879,
     0
-   ]
-  },
-  {
-   "file": "Enemies/bloodmage/enemy_bloodmage_flash.png",
-   "pivot": [
-    0.6011,
-    0.0136
    ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/bloodmage/enemy_bloodmage_stepA.png",
-   "pivot": [
-    0.6011,
-    0.0625
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/bloodmage/enemy_bloodmage_stepB.png",
-   "pivot": [
-    0.6011,
-    0.0625
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/bloodmage/enemy_bloodmage.png",
-   "pivot": [
-    0.6011,
-    0.0136
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/blowgun/enemy_blowgun_flash.png",
-   "pivot": [
-    0.4399,
-    0.0141
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/blowgun/enemy_blowgun_stepA.png",
-   "pivot": [
-    0.4399,
-    0.0647
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/blowgun/enemy_blowgun_stepB.png",
-   "pivot": [
-    0.4399,
-    0.0647
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/blowgun/enemy_blowgun.png",
-   "pivot": [
-    0.4399,
-    0.0141
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/bogwitch/enemy_bogwitch_flash.png",
-   "pivot": [
-    0.4736,
-    0.0056
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/bogwitch/enemy_bogwitch_stepA.png",
-   "pivot": [
-    0.4736,
-    0.0526
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/bogwitch/enemy_bogwitch_stepB.png",
-   "pivot": [
-    0.4736,
-    0.0526
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/bogwitch/enemy_bogwitch.png",
-   "pivot": [
-    0.4736,
-    0.0056
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/bride/enemy_bride_flash.png",
-   "pivot": [
-    0.4855,
-    0.0136
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/bride/enemy_bride_stepA.png",
-   "pivot": [
-    0.4855,
-    0.0625
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/bride/enemy_bride_stepB.png",
-   "pivot": [
-    0.4855,
-    0.0625
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/bride/enemy_bride.png",
-   "pivot": [
-    0.4855,
-    0.0136
-   ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -773,10 +437,10 @@
   {
    "file": "Enemies/cleric/enemy_cleric_flash.png",
    "pivot": [
-    0.5153,
-    0.0217
+    0.3711,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -787,10 +451,10 @@
   {
    "file": "Enemies/cleric/enemy_cleric_stepA.png",
    "pivot": [
-    0.5156,
-    0.0647
+    0.3711,
+    0.0526
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -801,10 +465,10 @@
   {
    "file": "Enemies/cleric/enemy_cleric_stepB.png",
    "pivot": [
-    0.5156,
-    0.0647
+    0.3711,
+    0.0526
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -815,248 +479,10 @@
   {
    "file": "Enemies/cleric/enemy_cleric.png",
    "pivot": [
-    0.5156,
-    0.0143
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
+    0.3711,
     0
-   ]
-  },
-  {
-   "file": "Enemies/croc/enemy_croc_burrow0.png",
-   "pivot": [
-    0.4984,
-    0.4705
    ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/croc/enemy_croc_burrow1.png",
-   "pivot": [
-    0.5011,
-    0.4551
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/croc/enemy_croc_burrow2.png",
-   "pivot": [
-    0.4984,
-    0.4143
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/croc/enemy_croc_burrow3.png",
-   "pivot": [
-    0.5011,
-    0.3701
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/croc/enemy_croc_flash.png",
-   "pivot": [
-    0.5474,
-    0.01
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/croc/enemy_croc_stepA.png",
-   "pivot": [
-    0.5474,
-    0.0595
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/croc/enemy_croc_stepB.png",
-   "pivot": [
-    0.5474,
-    0.0595
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/croc/enemy_croc.png",
-   "pivot": [
-    0.5474,
-    0.01
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/crow/enemy_crow_flash.png",
-   "pivot": [
-    0.5,
-    0.007
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/crow/enemy_crow_stepA.png",
-   "pivot": [
-    0.5,
-    0.007
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/crow/enemy_crow_stepB.png",
-   "pivot": [
-    0.5,
-    0.007
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/crow/enemy_crow.png",
-   "pivot": [
-    0.5,
-    0.007
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/deathknight/enemy_deathknight_bones.png",
-   "pivot": [
-    0.4987,
-    0.1751
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/deathknight/enemy_deathknight_flash.png",
-   "pivot": [
-    0.427,
-    0.0079
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/deathknight/enemy_deathknight_stepA.png",
-   "pivot": [
-    0.427,
-    0.0537
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/deathknight/enemy_deathknight_stepB.png",
-   "pivot": [
-    0.427,
-    0.0537
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/deathknight/enemy_deathknight.png",
-   "pivot": [
-    0.427,
-    0.0079
-   ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -1067,10 +493,10 @@
   {
    "file": "Enemies/driller/enemy_driller_flash.png",
    "pivot": [
-    0.4553,
-    0.0192
+    0.4588,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -1081,10 +507,10 @@
   {
    "file": "Enemies/driller/enemy_driller_stepA.png",
    "pivot": [
-    0.4543,
-    0.0662
+    0.4588,
+    0.0535
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -1095,10 +521,10 @@
   {
    "file": "Enemies/driller/enemy_driller_stepB.png",
    "pivot": [
-    0.4543,
-    0.0662
+    0.4588,
+    0.0535
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -1109,178 +535,10 @@
   {
    "file": "Enemies/driller/enemy_driller.png",
    "pivot": [
-    0.4543,
-    0.0192
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
+    0.4588,
     0
-   ]
-  },
-  {
-   "file": "Enemies/druid/enemy_druid_flash.png",
-   "pivot": [
-    0.4946,
-    0.0139
    ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/druid/enemy_druid_stepA.png",
-   "pivot": [
-    0.4946,
-    0.0638
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/druid/enemy_druid_stepB.png",
-   "pivot": [
-    0.4946,
-    0.0638
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/druid/enemy_druid.png",
-   "pivot": [
-    0.4946,
-    0.0139
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/dryad/enemy_dryad_flash.png",
-   "pivot": [
-    0.484,
-    0.0138
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/dryad/enemy_dryad_stepA.png",
-   "pivot": [
-    0.484,
-    0.0634
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/dryad/enemy_dryad_stepB.png",
-   "pivot": [
-    0.484,
-    0.0634
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/dryad/enemy_dryad.png",
-   "pivot": [
-    0.484,
-    0.0138
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/dwarfking/enemy_dwarfking_flash.png",
-   "pivot": [
-    0.5012,
-    0.0064
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/dwarfking/enemy_dwarfking_stepA.png",
-   "pivot": [
-    0.5012,
-    0.054
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/dwarfking/enemy_dwarfking_stepB.png",
-   "pivot": [
-    0.5012,
-    0.054
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/dwarfking/enemy_dwarfking.png",
-   "pivot": [
-    0.5012,
-    0.0064
-   ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -1291,10 +549,10 @@
   {
    "file": "Enemies/eldertree/enemy_eldertree_flash.png",
    "pivot": [
-    0.5011,
-    0.0063
+    0.4743,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -1305,10 +563,10 @@
   {
    "file": "Enemies/eldertree/enemy_eldertree_stepA.png",
    "pivot": [
-    0.5011,
-    0.0531
+    0.4743,
+    0.0478
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -1319,10 +577,10 @@
   {
    "file": "Enemies/eldertree/enemy_eldertree_stepB.png",
    "pivot": [
-    0.5011,
-    0.0531
+    0.4743,
+    0.0478
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -1333,122 +591,10 @@
   {
    "file": "Enemies/eldertree/enemy_eldertree.png",
    "pivot": [
-    0.5011,
-    0.0063
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
+    0.4743,
     0
-   ]
-  },
-  {
-   "file": "Enemies/elfarcher/enemy_elfarcher_flash.png",
-   "pivot": [
-    0.5777,
-    0.0141
    ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/elfarcher/enemy_elfarcher_stepA.png",
-   "pivot": [
-    0.5777,
-    0.0647
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/elfarcher/enemy_elfarcher_stepB.png",
-   "pivot": [
-    0.5777,
-    0.0647
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/elfarcher/enemy_elfarcher.png",
-   "pivot": [
-    0.5777,
-    0.0141
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/elfqueen/enemy_elfqueen_flash.png",
-   "pivot": [
-    0.4605,
-    0.0056
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/elfqueen/enemy_elfqueen_stepA.png",
-   "pivot": [
-    0.4605,
-    0.0526
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/elfqueen/enemy_elfqueen_stepB.png",
-   "pivot": [
-    0.4605,
-    0.0526
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/elfqueen/enemy_elfqueen.png",
-   "pivot": [
-    0.4605,
-    0.0056
-   ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -1459,10 +605,10 @@
   {
    "file": "Enemies/fledgling/enemy_fledgling_flash.png",
    "pivot": [
-    0.4987,
-    0.0135
+    0.4975,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -1473,10 +619,10 @@
   {
    "file": "Enemies/fledgling/enemy_fledgling_stepA.png",
    "pivot": [
-    0.4987,
-    0.0633
+    0.4975,
+    0.0519
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -1487,10 +633,10 @@
   {
    "file": "Enemies/fledgling/enemy_fledgling_stepB.png",
    "pivot": [
-    0.4987,
-    0.0633
+    0.4975,
+    0.0519
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -1501,10 +647,10 @@
   {
    "file": "Enemies/fledgling/enemy_fledgling.png",
    "pivot": [
-    0.4987,
-    0.0135
+    0.4975,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -1515,10 +661,10 @@
   {
    "file": "Enemies/froglet/enemy_froglet_flash.png",
    "pivot": [
-    0.4992,
-    0.0183
+    0.4821,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -1529,66 +675,10 @@
   {
    "file": "Enemies/froglet/enemy_froglet.png",
    "pivot": [
-    0.4992,
-    0.0183
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
+    0.4821,
     0
-   ]
-  },
-  {
-   "file": "Enemies/frogshaman/enemy_frogshaman_flash.png",
-   "pivot": [
-    0.4708,
-    0.0138
    ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/frogshaman/enemy_frogshaman_stepA.png",
-   "pivot": [
-    0.4708,
-    0.0634
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/frogshaman/enemy_frogshaman_stepB.png",
-   "pivot": [
-    0.4708,
-    0.0634
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/frogshaman/enemy_frogshaman.png",
-   "pivot": [
-    0.4708,
-    0.0138
-   ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -1599,10 +689,10 @@
   {
    "file": "Enemies/gargoyle/enemy_gargoyle_flash.png",
    "pivot": [
-    0.5,
-    0.0028
+    0.4958,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -1613,10 +703,10 @@
   {
    "file": "Enemies/gargoyle/enemy_gargoyle_stepA.png",
    "pivot": [
-    0.5,
-    0.0028
+    0.4958,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -1627,10 +717,10 @@
   {
    "file": "Enemies/gargoyle/enemy_gargoyle_stepB.png",
    "pivot": [
-    0.5,
-    0.0028
+    0.4958,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -1641,10 +731,10 @@
   {
    "file": "Enemies/gargoyle/enemy_gargoyle.png",
    "pivot": [
-    0.5,
-    0.0028
+    0.4958,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -1655,10 +745,10 @@
   {
    "file": "Enemies/ghost/enemy_ghost_flash.png",
    "pivot": [
-    0.5445,
-    0.0242
+    0.4972,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -1669,178 +759,10 @@
   {
    "file": "Enemies/ghost/enemy_ghost.png",
    "pivot": [
-    0.5456,
-    0.016
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
+    0.4972,
     0
-   ]
-  },
-  {
-   "file": "Enemies/ghoulking/enemy_ghoulking_burrow0.png",
-   "pivot": [
-    0.4994,
-    0.1903
    ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/ghoulking/enemy_ghoulking_burrow1.png",
-   "pivot": [
-    0.4994,
-    0.1903
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/ghoulking/enemy_ghoulking_burrow2.png",
-   "pivot": [
-    0.4994,
-    0.1903
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/ghoulking/enemy_ghoulking_burrow3.png",
-   "pivot": [
-    0.4994,
-    0.1903
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/ghoulking/enemy_ghoulking_enraged_flash.png",
-   "pivot": [
-    0.4999,
-    0.0059
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/ghoulking/enemy_ghoulking_enraged_stepA.png",
-   "pivot": [
-    0.4999,
-    0.0507
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/ghoulking/enemy_ghoulking_enraged_stepB.png",
-   "pivot": [
-    0.4999,
-    0.0507
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/ghoulking/enemy_ghoulking_enraged.png",
-   "pivot": [
-    0.4999,
-    0.0059
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/ghoulking/enemy_ghoulking_flash.png",
-   "pivot": [
-    0.4984,
-    0.0061
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/ghoulking/enemy_ghoulking_stepA.png",
-   "pivot": [
-    0.4984,
-    0.053
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/ghoulking/enemy_ghoulking_stepB.png",
-   "pivot": [
-    0.4984,
-    0.053
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/ghoulking/enemy_ghoulking.png",
-   "pivot": [
-    0.4984,
-    0.0061
-   ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -1851,10 +773,10 @@
   {
    "file": "Enemies/golem/enemy_golem_broken_flash.png",
    "pivot": [
-    0.497,
-    0.009
+    0.4909,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -1865,10 +787,10 @@
   {
    "file": "Enemies/golem/enemy_golem_broken_stepA.png",
    "pivot": [
-    0.4994,
-    0.0749
+    0.4909,
+    0.0675
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -1879,10 +801,10 @@
   {
    "file": "Enemies/golem/enemy_golem_broken_stepB.png",
    "pivot": [
-    0.4994,
-    0.0749
+    0.4909,
+    0.0675
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -1893,10 +815,10 @@
   {
    "file": "Enemies/golem/enemy_golem_broken.png",
    "pivot": [
-    0.4994,
-    0.0091
+    0.4909,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -1907,10 +829,10 @@
   {
    "file": "Enemies/golem/enemy_golem_flash.png",
    "pivot": [
-    0.5011,
-    0.0064
+    0.4901,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -1921,10 +843,10 @@
   {
    "file": "Enemies/golem/enemy_golem_stepA.png",
    "pivot": [
-    0.4996,
-    0.0539
+    0.4901,
+    0.0483
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -1935,10 +857,10 @@
   {
    "file": "Enemies/golem/enemy_golem_stepB.png",
    "pivot": [
-    0.4996,
-    0.0539
+    0.4901,
+    0.0483
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -1949,10 +871,10 @@
   {
    "file": "Enemies/golem/enemy_golem.png",
    "pivot": [
-    0.4996,
-    0.0064
+    0.4901,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -1963,10 +885,10 @@
   {
    "file": "Enemies/gunner/enemy_gunner_flash.png",
    "pivot": [
-    0.4847,
-    0.0218
+    0.5585,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -1977,10 +899,10 @@
   {
    "file": "Enemies/gunner/enemy_gunner_stepA.png",
    "pivot": [
-    0.4796,
-    0.0647
+    0.5585,
+    0.0526
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -1991,10 +913,10 @@
   {
    "file": "Enemies/gunner/enemy_gunner_stepB.png",
    "pivot": [
-    0.4796,
-    0.0647
+    0.5585,
+    0.0526
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -2005,10 +927,10 @@
   {
    "file": "Enemies/gunner/enemy_gunner.png",
    "pivot": [
-    0.4796,
-    0.0143
+    0.5585,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -2019,10 +941,10 @@
   {
    "file": "Enemies/hero/enemy_hero_flash.png",
    "pivot": [
-    0.4935,
-    0.0062
+    0.4954,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -2033,10 +955,10 @@
   {
    "file": "Enemies/hero/enemy_hero_stepA.png",
    "pivot": [
-    0.4935,
-    0.0534
+    0.4954,
+    0.0481
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -2047,10 +969,10 @@
   {
    "file": "Enemies/hero/enemy_hero_stepB.png",
    "pivot": [
-    0.4935,
-    0.0534
+    0.4954,
+    0.0481
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -2061,10 +983,10 @@
   {
    "file": "Enemies/hero/enemy_hero.png",
    "pivot": [
-    0.4935,
-    0.0062
+    0.4954,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -2075,10 +997,10 @@
   {
    "file": "Enemies/horseman/enemy_horseman_enraged_flash.png",
    "pivot": [
-    0.5601,
-    0.0056
+    0.4121,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -2089,10 +1011,10 @@
   {
    "file": "Enemies/horseman/enemy_horseman_enraged_stepA.png",
    "pivot": [
-    0.5601,
-    0.0526
+    0.4121,
+    0.0455
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -2103,10 +1025,10 @@
   {
    "file": "Enemies/horseman/enemy_horseman_enraged_stepB.png",
    "pivot": [
-    0.5601,
-    0.0526
+    0.4121,
+    0.0455
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -2117,10 +1039,10 @@
   {
    "file": "Enemies/horseman/enemy_horseman_enraged.png",
    "pivot": [
-    0.5601,
-    0.0056
+    0.4121,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -2131,10 +1053,10 @@
   {
    "file": "Enemies/horseman/enemy_horseman_flash.png",
    "pivot": [
-    0.542,
-    0.0056
+    0.4518,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -2145,10 +1067,10 @@
   {
    "file": "Enemies/horseman/enemy_horseman_stepA.png",
    "pivot": [
-    0.542,
-    0.0526
+    0.4518,
+    0.0455
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -2159,10 +1081,10 @@
   {
    "file": "Enemies/horseman/enemy_horseman_stepB.png",
    "pivot": [
-    0.542,
-    0.0526
+    0.4518,
+    0.0455
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -2173,10 +1095,10 @@
   {
    "file": "Enemies/horseman/enemy_horseman.png",
    "pivot": [
-    0.542,
-    0.0056
+    0.4518,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -2187,10 +1109,10 @@
   {
    "file": "Enemies/huntress/enemy_huntress_flash.png",
    "pivot": [
-    0.5422,
-    0.0095
+    0.466,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -2201,10 +1123,10 @@
   {
    "file": "Enemies/huntress/enemy_huntress_stepA.png",
    "pivot": [
-    0.5422,
-    0.0559
+    0.466,
+    0.0491
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -2215,10 +1137,10 @@
   {
    "file": "Enemies/huntress/enemy_huntress_stepB.png",
    "pivot": [
-    0.5422,
-    0.0559
+    0.466,
+    0.0491
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -2229,66 +1151,10 @@
   {
    "file": "Enemies/huntress/enemy_huntress.png",
    "pivot": [
-    0.5422,
-    0.0095
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
+    0.466,
     0
-   ]
-  },
-  {
-   "file": "Enemies/icearcher/enemy_icearcher_flash.png",
-   "pivot": [
-    0.515,
-    0.0143
    ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/icearcher/enemy_icearcher_stepA.png",
-   "pivot": [
-    0.515,
-    0.0657
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/icearcher/enemy_icearcher_stepB.png",
-   "pivot": [
-    0.515,
-    0.0657
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/icearcher/enemy_icearcher.png",
-   "pivot": [
-    0.515,
-    0.0143
-   ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -2355,10 +1221,10 @@
   {
    "file": "Enemies/kingcroc/enemy_kingcroc_enraged_flash.png",
    "pivot": [
-    0.497,
-    0.0064
+    0.4972,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -2369,10 +1235,10 @@
   {
    "file": "Enemies/kingcroc/enemy_kingcroc_enraged_stepA.png",
    "pivot": [
-    0.497,
-    0.0537
+    0.4972,
+    0.0483
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -2383,10 +1249,10 @@
   {
    "file": "Enemies/kingcroc/enemy_kingcroc_enraged_stepB.png",
    "pivot": [
-    0.497,
-    0.0537
+    0.4972,
+    0.0483
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -2397,10 +1263,10 @@
   {
    "file": "Enemies/kingcroc/enemy_kingcroc_enraged.png",
    "pivot": [
-    0.497,
-    0.0064
+    0.4972,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -2411,10 +1277,10 @@
   {
    "file": "Enemies/kingcroc/enemy_kingcroc_flash.png",
    "pivot": [
-    0.4961,
-    0.0065
+    0.4921,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -2425,10 +1291,10 @@
   {
    "file": "Enemies/kingcroc/enemy_kingcroc_stepA.png",
    "pivot": [
-    0.4961,
-    0.0547
+    0.4921,
+    0.0492
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -2439,10 +1305,10 @@
   {
    "file": "Enemies/kingcroc/enemy_kingcroc_stepB.png",
    "pivot": [
-    0.4961,
-    0.0547
+    0.4921,
+    0.0492
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -2453,10 +1319,10 @@
   {
    "file": "Enemies/kingcroc/enemy_kingcroc.png",
    "pivot": [
-    0.4961,
-    0.0065
+    0.4921,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -2467,10 +1333,10 @@
   {
    "file": "Enemies/knight/enemy_knight_flash.png",
    "pivot": [
-    0.5052,
-    0.0151
+    0.5049,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -2481,10 +1347,10 @@
   {
    "file": "Enemies/knight/enemy_knight_stepA.png",
    "pivot": [
-    0.5052,
-    0.0566
+    0.5049,
+    0.0481
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -2495,10 +1361,10 @@
   {
    "file": "Enemies/knight/enemy_knight_stepB.png",
    "pivot": [
-    0.5052,
-    0.0566
+    0.5049,
+    0.0481
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -2509,10 +1375,10 @@
   {
    "file": "Enemies/knight/enemy_knight.png",
    "pivot": [
-    0.5052,
-    0.0152
+    0.5049,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -2523,10 +1389,10 @@
   {
    "file": "Enemies/lich/enemy_lich_flash.png",
    "pivot": [
-    0.4926,
-    0.0089
+    0.4522,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -2537,10 +1403,10 @@
   {
    "file": "Enemies/lich/enemy_lich_stepA.png",
    "pivot": [
-    0.4926,
-    0.0524
+    0.4522,
+    0.0461
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -2551,10 +1417,10 @@
   {
    "file": "Enemies/lich/enemy_lich_stepB.png",
    "pivot": [
-    0.4926,
-    0.0524
+    0.4522,
+    0.0461
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -2565,10 +1431,10 @@
   {
    "file": "Enemies/lich/enemy_lich.png",
    "pivot": [
-    0.4926,
-    0.0089
+    0.4522,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -2579,10 +1445,10 @@
   {
    "file": "Enemies/lizard/enemy_lizard_flash.png",
    "pivot": [
-    0.4869,
-    0.0135
+    0.4695,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -2593,10 +1459,10 @@
   {
    "file": "Enemies/lizard/enemy_lizard_stepA.png",
    "pivot": [
-    0.4869,
-    0.0633
+    0.4695,
+    0.0519
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -2607,10 +1473,10 @@
   {
    "file": "Enemies/lizard/enemy_lizard_stepB.png",
    "pivot": [
-    0.4869,
-    0.0633
+    0.4695,
+    0.0519
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -2621,10 +1487,10 @@
   {
    "file": "Enemies/lizard/enemy_lizard.png",
    "pivot": [
-    0.4869,
-    0.0135
+    0.4695,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -2635,10 +1501,10 @@
   {
    "file": "Enemies/mage/enemy_mage_flash.png",
    "pivot": [
-    0.5398,
-    0.0213
+    0.4369,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -2649,10 +1515,10 @@
   {
    "file": "Enemies/mage/enemy_mage_stepA.png",
    "pivot": [
-    0.5406,
-    0.0633
+    0.4369,
+    0.0515
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -2663,10 +1529,10 @@
   {
    "file": "Enemies/mage/enemy_mage_stepB.png",
    "pivot": [
-    0.5406,
-    0.0633
+    0.4369,
+    0.0515
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -2677,10 +1543,10 @@
   {
    "file": "Enemies/mage/enemy_mage.png",
    "pivot": [
-    0.5406,
-    0.014
+    0.4369,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -2747,10 +1613,10 @@
   {
    "file": "Enemies/miner/enemy_miner_flash.png",
    "pivot": [
-    0.411,
-    0.0265
+    0.5782,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -2761,10 +1627,10 @@
   {
    "file": "Enemies/miner/enemy_miner_stepA.png",
    "pivot": [
-    0.4095,
-    0.0699
+    0.5782,
+    0.057
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -2775,10 +1641,10 @@
   {
    "file": "Enemies/miner/enemy_miner_stepB.png",
    "pivot": [
-    0.4095,
-    0.0699
+    0.5782,
+    0.057
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -2789,10 +1655,10 @@
   {
    "file": "Enemies/miner/enemy_miner.png",
    "pivot": [
-    0.4095,
-    0.0191
+    0.5782,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -2803,10 +1669,10 @@
   {
    "file": "Enemies/necro/enemy_necro_flash.png",
    "pivot": [
-    0.4691,
-    0.0177
+    0.3658,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -2817,10 +1683,10 @@
   {
    "file": "Enemies/necro/enemy_necro_stepA.png",
    "pivot": [
-    0.4691,
-    0.0471
+    0.3658,
+    0.0427
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -2831,10 +1697,10 @@
   {
    "file": "Enemies/necro/enemy_necro_stepB.png",
    "pivot": [
-    0.4691,
-    0.0527
+    0.3658,
+    0.0427
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -2845,10 +1711,10 @@
   {
    "file": "Enemies/necro/enemy_necro.png",
    "pivot": [
-    0.4691,
-    0.0116
+    0.3658,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -2859,10 +1725,10 @@
   {
    "file": "Enemies/ogre/enemy_ogre_flash.png",
    "pivot": [
-    0.5077,
-    0.0105
+    0.4502,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -2873,10 +1739,10 @@
   {
    "file": "Enemies/ogre/enemy_ogre_stepA.png",
    "pivot": [
-    0.5077,
-    0.06
+    0.4502,
+    0.0529
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -2887,10 +1753,10 @@
   {
    "file": "Enemies/ogre/enemy_ogre_stepB.png",
    "pivot": [
-    0.5077,
-    0.06
+    0.4502,
+    0.0529
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -2901,10 +1767,10 @@
   {
    "file": "Enemies/ogre/enemy_ogre.png",
    "pivot": [
-    0.5077,
-    0.0105
+    0.4502,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -2915,10 +1781,10 @@
   {
    "file": "Enemies/paladin/enemy_paladin_flash.png",
    "pivot": [
-    0.5069,
-    0.013
+    0.4369,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -2929,10 +1795,10 @@
   {
    "file": "Enemies/paladin/enemy_paladin_stepA.png",
    "pivot": [
-    0.507,
-    0.0557
+    0.4369,
+    0.0491
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -2943,10 +1809,10 @@
   {
    "file": "Enemies/paladin/enemy_paladin_stepB.png",
    "pivot": [
-    0.507,
-    0.0557
+    0.4369,
+    0.0491
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -2957,10 +1823,10 @@
   {
    "file": "Enemies/paladin/enemy_paladin.png",
    "pivot": [
-    0.507,
-    0.0095
+    0.4369,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -2971,10 +1837,10 @@
   {
    "file": "Enemies/pixie/enemy_pixie_flash.png",
    "pivot": [
-    0.5044,
-    0.0041
+    0.4802,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -2985,10 +1851,10 @@
   {
    "file": "Enemies/pixie/enemy_pixie_stepA.png",
    "pivot": [
-    0.5044,
-    0.0058
+    0.4802,
+    0.037
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -2999,10 +1865,10 @@
   {
    "file": "Enemies/pixie/enemy_pixie_stepB.png",
    "pivot": [
-    0.5044,
-    0.0058
+    0.4802,
+    0.037
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -3013,10 +1879,10 @@
   {
    "file": "Enemies/pixie/enemy_pixie.png",
    "pivot": [
-    0.5044,
-    0.0041
+    0.4802,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -3027,10 +1893,10 @@
   {
    "file": "Enemies/plague/enemy_plague_flash.png",
    "pivot": [
-    0.4221,
-    0.0215
+    0.5276,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -3041,10 +1907,10 @@
   {
    "file": "Enemies/plague/enemy_plague_stepA.png",
    "pivot": [
-    0.4174,
-    0.0637
+    0.5276,
+    0.0519
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -3055,10 +1921,10 @@
   {
    "file": "Enemies/plague/enemy_plague_stepB.png",
    "pivot": [
-    0.4174,
-    0.0637
+    0.5276,
+    0.0519
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -3069,66 +1935,10 @@
   {
    "file": "Enemies/plague/enemy_plague.png",
    "pivot": [
-    0.4174,
-    0.0141
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
+    0.5276,
     0
-   ]
-  },
-  {
-   "file": "Enemies/pumpkin/enemy_pumpkin_flash.png",
-   "pivot": [
-    0.5023,
-    0.0145
    ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/pumpkin/enemy_pumpkin_stepA.png",
-   "pivot": [
-    0.5023,
-    0.0667
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/pumpkin/enemy_pumpkin_stepB.png",
-   "pivot": [
-    0.5023,
-    0.0667
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/pumpkin/enemy_pumpkin.png",
-   "pivot": [
-    0.5023,
-    0.0145
-   ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -3139,10 +1949,10 @@
   {
    "file": "Enemies/pyro/enemy_pyro_flash.png",
    "pivot": [
-    0.4734,
-    0.0204
+    0.4509,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -3153,10 +1963,10 @@
   {
    "file": "Enemies/pyro/enemy_pyro_stepA.png",
    "pivot": [
-    0.4734,
-    0.0611
+    0.4509,
+    0.0496
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -3167,10 +1977,10 @@
   {
    "file": "Enemies/pyro/enemy_pyro_stepB.png",
    "pivot": [
-    0.4734,
-    0.0611
+    0.4509,
+    0.0496
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -3181,10 +1991,10 @@
   {
    "file": "Enemies/pyro/enemy_pyro.png",
    "pivot": [
-    0.4734,
-    0.0135
+    0.4509,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -3195,10 +2005,10 @@
   {
    "file": "Enemies/queen/enemy_queen_flash.png",
    "pivot": [
-    0.4874,
-    0.0056
+    0.447,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -3209,10 +2019,10 @@
   {
    "file": "Enemies/queen/enemy_queen_stepA.png",
    "pivot": [
-    0.4874,
-    0.0526
+    0.447,
+    0.0455
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -3223,10 +2033,10 @@
   {
    "file": "Enemies/queen/enemy_queen_stepB.png",
    "pivot": [
-    0.4874,
-    0.0526
+    0.447,
+    0.0455
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -3237,66 +2047,10 @@
   {
    "file": "Enemies/queen/enemy_queen.png",
    "pivot": [
-    0.4874,
-    0.0056
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
+    0.447,
     0
-   ]
-  },
-  {
-   "file": "Enemies/raider/enemy_raider_flash.png",
-   "pivot": [
-    0.5388,
-    0.0135
    ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/raider/enemy_raider_stepA.png",
-   "pivot": [
-    0.5388,
-    0.0633
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/raider/enemy_raider_stepB.png",
-   "pivot": [
-    0.5388,
-    0.0633
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/raider/enemy_raider.png",
-   "pivot": [
-    0.5388,
-    0.0135
-   ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -3307,10 +2061,10 @@
   {
    "file": "Enemies/rider/enemy_rider_flash.png",
    "pivot": [
-    0.5119,
-    0.0029
+    0.4788,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -3321,10 +2075,10 @@
   {
    "file": "Enemies/rider/enemy_rider_stepA.png",
    "pivot": [
-    0.5119,
-    0.0029
+    0.4788,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -3335,10 +2089,10 @@
   {
    "file": "Enemies/rider/enemy_rider_stepB.png",
    "pivot": [
-    0.5119,
-    0.0029
+    0.4788,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -3349,10 +2103,10 @@
   {
    "file": "Enemies/rider/enemy_rider_wing_flash.png",
    "pivot": [
-    0.0338,
-    0.2114
+    0,
+    0.2238
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -3363,10 +2117,10 @@
   {
    "file": "Enemies/rider/enemy_rider_wing.png",
    "pivot": [
-    0.0246,
-    0.2114
+    0,
+    0.2238
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -3377,10 +2131,10 @@
   {
    "file": "Enemies/rider/enemy_rider.png",
    "pivot": [
-    0.5119,
-    0.0029
+    0.4788,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -3391,10 +2145,10 @@
   {
    "file": "Enemies/sapper/enemy_sapper_flash.png",
    "pivot": [
-    0.5152,
-    0.026
+    0.4673,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -3405,10 +2159,10 @@
   {
    "file": "Enemies/sapper/enemy_sapper_stepA.png",
    "pivot": [
-    0.5156,
-    0.0798
+    0.4673,
+    0.0616
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -3419,10 +2173,10 @@
   {
    "file": "Enemies/sapper/enemy_sapper_stepB.png",
    "pivot": [
-    0.5156,
-    0.0798
+    0.4673,
+    0.0616
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -3433,122 +2187,10 @@
   {
    "file": "Enemies/sapper/enemy_sapper.png",
    "pivot": [
-    0.5156,
-    0.0262
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
+    0.4673,
     0
-   ]
-  },
-  {
-   "file": "Enemies/scout/enemy_scout_flash.png",
-   "pivot": [
-    0.4896,
-    0.0141
    ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/scout/enemy_scout_stepA.png",
-   "pivot": [
-    0.4896,
-    0.0647
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/scout/enemy_scout_stepB.png",
-   "pivot": [
-    0.4896,
-    0.0647
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/scout/enemy_scout.png",
-   "pivot": [
-    0.4896,
-    0.0141
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/shaman/enemy_shaman_flash.png",
-   "pivot": [
-    0.4923,
-    0.0136
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/shaman/enemy_shaman_stepA.png",
-   "pivot": [
-    0.4923,
-    0.0625
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/shaman/enemy_shaman_stepB.png",
-   "pivot": [
-    0.4923,
-    0.0625
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/shaman/enemy_shaman.png",
-   "pivot": [
-    0.4923,
-    0.0136
-   ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -3559,10 +2201,10 @@
   {
    "file": "Enemies/shieldbearer/enemy_shieldbearer_flash.png",
    "pivot": [
-    0.4979,
-    0.0163
+    0.496,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -3573,10 +2215,10 @@
   {
    "file": "Enemies/shieldbearer/enemy_shieldbearer_stepA.png",
    "pivot": [
-    0.4979,
-    0.0611
+    0.496,
+    0.052
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -3587,10 +2229,10 @@
   {
    "file": "Enemies/shieldbearer/enemy_shieldbearer_stepB.png",
    "pivot": [
-    0.4979,
-    0.0611
+    0.496,
+    0.052
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -3601,10 +2243,10 @@
   {
    "file": "Enemies/shieldbearer/enemy_shieldbearer.png",
    "pivot": [
-    0.4979,
-    0.0164
+    0.496,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -3615,10 +2257,10 @@
   {
    "file": "Enemies/skeleton/enemy_skeleton_bones.png",
    "pivot": [
-    0.4994,
-    0.1749
+    0.5033,
+    0.1822
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -3629,10 +2271,10 @@
   {
    "file": "Enemies/skeleton/enemy_skeleton_flash.png",
    "pivot": [
-    0.4262,
-    0.0217
+    0.6279,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -3643,10 +2285,10 @@
   {
    "file": "Enemies/skeleton/enemy_skeleton_stepA.png",
    "pivot": [
-    0.4247,
-    0.0647
+    0.6279,
+    0.0526
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -3657,10 +2299,10 @@
   {
    "file": "Enemies/skeleton/enemy_skeleton_stepB.png",
    "pivot": [
-    0.4247,
-    0.0647
+    0.6279,
+    0.0526
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -3671,122 +2313,10 @@
   {
    "file": "Enemies/skeleton/enemy_skeleton.png",
    "pivot": [
-    0.4247,
-    0.0143
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
+    0.6279,
     0
-   ]
-  },
-  {
-   "file": "Enemies/slayer/enemy_slayer_enraged_flash.png",
-   "pivot": [
-    0.5345,
-    0.0051
    ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/slayer/enemy_slayer_enraged_stepA.png",
-   "pivot": [
-    0.5345,
-    0.0431
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/slayer/enemy_slayer_enraged_stepB.png",
-   "pivot": [
-    0.5345,
-    0.0431
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/slayer/enemy_slayer_enraged.png",
-   "pivot": [
-    0.5345,
-    0.0051
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/slayer/enemy_slayer_flash.png",
-   "pivot": [
-    0.4791,
-    0.0064
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/slayer/enemy_slayer_stepA.png",
-   "pivot": [
-    0.4791,
-    0.0542
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/slayer/enemy_slayer_stepB.png",
-   "pivot": [
-    0.4791,
-    0.0542
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/slayer/enemy_slayer.png",
-   "pivot": [
-    0.4791,
-    0.0064
-   ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -3797,10 +2327,10 @@
   {
    "file": "Enemies/snowman/enemy_snowman_flash.png",
    "pivot": [
-    0.4846,
-    0.0158
+    0.4816,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -3811,10 +2341,10 @@
   {
    "file": "Enemies/snowman/enemy_snowman.png",
    "pivot": [
-    0.4846,
-    0.0158
+    0.4816,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -3825,10 +2355,10 @@
   {
    "file": "Enemies/thief/enemy_thief_flash.png",
    "pivot": [
-    0.4902,
-    0.0285
+    0.4615,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -3839,10 +2369,10 @@
   {
    "file": "Enemies/thief/enemy_thief_stepA.png",
    "pivot": [
-    0.4842,
-    0.069
+    0.4615,
+    0.0558
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -3853,10 +2383,10 @@
   {
    "file": "Enemies/thief/enemy_thief_stepB.png",
    "pivot": [
-    0.4842,
-    0.069
+    0.4615,
+    0.0558
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -3867,66 +2397,10 @@
   {
    "file": "Enemies/thief/enemy_thief.png",
    "pivot": [
-    0.4842,
-    0.02
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
+    0.4615,
     0
-   ]
-  },
-  {
-   "file": "Enemies/thrall/enemy_thrall_flash.png",
-   "pivot": [
-    0.583,
-    0.0135
    ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/thrall/enemy_thrall_stepA.png",
-   "pivot": [
-    0.583,
-    0.0633
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/thrall/enemy_thrall_stepB.png",
-   "pivot": [
-    0.583,
-    0.0633
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/thrall/enemy_thrall.png",
-   "pivot": [
-    0.583,
-    0.0135
-   ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -3937,10 +2411,10 @@
   {
    "file": "Enemies/toad/enemy_toad_flash.png",
    "pivot": [
-    0.4981,
-    0.0145
+    0.4845,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -3951,66 +2425,10 @@
   {
    "file": "Enemies/toad/enemy_toad.png",
    "pivot": [
-    0.4981,
-    0.0145
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
+    0.4845,
     0
-   ]
-  },
-  {
-   "file": "Enemies/treant/enemy_treant_flash.png",
-   "pivot": [
-    0.4981,
-    0.0097
    ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/treant/enemy_treant_stepA.png",
-   "pivot": [
-    0.4981,
-    0.0575
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/treant/enemy_treant_stepB.png",
-   "pivot": [
-    0.4981,
-    0.0575
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/treant/enemy_treant.png",
-   "pivot": [
-    0.4981,
-    0.0097
-   ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -4022,9 +2440,9 @@
    "file": "Enemies/vampirelord/enemy_vampirelord_bones.png",
    "pivot": [
     0.4994,
-    0.1756
+    0.1822
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -4035,10 +2453,10 @@
   {
    "file": "Enemies/vampirelord/enemy_vampirelord_flash.png",
    "pivot": [
-    0.4976,
-    0.0056
+    0.4908,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -4049,10 +2467,10 @@
   {
    "file": "Enemies/vampirelord/enemy_vampirelord_stepA.png",
    "pivot": [
-    0.4976,
-    0.0347
+    0.4908,
+    0.0455
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -4063,10 +2481,10 @@
   {
    "file": "Enemies/vampirelord/enemy_vampirelord_stepB.png",
    "pivot": [
-    0.4976,
-    0.0347
+    0.4908,
+    0.0455
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -4077,10 +2495,10 @@
   {
    "file": "Enemies/vampirelord/enemy_vampirelord.png",
    "pivot": [
-    0.4976,
-    0.0056
+    0.4908,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -4091,10 +2509,10 @@
   {
    "file": "Enemies/warden/enemy_warden_flash.png",
    "pivot": [
-    0.5222,
-    0.0135
+    0.4678,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -4105,10 +2523,10 @@
   {
    "file": "Enemies/warden/enemy_warden_stepA.png",
    "pivot": [
-    0.5222,
-    0.0633
+    0.4678,
+    0.0519
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -4119,10 +2537,10 @@
   {
    "file": "Enemies/warden/enemy_warden_stepB.png",
    "pivot": [
-    0.5222,
-    0.0633
+    0.4678,
+    0.0519
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -4133,10 +2551,10 @@
   {
    "file": "Enemies/warden/enemy_warden.png",
    "pivot": [
-    0.5222,
-    0.0135
+    0.4678,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -4147,10 +2565,10 @@
   {
    "file": "Enemies/warrior/enemy_warrior_flash.png",
    "pivot": [
-    0.5729,
-    0.0201
+    0.4761,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -4161,10 +2579,10 @@
   {
    "file": "Enemies/warrior/enemy_warrior_stepA.png",
    "pivot": [
-    0.5729,
-    0.0642
+    0.4761,
+    0.0526
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -4175,10 +2593,10 @@
   {
    "file": "Enemies/warrior/enemy_warrior_stepB.png",
    "pivot": [
-    0.5729,
-    0.0642
+    0.4761,
+    0.0526
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -4189,122 +2607,10 @@
   {
    "file": "Enemies/warrior/enemy_warrior.png",
    "pivot": [
-    0.5729,
-    0.0136
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
+    0.4761,
     0
-   ]
-  },
-  {
-   "file": "Enemies/werewolf/enemy_werewolf_enraged_flash.png",
-   "pivot": [
-    0.4994,
-    0.0129
    ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/werewolf/enemy_werewolf_enraged_stepA.png",
-   "pivot": [
-    0.4994,
-    0.0618
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/werewolf/enemy_werewolf_enraged_stepB.png",
-   "pivot": [
-    0.4994,
-    0.0618
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/werewolf/enemy_werewolf_enraged.png",
-   "pivot": [
-    0.4994,
-    0.0129
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/werewolf/enemy_werewolf_flash.png",
-   "pivot": [
-    0.4992,
-    0.0129
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/werewolf/enemy_werewolf_stepA.png",
-   "pivot": [
-    0.4992,
-    0.0618
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/werewolf/enemy_werewolf_stepB.png",
-   "pivot": [
-    0.4992,
-    0.0618
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/werewolf/enemy_werewolf.png",
-   "pivot": [
-    0.4992,
-    0.0129
-   ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -4315,10 +2621,10 @@
   {
    "file": "Enemies/wolfrider/enemy_wolfrider_flash.png",
    "pivot": [
-    0.594,
-    0.0139
+    0.4964,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -4329,10 +2635,10 @@
   {
    "file": "Enemies/wolfrider/enemy_wolfrider_stepA.png",
    "pivot": [
-    0.594,
-    0.0663
+    0.4964,
+    0.0556
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -4343,10 +2649,10 @@
   {
    "file": "Enemies/wolfrider/enemy_wolfrider_stepB.png",
    "pivot": [
-    0.594,
-    0.0663
+    0.4964,
+    0.0556
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -4357,122 +2663,10 @@
   {
    "file": "Enemies/wolfrider/enemy_wolfrider.png",
    "pivot": [
-    0.594,
-    0.0139
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
+    0.4964,
     0
-   ]
-  },
-  {
-   "file": "Enemies/yeti/enemy_yeti_enraged_flash.png",
-   "pivot": [
-    0.4967,
-    0.0061
    ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/yeti/enemy_yeti_enraged_stepA.png",
-   "pivot": [
-    0.4967,
-    0.0511
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/yeti/enemy_yeti_enraged_stepB.png",
-   "pivot": [
-    0.4967,
-    0.0511
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/yeti/enemy_yeti_enraged.png",
-   "pivot": [
-    0.4967,
-    0.0061
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/yeti/enemy_yeti_flash.png",
-   "pivot": [
-    0.4961,
-    0.0063
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/yeti/enemy_yeti_stepA.png",
-   "pivot": [
-    0.4961,
-    0.0531
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/yeti/enemy_yeti_stepB.png",
-   "pivot": [
-    0.4961,
-    0.0531
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/yeti/enemy_yeti.png",
-   "pivot": [
-    0.4961,
-    0.0063
-   ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -4484,9 +2678,9 @@
    "file": "Enemies/zombie/enemy_zombie_bones.png",
    "pivot": [
     0.4996,
-    0.1716
+    0.1793
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -4553,10 +2747,10 @@
   {
    "file": "Enemies/zombie/enemy_zombie_flash.png",
    "pivot": [
-    0.5128,
-    0.0135
+    0.4836,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -4567,10 +2761,10 @@
   {
    "file": "Enemies/zombie/enemy_zombie_stepA.png",
    "pivot": [
-    0.5128,
-    0.0633
+    0.4836,
+    0.0519
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -4581,10 +2775,10 @@
   {
    "file": "Enemies/zombie/enemy_zombie_stepB.png",
    "pivot": [
-    0.5128,
-    0.0633
+    0.4836,
+    0.0519
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -4595,10 +2789,10 @@
   {
    "file": "Enemies/zombie/enemy_zombie.png",
    "pivot": [
-    0.5128,
-    0.0135
+    0.4836,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -7449,20 +5643,6 @@
    ]
   },
   {
-   "file": "Icons/enemy_alpha.png",
-   "pivot": [
-    0.5,
-    0.5
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
    "file": "Icons/enemy_archer.png",
    "pivot": [
     0.5,
@@ -7519,105 +5699,7 @@
    ]
   },
   {
-   "file": "Icons/enemy_bloodmage.png",
-   "pivot": [
-    0.5,
-    0.5
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Icons/enemy_blowgun.png",
-   "pivot": [
-    0.5,
-    0.5
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Icons/enemy_bogwitch.png",
-   "pivot": [
-    0.5,
-    0.5
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Icons/enemy_bride.png",
-   "pivot": [
-    0.5,
-    0.5
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
    "file": "Icons/enemy_cleric.png",
-   "pivot": [
-    0.5,
-    0.5
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Icons/enemy_croc.png",
-   "pivot": [
-    0.5,
-    0.5
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Icons/enemy_crow.png",
-   "pivot": [
-    0.5,
-    0.5
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Icons/enemy_deathknight.png",
    "pivot": [
     0.5,
     0.5
@@ -7645,77 +5727,7 @@
    ]
   },
   {
-   "file": "Icons/enemy_druid.png",
-   "pivot": [
-    0.5,
-    0.5
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Icons/enemy_dryad.png",
-   "pivot": [
-    0.5,
-    0.5
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Icons/enemy_dwarfking.png",
-   "pivot": [
-    0.5,
-    0.5
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
    "file": "Icons/enemy_eldertree.png",
-   "pivot": [
-    0.5,
-    0.5
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Icons/enemy_elfarcher.png",
-   "pivot": [
-    0.5,
-    0.5
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Icons/enemy_elfqueen.png",
    "pivot": [
     0.5,
     0.5
@@ -7757,20 +5769,6 @@
    ]
   },
   {
-   "file": "Icons/enemy_frogshaman.png",
-   "pivot": [
-    0.5,
-    0.5
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
    "file": "Icons/enemy_gargoyle.png",
    "pivot": [
     0.5,
@@ -7786,20 +5784,6 @@
   },
   {
    "file": "Icons/enemy_ghost.png",
-   "pivot": [
-    0.5,
-    0.5
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Icons/enemy_ghoulking.png",
    "pivot": [
     0.5,
     0.5
@@ -7870,20 +5854,6 @@
   },
   {
    "file": "Icons/enemy_huntress.png",
-   "pivot": [
-    0.5,
-    0.5
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Icons/enemy_icearcher.png",
    "pivot": [
     0.5,
     0.5
@@ -8051,20 +6021,6 @@
    ]
   },
   {
-   "file": "Icons/enemy_pumpkin.png",
-   "pivot": [
-    0.5,
-    0.5
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
    "file": "Icons/enemy_pyro.png",
    "pivot": [
     0.5,
@@ -8080,20 +6036,6 @@
   },
   {
    "file": "Icons/enemy_queen.png",
-   "pivot": [
-    0.5,
-    0.5
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Icons/enemy_raider.png",
    "pivot": [
     0.5,
     0.5
@@ -8135,34 +6077,6 @@
    ]
   },
   {
-   "file": "Icons/enemy_scout.png",
-   "pivot": [
-    0.5,
-    0.5
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Icons/enemy_shaman.png",
-   "pivot": [
-    0.5,
-    0.5
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
    "file": "Icons/enemy_shieldbearer.png",
    "pivot": [
     0.5,
@@ -8178,20 +6092,6 @@
   },
   {
    "file": "Icons/enemy_skeleton.png",
-   "pivot": [
-    0.5,
-    0.5
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Icons/enemy_slayer.png",
    "pivot": [
     0.5,
     0.5
@@ -8233,35 +6133,7 @@
    ]
   },
   {
-   "file": "Icons/enemy_thrall.png",
-   "pivot": [
-    0.5,
-    0.5
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
    "file": "Icons/enemy_toad.png",
-   "pivot": [
-    0.5,
-    0.5
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Icons/enemy_treant.png",
    "pivot": [
     0.5,
     0.5
@@ -8317,35 +6189,7 @@
    ]
   },
   {
-   "file": "Icons/enemy_werewolf.png",
-   "pivot": [
-    0.5,
-    0.5
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
    "file": "Icons/enemy_wolfrider.png",
-   "pivot": [
-    0.5,
-    0.5
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Icons/enemy_yeti.png",
    "pivot": [
     0.5,
     0.5
@@ -12531,124 +10375,12 @@
    ]
   },
   {
-   "file": "Enemies/brute/enemy_brute.png",
-   "pivot": [
-    0.5066,
-    0.0105
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/brute/enemy_brute_flash.png",
-   "pivot": [
-    0.5066,
-    0.0105
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/brute/enemy_brute_stepA.png",
-   "pivot": [
-    0.5066,
-    0.0583
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/brute/enemy_brute_stepB.png",
-   "pivot": [
-    0.5066,
-    0.0583
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Icons/enemy_brute.png",
-   "pivot": [
-    0.5,
-    0.5
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/banshee/enemy_banshee.png",
-   "pivot": [
-    0.5,
-    0.016
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Enemies/banshee/enemy_banshee_flash.png",
-   "pivot": [
-    0.5,
-    0.016
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "file": "Icons/enemy_banshee.png",
-   "pivot": [
-    0.5,
-    0.5
-   ],
-   "ppu": 200,
-   "border": [
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  {
    "file": "Enemies/bloat/enemy_bloat.png",
    "pivot": [
-    0.4779,
-    0.0145
+    0.4913,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -12659,10 +10391,10 @@
   {
    "file": "Enemies/bloat/enemy_bloat_flash.png",
    "pivot": [
-    0.4779,
-    0.0145
+    0.4913,
+    0
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -12673,10 +10405,10 @@
   {
    "file": "Enemies/bloat/enemy_bloat_stepA.png",
    "pivot": [
-    0.4779,
-    0.0116
+    0.4913,
+    0.0588
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -12687,10 +10419,10 @@
   {
    "file": "Enemies/bloat/enemy_bloat_stepB.png",
    "pivot": [
-    0.4779,
-    0.0116
+    0.4913,
+    0.0588
    ],
-   "ppu": 200,
+   "ppu": 400,
    "border": [
     0,
     0,
@@ -13083,6 +10815,34 @@
     0.5
    ],
    "ppu": 200,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/toad/enemy_toad_stepA.png",
+   "pivot": [
+    0.4845,
+    0.0588
+   ],
+   "ppu": 400,
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "Enemies/toad/enemy_toad_stepB.png",
+   "pivot": [
+    0.4845,
+    0.0588
+   ],
+   "ppu": 400,
    "border": [
     0,
     0,

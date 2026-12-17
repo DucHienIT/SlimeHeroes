@@ -98,6 +98,10 @@ public static class TextureOverrides
         if (rel.StartsWith("Runes/")) return 0f;      // rune stones and glyphs (gpt-image): 256, up to ~150 on the page
         if (rel.StartsWith("Skills/")) return 0f;     // skill tree icons (gpt-image + skin icons): 256, ~80 on the page
         if (rel.StartsWith("Guide/")) return 0f;      // the tutorial guide's portrait (gpt-image): 512, 190 on the dialog
+        // The foes' gpt-image pictures (tools/mimic/foes/install_foes.py, 2026-12-17): drawn at 4x, as a foe is drawn
+        // x2.25 and up to K 1.43 at the mouth (~4.8 screen px a logical px on a 1080-wide phone). The burrow mounds
+        // are still the bake's (2x, below).
+        if (rel.StartsWith("Enemies/") && baked > 2.01f) return 0f;
         if (rel.StartsWith("Icons/"))
         {
             // Item, foe and mutation icons fill 126-200 canvas units; the rest at most 100.
@@ -190,7 +194,11 @@ public static class TextureOverrides
         {
             var paths = new List<string>();
             foreach (string guid in AssetDatabase.FindAssets("t:Texture2D", TextureRoots))
-                paths.Add(AssetDatabase.GUIDToAssetPath(guid));
+            {
+                // A font (.ttf, TMP SDF asset, Art/Fonts) holds its atlas as a sub-asset texture: not an image file.
+                string found = AssetDatabase.GUIDToAssetPath(guid);
+                if (AssetImporter.GetAtPath(found) is TextureImporter) paths.Add(found);
+            }
             foreach (KeyValuePair<string, int> pack in PackSizes)
                 paths.Add(pack.Key);
 

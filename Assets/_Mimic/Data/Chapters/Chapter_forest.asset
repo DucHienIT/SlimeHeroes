@@ -38,7 +38,7 @@ MonoBehaviour:
         Gap: 2.2
         HpMul: 1
       - T: 6
-        Type: elfarcher
+        Type: archer
         N: 2
         Gap: 4
         HpMul: 1
@@ -51,7 +51,7 @@ MonoBehaviour:
         Gap: 2.2
         HpMul: 1
       - T: 4
-        Type: elfarcher
+        Type: archer
         N: 4
         Gap: 3
         HpMul: 1
@@ -69,16 +69,16 @@ MonoBehaviour:
         Gap: 2
         HpMul: 1
       - T: 3
-        Type: scout
+        Type: ghost
         N: 4
         Gap: 3
-        HpMul: 1
+        HpMul: 1.11
       - T: 9
-        Type: elfarcher
+        Type: archer
         N: 2
         Gap: 4
         HpMul: 1
-    - Name: Living Bark
+    - Name: Heavy Steps
       Boss: 
       Spawns:
       - T: 1
@@ -87,22 +87,22 @@ MonoBehaviour:
         Gap: 1.8
         HpMul: 1
       - T: 4
-        Type: elfarcher
+        Type: archer
         N: 3
         Gap: 3
         HpMul: 1
       - T: 6
-        Type: treant
+        Type: ogre
         N: 2
         Gap: 6
-        HpMul: 1
+        HpMul: 0.52
       - T: 8
-        Type: dryad
+        Type: plague
         N: 1
         Gap: 0
-        HpMul: 1
-    - Name: 'BOSS: The Elder Treant'
-      Boss: eldertree
+        HpMul: 0.91
+    - Name: 'BOSS: King Croc'
+      Boss: kingcroc
       Spawns:
       - T: 1
         Type: warden
@@ -110,20 +110,20 @@ MonoBehaviour:
         Gap: 2.5
         HpMul: 1
       - T: 6
-        Type: eldertree
+        Type: kingcroc
         N: 1
         Gap: 0
-        HpMul: 1
+        HpMul: 1.083
       - T: 12
         Type: pixie
         N: 4
         Gap: 3
         HpMul: 1
       - T: 16
-        Type: dryad
+        Type: plague
         N: 1
         Gap: 0
-        HpMul: 1
+        HpMul: 0.91
     - Name: Pixie Swarm
       Boss: 
       Spawns:
@@ -138,51 +138,51 @@ MonoBehaviour:
         Gap: 2
         HpMul: 1
       - T: 6
-        Type: elfarcher
+        Type: archer
         N: 3
         Gap: 3
         HpMul: 1
       - T: 10
-        Type: druid
+        Type: mage
         N: 1
         Gap: 0
-        HpMul: 1
+        HpMul: 1.09
     - Name: Tangled Roots
       Boss: 
       Spawns:
       - T: 1
-        Type: druid
+        Type: mage
         N: 2
         Gap: 8
-        HpMul: 1
+        HpMul: 1.09
       - T: 2
-        Type: treant
+        Type: ogre
         N: 3
         Gap: 5
-        HpMul: 1
+        HpMul: 0.52
       - T: 3
         Type: warden
         N: 8
         Gap: 1.8
         HpMul: 1
       - T: 9
-        Type: scout
+        Type: ghost
         N: 3
         Gap: 3
-        HpMul: 1
+        HpMul: 1.11
     - Name: The Hunt
       Boss: 
       Spawns:
       - T: 1
-        Type: elfarcher
+        Type: archer
         N: 6
         Gap: 2.5
         HpMul: 1
       - T: 4
-        Type: scout
+        Type: ghost
         N: 4
         Gap: 3
-        HpMul: 1
+        HpMul: 1.11
       - T: 7
         Type: pixie
         N: 4
@@ -202,10 +202,10 @@ MonoBehaviour:
       Boss: 
       Spawns:
       - T: 1
-        Type: treant
+        Type: ogre
         N: 3
         Gap: 5
-        HpMul: 1
+        HpMul: 0.52
       - T: 2
         Type: warden
         N: 12
@@ -217,22 +217,22 @@ MonoBehaviour:
         Gap: 2.5
         HpMul: 1
       - T: 7
-        Type: elfarcher
+        Type: archer
         N: 4
         Gap: 4
         HpMul: 1
       - T: 9
-        Type: dryad
+        Type: plague
         N: 2
         Gap: 8
-        HpMul: 1
+        HpMul: 0.91
       - T: 11
-        Type: druid
+        Type: mage
         N: 2
         Gap: 8
-        HpMul: 1
-    - Name: 'BOSS: The Elf Queen'
-      Boss: elfqueen
+        HpMul: 1.09
+    - Name: 'BOSS: The Elder Treant'
+      Boss: eldertree
       Spawns:
       - T: 1
         Type: warden
@@ -240,25 +240,25 @@ MonoBehaviour:
         Gap: 1.6
         HpMul: 1
       - T: 4
-        Type: treant
+        Type: ogre
         N: 2
         Gap: 6
-        HpMul: 1
+        HpMul: 0.52
       - T: 8
-        Type: elfqueen
+        Type: eldertree
         N: 1
         Gap: 0
-        HpMul: 1
+        HpMul: 6.154
       - T: 12
         Type: pixie
         N: 4
         Gap: 3
         HpMul: 1
       - T: 16
-        Type: dryad
+        Type: plague
         N: 1
         Gap: 0
-        HpMul: 1
+        HpMul: 0.91
     Gifts:
     - thornwhip
     - elvenbow

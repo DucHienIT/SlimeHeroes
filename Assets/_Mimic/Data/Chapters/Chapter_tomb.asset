@@ -108,8 +108,8 @@ MonoBehaviour:
         N: 1
         Gap: 0
         HpMul: 1
-    - Name: 'BOSS: Ancient Lich'
-      Boss: lich
+    - Name: 'BOSS: Crystal Golem'
+      Boss: golem
       Spawns:
       - T: 1
         Type: skeleton
@@ -117,10 +117,10 @@ MonoBehaviour:
         Gap: 2
         HpMul: 1
       - T: 6
-        Type: lich
+        Type: golem
         N: 1
         Gap: 0
-        HpMul: 1
+        HpMul: 1.176
       - T: 10
         Type: ghost
         N: 2
@@ -248,8 +248,8 @@ MonoBehaviour:
         N: 3
         Gap: 3
         HpMul: 1
-    - Name: 'BOSS: Death Knight'
-      Boss: deathknight
+    - Name: 'BOSS: Ancient Lich'
+      Boss: lich
       Spawns:
       - T: 1
         Type: skeleton
@@ -262,10 +262,10 @@ MonoBehaviour:
         Gap: 3
         HpMul: 1
       - T: 8
-        Type: deathknight
+        Type: lich
         N: 1
         Gap: 0
-        HpMul: 1
+        HpMul: 1.833
       - T: 14
         Type: necro
         N: 2

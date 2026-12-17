@@ -37,6 +37,7 @@ public class GameData
     public ItemDef Item(string id) => _items[id];
     public EnemyDef Enemy(string id) => _enemies[id];
     public bool HasItem(string id) => id != null && _items.ContainsKey(id);
+    public bool HasEnemy(string id) => id != null && _enemies.ContainsKey(id);
     public TeleDef TeleOf(string id) => _tele.TryGetValue(id, out var t) ? t : _tele["hex"];
 
     public int ChapterIndex(string id)

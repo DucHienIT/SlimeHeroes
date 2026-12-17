@@ -66,7 +66,7 @@ public class HudView : MonoBehaviour
     {
         _top.Bind(_game, _messages);
         _fightPanel.Bind(_icons, _palette, _game.Data.Rules.Star.Max);
-        _preview.Bind(_game, _messages, _icons);
+        _preview.Bind(_game, _messages);
         _showcase.Bind(_game);
         _newItem.Bind(_game);
     }

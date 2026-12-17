@@ -123,8 +123,8 @@ MonoBehaviour:
         N: 4
         Gap: 3
         HpMul: 1
-    - Name: 'BOSS: Crystal Golem'
-      Boss: golem
+    - Name: 'BOSS: Legendary Hero'
+      Boss: hero
       Spawns:
       - T: 1
         Type: miner
@@ -132,10 +132,10 @@ MonoBehaviour:
         Gap: 2
         HpMul: 1
       - T: 6
-        Type: golem
+        Type: hero
         N: 1
         Gap: 0
-        HpMul: 1
+        HpMul: 0.567
       - T: 12
         Type: sapper
         N: 3
@@ -268,8 +268,8 @@ MonoBehaviour:
         N: 4
         Gap: 3
         HpMul: 1
-    - Name: 'BOSS: Drill King'
-      Boss: dwarfking
+    - Name: 'BOSS: Crystal Golem'
+      Boss: golem
       Spawns:
       - T: 1
         Type: miner
@@ -282,10 +282,10 @@ MonoBehaviour:
         Gap: 2.5
         HpMul: 1
       - T: 8
-        Type: dwarfking
+        Type: golem
         N: 1
         Gap: 0
-        HpMul: 1
+        HpMul: 2.059
       - T: 14
         Type: sapper
         N: 4

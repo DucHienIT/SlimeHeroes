@@ -33,12 +33,12 @@ MonoBehaviour:
       Boss: 
       Spawns:
       - T: 1
-        Type: raider
+        Type: berserker
         N: 6
         Gap: 2.2
-        HpMul: 1
+        HpMul: 0.64
       - T: 6
-        Type: icearcher
+        Type: archer
         N: 2
         Gap: 4
         HpMul: 1
@@ -46,17 +46,17 @@ MonoBehaviour:
       Boss: 
       Spawns:
       - T: 1
-        Type: raider
+        Type: berserker
         N: 6
         Gap: 2.2
-        HpMul: 1
+        HpMul: 0.64
       - T: 5
         Type: wolfrider
         N: 3
         Gap: 3
         HpMul: 1
       - T: 9
-        Type: icearcher
+        Type: archer
         N: 2
         Gap: 4
         HpMul: 1
@@ -64,20 +64,20 @@ MonoBehaviour:
       Boss: 
       Spawns:
       - T: 1
-        Type: raider
+        Type: berserker
         N: 6
         Gap: 2
-        HpMul: 1
+        HpMul: 0.64
       - T: 5
-        Type: icearcher
+        Type: archer
         N: 3
         Gap: 3
         HpMul: 1
       - T: 8
-        Type: shaman
+        Type: plague
         N: 1
         Gap: 0
-        HpMul: 1
+        HpMul: 0.91
       - T: 12
         Type: thief
         N: 2
@@ -97,38 +97,38 @@ MonoBehaviour:
         Gap: 3
         HpMul: 1
       - T: 5
-        Type: raider
+        Type: berserker
         N: 6
         Gap: 2
-        HpMul: 1
+        HpMul: 0.64
       - T: 9
-        Type: shaman
+        Type: plague
         N: 1
         Gap: 0
-        HpMul: 1
-    - Name: 'BOSS: Great Yeti'
-      Boss: yeti
+        HpMul: 0.91
+    - Name: 'BOSS: Dragon Huntress'
+      Boss: huntress
       Spawns:
       - T: 1
-        Type: raider
+        Type: berserker
         N: 5
         Gap: 2.5
-        HpMul: 1
+        HpMul: 0.64
       - T: 6
-        Type: yeti
+        Type: huntress
         N: 1
         Gap: 0
-        HpMul: 1
+        HpMul: 1.1
       - T: 12
         Type: wolfrider
         N: 3
         Gap: 4
         HpMul: 1
       - T: 16
-        Type: shaman
+        Type: plague
         N: 1
         Gap: 0
-        HpMul: 1
+        HpMul: 0.91
     - Name: White Wolves
       Boss: 
       Spawns:
@@ -138,12 +138,12 @@ MonoBehaviour:
         Gap: 2.2
         HpMul: 1
       - T: 3
-        Type: raider
+        Type: berserker
         N: 6
         Gap: 2
-        HpMul: 1
+        HpMul: 0.64
       - T: 6
-        Type: icearcher
+        Type: archer
         N: 3
         Gap: 3
         HpMul: 1
@@ -156,22 +156,22 @@ MonoBehaviour:
       Boss: 
       Spawns:
       - T: 1
-        Type: shaman
+        Type: plague
         N: 2
         Gap: 8
-        HpMul: 1
+        HpMul: 0.91
       - T: 2
         Type: snowman
         N: 4
         Gap: 4
         HpMul: 1
       - T: 3
-        Type: raider
+        Type: berserker
         N: 8
         Gap: 1.8
-        HpMul: 1
+        HpMul: 0.64
       - T: 8
-        Type: icearcher
+        Type: archer
         N: 3
         Gap: 4
         HpMul: 1
@@ -184,20 +184,20 @@ MonoBehaviour:
       Boss: 
       Spawns:
       - T: 1
-        Type: raider
+        Type: berserker
         N: 10
         Gap: 1.6
-        HpMul: 1
+        HpMul: 0.64
       - T: 5
         Type: wolfrider
         N: 4
         Gap: 3
         HpMul: 1
       - T: 8
-        Type: shaman
+        Type: plague
         N: 2
         Gap: 8
-        HpMul: 1
+        HpMul: 0.91
       - T: 12
         Type: ogre
         N: 2
@@ -212,25 +212,25 @@ MonoBehaviour:
         Gap: 4
         HpMul: 1
       - T: 2
-        Type: raider
+        Type: berserker
         N: 12
         Gap: 1.4
-        HpMul: 1
+        HpMul: 0.64
       - T: 5
         Type: wolfrider
         N: 6
         Gap: 2.5
         HpMul: 1
       - T: 8
-        Type: icearcher
+        Type: archer
         N: 4
         Gap: 4
         HpMul: 1
       - T: 10
-        Type: shaman
+        Type: plague
         N: 2
         Gap: 8
-        HpMul: 1
+        HpMul: 0.91
       - T: 16
         Type: thief
         N: 3
@@ -240,10 +240,10 @@ MonoBehaviour:
       Boss: queen
       Spawns:
       - T: 1
-        Type: raider
+        Type: berserker
         N: 8
         Gap: 1.6
-        HpMul: 1
+        HpMul: 0.64
       - T: 4
         Type: wolfrider
         N: 4
@@ -255,10 +255,10 @@ MonoBehaviour:
         Gap: 0
         HpMul: 1
       - T: 14
-        Type: shaman
+        Type: plague
         N: 2
         Gap: 8
-        HpMul: 1
+        HpMul: 0.91
       - T: 18
         Type: snowman
         N: 2

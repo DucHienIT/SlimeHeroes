@@ -33,10 +33,10 @@ MonoBehaviour:
       Boss: 
       Spawns:
       - T: 1
-        Type: thrall
+        Type: skeleton
         N: 6
         Gap: 2.2
-        HpMul: 1
+        HpMul: 1.58
       - T: 5
         Type: bat
         N: 3
@@ -46,10 +46,10 @@ MonoBehaviour:
       Boss: 
       Spawns:
       - T: 1
-        Type: thrall
+        Type: skeleton
         N: 6
         Gap: 2.2
-        HpMul: 1
+        HpMul: 1.58
       - T: 4
         Type: bat
         N: 8
@@ -59,10 +59,10 @@ MonoBehaviour:
       Boss: 
       Spawns:
       - T: 1
-        Type: thrall
+        Type: skeleton
         N: 6
         Gap: 2
-        HpMul: 1
+        HpMul: 1.58
       - T: 3
         Type: fledgling
         N: 4
@@ -77,56 +77,56 @@ MonoBehaviour:
       Boss: 
       Spawns:
       - T: 1
-        Type: thrall
+        Type: skeleton
         N: 6
         Gap: 2
-        HpMul: 1
+        HpMul: 1.58
       - T: 4
-        Type: werewolf
+        Type: berserker
         N: 3
         Gap: 3
-        HpMul: 1
+        HpMul: 0.91
       - T: 6
-        Type: bloodmage
+        Type: plague
         N: 1
         Gap: 0
-        HpMul: 1
+        HpMul: 0.91
       - T: 9
         Type: bat
         N: 3
         Gap: 2
         HpMul: 1
-    - Name: 'BOSS: The Werewolf Alpha'
-      Boss: alpha
+    - Name: 'BOSS: The Headless Horseman'
+      Boss: horseman
       Spawns:
       - T: 1
-        Type: thrall
+        Type: skeleton
         N: 5
         Gap: 2.5
-        HpMul: 1
+        HpMul: 1.58
       - T: 6
-        Type: alpha
+        Type: horseman
         N: 1
         Gap: 0
-        HpMul: 1
+        HpMul: 0.065
       - T: 12
         Type: bat
         N: 4
         Gap: 2.5
         HpMul: 1
       - T: 16
-        Type: bloodmage
+        Type: plague
         N: 1
         Gap: 0
-        HpMul: 1
+        HpMul: 0.91
     - Name: Stone Wings
       Boss: 
       Spawns:
       - T: 1
-        Type: thrall
+        Type: skeleton
         N: 3
         Gap: 2
-        HpMul: 1
+        HpMul: 1.58
       - T: 3
         Type: gargoyle
         N: 3
@@ -143,41 +143,41 @@ MonoBehaviour:
         Gap: 2
         HpMul: 1
       - T: 6
-        Type: brute
+        Type: ogre
         N: 1
         Gap: 3
-        HpMul: 1
-    - Name: The Brides
+        HpMul: 0.73
+    - Name: Dark Chapel
       Boss: 
       Spawns:
       - T: 1
-        Type: thrall
+        Type: skeleton
         N: 6
         Gap: 2
-        HpMul: 1
+        HpMul: 1.58
       - T: 2
-        Type: bride
+        Type: cleric
         N: 2
         Gap: 8
-        HpMul: 1
+        HpMul: 1.04
       - T: 4
         Type: fledgling
         N: 5
         Gap: 2.5
         HpMul: 1
       - T: 10
-        Type: werewolf
+        Type: berserker
         N: 2
         Gap: 4
-        HpMul: 1
+        HpMul: 0.91
     - Name: Blood Hunt
       Boss: 
       Spawns:
       - T: 1
-        Type: werewolf
+        Type: berserker
         N: 4
         Gap: 3
-        HpMul: 1
+        HpMul: 0.91
       - T: 3
         Type: bat
         N: 8
@@ -189,28 +189,28 @@ MonoBehaviour:
         Gap: 4
         HpMul: 1
       - T: 8
-        Type: bloodmage
+        Type: plague
         N: 2
         Gap: 8
-        HpMul: 1
+        HpMul: 0.91
       - T: 12
         Type: thief
         N: 2
         Gap: 3
         HpMul: 1
       - T: 8
-        Type: brute
+        Type: ogre
         N: 1
         Gap: 3
-        HpMul: 1
+        HpMul: 0.73
     - Name: The Night Court
       Boss: 
       Spawns:
       - T: 1
-        Type: thrall
+        Type: skeleton
         N: 6
         Gap: 1.5
-        HpMul: 1
+        HpMul: 1.58
       - T: 3
         Type: fledgling
         N: 4
@@ -222,38 +222,38 @@ MonoBehaviour:
         Gap: 2
         HpMul: 1
       - T: 7
-        Type: werewolf
+        Type: berserker
         N: 3
         Gap: 4
-        HpMul: 1
+        HpMul: 0.91
       - T: 9
         Type: gargoyle
         N: 2
         Gap: 5
         HpMul: 1
       - T: 11
-        Type: bride
+        Type: cleric
         N: 2
         Gap: 8
-        HpMul: 1
+        HpMul: 1.04
       - T: 13
-        Type: bloodmage
+        Type: plague
         N: 2
         Gap: 8
-        HpMul: 1
+        HpMul: 0.91
       - T: 7
-        Type: brute
+        Type: ogre
         N: 1
         Gap: 3
-        HpMul: 1
+        HpMul: 0.73
     - Name: 'BOSS: The Vampire Lord'
       Boss: vampirelord
       Spawns:
       - T: 1
-        Type: thrall
+        Type: skeleton
         N: 8
         Gap: 1.6
-        HpMul: 1
+        HpMul: 1.58
       - T: 4
         Type: fledgling
         N: 3
@@ -270,10 +270,10 @@ MonoBehaviour:
         Gap: 2.5
         HpMul: 1
       - T: 16
-        Type: bride
+        Type: cleric
         N: 1
         Gap: 0
-        HpMul: 1
+        HpMul: 1.04
     Gifts:
     - stake
     - crossbow

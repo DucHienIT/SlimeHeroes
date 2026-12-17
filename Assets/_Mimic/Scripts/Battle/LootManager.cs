@@ -144,10 +144,16 @@ public class LootManager : UnityEngine.MonoBehaviour
             _scriptNext++;
             return scripted;
         }
-        // The foe's table, less a booster with nothing to boost (RunManager.BoostsNothing, 2026-11-12: no Anvil before a
-        // Melee item); a foe with nothing left drops one of the chapter's other items instead.
+        // The foe's table, less the items this chapter has not reached (RunManager.Reached: a foe walks in several
+        // chapters and its table holds the loot of each, 2026-12-17) and a booster with nothing to boost
+        // (RunManager.BoostsNothing, 2026-11-12: no Anvil before a Melee item); a foe with nothing left drops one of the
+        // chapter's other items instead.
         _table.Clear();
-        foreach (var x in table) if (!run.BoostsNothing(data.Item(x))) _table.Add(x);
+        foreach (var x in table)
+        {
+            var it = data.Item(x);
+            if (run.Reached(it) && !run.BoostsNothing(it)) _table.Add(x);
+        }
         if (_table.Count == 0) run.Droppable(_table);
         if (_table.Count == 0) _table.AddRange(table);
         _weights.Clear();

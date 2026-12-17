@@ -114,8 +114,6 @@ MonoBehaviour:
     Color: {r: 0.22745098, g: 0.41568628, b: 0.627451, a: 1}
   - Id: golem
     Color: {r: 0.41568628, g: 0.5254902, b: 0.6901961, a: 1}
-  - Id: dwarfking
-    Color: {r: 0.47843137, g: 0.2901961, b: 0.16470589, a: 1}
   - Id: skeleton
     Color: {r: 0.84705883, g: 0.8156863, b: 0.7372549, a: 1}
   - Id: ghost
@@ -126,8 +124,6 @@ MonoBehaviour:
     Color: {r: 0.22745098, g: 0.22745098, b: 0.16470589, a: 1}
   - Id: lich
     Color: {r: 0.22745098, g: 0.16470589, b: 0.3529412, a: 1}
-  - Id: deathknight
-    Color: {r: 0.16470589, g: 0.16470589, b: 0.20392157, a: 1}
   - Id: berserker
     Color: {r: 0.6039216, g: 0.2901961, b: 0.16470589, a: 1}
   - Id: shieldbearer
@@ -140,88 +136,38 @@ MonoBehaviour:
     Color: {r: 0.6901961, g: 0.22745098, b: 0.101960786, a: 1}
   - Id: huntress
     Color: {r: 0.22745098, g: 0.3529412, b: 0.22745098, a: 1}
-  - Id: slayer
-    Color: {r: 0.5411765, g: 0.16470589, b: 0.16470589, a: 1}
-  - Id: raider
-    Color: {r: 0.3647059, g: 0.49803922, b: 0.65882355, a: 1}
-  - Id: icearcher
-    Color: {r: 0.8745098, g: 0.93333334, b: 0.98039216, a: 1}
   - Id: wolfrider
     Color: {r: 0.6039216, g: 0.6392157, b: 0.6784314, a: 1}
-  - Id: shaman
-    Color: {r: 0.9098039, g: 0.89411765, b: 0.85490197, a: 1}
   - Id: snowman
     Color: {r: 0.95686275, g: 0.972549, b: 1, a: 1}
-  - Id: yeti
-    Color: {r: 0.93333334, g: 0.9529412, b: 0.972549, a: 1}
   - Id: queen
     Color: {r: 0.7490196, g: 0.8901961, b: 1, a: 1}
   - Id: lizard
     Color: {r: 0.37254903, g: 0.56078434, b: 0.30588236, a: 1}
-  - Id: blowgun
-    Color: {r: 0.47843137, g: 0.6039216, b: 0.3529412, a: 1}
-  - Id: croc
-    Color: {r: 0.30980393, g: 0.41960785, b: 0.22745098, a: 1}
-  - Id: frogshaman
-    Color: {r: 0.43529412, g: 0.68235296, b: 0.3529412, a: 1}
   - Id: toad
     Color: {r: 0.54901963, g: 0.6039216, b: 0.2901961, a: 1}
   - Id: froglet
     Color: {r: 0.56078434, g: 0.8117647, b: 0.3529412, a: 1}
   - Id: kingcroc
     Color: {r: 0.24705882, g: 0.3529412, b: 0.18039216, a: 1}
-  - Id: bogwitch
-    Color: {r: 0.35686275, g: 0.2901961, b: 0.41960785, a: 1}
   - Id: warden
     Color: {r: 0.30980393, g: 0.47843137, b: 0.22745098, a: 1}
-  - Id: elfarcher
-    Color: {r: 0.41568628, g: 0.56078434, b: 0.2901961, a: 1}
-  - Id: scout
-    Color: {r: 0.24705882, g: 0.3529412, b: 0.22745098, a: 1}
   - Id: pixie
     Color: {r: 0.9411765, g: 0.65882355, b: 0.84705883, a: 1}
-  - Id: treant
-    Color: {r: 0.41960785, g: 0.2901961, b: 0.16470589, a: 1}
-  - Id: dryad
-    Color: {r: 0.49803922, g: 0.7490196, b: 0.3529412, a: 1}
-  - Id: druid
-    Color: {r: 0.3529412, g: 0.41568628, b: 0.22745098, a: 1}
   - Id: eldertree
     Color: {r: 0.3529412, g: 0.24705882, b: 0.14117648, a: 1}
-  - Id: elfqueen
-    Color: {r: 0.9098039, g: 0.9411765, b: 0.8156863, a: 1}
   - Id: zombie
     Color: {r: 0.43529412, g: 0.5411765, b: 0.41568628, a: 1}
-  - Id: crow
-    Color: {r: 0.16470589, g: 0.16470589, b: 0.20784314, a: 1}
-  - Id: pumpkin
-    Color: {r: 0.8784314, g: 0.47843137, b: 0.1254902, a: 1}
-  - Id: banshee
-    Color: {r: 0.7254902, g: 0.9137255, b: 0.92156863, a: 1}
   - Id: bloat
     Color: {r: 0.5568628, g: 0.6901961, b: 0.36078432, a: 1}
-  - Id: ghoulking
-    Color: {r: 0.3529412, g: 0.43137255, b: 0.34509805, a: 1}
   - Id: horseman
     Color: {r: 0.16470589, g: 0.14509805, b: 0.1882353, a: 1}
-  - Id: thrall
-    Color: {r: 0.47843137, g: 0.16470589, b: 0.22745098, a: 1}
   - Id: bat
     Color: {r: 0.22745098, g: 0.16470589, b: 0.22745098, a: 1}
   - Id: fledgling
     Color: {r: 0.2901961, g: 0.1882353, b: 0.3137255, a: 1}
-  - Id: werewolf
-    Color: {r: 0.41568628, g: 0.3529412, b: 0.2901961, a: 1}
   - Id: gargoyle
     Color: {r: 0.47843137, g: 0.47843137, b: 0.50980395, a: 1}
-  - Id: bloodmage
-    Color: {r: 0.5411765, g: 0.101960786, b: 0.16470589, a: 1}
-  - Id: bride
-    Color: {r: 0.9411765, g: 0.9098039, b: 0.9411765, a: 1}
-  - Id: brute
-    Color: {r: 0.5568628, g: 0.627451, b: 0.5137255, a: 1}
-  - Id: alpha
-    Color: {r: 0.2901961, g: 0.2509804, b: 0.28235295, a: 1}
   - Id: vampirelord
     Color: {r: 0.16470589, g: 0.101960786, b: 0.16470589, a: 1}
   _enemyTrims:
@@ -253,8 +199,6 @@ MonoBehaviour:
     Color: {r: 0.8784314, g: 0.6901961, b: 0.1882353, a: 1}
   - Id: golem
     Color: {r: 0.62352943, g: 0.9411765, b: 1, a: 1}
-  - Id: dwarfking
-    Color: {r: 0.9411765, g: 0.7529412, b: 0.30588236, a: 1}
   - Id: skeleton
     Color: {r: 0.5411765, g: 0.5019608, b: 0.4392157, a: 1}
   - Id: ghost
@@ -265,8 +209,6 @@ MonoBehaviour:
     Color: {r: 0.6039216, g: 0.8039216, b: 0.3137255, a: 1}
   - Id: lich
     Color: {r: 0.6, g: 1, b: 0.4, a: 1}
-  - Id: deathknight
-    Color: {r: 0.4, g: 1, b: 1, a: 1}
   - Id: berserker
     Color: {r: 0.8784314, g: 0.7529412, b: 0.5019608, a: 1}
   - Id: shieldbearer
@@ -279,88 +221,38 @@ MonoBehaviour:
     Color: {r: 1, g: 0.6901961, b: 0.2509804, a: 1}
   - Id: huntress
     Color: {r: 0.8784314, g: 0.7529412, b: 0.5019608, a: 1}
-  - Id: slayer
-    Color: {r: 0.9411765, g: 0.7529412, b: 0.30588236, a: 1}
-  - Id: raider
-    Color: {r: 0.9019608, g: 0.9490196, b: 1, a: 1}
-  - Id: icearcher
-    Color: {r: 0.49803922, g: 0.7137255, b: 0.8784314, a: 1}
   - Id: wolfrider
     Color: {r: 0.9490196, g: 0.9607843, b: 0.972549, a: 1}
-  - Id: shaman
-    Color: {r: 0.30980393, g: 0.49803922, b: 0.7490196, a: 1}
   - Id: snowman
     Color: {r: 0.7607843, g: 0.23137255, b: 0.16862746, a: 1}
-  - Id: yeti
-    Color: {r: 0.35686275, g: 0.47843137, b: 0.6, a: 1}
   - Id: queen
     Color: {r: 0.8509804, g: 0.8862745, b: 0.9254902, a: 1}
   - Id: lizard
     Color: {r: 0.7882353, g: 0.69803923, b: 0.41960785, a: 1}
-  - Id: blowgun
-    Color: {r: 0.84705883, g: 0.76862746, b: 0.5411765, a: 1}
-  - Id: croc
-    Color: {r: 0.9098039, g: 0.8784314, b: 0.6901961, a: 1}
-  - Id: frogshaman
-    Color: {r: 0.7058824, g: 0.36078432, b: 0.78431374, a: 1}
   - Id: toad
     Color: {r: 0.9098039, g: 0.8235294, b: 0.47843137, a: 1}
   - Id: froglet
     Color: {r: 0.9411765, g: 0.9019608, b: 0.54901963, a: 1}
   - Id: kingcroc
     Color: {r: 0.83137256, g: 0.6862745, b: 0.21568628, a: 1}
-  - Id: bogwitch
-    Color: {r: 0.56078434, g: 0.81960785, b: 0.41568628, a: 1}
   - Id: warden
     Color: {r: 0.84705883, g: 0.76862746, b: 0.5411765, a: 1}
-  - Id: elfarcher
-    Color: {r: 0.8784314, g: 0.8156863, b: 0.5647059, a: 1}
-  - Id: scout
-    Color: {r: 0.627451, g: 0.7529412, b: 0.4392157, a: 1}
   - Id: pixie
     Color: {r: 0.65882355, g: 0.9411765, b: 1, a: 1}
-  - Id: treant
-    Color: {r: 0.37254903, g: 0.56078434, b: 0.22745098, a: 1}
-  - Id: dryad
-    Color: {r: 0.9411765, g: 0.7529412, b: 0.8784314, a: 1}
-  - Id: druid
-    Color: {r: 0.7529412, g: 0.627451, b: 0.3764706, a: 1}
   - Id: eldertree
     Color: {r: 0.30980393, g: 0.5411765, b: 0.22745098, a: 1}
-  - Id: elfqueen
-    Color: {r: 0.83137256, g: 0.6862745, b: 0.21568628, a: 1}
   - Id: zombie
     Color: {r: 0.2901961, g: 0.23137255, b: 0.1882353, a: 1}
-  - Id: crow
-    Color: {r: 0.8784314, g: 0.6901961, b: 0.2509804, a: 1}
-  - Id: pumpkin
-    Color: {r: 0.22745098, g: 0.3529412, b: 0.16470589, a: 1}
-  - Id: banshee
-    Color: {r: 0.24705882, g: 0.48235294, b: 0.44705883, a: 1}
   - Id: bloat
     Color: {r: 0.5411765, g: 0.3137255, b: 0.5803922, a: 1}
-  - Id: ghoulking
-    Color: {r: 0.7529412, g: 0.627451, b: 0.2509804, a: 1}
   - Id: horseman
     Color: {r: 1, g: 0.5411765, b: 0.1254902, a: 1}
-  - Id: thrall
-    Color: {r: 0.84705883, g: 0.78431374, b: 0.65882355, a: 1}
   - Id: bat
     Color: {r: 0.7529412, g: 0.1882353, b: 0.2509804, a: 1}
   - Id: fledgling
     Color: {r: 0.7529412, g: 0.1882353, b: 0.22745098, a: 1}
-  - Id: werewolf
-    Color: {r: 0.78431374, g: 0.72156864, b: 0.6039216, a: 1}
   - Id: gargoyle
     Color: {r: 0.2901961, g: 0.2901961, b: 0.32156864, a: 1}
-  - Id: bloodmage
-    Color: {r: 0.8784314, g: 0.7529412, b: 0.3764706, a: 1}
-  - Id: bride
-    Color: {r: 0.6901961, g: 0.1254902, b: 0.2509804, a: 1}
-  - Id: brute
-    Color: {r: 0.27450982, g: 0.19607843, b: 0.3254902, a: 1}
-  - Id: alpha
-    Color: {r: 0.7529412, g: 0.7529412, b: 0.8156863, a: 1}
   - Id: vampirelord
     Color: {r: 0.7529412, g: 0.101960786, b: 0.16470589, a: 1}
   _hexes:
