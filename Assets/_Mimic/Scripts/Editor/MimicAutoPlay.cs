@@ -197,12 +197,12 @@ public static class MimicAutoPlay
         else if (!_startFromMenu && _lastChapter >= 0) Debug.Log("[Mimic] Auto Play waits on the menu (switch it off and on to start a run)");
     }
 
-    // The guided run's lessons gate its preps, its draft and a fight (TutorialRuntime.AllowsFight, the throw's hold);
-    // the bot would play around the hand. The later steps (finish the run, the menu's lessons) let it play.
+    // The guided run's lessons gate its preps and its draft (TutorialRuntime.AllowsFight); the bot would play around the
+    // hand. The later steps (finish the run, the menu's lessons) let it play.
     private static bool GuideBusy(MimicGameManager game)
     {
         var step = new TutorialProgress(game.UI.Save).Current;
-        bool busy = step != TutorialStepId.None && (int)step <= (int)TutorialStepId.ThrowItem;
+        bool busy = step != TutorialStepId.None && (int)step <= (int)TutorialStepId.Shelf;
         if (busy && !_warnedGuide)
         {
             _warnedGuide = true;

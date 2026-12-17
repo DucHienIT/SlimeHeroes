@@ -3,9 +3,9 @@ using UnityEngine;
 
 // The skill tree (2026-12-15, the user's mockup; SkillTreeAsset): one line of nodes, each opened by the one under it, so
 // the save keeps only how many are unlocked from the bottom (MetaSave.SkillNodes). Unlocking the next node pays its
-// coins and raises its skill for good; the skills' levels give a run its bonus (Bonus). The tab opens after the first-run
-// guide's Encyclopedia reveal, with its own reveal (MenuScreen.RevealSkills, MarkShown). A player action saves and
-// raises Changed.
+// coins and raises its skill for good; the skills' levels give a run its bonus (Bonus). The tab opens with chapter 1's
+// first win (SkillTreeAsset.OpenChapter, 2026-12-16), with its own reveal (MenuScreen.RevealSkills, MarkShown). A
+// player action saves and raises Changed.
 public class SkillTreeManager : MonoBehaviour
 {
     public enum State { Locked, Open, Done }
@@ -13,6 +13,7 @@ public class SkillTreeManager : MonoBehaviour
     [SerializeField] private SkillTreeAsset _table;
     [SerializeField] private SaveManager _save;
     [SerializeField] private WalletManager _coins;
+    [SerializeField] private ChapterManager _chapters;
 
     public event Action Changed;
 
@@ -64,8 +65,12 @@ public class SkillTreeManager : MonoBehaviour
         return b;
     }
 
-    // ---- the tab's reveal
-    public bool RevealDue => !P.SkillTreeShown;
+    // ---- the tab's unlock and reveal
+    // Chapter OpenChapter won, or the tab already revealed (a save from when it opened after the second run keeps it).
+    public bool Open => P.SkillTreeShown || _chapters.BeatenFrom(_table.OpenChapter);
+
+    // Open, and the reveal has not played yet: the tab keeps its lock until it lands.
+    public bool RevealDue => Open && !P.SkillTreeShown;
 
     public void MarkShown()
     {

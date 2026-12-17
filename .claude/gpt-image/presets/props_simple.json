@@ -1,0 +1,11 @@
+{
+  "description": "Roadside props for the road maps' walk between waves in the SIMPLE flat style (2026-12-16; style of preset map_simple, pass the chapter's picked map with --ref): one object standing beside a chapter's path (tree, bush, rock, fence post...), isolated on transparent. Cropped to the object and pivoted on its base by the install script (tools/mimic/road/simple_art.py).",
+  "size": "1024x1536",
+  "background": "transparent",
+  "fit": "trim",
+  "margin": 0.02,
+  "out_dir": "props_simple",
+  "prefix": "prop",
+  "refs": [],
+  "system_prompt": "One roadside scenery object for a portrait casual mobile game whose battle background is the reference picture. Match the reference picture exactly in style: simple flat 2D cartoon like a light vector illustration, clean simple shapes, thin dark outlines in a darker shade of each object's own colour, flat fills with at most one soft shade tone and one small highlight; no painterly brushwork, no texture, no noise, no fine detail. The same palette and soft daylight as the reference. The object stands upright on flat ground, seen from the path at eye level, a little from the front, its base flat along the bottom; the whole object visible, nothing cropped. No ground patch, no cast shadow, no other objects, no characters, no text, no crosses or religious symbols. Isolated on a fully transparent background."
+}

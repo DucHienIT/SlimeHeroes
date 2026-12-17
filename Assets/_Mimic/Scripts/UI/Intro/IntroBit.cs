@@ -3,9 +3,10 @@ using UnityEngine;
 using UnityEngine.UI;
 
 // Something laid over an intro panel that comes alive when its panel lands (tools/mimic/intro/make_intro.py places
-// them). A Pop is a sticker (the "!?", a star, the crown, light rays): hidden until it pops in, or falls in from above
-// and lands with one bump; then it may breathe and turn until the intro ends. A Burst is a flash of light (a ring, a
-// glint): it grows from small while it fades out, once. Nothing shakes.
+// them). A Pop is a sticker or an effect (the "!?", POW!, a star, the crown, smoke, a swirl, light rays): hidden until
+// it pops in, or falls in from above and lands with one bump; then it may drift by _move, breathe and turn, and fade
+// out after _life. A Burst is a flash (an impact, a ring, a light burst): it grows from small while it fades out, once,
+// maybe drifting. Nothing shakes.
 public class IntroBit : MonoBehaviour
 {
     public enum Kind { Pop, Burst }
@@ -27,6 +28,13 @@ public class IntroBit : MonoBehaviour
     [SerializeField] private float _breathe;
     [SerializeField] private float _breatheTime;
     [SerializeField] private float _spin;
+    // Once in, it drifts by _move logical px over _moveTime (a tear falling, smoke rising); a Burst drifts while it
+    // fades. A Pop fades out _life seconds after it is in (0 = stays).
+    [SerializeField] private Vector2 _move;
+    [SerializeField] private float _moveTime;
+    [SerializeField] private float _life;
+
+    private const float FadeOut = 0.3f;
 
     // The prefab's place, angle and alpha, read before anything moves them.
     private bool _read;
@@ -60,6 +68,7 @@ public class IntroBit : MonoBehaviour
             });
             s.Append(Rect.DOScale(1f, _inTime).SetEase(Ease.OutCubic));
             s.Join(_graphic.DOFade(0f, _inTime).SetEase(Ease.InQuad));
+            if (_move != Vector2.zero) s.Join(Rect.DOAnchorPos(_place + _move, _inTime).SetEase(Ease.OutQuad));
             return;
         }
 
@@ -81,7 +90,10 @@ public class IntroBit : MonoBehaviour
             s.AppendCallback(Sound);
             s.Append(Rect.DOScale(1f, _inTime).SetEase(Ease.OutBack));
         }
+        float inAt = s.Duration(false);
         if (_breathe > 0f) s.AppendCallback(Breathe);
+        if (_move != Vector2.zero) s.Insert(inAt, Rect.DOAnchorPos(_place + _move, _moveTime).SetEase(Ease.OutQuad));
+        if (_life > 0f) s.Insert(inAt + _life, _graphic.DOFade(0f, FadeOut).SetEase(Ease.InQuad));
     }
 
     private void Read()

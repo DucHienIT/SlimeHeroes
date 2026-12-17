@@ -12,7 +12,6 @@ public class RuneBonus
     public float Haste;
     public float Armor;
     public float Coins;
-    public float Xp;
 
     public void Add(RuneStat stat, float value)
     {
@@ -25,7 +24,6 @@ public class RuneBonus
             case RuneStat.Haste: Haste += value; break;
             case RuneStat.Armor: Armor += value; break;
             case RuneStat.Coins: Coins += value; break;
-            case RuneStat.Xp: Xp += value; break;
         }
     }
 
@@ -40,7 +38,6 @@ public class RuneBonus
             case RuneStat.Haste: return Haste;
             case RuneStat.Armor: return Armor;
             case RuneStat.Coins: return Coins;
-            case RuneStat.Xp: return Xp;
             default: return 0f;
         }
     }

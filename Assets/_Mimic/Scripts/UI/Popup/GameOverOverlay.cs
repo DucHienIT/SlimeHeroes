@@ -20,8 +20,8 @@ public class GameOverOverlay : UiOverlay
     [SerializeField] private ScrollRect _gains;
     [SerializeField] private LayoutElement _gainsSize;
     [SerializeField] private float _maxGainsHeight;
-    // The bubble that names the tile tapped (2026-12-14, the user's call: a tap on a tile says what it is: "Coins", "XP",
-    // "Level Up", "Nightmare").
+    // The bubble that names the tile tapped (2026-12-14, the user's call: a tap on a tile says what it is: "Coins",
+    // "Nightmare").
     [SerializeField] private TipBubble _tip;
     // In order: kills, eaten, spits, bosses, merges, evolves, stolen, lost.
     [SerializeField] private TMP_Text[] _statValues;
@@ -61,9 +61,6 @@ public class GameOverOverlay : UiOverlay
         int n = 0;
         var earned = run.Earned;
         Tile(n++, "Coins").Set(Ctx.Icons.Get("ui", "coin"), "+" + UiFormat.N(earned.Coins), GainChip.Look.Coins, null);
-        Tile(n++, "XP").Set(Ctx.Icons.Get("ui", "xp"), "+" + UiFormat.N(earned.Xp), GainChip.Look.Xp, null);
-        if (earned.LevelUps.Count > 0)
-            Tile(n++, "Level Up").Set(Ctx.Icons.Get("ui", "level"), "Level " + earned.LevelUps[earned.LevelUps.Count - 1], GainChip.Look.LevelUp, "UP!");
         if (run.AnnouncesHard)
             Tile(n++, "Nightmare").Set(Ctx.Icons.Get("ui", "nightmare"), "Nightmare", GainChip.Look.Unlock, "NEW");
         // A chapter opened by this run gets no tile (the user's call, 2026-12-07): the fight's toast says it.

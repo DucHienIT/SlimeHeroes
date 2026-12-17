@@ -15,51 +15,46 @@ MonoBehaviour:
   _id: glacier
   _corridor: {fileID: 2800000, guid: cce139eb2f651024a8d88c2af9a89731, type: 3}
   _lava: {fileID: 0}
-  _near: {fileID: 21300000, guid: 9341412a07a02ff29eb075f62eea8c4f, type: 3}
-  _flames: []
   _gate: {x: 357, y: 245}
   _ember: {r: 0.8235294, g: 0.9411765, b: 1, a: 1}
   _mote: {r: 0.8235294, g: 0.9411765, b: 1, a: 1}
-  _torches: []
   _twinkles: []
   _embers: []
   _props:
   - Sprite: {fileID: 21300000, guid: 06fbe77f7457cb67bcdc4a82a83aa246, type: 3}
-    Height: 320
+    Height: 300
     Out: {x: 320, y: 800}
     Lane: 1
-  - Sprite: {fileID: 21300000, guid: 6feb278f5c0cea04c23d4acb6019e989, type: 3}
-    Height: 320
+  - Sprite: {fileID: 21300000, guid: 06fbe77f7457cb67bcdc4a82a83aa246, type: 3}
+    Height: 300
     Out: {x: 320, y: 800}
     Lane: 1
   - Sprite: {fileID: 21300000, guid: 1707e6ac2cc42493128e5f971d2f90b6, type: 3}
-    Height: 190
-    Out: {x: 320, y: 800}
-    Lane: 1
-  - Sprite: {fileID: 21300000, guid: 55ff929816ea11728d594632bac0b95d, type: 3}
-    Height: 260
+    Height: 220
     Out: {x: 320, y: 800}
     Lane: 1
   - Sprite: {fileID: 21300000, guid: c42b8c56c2b0122cef14b94fec2483a4, type: 3}
-    Height: 50
-    Out: {x: 30, y: 300}
+    Height: 40
+    Out: {x: 90, y: 320}
     Lane: 0
   - Sprite: {fileID: 21300000, guid: c3c21d8659acf617ae2ac98c688532ea, type: 3}
+    Height: 35
+    Out: {x: 90, y: 320}
+    Lane: 0
+  - Sprite: {fileID: 21300000, guid: 54b75b652fc9464288a3899bfd1835b4, type: 3}
     Height: 40
-    Out: {x: 30, y: 300}
+    Out: {x: 90, y: 320}
     Lane: 0
-  - Sprite: {fileID: 21300000, guid: 415ec27f53ab2d3ac27a10364c0a0115, type: 3}
-    Height: 55
-    Out: {x: 30, y: 300}
-    Lane: 0
-  - Sprite: {fileID: 21300000, guid: f7e64ecb48c13da03d504f73a7c67478, type: 3}
-    Height: 40
-    Out: {x: 30, y: 300}
-    Lane: 0
-  _roadHalf: 130
+  _roadHalf: 148
   _groundRoad: {fileID: 2800000, guid: 7944a7ed1b854f5083103b687a1200b5, type: 3}
   _groundSide: {fileID: 2800000, guid: 971c6a703f15140b7461d0c733295b38, type: 3}
   _roadTile: 270
   _sideTile: 360
   _groundTint: {r: 1, g: 1, b: 1, a: 1}
-  _groundHaze: {r: 0.708, g: 0.822, b: 0.990, a: 0.45}
+  _groundHaze: {r: 0.561, g: 0.784, b: 0.954, a: 0.3}
+  _fencePost: {fileID: 21300000, guid: 86d42ffd54760e9292a2e84f7e31af4b, type: 3}
+  _fencePostHeight: 38
+  _fenceRails: {fileID: 2800000, guid: 1b1cad55b1cbabfdbf8cd1327f69d330, type: 3}
+  _fenceHeight: 38
+  _fenceOut: 60
+  _fenceGap: 120

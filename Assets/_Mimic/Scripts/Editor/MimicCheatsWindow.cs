@@ -32,13 +32,13 @@ public class MimicCheatsWindow : EditorWindow
     private static readonly string[] StepHints =
     {
         "Every lesson taken",
-        "First prep: kit from the shelf into the belly",
-        "Kit in: passes at once (the loot tray went)",
+        "First prep: the speaker says hello",
+        "Kit from the shelf into the belly",
         "Hand on FIGHT",
         "Wave 1's draft (scripted cards)",
-        "Prep of wave 2: a shelf bow onto its twin",
-        "Every bow pair; wave 3's prep: the gift box",
-        "A fight with an enemy in reach: throw",
+        "Prep of wave 2: the loot on the shelf",
+        "A shelf bow onto its twin",
+        "Talk: turn an item, the shelf is sold",
         "Play the first run out (no hand)",
         "Back on the Play tab: PLAY",
         "Play the second run out (no hand)",
@@ -48,13 +48,13 @@ public class MimicCheatsWindow : EditorWindow
     private static readonly string[] StepTips =
     {
         "The guide is done: no lesson, every tab open, normal loot.",
-        "The guided run's first prep (chapter 1, Normal): the hand drags the start kit from the shelf into the belly, one item after another. Jumping here is a reset.",
-        "Passed as soon as the kit is in: the loot tray it lit went on 2026-12-15.",
+        "The guided run's first prep (chapter 1, Normal): the speaker's hello, tapped through line by line. Jumping here is a reset.",
+        "The hand drags the start kit from the shelf into the belly, one item after another.",
         "The hand on FIGHT; passed when the wave starts.",
         "The first reward draft after wave 1: Iron Skin, Hiccups, then new items. Pick one.",
-        "Waits for wave index 1's prep of the guided run (from the menu: PLAY chapter 1; wave 1 drops the scripted bows).",
-        "Walks every bow pair; in wave 3's prep with no pair left, the gift box (a copy of the best bow) for the last merge.",
-        "Waits for a fight with an enemy in reach: the fight freezes, a dagger arrives in the tray, the hand throws it.",
+        "Waits for wave index 1's prep of the guided run (from the menu: PLAY chapter 1; wave 1 drops the scripted bow): a talk over the shelf.",
+        "The hand walks the shelf bow onto the belly's bow; passed on the merge.",
+        "A talk over the belly and the shelf; then the run is the player's.",
         "No hand: passed when the run ends (won, lost or left for the menu).",
         "Nothing until the player is on the Play tab; then the dim and the hand on PLAY. Passed when a run starts.",
         "No hand: passed when the second run ends.",
@@ -145,10 +145,9 @@ public class MimicCheatsWindow : EditorWindow
             MimicCheats.GiveEvolutionPair);
 
         tab = "Meta";
-        group = "Wallet And Level";
+        group = "Wallet";
         Add(tab, group, "Add Coins", Need.Play, "Coins into the wallet. Writes the save.",
             () => MimicCheats.AddCoins(_coins), () => _coins = Count("coins", _coins, 1, 10000000));
-        Add(tab, group, "+1 Account Level", Need.Play, "The XP the next level needs (its coins paid, as a level-up pays them).", MimicCheats.AddLevel);
 
         group = "Skill Tree";
         Add(tab, group, "Skill Tree: Unlock All", Need.Play, "Every node of the skill tree unlocked, nothing paid (a run started after has every skill).",
@@ -166,14 +165,16 @@ public class MimicCheatsWindow : EditorWindow
         Add(tab, group, "Skip This Step", Need.Anytime, "The step the guide is on is taken; the next one comes.",
             () => MimicCheats.TutorialJump(Next(Current()))).Block = () => Current() == TutorialStepId.None ? "Every lesson is taken." : null;
         Add(tab, group, "Back One Step", Need.Anytime, "The step before comes again.",
-            () => MimicCheats.TutorialJump(Previous(Current()))).Block = () => Current() == TutorialStepId.DragItem ? "On the first step already." : null;
+            () => MimicCheats.TutorialJump(Previous(Current()))).Block = () => Current() == TutorialStepId.Welcome ? "On the first step already." : null;
         Add(tab, group, "Tutorial: Skip All", Need.Anytime, "Every lesson taken: no hand, every tab open, normal loot.", () => MimicCheats.TutorialJump(TutorialStepId.None));
         Add(tab, group, "Tutorial: Reset", Need.Anytime, "A fresh guide: it starts again on the next run's first prep (the tabs shut again).",
-            () => MimicCheats.TutorialJump(TutorialStepId.DragItem));
+            () => MimicCheats.TutorialJump(TutorialStepId.Welcome));
         Add(tab, group, "Skip The First Run", Need.Anytime, "The guided run's lessons taken: PLAY for the second run is next, on the menu.",
             () => MimicCheats.TutorialJump(TutorialStepId.NextMatch));
         Add(tab, group, "Skip To The Encyclopedia Reveal", Need.Anytime, "Everything before the Encyclopedia's reveal taken: it is next, on the menu.",
             () => MimicCheats.TutorialJump(TutorialStepId.EncyclopediaMenu));
+        Add(tab, group, "Feature Lessons: Play Again", Need.Anytime, "The Skill Tree's and the Rune tab's lessons play again the next time their tab is open on the menu.",
+            MimicCheats.TutorialForgetLessons);
 
         tab = "Save";
         group = "Save";
@@ -251,7 +252,7 @@ public class MimicCheatsWindow : EditorWindow
             var run = g.Run;
             var ui = g.UI;
             GUILayout.Label(Where(g, run), EditorStyles.boldLabel);
-            string stats = "Coins " + ui.Coins.Coins + "   Lv " + ui.Account.Level;
+            string stats = "Coins " + ui.Coins.Coins;
             if (g.Phase != RunPhase.Menu) stats += "   HP " + Mathf.CeilToInt(run.Hp) + " / " + Mathf.RoundToInt(run.MaxHp);
             stats += "   x" + g.Speed + (g.IsPaused ? "   PAUSED" : "");
             GUILayout.Label(stats, EditorStyles.label);
@@ -509,7 +510,7 @@ public class MimicCheatsWindow : EditorWindow
         {
             GUILayout.Label("Steps (Jump: the guide is put there, back or forth)", EditorStyles.boldLabel);
             Section("First run (guided, chapter 1 Normal)");
-            for (int s = (int)TutorialStepId.DragItem; s <= (int)TutorialStepId.FinishRun; s++) StepRow((TutorialStepId)s, current, passed);
+            for (int s = (int)TutorialStepId.Welcome; s <= (int)TutorialStepId.FinishRun; s++) StepRow((TutorialStepId)s, current, passed);
             Section("Menu");
             StepRow(TutorialStepId.NextMatch, current, passed);
             Section("Second run");

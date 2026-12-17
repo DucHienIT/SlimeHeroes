@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using UnityEngine;
 
 // Sprites the menu needs beyond IconCatalog: the items' block and picture (from the belly's own table,
-// BellyArt, so both draw the same sprites), the chapter pictures (Menu/menu_{chapter}, keys "scene_{chapter}") and
-// the Play page's full-screen stages (Menu/stage_{chapter}, keys "stage_{chapter}"), the rune stones and glyphs
+// BellyArt, so both draw the same sprites), the Play page's full-screen stages (Menu/stage_{chapter}, keys
+// "stage_{chapter}"), the rune stones and glyphs
 // (Runes/runestone_{tier}, rune_{id}), the skill tree's icons (Skills/skill_{id}). Filled by Tools > Mimic > Art Tables > Refresh UiArt from the file names.
 [CreateAssetMenu(menuName = "Mimic/UI Art", fileName = "UiArt")]
 public class UiArt : ScriptableObject
@@ -23,11 +23,9 @@ public class UiArt : ScriptableObject
 
     public BellyArt.ItemLayers Item(string itemId) => _items.Item(itemId);
 
-    public Sprite Scene(string chapterId) => Get("scene_" + chapterId);
-
-    // The Play page's full-screen picture (Menu/stage_{chapter}, the chapter picture outpainted to a portrait for the
-    // slime skin's stage layout, 2026-12-15); the chapter picture when a chapter has none.
-    public Sprite Stage(string chapterId) => Find("stage_" + chapterId) ?? Scene(chapterId);
+    // The Play page's full-screen picture (Menu/stage_{chapter}: since 2026-12-16 the chapter's road up to its landmark,
+    // portrait). The old chapter pictures it fell back on (Menu/menu_{chapter}) were removed on 2026-12-16.
+    public Sprite Stage(string chapterId) => Get("stage_" + chapterId);
 
     // A rune tier's stone (0-based tier; the files are 1-based) and a rune kind's glyph, laid over it (RuneIcon).
     public Sprite RuneStone(int tier) => Get("runestone_" + (tier + 1));

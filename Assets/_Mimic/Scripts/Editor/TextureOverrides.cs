@@ -97,6 +97,7 @@ public static class TextureOverrides
         if (rel.StartsWith("Menu/hero_")) return 0f;  // the Play page's hero: drawn at 2x its size on the page
         if (rel.StartsWith("Runes/")) return 0f;      // rune stones and glyphs (gpt-image): 256, up to ~150 on the page
         if (rel.StartsWith("Skills/")) return 0f;     // skill tree icons (gpt-image + skin icons): 256, ~80 on the page
+        if (rel.StartsWith("Guide/")) return 0f;      // the tutorial guide's portrait (gpt-image): 512, 190 on the dialog
         if (rel.StartsWith("Icons/"))
         {
             // Item, foe and mutation icons fill 126-200 canvas units; the rest at most 100.

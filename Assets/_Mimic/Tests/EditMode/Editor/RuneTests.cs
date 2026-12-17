@@ -23,15 +23,20 @@ namespace Mimic.Tests
             Assert.IsNotNull(_table, "no rune table at " + MetaRig.RunesPath);
         }
 
-        // A meta past the reveal, at `level`, with these runes in the bag.
-        private UIManager Meta(int level, params string[] bag)
+        // A meta past the reveal, with chapters 1 to `beaten` won, and these runes in the bag.
+        private UIManager Meta(int beaten, params string[] bag)
         {
             var meta = MimicTestData.NewMeta();
-            meta.Save.Meta.Lv = level;
             meta.Save.Meta.RunesShown = true;
-            meta.Chapters.SetBest(_data.Chapters[1], false, _data.Chapters[1].Waves.Count, 1);
+            Beat(meta, beaten);
             for (int i = 0; i < bag.Length; i += 2) meta.Save.Meta.Runes[bag[i]] = int.Parse(bag[i + 1]);
             return meta;
+        }
+
+        // Chapters 1 to `chapters` won on Normal.
+        private void Beat(UIManager meta, int chapters)
+        {
+            for (int i = 0; i < chapters; i++) meta.Chapters.SetBest(_data.Chapters[i], false, _data.Chapters[i].Waves.Count, 1);
         }
 
         [Test]
@@ -55,17 +60,17 @@ namespace Mimic.Tests
         }
 
         [Test]
-        public void TheTabOpensWithChapterTwosFirstWinAndItsRevealGivesTheGift()
+        // The user's call, 2026-12-16: after the second run (it opened with chapter 2's first win until then).
+        public void TheTabOpensAfterTheSecondRunAndItsRevealGivesTheGift()
         {
             var meta = MimicTestData.NewMeta();
             var runes = meta.Runes;
             Assert.IsFalse(runes.Open, "open on a fresh save");
-            meta.Chapters.SetBest(_data.Chapters[0], false, _data.Chapters[0].Waves.Count, 1);
-            Assert.IsFalse(runes.Open, "open after chapter 1");
-            meta.Chapters.SetBest(_data.Chapters[1], false, 5, 0);
-            Assert.IsFalse(runes.Open, "open before chapter 2 is won");
-            meta.Chapters.SetBest(_data.Chapters[1], false, _data.Chapters[1].Waves.Count, 1);
-            Assert.IsTrue(runes.Open, "not open after chapter 2's win");
+            meta.Chapters.CountRun();
+            Beat(meta, 2);
+            Assert.IsFalse(runes.Open, "open after one run, even one that won chapters");
+            meta.Chapters.CountRun();
+            Assert.IsTrue(runes.Open, "not open after the second run");
             Assert.IsTrue(runes.RevealDue, "no reveal due");
             Assert.IsFalse(runes.HasNews, "a red dot before the reveal");
             runes.MarkShown();
@@ -77,17 +82,18 @@ namespace Mimic.Tests
         }
 
         [Test]
-        public void ALaterChapterWinOpensItToo()
+        public void ARevealedTabStaysOpen()
         {
             var meta = MimicTestData.NewMeta();
-            meta.Chapters.SetBest(_data.Chapters[3], true, 10, 1);
-            Assert.IsTrue(meta.Runes.Open);
+            meta.Save.Meta.RunesShown = true;
+            Assert.IsTrue(meta.Runes.Open, "a save revealed when it opened with chapter 2's win lost its tab");
+            Assert.IsFalse(meta.Runes.RevealDue);
         }
 
         [Test]
         public void ARuneCostsAClimbingPrice()
         {
-            var meta = Meta(1);
+            var meta = Meta(0);
             var runes = meta.Runes;
             int first = _table.Price(0);
             Assert.AreEqual(first, runes.Price);
@@ -106,7 +112,7 @@ namespace Mimic.Tests
         [Test]
         public void ThreeOfAKindFuseIntoTheNextTier()
         {
-            var meta = Meta(1, "power:0", "2");
+            var meta = Meta(0, "power:0", "2");
             var runes = meta.Runes;
             Assert.IsFalse(runes.CanFuse("power", 0), "two fuse");
             Assert.IsFalse(runes.Fuse("power", 0));
@@ -119,7 +125,7 @@ namespace Mimic.Tests
         [Test]
         public void FuseAllCarriesUpTheTiers()
         {
-            var meta = Meta(1, "power:0", "10", "life:4", "3", "luck:5", "5");
+            var meta = Meta(0, "power:0", "10", "life:4", "3", "luck:5", "5");
             var made = new List<RuneManager.Stack>();
             // power 10 x T1 -> 1 left + 3 x T2 -> 1 x T3; life 3 x T5 -> 1 x T6; luck is top tier: it never fuses
             Assert.AreEqual(5, meta.Runes.FuseAll(made));
@@ -133,13 +139,14 @@ namespace Mimic.Tests
         }
 
         [Test]
-        public void SlotsOpenWithTheLevelAndHoldOneOfAKind()
+        // The slots open with chapter wins since the account level went (2026-12-16).
+        public void SlotsOpenWithChapterWinsAndHoldOneOfAKind()
         {
-            var meta = Meta(1, "power:0", "1", "power:1", "1", "life:0", "1", "luck:0", "1");
+            var meta = Meta(0, "power:0", "1", "power:1", "1", "life:0", "1", "luck:0", "1");
             var runes = meta.Runes;
             int open = 0;
-            for (int i = 0; i < runes.SlotCount; i++) if (_table.SlotLevel(i) <= 1) open++;
-            Assert.AreEqual(open, runes.OpenSlots, "slots at level 1");
+            for (int i = 0; i < runes.SlotCount; i++) if (_table.SlotChapter(i) <= 0) open++;
+            Assert.AreEqual(open, runes.OpenSlots, "slots with no chapter won");
             Assert.AreEqual(2, open, "two slots to start with (the table)");
 
             Assert.IsTrue(runes.TryEquip("power", 0));
@@ -154,8 +161,8 @@ namespace Mimic.Tests
             Assert.IsFalse(runes.TryEquip("luck", 0), "a third rune in two slots");
             Assert.IsFalse(runes.HasFreeSlot);
 
-            meta.Save.Meta.Lv = _table.SlotLevel(2);
-            Assert.IsTrue(runes.TryEquip("luck", 0), "the third slot did not open with its level");
+            Beat(meta, _table.SlotChapter(2));
+            Assert.IsTrue(runes.TryEquip("luck", 0), "the third slot did not open with its chapter's win");
             Assert.AreEqual(2, runes.SlotOf("luck"));
 
             runes.Unequip(1);
@@ -166,7 +173,7 @@ namespace Mimic.Tests
         [Test]
         public void TheSlottedRunesGoIntoTheRunAndStayWithItsSave()
         {
-            var meta = Meta(_table.SlotLevel(_table.SlotCount - 1), "power:2", "1", "life:1", "1", "luck:3", "1", "fury:0", "1");
+            var meta = Meta(_table.SlotChapter(_table.SlotCount - 1), "power:2", "1", "life:1", "1", "luck:3", "1", "fury:0", "1");
             var runes = meta.Runes;
             Assert.IsTrue(runes.TryEquip("power", 2));
             Assert.IsTrue(runes.TryEquip("life", 1));

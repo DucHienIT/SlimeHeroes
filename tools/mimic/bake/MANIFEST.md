@@ -83,8 +83,9 @@ shot), so the menu, reward cards, floor loot and thrown items match the belly.
 
 ### Corridor: static image + animated instances
 `corridor_{theme}.png` is drawCorridor + the theme scenery **without** anything time-driven, at
-camX = 0, bob = 0, overscanned 40 px left/right (pan) and 8 px top/bottom (bob). The torch sticks
-are in it. The flames (`torch_flame_{theme}_{0..6}`, 7 flicker frames), torch glows
+camX = 0, bob = 0, overscanned 40 px left/right (pan) and 8 px top/bottom (bob). The torch flames
+(`torch_flame_{theme}_{0..6}`) were removed on 2026-12-16 with the painted dungeons (the chapters are outdoor
+roads now, docs/Mimic/field-view.md). Torch glows
 (`Fx/glow_torch`, additive), gate mist (`Fx/dot` scaled to ellipses), mine crystal glows
 (`Fx/glow_linear`, additive), lair gold twinkles (`Fx/twinkle`), dragon-skull ember eyes and motes
 (`Fx/dot`) are instances in `out/tables/corridor_{theme}.json`, each with its logical position,
@@ -119,9 +120,8 @@ unclipped. Chest: `chest_shadow`, `chest_body` (+`_hurt`), `belly` (+`_hurt`) wi
 never draws the Mimic's eyes, they are there for menu/UI art. There is no sweat drawing in the demo.
 
 ### Menu
-`menu_{chapter}` = drawMenuScene's picture (wood strip + corridor, static; no showcase horde since
-2026-11-03, the user's call), `menu_jaws` = the mouth at rest on top. A locked chapter is dimmed between the two. The
-Play page covers the wood strip with the HUD's navy top bar (`PlayPage/TopBand`).
+`menu_jaws` = drawMenuScene's mouth at rest. The chapter pictures under it (`menu_{chapter}`: wood strip +
+corridor) were removed on 2026-12-16: the Play page shows the painted `Menu/stage_{chapter}` (tools/mimic/road/stages.py).
 
 ### Not baked: the UI chrome
 Since 2026-10-30 the menu, popups, overlays and HUD are drawn with the Layer Lab GUI Pro-FantasyHero
@@ -143,7 +143,7 @@ Columns: **px** texture size · **pivot** Unity normalized (0,0 = bottom-left) �
 
 Total: 517 files.
 
-### Corridor/ (32)
+### Corridor/ (4)
 
 | file | px | pivot | at | k | 9s | drawn by | note |
 |---|---|---|---|---|---|---|---|
@@ -151,34 +151,6 @@ Total: 517 files.
 | corridor_lair.png | 1600x1096 | 0.5, 0.9854 | 360, 84 | 2 |  | source/corridor/corridor_lair.png (painted) | 〃 |
 | corridor_mine.png | 1600x1096 | 0.5, 0.9854 | 360, 84 | 2 |  | source/corridor/corridor_mine.png (painted) | 〃 |
 | corridor_tomb.png | 1600x1096 | 0.5, 0.9854 | 360, 84 | 2 |  | source/corridor/corridor_tomb.png (painted) | 〃 |
-| torch_flame_dungeon_0.png | 194x210 | 0.532, 0.0124 | 0, 0 | 4 |  | source/corridor/flame_dungeon.png | Flame for flicker f = -0.280 (frame = round((f + 0.28)/0.0933)). Pivot = flame base; place at (torch.x, torch.y + 4), scale 1. |
-| torch_flame_dungeon_1.png | 189x218 | 0.5196, 0.0073 | 0, 0 | 4 |  | 〃 | Flame for flicker f = -0.187 (frame = round((f + 0.28)/0.0933)). Pivot = flame base; place at (torch.x, torch.y + 4), scale 1. |
-| torch_flame_dungeon_2.png | 185x226 | 0.5092, 0.0071 | 0, 0 | 4 |  | 〃 | Flame for flicker f = -0.093 (frame = round((f + 0.28)/0.0933)). Pivot = flame base; place at (torch.x, torch.y + 4), scale 1. |
-| torch_flame_dungeon_3.png | 179x235 | 0.4983, 0.0068 | 0, 0 | 4 |  | 〃 | Flame for flicker f = 0.000 (frame = round((f + 0.28)/0.0933)). Pivot = flame base; place at (torch.x, torch.y + 4), scale 1. |
-| torch_flame_dungeon_4.png | 177x243 | 0.487, 0.0066 | 0, 0 | 4 |  | 〃 | Flame for flicker f = 0.093 (frame = round((f + 0.28)/0.0933)). Pivot = flame base; place at (torch.x, torch.y + 4), scale 1. |
-| torch_flame_dungeon_5.png | 173x253 | 0.4751, 0.0103 | 0, 0 | 4 |  | 〃 | Flame for flicker f = 0.187 (frame = round((f + 0.28)/0.0933)). Pivot = flame base; place at (torch.x, torch.y + 4), scale 1. |
-| torch_flame_dungeon_6.png | 169x261 | 0.4627, 0.0061 | 0, 0 | 4 |  | 〃 | Flame for flicker f = 0.280 (frame = round((f + 0.28)/0.0933)). Pivot = flame base; place at (torch.x, torch.y + 4), scale 1. |
-| torch_flame_lair_0.png | 193x209 | 0.5295, 0.0077 | 0, 0 | 4 |  | source/corridor/flame_lair.png | Flame for flicker f = -0.280 (frame = round((f + 0.28)/0.0933)). Pivot = flame base; place at (torch.x, torch.y + 4), scale 1. |
-| torch_flame_lair_1.png | 189x218 | 0.5196, 0.0073 | 0, 0 | 4 |  | 〃 | Flame for flicker f = -0.187 (frame = round((f + 0.28)/0.0933)). Pivot = flame base; place at (torch.x, torch.y + 4), scale 1. |
-| torch_flame_lair_2.png | 185x227 | 0.5092, 0.007 | 0, 0 | 4 |  | 〃 | Flame for flicker f = -0.093 (frame = round((f + 0.28)/0.0933)). Pivot = flame base; place at (torch.x, torch.y + 4), scale 1. |
-| torch_flame_lair_3.png | 180x235 | 0.5011, 0.0068 | 0, 0 | 4 |  | 〃 | Flame for flicker f = 0.000 (frame = round((f + 0.28)/0.0933)). Pivot = flame base; place at (torch.x, torch.y + 4), scale 1. |
-| torch_flame_lair_4.png | 177x244 | 0.487, 0.0066 | 0, 0 | 4 |  | 〃 | Flame for flicker f = 0.093 (frame = round((f + 0.28)/0.0933)). Pivot = flame base; place at (torch.x, torch.y + 4), scale 1. |
-| torch_flame_lair_5.png | 173x253 | 0.4751, 0.0063 | 0, 0 | 4 |  | 〃 | Flame for flicker f = 0.187 (frame = round((f + 0.28)/0.0933)). Pivot = flame base; place at (torch.x, torch.y + 4), scale 1. |
-| torch_flame_lair_6.png | 170x261 | 0.4659, 0.0061 | 0, 0 | 4 |  | 〃 | Flame for flicker f = 0.280 (frame = round((f + 0.28)/0.0933)). Pivot = flame base; place at (torch.x, torch.y + 4), scale 1. |
-| torch_flame_mine_0.png | 194x209 | 0.532, 0.0077 | 0, 0 | 4 |  | source/corridor/flame_mine.png | Flame for flicker f = -0.280 (frame = round((f + 0.28)/0.0933)). Pivot = flame base; place at (torch.x, torch.y + 4), scale 1. |
-| torch_flame_mine_1.png | 190x218 | 0.5221, 0.0073 | 0, 0 | 4 |  | 〃 | Flame for flicker f = -0.187 (frame = round((f + 0.28)/0.0933)). Pivot = flame base; place at (torch.x, torch.y + 4), scale 1. |
-| torch_flame_mine_2.png | 185x226 | 0.5092, 0.0071 | 0, 0 | 4 |  | 〃 | Flame for flicker f = -0.093 (frame = round((f + 0.28)/0.0933)). Pivot = flame base; place at (torch.x, torch.y + 4), scale 1. |
-| torch_flame_mine_3.png | 181x235 | 0.4983, 0.0068 | 0, 0 | 4 |  | 〃 | Flame for flicker f = 0.000 (frame = round((f + 0.28)/0.0933)). Pivot = flame base; place at (torch.x, torch.y + 4), scale 1. |
-| torch_flame_mine_4.png | 177x243 | 0.487, 0.0066 | 0, 0 | 4 |  | 〃 | Flame for flicker f = 0.093 (frame = round((f + 0.28)/0.0933)). Pivot = flame base; place at (torch.x, torch.y + 4), scale 1. |
-| torch_flame_mine_5.png | 174x252 | 0.4782, 0.0063 | 0, 0 | 4 |  | 〃 | Flame for flicker f = 0.187 (frame = round((f + 0.28)/0.0933)). Pivot = flame base; place at (torch.x, torch.y + 4), scale 1. |
-| torch_flame_mine_6.png | 170x261 | 0.4659, 0.0061 | 0, 0 | 4 |  | 〃 | Flame for flicker f = 0.280 (frame = round((f + 0.28)/0.0933)). Pivot = flame base; place at (torch.x, torch.y + 4), scale 1. |
-| torch_flame_tomb_0.png | 193x209 | 0.5295, 0.0077 | 0, 0 | 4 |  | source/corridor/flame_tomb.png | Flame for flicker f = -0.280 (frame = round((f + 0.28)/0.0933)). Pivot = flame base; place at (torch.x, torch.y + 4), scale 1. |
-| torch_flame_tomb_1.png | 189x218 | 0.5196, 0.0073 | 0, 0 | 4 |  | 〃 | Flame for flicker f = -0.187 (frame = round((f + 0.28)/0.0933)). Pivot = flame base; place at (torch.x, torch.y + 4), scale 1. |
-| torch_flame_tomb_2.png | 184x227 | 0.5065, 0.007 | 0, 0 | 4 |  | 〃 | Flame for flicker f = -0.093 (frame = round((f + 0.28)/0.0933)). Pivot = flame base; place at (torch.x, torch.y + 4), scale 1. |
-| torch_flame_tomb_3.png | 181x236 | 0.4983, 0.0068 | 0, 0 | 4 |  | 〃 | Flame for flicker f = 0.000 (frame = round((f + 0.28)/0.0933)). Pivot = flame base; place at (torch.x, torch.y + 4), scale 1. |
-| torch_flame_tomb_4.png | 177x244 | 0.487, 0.0066 | 0, 0 | 4 |  | 〃 | Flame for flicker f = 0.093 (frame = round((f + 0.28)/0.0933)). Pivot = flame base; place at (torch.x, torch.y + 4), scale 1. |
-| torch_flame_tomb_5.png | 173x253 | 0.4751, 0.0063 | 0, 0 | 4 |  | 〃 | Flame for flicker f = 0.187 (frame = round((f + 0.28)/0.0933)). Pivot = flame base; place at (torch.x, torch.y + 4), scale 1. |
-| torch_flame_tomb_6.png | 170x262 | 0.4659, 0.0061 | 0, 0 | 4 |  | 〃 | Flame for flicker f = 0.280 (frame = round((f + 0.28)/0.0933)). Pivot = flame base; place at (torch.x, torch.y + 4), scale 1. |
 
 ### Enemies/ (130)
 
@@ -627,15 +599,11 @@ Total: 517 files.
 | shape_2x3_011101_stone.png | 340x516 | 0.5, 0.5 | 88, 132 | 2 |  | R.drawItem stun overlay | Timer pill + text are runtime. Used by trident (turned 270), bell (turned 90). |
 | shape_2x3_011101.png | 340x516 | 0.5, 0.5 | 88, 132 | 2 |  | jobs_items blockPath | White silhouette. Used by trident (turned 270), bell (turned 90). |
 
-### Menu/ (5)
+### Menu/ (1)
 
 | file | px | pivot | at | k | 9s | drawn by | note |
 |---|---|---|---|---|---|---|---|
-| menu_crypt.png | 1080x924 | 0, 1 | 0, 0 | 1.5 |  | render.js drawMenuScene (wood strip, painted corridor + flames; no showcase enemies) | Static frame (time 0.6). Locked chapter: dim with rgba(6,4,10,.72) over y hudH..viewBot, under menu_jaws. Baked at 1.5 px per logical px. |
-| menu_jaws.png | 1080x984 | 0, 1 | 0, 0 | 1.5 |  | R.drawJaws at rest | Vignette, cheeks, tongue, both jaws and the rim, mouth at rest. Over menu_{chapter}. Baked at 1.5 px per logical px. |
-| menu_lair.png | 1080x924 | 0, 1 | 0, 0 | 1.5 |  | render.js drawMenuScene (wood strip, painted corridor + flames; no showcase enemies) | Static frame (time 0.6). Locked chapter: dim with rgba(6,4,10,.72) over y hudH..viewBot, under menu_jaws. Baked at 1.5 px per logical px. |
-| menu_mine.png | 1080x924 | 0, 1 | 0, 0 | 1.5 |  | 〃 | 〃 |
-| menu_tomb.png | 1080x924 | 0, 1 | 0, 0 | 1.5 |  | 〃 | 〃 |
+| menu_jaws.png | 1080x984 | 0, 1 | 0, 0 | 1.5 |  | R.drawJaws at rest | Vignette, cheeks, tongue, both jaws and the rim, mouth at rest. Baked at 1.5 px per logical px. |
 
 ### Mimic/ (44)
 

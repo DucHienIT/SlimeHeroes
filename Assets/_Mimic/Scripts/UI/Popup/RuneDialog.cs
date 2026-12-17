@@ -41,6 +41,10 @@ public class RuneDialog : UiDialog
         _act.onClick.AddListener(Act);
     }
 
+    // EQUIP for a bag rune, REMOVE for a slotted one (the guide's Rune lesson points at EQUIP); null while a slotted one
+    // shows.
+    public RectTransform EquipButton => _slot < 0 ? (RectTransform)_act.transform : null;
+
     public void ShowBag(RuneDef def, int tier, Opening opening)
     {
         _slot = -1;

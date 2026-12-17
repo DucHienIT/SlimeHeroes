@@ -19,12 +19,13 @@ From a reference video (a bag battler: the bag over a dimmed battle between wave
 the hero): "at FIGHT the belly frame and the loot disappear, the items fly behind the slime's back and attack from there
 instead of staying in the bag; remove the loot tray, nothing is arranged during a fight any more; between waves the
 temporary item area sits at the bottom, where the loot tray was". The user chose to have the corridor's floor go on
-down the whole screen for it (the near floor, [field-view.md](field-view.md) "The near floor").
+down the whole screen for it (the road's floor since 2026-12-16, [field-view.md](field-view.md) "The floor under the
+slime and the items behind it").
 
 - **Between waves** the screen is as before but for the bottom: the stats strip, the jelly board and, under it, the
   **shelf** (`ShelfView`, the last wave's loot, the reward's item, the kit's loose items) on the board the tray had
   (`tray_panel`, `BellyFrame.ShelfWidth` 704 wide, `ShelfRows` 2.1 cells tall plus its well; `BellyFrame.ShelfY`), shown
-  whenever the belly is, empty or not. Behind them the near floor shows as painted (dimmed as the reference's battle
+  whenever the belly is, empty or not. Behind them the floor shows as lit (dimmed as the reference's battle
   behind its bag until 2026-12-16, when the user asked for no darkening). The wave preview in the field keeps its whole panel and FIGHT where they are
   (`HudWavePreview`: the compact mode that made room for the shelf in the field is gone).
 - **FIGHT**: over the sim's `Rules.Combat.DeployTime` (0.5 s, `RunManager.Deployed`: the wave waits for it, and the walk

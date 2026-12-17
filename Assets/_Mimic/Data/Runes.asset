@@ -90,20 +90,9 @@ MonoBehaviour:
     - 0.23
     - 0.31
     - 0.4
-  - Id: wisdom
-    Name: Wisdom Rune
-    Stat: 7
-    Effect: +{v} XP from runs
-    Values:
-    - 0.05
-    - 0.1
-    - 0.16
-    - 0.23
-    - 0.31
-    - 0.4
-  _openChapter: 2
+  _openRuns: 2
   _giftId: power
-  _slotLevels: 010000000100000005000000080000000c00000010000000
+  _slotChapters: 000000000000000003000000050000000700000009000000
   _fuseCount: 3
   _buyCost: 100
   _buyStep: 10

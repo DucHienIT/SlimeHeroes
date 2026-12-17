@@ -38,8 +38,7 @@
  },
  "sprites": {
   "mist": "Fx/dot.png (radius 16)",
-  "mote": "Fx/dot.png",
-  "flame": "Corridor/torch_flame_mine_{0..6}.png"
+  "mote": "Fx/dot.png"
  },
  "mist": [
   {
@@ -85,20 +84,7 @@
    "s": 0.5709624796084829
   }
  ],
- "torches": [
-  {
-   "x": 90,
-   "y": 196,
-   "flameY": 200,
-   "scale": 1
-  },
-  {
-   "x": 621.5,
-   "y": 196,
-   "flameY": 200,
-   "scale": 1
-  }
- ],
+ "torches": [],
  "glows": [],
  "twinkles": [],
  "dots": [],

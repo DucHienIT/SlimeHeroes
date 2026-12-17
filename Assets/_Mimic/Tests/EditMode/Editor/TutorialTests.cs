@@ -30,15 +30,15 @@ namespace Mimic.Tests
         public void LadderOnlyMovesForward()
         {
             var p = Progress();
-            Assert.That(p.Current, Is.EqualTo(TutorialStepId.DragItem));
+            Assert.That(p.Current, Is.EqualTo(TutorialStepId.Welcome));
+            Assert.That(p.MarkCompleted(TutorialStepId.Welcome), Is.True);
+            Assert.That(p.Current, Is.EqualTo(TutorialStepId.DragItem), "the hello comes before the kit");
             Assert.That(p.MarkCompleted(TutorialStepId.DragItem), Is.True);
-            Assert.That(p.Current, Is.EqualTo(TutorialStepId.LootTray), "the loot tray's words come before FIGHT");
-            Assert.That(p.MarkCompleted(TutorialStepId.LootTray), Is.True);
             Assert.That(p.Current, Is.EqualTo(TutorialStepId.StartFight));
             Assert.That(p.MarkCompleted(TutorialStepId.DragItem), Is.False, "a replayed step takes nothing back");
             Assert.That(p.MarkCompleted(TutorialStepId.FinishRun), Is.True);
             Assert.That(p.Current, Is.EqualTo(TutorialStepId.NextMatch), "a later step banks the ones before it");
-            Assert.That(p.Passed(TutorialStepId.MergeMaxItem), Is.True);
+            Assert.That(p.Passed(TutorialStepId.Shelf), Is.True);
             Assert.That(p.MarkCompleted(TutorialStepId.MergeItem), Is.False);
             Assert.That(p.MarkCompleted(TutorialStepId.EncyclopediaMenu), Is.True);
             Assert.That(p.IsComplete, Is.True);
@@ -49,19 +49,26 @@ namespace Mimic.Tests
         public void KeysStandBesideTheLadder()
         {
             var p = Progress();
-            Assert.That(p.MarkSeen(TutorialProgress.GiftKey), Is.True);
-            Assert.That(p.MarkSeen(TutorialProgress.GiftKey), Is.False);
-            Assert.That(p.Seen(TutorialProgress.GiftKey), Is.True);
+            Assert.That(p.MarkSeen(TutorialProgress.SkillTreeKey), Is.True);
+            Assert.That(p.MarkSeen(TutorialProgress.SkillTreeKey), Is.False);
+            Assert.That(p.Seen(TutorialProgress.SkillTreeKey), Is.True);
             Assert.That(p.Completed, Is.EqualTo(0), "a key moves no ladder step");
-            p.Forget(TutorialProgress.GiftKey);
-            Assert.That(p.Seen(TutorialProgress.GiftKey), Is.False);
+            p.Forget(TutorialProgress.SkillTreeKey);
+            Assert.That(p.Seen(TutorialProgress.SkillTreeKey), Is.False);
 
-            p.MarkSeen(TutorialProgress.GiftKey);
+            // The feature lessons' keys stand outside the ladder: a skip leaves them, the cheat forgets them.
+            p.MarkSeen(TutorialProgress.SkillTreeKey);
+            p.MarkSeen(TutorialProgress.RuneKey);
             p.SkipAll();
             Assert.That(p.IsComplete, Is.True);
+            Assert.That(p.Seen(TutorialProgress.RuneKey), Is.True);
+            p.ForgetLessons();
+            Assert.That(p.Seen(TutorialProgress.SkillTreeKey) || p.Seen(TutorialProgress.RuneKey), Is.False);
+            Assert.That(p.IsComplete, Is.True, "forgetting the lessons moves no ladder step");
+            p.MarkSeen(TutorialProgress.RuneKey);
             p.Reset();
-            Assert.That(p.Current, Is.EqualTo(TutorialStepId.DragItem));
-            Assert.That(p.Seen(TutorialProgress.GiftKey), Is.False);
+            Assert.That(p.Current, Is.EqualTo(TutorialStepId.Welcome));
+            Assert.That(p.Seen(TutorialProgress.RuneKey), Is.False);
         }
 
         // The Encyclopedia tab opens after the second run (the unlock table, 2026-12-04): shut until EncyclopediaMenu
@@ -121,11 +128,7 @@ namespace Mimic.Tests
             Assert.That(p.Current, Is.EqualTo(TutorialStepId.NextMatch), "back from the end");
             Assert.That(p.EncyclopediaShut, Is.True, "shut again");
 
-            p.MarkSeen(TutorialProgress.GiftKey);
-            p.JumpTo(TutorialStepId.MergeMaxItem);
-            Assert.That(p.Seen(TutorialProgress.GiftKey), Is.False, "the gift box comes again");
-
-            p.JumpTo(TutorialStepId.DragItem);
+            p.JumpTo(TutorialStepId.Welcome);
             Assert.That(p.Completed, Is.EqualTo(0), "a jump to the first step is a reset");
         }
 
@@ -148,7 +151,7 @@ namespace Mimic.Tests
             Assert.That(file.Meta.TutorialSeen, Is.Not.Null);
             var p = Progress(file);
             Assert.That(p.Migrate(), Is.True);
-            Assert.That(p.Current, Is.EqualTo(TutorialStepId.DragItem));
+            Assert.That(p.Current, Is.EqualTo(TutorialStepId.Welcome));
             Assert.That(p.Migrate(), Is.False, "once");
         }
 
@@ -165,15 +168,14 @@ namespace Mimic.Tests
             Assert.That(p.EncyclopediaShut, Is.False);
         }
 
-        // A save on this ladder before LootTray went in (version 2, 2026-11-13 to 11-20): every step from StartFight on is
-        // one number up, then goes through the later ladders' moves. One past DragItem moves up with it (LootTray banked),
-        // one on LootTray's place meets it.
+        // A save on the ladder before LootTray went in (version 2, 2026-11-13 to 11-20): every step from StartFight on is
+        // one number up, then goes through the later ladders' moves. One inside its guided run starts this one's again.
         [Test]
         public void SecondLadderSaveMovesPastTheLootTray()
         {
             var on = Progress(Newtonsoft.Json.JsonConvert.DeserializeObject<SaveFile>("{\"Meta\":{\"Tutorial\":1,\"TutorialVersion\":2}}"));
             Assert.That(on.Migrate(), Is.True);
-            Assert.That(on.Current, Is.EqualTo(TutorialStepId.LootTray), "DragItem passed: the loot tray's words next");
+            Assert.That(on.Current, Is.EqualTo(TutorialStepId.Welcome), "inside the old guided run: this one's again");
             Object.DestroyImmediate(_go);
 
             // Version 2's 7 was FinishRun (passed): the player is on NextMatch (the Equipment lesson is gone), the
@@ -247,6 +249,27 @@ namespace Mimic.Tests
             Assert.That(p.Migrate(), Is.False, "once");
         }
 
+        // A save on the ladder whose guided run walked the bow up to the top star (version 5, 2026-12-15 to 12-16: DragItem
+        // 1 to ThrowItem 7, then FinishRun 8 on as now): inside that run it starts this one's again (the basics), past it
+        // the numbers stay; the gift box's key is dropped.
+        [TestCase(0, TutorialStepId.Welcome)]
+        [TestCase(3, TutorialStepId.Welcome)]
+        [TestCase(7, TutorialStepId.Welcome)]
+        [TestCase(8, TutorialStepId.NextMatch)]
+        [TestCase(9, TutorialStepId.FinishSecondRun)]
+        [TestCase(10, TutorialStepId.EncyclopediaMenu)]
+        [TestCase(11, TutorialStepId.None)]
+        public void FifthLadderSaveStartsTheBasicsAgain(int passed, TutorialStepId next)
+        {
+            var p = Progress(Newtonsoft.Json.JsonConvert.DeserializeObject<SaveFile>(
+                "{\"Meta\":{\"Tutorial\":" + passed + ",\"TutorialVersion\":5,\"TutorialSeen\":[\"gift\",\"encyclopedia\"]}}"));
+            Assert.That(p.Migrate(), Is.True);
+            Assert.That(p.Current, Is.EqualTo(next));
+            Assert.That(p.Seen("gift"), Is.False, "the gift box's key is dropped");
+            Assert.That(p.Seen(TutorialProgress.EncyclopediaKey), Is.True, "the Encyclopedia's key stays");
+            Assert.That(p.Migrate(), Is.False, "once");
+        }
+
         // No manager bound (tests, previews, bots): nothing is gated or laid out.
         [Test]
         public void NothingIsGatedWithoutAManager()
@@ -292,16 +315,9 @@ namespace Mimic.Tests
             if (overlay != null)
             {
                 var ov = new SerializedObject(overlay);
-                foreach (var name in new[] { "_group", "_dimTop", "_dimBottom", "_dimLeft", "_dimRight", "_feather", "_featherImage", "_hand", "_handGroup", "_caption", "_captionText",
-                             "_gift", "_giftRays", "_giftGlow", "_giftBox", "_giftButton" })
+                foreach (var name in new[] { "_group", "_dimTop", "_dimBottom", "_dimLeft", "_dimRight", "_feather", "_featherImage", "_hand", "_handGroup",
+                             "_dialog", "_dialogGroup", "_box", "_text", "_next" })
                     if (ov.FindProperty(name).objectReferenceValue == null) problems.Add("TutorialOverlay." + name + " is empty");
-                // The gift box opens with the tap: a Button that tints (its disabled colour as it bursts) would grey it.
-                var giftButton = (UnityEngine.UI.Button)ov.FindProperty("_giftButton").objectReferenceValue;
-                if (giftButton != null && giftButton.transition != UnityEngine.UI.Selectable.Transition.None)
-                    problems.Add("the gift box's Button must not tint (Transition None)");
-                // A Button under a CanvasGroup that is not interactable ignores every tap: the gift box would never open.
-                var group = (CanvasGroup)ov.FindProperty("_group").objectReferenceValue;
-                if (group != null && !group.interactable) problems.Add("the overlay's CanvasGroup must be interactable (the gift box's Button)");
                 var canvas = overlay.GetComponent<Canvas>();
                 if (canvas == null || !canvas.overrideSorting || canvas.sortingOrder <= root.GetComponent<Canvas>().sortingOrder)
                     problems.Add("the overlay needs its own canvas sorted above UIRoot's popups");
@@ -315,39 +331,43 @@ namespace Mimic.Tests
                 float runAlpha = ov.FindProperty("_dimColor").colorValue.a, menuAlpha = ov.FindProperty("_menuDimColor").colorValue.a;
                 if (runAlpha <= 0f || menuAlpha <= 0f || menuAlpha >= runAlpha)
                     problems.Add("TutorialOverlay's dim colours: the run's and the menu's both seen, the menu's lighter");
+                // A tap on the dialog moves a talk on: the box takes it (and passes it up to the overlay); the hand, over
+                // the hole, must let it through to what it points at.
+                var box = ov.FindProperty("_box").objectReferenceValue as RectTransform;
+                var boxImage = box != null ? box.GetComponent<UnityEngine.UI.Image>() : null;
+                if (boxImage == null || !boxImage.raycastTarget) problems.Add("the dialog's box must be an Image that takes taps");
+                var hand = ov.FindProperty("_hand").objectReferenceValue as RectTransform;
+                if (hand != null)
+                    foreach (var g in hand.GetComponentsInChildren<UnityEngine.UI.Graphic>(true))
+                        if (g.raycastTarget) problems.Add("the hand's " + g.name + " takes taps: the hole under it would not");
+                var text = ov.FindProperty("_text").objectReferenceValue as TMPro.TMP_Text;
+                if (text != null && text.raycastTarget) problems.Add("the dialog's words must not take taps (the box does)");
             }
 
-            // Every step that shows words has one presentation with an ASCII caption (FinishSecondRun shows none: a run
-            // step on the menu has FinishRun's; nor does EncyclopediaMenu, a reveal with no hand).
+            // Every step that shows words has one presentation with ASCII lines (FinishRun and FinishSecondRun show none: a
+            // run step on the menu has _backToRun's; nor does EncyclopediaMenu, a reveal with no hand). Every moment of its
+            // own too.
             var steps = so.FindProperty("_steps");
             foreach (TutorialStepId id in System.Enum.GetValues(typeof(TutorialStepId)))
             {
-                if (id == TutorialStepId.None || id == TutorialStepId.FinishSecondRun || id == TutorialStepId.EncyclopediaMenu) continue;
+                if (id == TutorialStepId.None || id == TutorialStepId.FinishRun || id == TutorialStepId.FinishSecondRun ||
+                    id == TutorialStepId.EncyclopediaMenu) continue;
                 int found = 0;
                 for (int i = 0; i < steps.arraySize; i++)
                 {
                     var e = steps.GetArrayElementAtIndex(i);
                     if (e.FindPropertyRelative("id").intValue != (int)id) continue;
                     found++;
-                    string caption = e.FindPropertyRelative("caption").stringValue;
-                    if (string.IsNullOrEmpty(caption)) problems.Add(id + " has no caption");
-                    foreach (char c in caption ?? "")
-                        if (c > 126) { problems.Add(id + "'s caption is not ASCII"); break; }
+                    CheckLines(e, id.ToString(), problems);
                 }
                 if (found != 1) problems.Add(id + " has " + found + " presentations");
             }
+            foreach (var name in new[] { "_buff", "_backToRun", "_skillTab", "_skillUnlock", "_skillShort", "_runeTab", "_runeCell", "_runeEquip" })
+                CheckLines(so.FindProperty(name), "TutorialManager." + name, problems);
 
             // The guided run's script names real items and mutations.
             var data = AssetDatabase.LoadAssetAtPath<MimicDatabase>("Assets/_Mimic/Data/MimicDatabase.asset").Data;
-            if (!data.HasItem(so.FindProperty("_giftItem").stringValue)) problems.Add("TutorialManager._giftItem is no item");
-            // The crown walked next to the bow has its own words.
-            foreach (var name in new[] { "_buffCaption" })
-            {
-                string words = so.FindProperty(name).stringValue;
-                if (string.IsNullOrEmpty(words)) problems.Add("TutorialManager." + name + " is empty");
-                foreach (char c in words ?? "")
-                    if (c > 126) { problems.Add("TutorialManager." + name + " is not ASCII"); break; }
-            }
+            if (!data.HasItem(so.FindProperty("_mergeItem").stringValue)) problems.Add("TutorialManager._mergeItem is no item");
             var loot = so.FindProperty("_waveLoot");
             if (loot.arraySize == 0) problems.Add("the guided run has no loot");
             for (int i = 0; i < loot.arraySize; i++)
@@ -374,44 +394,51 @@ namespace Mimic.Tests
             Assert.That(problems, Is.Empty, string.Join("\n", problems));
         }
 
-        // docs/Tutorial.png: the start kit and the guided waves' loot merge the gift item up to one star under the top,
-        // so the copy found after them makes the top star (the showcase). Every bow pair merged, as the hand walks them.
+        // A Say's lines: at least one, none empty, ASCII only (one missing glyph blanks a TMP text).
+        private static void CheckLines(SerializedProperty say, string what, List<string> problems)
+        {
+            var lines = say != null ? say.FindPropertyRelative("lines") : null;
+            if (lines == null || lines.arraySize == 0) { problems.Add(what + " has no words"); return; }
+            for (int i = 0; i < lines.arraySize; i++)
+            {
+                string line = lines.GetArrayElementAtIndex(i).stringValue;
+                if (string.IsNullOrEmpty(line)) problems.Add(what + "'s line " + (i + 1) + " is empty");
+                foreach (char c in line ?? "")
+                    if (c > 126) { problems.Add(what + "'s line " + (i + 1) + " is not ASCII"); break; }
+            }
+        }
+
+        // MergeItem has a pair to walk: the first wave's scripted loot holds a twin of a start-kit _mergeItem (chapter 1's
+        // kit on Normal, the guided run's), both at star 1.
         [Test]
-        public void GuidedLootEndsOneStarUnderTheTop()
+        public void GuidedLootGivesTheMergeAPair()
         {
             var root = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath);
             var so = new SerializedObject(root.GetComponent<TutorialManager>());
             var data = AssetDatabase.LoadAssetAtPath<MimicDatabase>("Assets/_Mimic/Data/MimicDatabase.asset").Data;
-            string gift = so.FindProperty("_giftItem").stringValue;
-            int giftWave = so.FindProperty("_giftWave").intValue;
-            int max = data.Rules.Star.Max;
-            var count = new int[max + 2];
-            // The guided run is chapter 1's on Normal (the intro starts it), with chapter 1's kit.
-            foreach (var s in data.Chapters[0].KitBelly(data.Rules.Mimic, false)) if (s.Id == gift) count[1]++;
-            foreach (var id in data.Chapters[0].KitTray(data.Rules.Mimic, false)) if (id == gift) count[1]++;
+            string item = so.FindProperty("_mergeItem").stringValue;
+            int kit = 0;
+            foreach (var s in data.Chapters[0].KitBelly(data.Rules.Mimic, false)) if (s.Id == item) kit++;
+            foreach (var id in data.Chapters[0].KitTray(data.Rules.Mimic, false)) if (id == item) kit++;
+            Assert.That(kit, Is.GreaterThan(0), "no " + item + " in chapter 1's kit");
+            int dropped = 0;
             var loot = so.FindProperty("_waveLoot");
             for (int i = 0; i < loot.arraySize; i++)
             {
                 var e = loot.GetArrayElementAtIndex(i);
-                if (e.FindPropertyRelative("item").stringValue != gift || e.FindPropertyRelative("wave").intValue >= giftWave) continue;
-                count[e.FindPropertyRelative("star").intValue] += e.FindPropertyRelative("count").intValue;
+                if (e.FindPropertyRelative("item").stringValue == item && e.FindPropertyRelative("wave").intValue == 0 &&
+                    e.FindPropertyRelative("star").intValue == 1) dropped += e.FindPropertyRelative("count").intValue;
             }
-            for (int s = 1; s < max; s++)
-            {
-                count[s + 1] += count[s] / 2;
-                count[s] %= 2;
-            }
-            int best = 0;
-            for (int s = 1; s <= max; s++) if (count[s] > 0) best = s;
-            Assert.That(best, Is.EqualTo(max - 1), "the best " + gift + " before the copy");
+            Assert.That(dropped, Is.GreaterThan(0), "wave 1 drops no star-1 " + item + " for the merge");
         }
 
-        // The guided run with the prefab's _waveTuning, on the loadouts its script gives (the kit at star 1, then the bow
-        // at 3, then the bow at 5), the greedy bot playing: every seed is won. The dagger and the crown stay at star 1:
-        // their merges are the player's (2026-11-14), so the weakest player may leave them. The tuning was measured this
-        // way (tutorial.md); a retune that loses the tutorial run fails here.
-        [Test]
-        public void GuidedRunStaysWinnable()
+        // The guided run with the prefab's _waveTuning, the greedy bot picking the drafts: every seed is won. The start kit
+        // at star 1 for wave 1; then the bot takes the shelf as the lessons teach (each item onto a belly twin, else into
+        // the belly): from wave 2 on (taught), or, lazy, only from wave 3 on (after wave 1 nothing but the lesson's merge,
+        // the bow at star 2). Measured this way on 48 seeds (tutorial.md); a retune that loses the tutorial run fails here.
+        [TestCase(true)]
+        [TestCase(false)]
+        public void GuidedRunStaysWinnable(bool lazy)
         {
             const System.Reflection.BindingFlags Inst = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance;
             const System.Reflection.BindingFlags Stat = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static;
@@ -421,7 +448,7 @@ namespace Mimic.Tests
             var bind = typeof(TutorialRuntime).GetMethod("Bind", Stat);
             var unbind = typeof(TutorialRuntime).GetMethod("Unbind", Stat);
             var lost = new List<string>();
-            for (int s = 0; s < 8; s++)
+            for (int s = 0; s < 12; s++)
             {
                 var run = MimicTestData.NewRun(data, 1000 + s * 7919, out var meta);
                 run.Feedback.Enabled = false;
@@ -437,8 +464,9 @@ namespace Mimic.Tests
                     run.NewRun(0, false);
                     for (int w = 0; w < data.Chapters[0].Waves.Count && run.Phase == RunPhase.Prep; w++)
                     {
-                        int[] stars = w == 0 ? new[] { 1, 1, 1 } : w == 1 ? new[] { 3, 1, 1 } : w == 2 ? new[] { 5, 1, 1 } : null;
-                        if (stars != null)
+                        // The kit's star in the belly: all 1 for wave 1, the bow merged once (the lesson) after it.
+                        int[] stars = w == 0 ? new[] { 1, 1, 1 } : w == 1 ? new[] { 2, 1, 1 } : null;
+                        if (stars != null && (w == 0 || lazy))
                         {
                             // The belly's go (the shelf's, the kit's loose items at first, is sold with the FIGHT press).
                             var had = new List<ItemInstance>(run.Bag.Items);
@@ -467,10 +495,10 @@ namespace Mimic.Tests
             Assert.That(lost, Is.Empty, string.Join("\n", lost));
         }
 
-        // The merge lessons walk the gift item's pairs alone (the tester's report, 2026-11-14): a crown pair is the
+        // The merge lesson walks a _mergeItem pair alone (the tester's report, 2026-11-14): a clover pair is the
         // player's and is never pointed at; a bow pair is.
         [Test]
-        public void MergesWalkTheGiftItemAlone()
+        public void MergeWalksTheMergeItemAlone()
         {
             const System.Reflection.BindingFlags Inst = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance;
             var data = MimicTestData.Load();
@@ -480,14 +508,14 @@ namespace Mimic.Tests
             try
             {
                 var guide = go.AddComponent<TutorialManager>();
-                typeof(TutorialManager).GetField("_giftItem", Inst).SetValue(guide, "bow");
+                typeof(TutorialManager).GetField("_mergeItem", Inst).SetValue(guide, "bow");
                 var pick = typeof(TutorialManager).GetMethod("PickPair", Inst);
                 var from = typeof(TutorialManager).GetField("_pairFrom", Inst);
                 run.NewRun(0, false);
-                // Chapter 1's kit (a bow, a dagger, a crown, all star 1) and a second crown: a pair, not the bow's.
+                // Chapter 1's kit (a bow, a frost star, a clover, all star 1) and a second clover: a pair, not the bow's.
                 Assert.IsTrue(run.AutoPlace(run.MakeItem("clover", 1)));
                 pick.Invoke(guide, new object[] { run });
-                Assert.IsNull(from.GetValue(guide), "the crown pair was walked");
+                Assert.IsNull(from.GetValue(guide), "the clover pair was walked");
                 Assert.IsTrue(run.AutoPlace(run.MakeItem("bow", 1)));
                 pick.Invoke(guide, new object[] { run });
                 var it = (ItemInstance)from.GetValue(guide);

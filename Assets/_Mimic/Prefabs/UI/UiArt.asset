@@ -42,24 +42,6 @@ MonoBehaviour:
     Sprite: {fileID: 21300000, guid: da11374914e01e44fbf5dc450cd49811, type: 3}
   - Key: runestone_6
     Sprite: {fileID: 21300000, guid: 839dadc9732db154686fb3f4e486ae45, type: 3}
-  - Key: scene_castle
-    Sprite: {fileID: 21300000, guid: 08f7479e116cdd246b9586dd63cbb6f2, type: 3}
-  - Key: scene_crypt
-    Sprite: {fileID: 21300000, guid: 22ff3fe621f365c4ea858c106424d73a, type: 3}
-  - Key: scene_forest
-    Sprite: {fileID: 21300000, guid: b33db57a6bfb3064780706390b624cc3, type: 3}
-  - Key: scene_glacier
-    Sprite: {fileID: 21300000, guid: 037189b6d2ab7b44e95fb1dca4df2227, type: 3}
-  - Key: scene_graveyard
-    Sprite: {fileID: 21300000, guid: f7f5f7e1494a3aa4ab45faa34677a7fd, type: 3}
-  - Key: scene_lair
-    Sprite: {fileID: 21300000, guid: 5809e04a7d624154b919f0345fbad8a3, type: 3}
-  - Key: scene_mine
-    Sprite: {fileID: 21300000, guid: 6407379b847c8fc448ce8d20f21143c3, type: 3}
-  - Key: scene_swamp
-    Sprite: {fileID: 21300000, guid: 0888bf5b33c263c40bfeca30ec80614e, type: 3}
-  - Key: scene_tomb
-    Sprite: {fileID: 21300000, guid: 9f9b0c726fcc9af4a98ef262379fc88c, type: 3}
   - Key: skill_cells
     Sprite: {fileID: 21300000, guid: 13d942bd56452f348a866ed554df62df, type: 3}
   - Key: skill_critdmg

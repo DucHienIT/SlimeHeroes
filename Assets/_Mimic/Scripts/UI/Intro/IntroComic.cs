@@ -3,10 +3,10 @@ using DG.Tweening;
 using UnityEngine;
 using UnityEngine.UI;
 
-// The first-launch intro: the comic of an ordinary slime, blessed by a goddess, that sets out to become the Slime King,
-// told beat by beat on a strip of pages (IntroLayout under Content). On each beat the camera frames that panel's shot,
-// the panel comes in, lands (sound, screen flash), its bits pop and its lights come up while the camera creeps in or
-// pans over its hold; the pages build up panel by panel and the camera scrolls on to the next. Then the camera takes
+// The first-launch intro: the manga of an ordinary slime, blessed by a goddess, that sets out to become the Slime King,
+// told beat by beat, page by page (IntroLayout under Content). On each beat the camera frames that panel's shot, the
+// panel comes in, lands (sound, screen flash), its bits pop and its lights come up while the camera creeps in or pans
+// over its hold; a page builds up panel by panel, and the first panel of the next one clears it. Then the camera takes
 // its last look (the layout's End) and the hero goes into its first run: the Play page's dive (DiveCurtain), chapter 1.
 // A tap cuts the current hold short; SKIP goes straight to the dive. Nothing shakes.
 // On UIRoot under the Dive and the popups, so both play over it. Scaled time: it runs on the menu (never paused),
@@ -40,6 +40,8 @@ public class IntroComic : MonoBehaviour
     [SerializeField] private float _moveTime;
     // A panel's entrance.
     [SerializeField] private float _inTime;
+    // A new page: the old one fades out in this time before its first panel comes in.
+    [SerializeField] private float _leaveTime;
     // Slide / Drop / leaving: how far a panel travels, as a share of its size.
     [SerializeField] private float _slide;
     // Over a hold with no pan the camera creeps in by this share.
@@ -47,6 +49,9 @@ public class IntroComic : MonoBehaviour
     // Camera to the End shot, then the look.
     [SerializeField] private float _endTime;
     [SerializeField] private float _endHold;
+    // Then the screen glows to this colour over _whiteOut (alpha 0 = none) and the dive starts over it.
+    [SerializeField] private Color _whiteOutColor;
+    [SerializeField] private float _whiteOut;
     // The blurred backdrop's alpha and its cross-fade.
     [SerializeField] private float _backAlpha;
     [SerializeField] private float _backFade;
@@ -108,7 +113,15 @@ public class IntroComic : MonoBehaviour
         {
             var panel = _panels[i];
             var shot = Of(layout.Shot(i));
-            if (i > 0 && shot != Of(layout.Shot(i - 1)))
+            // a new page: the old one leaves, then the camera is simply there
+            if (panel.NewPage)
+            {
+                for (int j = 0; j < i; j++) _panels[j].Leave(_leaveTime);
+                yield return Wait(_leaveTime, false);
+                DOTween.Kill(_content);
+                Frame(shot);
+            }
+            else if (i > 0 && shot != Of(layout.Shot(i - 1)))
             {
                 Move(shot, _moveTime, Ease.InOutCubic);
                 yield return Wait(_moveTime, false);
@@ -129,6 +142,11 @@ public class IntroComic : MonoBehaviour
 
         Move(Of(layout.End), _endTime, Ease.InOutCubic);
         yield return Wait(_endTime + _endHold, true);
+        if (_whiteOutColor.a > 0f)
+        {
+            WhiteOut();
+            yield return Wait(_whiteOut, false);
+        }
         _run = null;
         Finish();
     }
@@ -179,6 +197,15 @@ public class IntroComic : MonoBehaviour
             _flash.color = panel.Flash;
             _flash.DOFade(0f, _flashTime).SetEase(Ease.OutQuad).SetId(_flash).SetLink(gameObject);
         }
+    }
+
+    private void WhiteOut()
+    {
+        DOTween.Kill(_flash);
+        var c = _whiteOutColor;
+        c.a = 0f;
+        _flash.color = c;
+        _flash.DOFade(_whiteOutColor.a, _whiteOut).SetEase(Ease.InQuad).SetId(_flash).SetLink(gameObject);
     }
 
     // The new panel's blur fades up as the old one's fades out.

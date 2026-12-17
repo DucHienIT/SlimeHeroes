@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 // One button of the bottom tab bar (demo .tab): icon + label (on the bottom bar, the label on the selected
-// tab only), raised with a frame when selected, a lock and the unlock level (if any) while locked, a red counter badge
+// tab only), raised with a frame when selected, a lock while locked, a red counter badge
 // (or a fixed mark, _badgeMark). The Encyclopedia's Items | Enemies switch uses it too, labels always on.
 public class MenuTab : MonoBehaviour
 {
@@ -48,12 +48,12 @@ public class MenuTab : MonoBehaviour
     public RectTransform IconRect => _icon.rectTransform;
     public Sprite IconSprite => _iconSprite;
 
-    public void Set(bool on, bool locked, int unlockLevel, int badge)
+    public void Set(bool on, bool locked, int badge)
     {
         _onFrame.SetActive(on);
         _icon.sprite = locked ? _lockSprite : _iconSprite;
         _icon.color = locked ? _iconLockedTint : _iconTint;
-        _label.text = locked && unlockLevel > 0 ? "Lv " + unlockLevel : _name;
+        _label.text = _name;
         _label.color = on ? _labelOn : locked ? _labelLocked : _labelOff;
         bool showLabel = on || !_labelOnlyOn;
         if (showLabel && !_label.gameObject.activeSelf && gameObject.activeInHierarchy) UiTween.Pop(_label.transform, _moveTime * 2f);

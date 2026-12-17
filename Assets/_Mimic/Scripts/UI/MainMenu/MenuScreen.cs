@@ -50,6 +50,8 @@ public class MenuScreen : MonoBehaviour
     // For the first-run guide: the tab shown, and a tab's button to point at.
     public Tab CurrentTab => _tab;
     public RectTransform TabRect(Tab t) => (RectTransform)_tabs[(int)t].transform;
+    // A tab's page, null for a coming-soon tab.
+    public MenuPage PageOf(Tab t) => _pages[(int)t];
     public MenuData Lists { get; private set; }
     public int Chapter { get; private set; }
     public bool HardWanted { get; private set; }
@@ -102,7 +104,6 @@ public class MenuScreen : MonoBehaviour
             p.Init(ctx, this);
             p.gameObject.SetActive(false);
         }
-        _top.Level.onClick.AddListener(() => { UiSfx.Play(UiSfx.Tap); _ctx.Dialogs.Level.Show(); });
         _top.Settings.onClick.AddListener(() => { UiSfx.Play(UiSfx.Tap); _ctx.Dialogs.Settings.Show(); });
         gameObject.SetActive(false);
     }
@@ -249,18 +250,18 @@ public class MenuScreen : MonoBehaviour
     // A tab with no page yet (Quests): locked whatever the save.
     private bool Soon(Tab t) => _pages[(int)t] == null;
 
-    // The unlock table (2026-12-04): the Encyclopedia after the second run (shut by the first-run guide until it reveals
-    // it: TutorialRuntime.EncyclopediaShut), the Skill Tree right after it (as the Talents were), shut until its own reveal
-    // lands (SkillShut). The Rune tab with chapter 2's first win (RuneTableAsset.OpenChapter), shut until its reveal lands
-    // (RuneShut). They show their lock alone (no level).
+    // The unlock table: the Encyclopedia after the second run (2026-12-04; shut by the first-run guide until it reveals it:
+    // TutorialRuntime.EncyclopediaShut); the Skill Tree with chapter 1's first win (SkillTreeAsset.OpenChapter) and the
+    // Rune tab after the second run (RuneTableAsset.OpenRuns), the user's calls of 2026-12-16, each shut until its own
+    // reveal lands (SkillShut, RuneShut). They show their lock alone.
     private bool Locked(Tab t) =>
         Soon(t) || t == Tab.Encyclopedia && (TutorialRuntime.EncyclopediaShut || _revealing == RevealId(t))
         || t == Tab.SkillTree && SkillShut || t == Tab.Rune && RuneShut;
 
-    // The Encyclopedia not revealed yet, or the Skill Tree's own reveal still to land.
-    private bool SkillShut => _ctx.Skills == null || TutorialRuntime.EncyclopediaShut || _ctx.Skills.RevealDue;
+    // Chapter 1 not won yet, or won and the reveal still to land.
+    private bool SkillShut => _ctx.Skills == null || !_ctx.Skills.Open || _ctx.Skills.RevealDue;
 
-    // Not won its chapter yet, or won and its reveal still to land.
+    // The second run not played yet, or played and the reveal still to land.
     private bool RuneShut => _ctx.Runes == null || !_ctx.Runes.Open || _ctx.Runes.RevealDue;
 
     // What a tap on a locked tab toasts after its name.
@@ -269,10 +270,11 @@ public class MenuScreen : MonoBehaviour
         if (Soon(t)) return " coming soon";
         if (t == Tab.Encyclopedia) return " opens after your second run";
         if (t == Tab.SkillTree)
-            return _ctx.Skills != null && !TutorialRuntime.EncyclopediaShut ? " opens in a moment" : " opens after your second run";
+            return _ctx.Skills != null && _ctx.Skills.Open ? " opens in a moment"
+                : " opens after beating Chapter " + (_ctx.Skills != null ? _ctx.Skills.Table.OpenChapter : 1);
         if (t == Tab.Rune)
             return _ctx.Runes != null && _ctx.Runes.Open ? " opens in a moment"
-                : " opens after beating Chapter " + (_ctx.Runes != null ? _ctx.Runes.Table.OpenChapter : 2);
+                : " opens after " + UiFormat.RunCount(_ctx.Runes != null ? _ctx.Runes.Table.OpenRuns : 2);
         return "";
     }
 
@@ -298,7 +300,7 @@ public class MenuScreen : MonoBehaviour
         {
             var t = (Tab)i;
             bool locked = Locked(t);
-            _tabs[i].Set(t == _tab, locked, 0, locked ? 0 : Badge(t));
+            _tabs[i].Set(t == _tab, locked, locked ? 0 : Badge(t));
         }
     }
 
@@ -333,11 +335,9 @@ public class MenuScreen : MonoBehaviour
         else if (RuneRevealNow) RevealRunes();
     }
 
-    // The Skill Tree's reveal is due (never shown, SkillTreeManager.RevealDue) and can play now: once the first-run guide
-    // has revealed the Encyclopedia, which it follows as it lands (RevealTab); a save from before the tree has it on its
-    // next menu.
-    private bool SkillRevealNow =>
-        _ctx.Skills != null && _ctx.Skills.RevealDue && !TutorialRuntime.EncyclopediaShut && _revealing == null;
+    // The Skill Tree's reveal is due (chapter 1 won, SkillTreeManager.RevealDue) and can play now: on any tab, as the menu
+    // opens after the run that won chapter 1 (the guide's lessons wait for the news).
+    private bool SkillRevealNow => _ctx.Skills != null && _ctx.Skills.RevealDue && _revealing == null;
 
     // The tab's icon flies onto it ("Skill Tree unlocked!"); as it lands the tab opens (SkillTreeManager.MarkShown). Cut
     // short (a run started), it plays again next time.
@@ -348,9 +348,9 @@ public class MenuScreen : MonoBehaviour
             () => DOVirtual.DelayedCall(_newsGap, NextNews).SetId(this).SetUpdate(true).SetLink(gameObject));
     }
 
-    // The Rune tab's reveal is due (its chapter won, RuneManager.RevealDue) and can play now: on any tab, once the
-    // first-run guide has revealed the Encyclopedia (a second run winning chapter 2 has both: the guide's goes first,
-    // and this one follows as it lands, RevealTab).
+    // The Rune tab's reveal is due (the second run played, RuneManager.RevealDue) and can play now: on any tab, once the
+    // first-run guide has revealed the Encyclopedia (both come after the second run: the guide's goes first, and this one
+    // follows as it lands, RevealTab).
     private bool RuneRevealNow =>
         _ctx.Runes != null && _ctx.Runes.RevealDue && !TutorialRuntime.EncyclopediaShut && _revealing == null;
 

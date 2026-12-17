@@ -223,22 +223,14 @@ MonoBehaviour:
       Cards: 3
       ItemCards: 1
     Meta:
-      XpBase: 120
-      XpStep: 70
-      LevelCoins: 40
       WaveCoinsBase: 2
       WaveCoinsPer: 1
-      WaveXpBase: 14
-      WaveXpPer: 5
       BossCoins: 12
-      BossXp: 40
       WinCoins: 40
-      WinXp: 160
       HardMul: 2
       HardChapter: 5
       ChestAt: 03000000060000000a000000
       ChestCoins: 46000000960000002c010000
-      UnlockFoeLevel: 2
       ItemStarCoins: 10
       FoeCoins: 10
     Combat:

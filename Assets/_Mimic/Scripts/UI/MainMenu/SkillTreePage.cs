@@ -58,6 +58,18 @@ public class SkillTreePage : MenuPage
 
     private SkillTreeManager Tree => Ctx.Skills;
 
+    // The UNLOCK button (the first-run guide's Skill Tree lesson points at it).
+    public RectTransform UnlockButton => (RectTransform)_unlock.transform;
+
+    // The next node is the picked one, so UNLOCK buys it (the guide's lesson asks before pointing at the button).
+    public void PickNext()
+    {
+        var tree = Tree;
+        if (tree.Next < 0 || _pick == tree.Next) return;
+        _pick = tree.Next;
+        Refresh();
+    }
+
     protected override void OnInit()
     {
         _nodes = new UiRows<SkillNodeView>(_node);

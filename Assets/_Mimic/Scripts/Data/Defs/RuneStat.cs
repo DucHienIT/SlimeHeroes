@@ -15,6 +15,5 @@ public enum RuneStat
     Armor,
     // More coins from the run's waves and win (RunManager.Boost).
     Coins,
-    // More XP from the run's waves and win (RunManager.Boost).
-    Xp,
+    // (Xp, the Wisdom rune's, went with the account level on 2026-12-16.)
 }

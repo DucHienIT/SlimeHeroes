@@ -22,4 +22,8 @@ public static class UiFormat
     public static string Evo(string s) => "<style=evo>" + s + "</style>";
 
     public static string ChapterLabel(int index) => "Chapter " + (index + 1);
+
+    // "your first run", "your second run", "your third run", then "5 runs".
+    public static string RunCount(int runs) =>
+        runs <= 1 ? "your first run" : runs == 2 ? "your second run" : runs == 3 ? "your third run" : runs + " runs";
 }

@@ -74,10 +74,34 @@ namespace Mimic.Tests
         }
 
         [Test]
+        // The tab opens with chapter 1's first win (the user's call, 2026-12-16), either mode, with its reveal.
+        public void TheTabOpensWithChapterOnesWinAndRevealsOnce()
+        {
+            var meta = MimicTestData.NewMeta();
+            var tree = meta.Skills;
+            Assert.AreEqual(1, _table.OpenChapter, "the table's chapter");
+            Assert.IsFalse(tree.Open, "open on a fresh save");
+            Assert.IsFalse(tree.RevealDue, "a reveal before chapter 1 is won");
+            var ch = _data.Chapters[0];
+            meta.Chapters.SetBest(ch, false, ch.Waves.Count - 1, 0);
+            Assert.IsFalse(tree.Open, "open before chapter 1 is won");
+            meta.Chapters.SetBest(ch, false, ch.Waves.Count, 1);
+            Assert.IsTrue(tree.Open, "not open after chapter 1's win");
+            Assert.IsTrue(tree.RevealDue);
+            tree.MarkShown();
+            Assert.IsFalse(tree.RevealDue);
+            // A save revealed when the tab opened after the second run keeps it.
+            var old = MimicTestData.NewMeta();
+            old.Save.Meta.SkillTreeShown = true;
+            Assert.IsTrue(old.Skills.Open);
+        }
+
+        [Test]
         public void TheTabRevealsOnceAndItsDotWantsTheCoins()
         {
             var meta = MimicTestData.NewMeta();
             var tree = meta.Skills;
+            meta.Chapters.SetBest(_data.Chapters[0], false, _data.Chapters[0].Waves.Count, 1);
             Assert.IsTrue(tree.RevealDue);
             Assert.IsFalse(tree.HasNews, "a dot before the tab opened");
             tree.MarkShown();

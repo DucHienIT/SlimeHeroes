@@ -2,7 +2,7 @@ using DG.Tweening;
 using UnityEngine;
 
 // What a claim outside a run paid (the user's call, 2026-12-02; laid out after the pack's PopupDimmed_RewardItems; the
-// chapter chests): a "Congratulations" ribbon, the REWARDS divider and one tile per gain (coins, XP), popping in one by one.
+// chapter chests): a "Congratulations" ribbon, the REWARDS divider and one tile per gain (coins), popping in one by one.
 // Nothing takes a tap until the last tile has landed; then a tap anywhere closes it, and it closes itself after _hold (no
 // TAP TO CONTINUE: the user's celebrations close themselves).
 public class RewardsDialog : UiDialog
@@ -28,13 +28,12 @@ public class RewardsDialog : UiDialog
     protected override void OnInit() => _tiles = new UiRows<GainChip>(_tileTemplate);
 
     // Over the popup that paid them (the chapter chests), which is back once these close; with no popup up, on its own.
-    public void ShowOver(int coins, int xp = 0)
+    public void ShowOver(int coins)
     {
         DOTween.Kill(this);
         _landed = false;
         int n = 0;
         if (coins > 0) _tiles.Get(n++).Set(Ctx.Icons.Get("ui", "coin"), "+" + UiFormat.N(coins), GainChip.Look.Coins, null);
-        if (xp > 0) _tiles.Get(n++).Set(Ctx.Icons.Get("ui", "xp"), "+" + UiFormat.N(xp), GainChip.Look.Xp, null);
         _tiles.Trim(n);
         _count = n;
         Ctx.Dialogs.OpenOver(this);

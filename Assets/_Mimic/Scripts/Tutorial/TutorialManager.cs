@@ -1,46 +1,50 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-// The first-run guide (docs/Tutorial.png, 2026-11-13): which step the player is on, what it waits for, what the overlay
-// points at, and when the fight is frozen behind it. It sits on the UIRoot root beside the meta managers; the overlay
-// and the menu pieces it points at are in the same prefab, the belly and the HUD are scene references (wired on the
-// scene instance, like UIManager._game).
+// The first-run guide: which step the player is on, what it waits for, what the overlay points at and what the guide's
+// speaker says (since 2026-12-16 in a dialog box, TutorialOverlay). It sits on the UIRoot root beside the meta managers;
+// the overlay and the menu pieces it points at are in the same prefab, the belly and the HUD are scene references (wired
+// on the scene instance, like UIManager._game).
 //
-// The ladder (TutorialStepId, one number in MetaSave.Tutorial). The first run, laid out by the guide's script below
-// (its loot and its first draft): the hand drags the start kit from the shelf into the belly (DragItem; LootTray, the
-// loot tray lit with what it was for, passes at once since the tray went on 2026-12-15), and the hand taps FIGHT
-// (StartFight); after wave 1 the draft is picked
-// (RoguelikeSkill) and the hand walks a bow off the shelf onto its belly twin (MergeItem), then the bow's other pairs (MergeMaxItem; the other items' merges are the player's); after
-// wave 2 the same, then a copy of the best bow is found on the shelf for one last merge to the top star (still
-// MergeMaxItem); ThrowItem (the hand threw a weapon at an enemy) passes at once since nothing is touched in a fight
-// (2026-12-15); the run is played out (FinishRun). On the menu: PLAY once the player is on the Play tab, the rest of the menu shut
-// (NextMatch), that run played out (FinishSecondRun), then, once the menu's Nightmare reveal it held till then has
-// played, the Encyclopedia tab's reveal (EncyclopediaMenu).
+// The ladder (TutorialStepId, one number in MetaSave.Tutorial), rewritten on 2026-12-16 to teach the basics only (the
+// user's call: the guided run before walked the bow up to the top star). The first run: the speaker says hello
+// (Welcome), the hand drags the start kit from the shelf into the belly (DragItem) and taps FIGHT (StartFight); after
+// wave 1 the draft is picked (PickPower); in the next prep the shelf is shown with the loot on it (Loot), the hand walks
+// one twin onto its belly twin (MergeItem), and a last talk says a tap turns an item and what is left on the shelf is
+// sold at FIGHT (Shelf). The rest of the run is the player's (FinishRun). On the menu: PLAY once the player is on the
+// Play tab (NextMatch), that run played out (FinishSecondRun), then the Encyclopedia tab's reveal (EncyclopediaMenu).
+//
+// Beside the ladder, a lesson for each feature tab as it opens (keys in MetaSave.TutorialSeen), after the tab's own
+// reveal: the Skill Tree's (it opens with chapter 1's first win): the tab, then UNLOCK on its first node; the Rune tab's
+// (it opens after the second run): the tab, the gift rune in the bag, then EQUIP.
 //
 // Every step is resolved each frame from the game's state, never scripted: it names its goal, and the hand points at
 // whatever has to be done next to reach it from where the game actually is. It passes on the frame its goal is met, and
-// a step with nothing to point at once its moment has come (no loot fits, no twins) is passed, never waited on.
-// A run step seen from the menu (the app killed mid-run, the run lost or left before the lesson) points back at PLAY,
-// and the next run is laid out the same way until MergeMaxItem is passed.
+// a step with nothing to point at once its moment has come (no twins) is passed, never waited on. A run step seen from
+// the menu (the app killed mid-run, the run lost or left before the lesson) points back at PLAY, and the next run is the
+// guided one again until the first run is played out.
 //
 // Gameplay asks which touch a lesson takes through TutorialRuntime. The steps are passed through the save at once.
 public class TutorialManager : MonoBehaviour
 {
-    [System.Serializable]
-    public struct StepPresentation
+    // What the speaker says for a step or a moment, and where the fingertip sits on a tapped button.
+    [Serializable]
+    public class Say
     {
+        // The ladder step these words are for (in _steps); None for a moment of its own (the manager's other fields).
         public TutorialStepId id;
-        [TextArea] public string caption;
-        // Design px between the cutout and the caption plate: above the cutout, below it when negative (the plate
-        // flips side when the screen has no room there).
-        public float captionGap;
-        // Where the fingertip sits from the centre of a tapped button, design px (x right, y up).
+        // A lesson that shows a move says them all at once, a line each; a talk says them one after another, a tap each.
+        [TextArea] public string[] lines;
+        // From the centre of a tapped button, design px (x right, y up).
         public Vector2 handOffset;
+
+        public string Words => lines == null || lines.Length == 0 ? "" : string.Join("\n", lines);
     }
 
     // A wave of the guided run (RunManager wave index `wave`): its foes' HP and damage times `hp` / `dmg` (bosses and
     // summons too), and its spawn times (so its gaps too) times `pace` (0.7: they come 30% sooner and closer together).
-    [System.Serializable]
+    [Serializable]
     public struct WaveTuning
     {
         public int wave;
@@ -50,7 +54,7 @@ public class TutorialManager : MonoBehaviour
     }
 
     // `count` copies of `item` at `star` among what a wave's normal foes drop (RunManager wave index `wave`).
-    [System.Serializable]
+    [Serializable]
     public struct ScriptedLoot
     {
         public int wave;
@@ -71,32 +75,37 @@ public class TutorialManager : MonoBehaviour
     [Header("Scene (wired on the scene instance)")]
     [SerializeField] private BellyView _belly;
     [SerializeField] private HudView _hud;
-    [Header("Steps")]
-    [SerializeField] private StepPresentation[] _steps;
-    [Header("The guided run (until MergeMaxItem is passed)")]
-    // What the first waves' normal foes drop between them, instead of the rolled loot.
+    [Header("Words")]
+    // One per ladder step that shows anything (FinishSecondRun and EncyclopediaMenu show none).
+    [SerializeField] private Say[] _steps;
+    // DragItem's words while the hand walks a booster next to an item it buffs (the kit's clover next to the bow).
+    [SerializeField] private Say _buff;
+    // A run step seen on the menu: the Play tab, then PLAY.
+    [SerializeField] private Say _backToRun;
+    [Header("Feature lessons")]
+    // The Skill Tree's: its tab, then UNLOCK on the first node; a talk instead when the wallet is short.
+    [SerializeField] private Say _skillTab;
+    [SerializeField] private Say _skillUnlock;
+    [SerializeField] private Say _skillShort;
+    // The Rune tab's: its tab, the gift rune in the bag, EQUIP in its popup.
+    [SerializeField] private Say _runeTab;
+    [SerializeField] private Say _runeCell;
+    [SerializeField] private Say _runeEquip;
+    [Header("The guided run (chapter 1 until FinishRun is passed)")]
+    // What the first wave's normal foes drop between them instead of the rolled loot (until MergeItem is passed): a twin
+    // of a kit item, for MergeItem.
     [SerializeField] private ScriptedLoot[] _waveLoot;
-    // RoguelikeSkill's draft: these mutation cards, then new items (one star) up to the draft's size.
+    // PickPower's draft: these mutation cards, then new items (one star) up to the draft's size.
     [SerializeField] private string[] _draftMutations;
-    // The merges walk this item's pairs alone (any other pair is the player's to merge or not); from wave index
-    // _giftWave's prep, once no pair of it is left, a copy of the best of it is handed over in a gift box that the hand
-    // taps open over the middle of the shelf, where the copy then lies (the box takes MergeMaxItem's words, caption gap
-    // and fingertip).
-    [SerializeField] private string _giftItem;
-    [SerializeField] private int _giftWave;
-    // Seconds the copy lies on the shelf in full light, once the box has burst, before the hand walks it.
-    [SerializeField] private float _giftBeat;
-    // The guided run's foes, wave by wave (the user's call, 2026-11-13: the scripted loot makes the bow star 5 by wave
-    // 3, and the run was won without a scratch). Measured with the greedy bot on the guided loadouts, see tutorial.md.
+    // MergeItem walks a pair of this item alone (the kit's and the one wave 1 dropped); any other pair is the player's.
+    [SerializeField] private string _mergeItem;
+    // The guided run's foes, wave by wave (empty: chapter 1 as it is). Measured with the greedy bot, see tutorial.md.
     [SerializeField] private WaveTuning[] _waveTuning;
     [Header("Belly lessons")]
-    // Seconds after the field has walked out of the dark before the dim comes over it (the Mimic's first line shows).
+    // Seconds after the field has walked out of the dark before the dim comes over it (the slime's first line shows).
     [SerializeField] private float _boardDelay;
-    // Logical px of clear space above the stats bar (the belly cutout) or the shelf (the shelf cutout).
+    // Logical px of clear space above the stats bar (the belly cutout) or round the shelf (the shelf cutout).
     [SerializeField] private float _boardPad;
-    // DragItem's words while the hand walks a booster (the War Crown) next to an item it buffs (the designer's flow,
-    // 2026-11-26: the bow first, then the crown).
-    [SerializeField] private string _buffCaption;
     [Header("Reward")]
     // Seconds after the cards are dealt before the dim comes; design px of clear space round them.
     [SerializeField] private float _rewardDelay;
@@ -107,6 +116,8 @@ public class TutorialManager : MonoBehaviour
     // Where the fingertip sits from the centre of a tab-bar tab (any step's), design px.
     [SerializeField] private Vector2 _tabHandOffset;
 
+    private static readonly Say Silent = new Say { lines = new string[0] };
+
     private readonly List<ItemInstance> _owned = new List<ItemInstance>(40);
     // Merge candidates (belly, then shelf) and their shelf places (null off the shelf).
     private readonly List<ItemInstance> _cands = new List<ItemInstance>(48);
@@ -115,37 +126,40 @@ public class TutorialManager : MonoBehaviour
     private RunPhase _phase = RunPhase.Menu;
     // The ladder step the cached targets below belong to.
     private TutorialStepId _entered = TutorialStepId.None;
-    private float _boardWait, _rewardWait, _giftWait;
-    // What the overlay shows while the gift box is up (its _shownTarget).
-    private static readonly object GiftBox = new object();
+    private float _boardWait, _rewardWait;
     // FIGHT waits for this prep's lesson (TickPrep sets it each frame).
     private bool _fightShut;
     // What the belly takes this frame (AllowsPick / AllowsDrop): anything, nothing, or the lesson's one move.
     private enum Guide { None, Block, Drag, Merge }
     private Guide _guide;
-    // What the overlay shows, and for what (a RectTransform or an item), so a frame that changes nothing costs nothing.
-    private TutorialStepId _shown = TutorialStepId.None;
+    // What the overlay shows (the words), and for what (a RectTransform, an item; null for a talk), so a frame that
+    // changes nothing costs nothing.
+    private Say _shown;
     private object _shownTarget;
     private Rect _lastHole;
     private Vector2 _lastFrom, _lastTo;
     // DragItem: the kit item on the shelf (and its place there) and the belly cell the hand walks it to (a hint: any free
-    // spot is taken); whether it is a booster going next to an item it buffs (_buffCaption).
+    // spot is taken); whether it is a booster going next to an item it buffs (_buff's words).
     private ItemInstance _dragItem;
     private FloorLoot _dragFloor;
     private int _dragGx, _dragGy;
     private bool _dragBuffs;
-    // The merges: the twin that is dragged and the one it lands on (their shelf places, or null); the run's merges
-    // when MergeItem was first seen.
+    // MergeItem: the twin that is dragged and the one it lands on (their shelf places, or null); the run's merges when
+    // the step was first seen.
     private ItemInstance _pairFrom, _pairTo;
     private FloorLoot _pairFromFloor, _pairToFloor;
     private RunStats _mergeRun;
     private int _mergeBase;
+    // A feature lesson ended on its tab: NextMatch points back at the Play tab (else it waits for the player there).
+    private bool _backToPlay;
+    // What a talk's last tap does, made once (a talk is asked for every frame it is up).
+    private Action _passWelcome, _passLoot, _passShelf, _endSkillLesson;
     // For the cheats (reset / skip).
     public TutorialProgress Progress => _progress;
 
     // A lesson takes only what its hand shows (the user's call, 2026-11-13: "100%", nothing else): the one item it
     // points at, let go only where the hand goes, no turn. Set every frame from the step's state, not from the dim, so
-    // the lesson holds while the dim waits (the field arriving, an evolution up in its banner) too.
+    // the lesson holds while the dim waits (the field arriving) too.
     public bool AllowsPick(ItemInstance item)
     {
         switch (_guide)
@@ -186,7 +200,7 @@ public class TutorialManager : MonoBehaviour
     private bool InGuidedRun(RunManager run) =>
         _progress != null && run != null && run.Phase != RunPhase.Menu && run.ChapterIndex == 0 && !_progress.Passed(TutorialStepId.FinishRun);
 
-    // No item that makes coins (the Treasure Chest) in the guided run (TutorialRuntime.KeepsItemOff). Asked while the run is
+    // No item that makes coins (the Coin Pouch) in the guided run (TutorialRuntime.KeepsItemOff). Asked while the run is
     // set up too, so the run's phase is not asked.
     public bool KeepsItemOff(RunManager run, ItemDef item) =>
         _progress != null && run != null && run.ChapterIndex == 0 && !_progress.Passed(TutorialStepId.FinishRun)
@@ -218,7 +232,7 @@ public class TutorialManager : MonoBehaviour
     {
         ids.Clear();
         stars.Clear();
-        if (_progress == null || _progress.Passed(TutorialStepId.MergeMaxItem) || _waveLoot == null) return false;
+        if (_progress == null || _progress.Passed(TutorialStepId.MergeItem) || _waveLoot == null) return false;
         var data = _ui.Game != null ? _ui.Game.Data : null;
         if (data == null) return false;
         foreach (var l in _waveLoot)
@@ -236,7 +250,7 @@ public class TutorialManager : MonoBehaviour
     public bool Draft(List<string> mutations)
     {
         mutations.Clear();
-        if (_progress == null || _progress.Current != TutorialStepId.RoguelikeSkill || _draftMutations == null || _draftMutations.Length == 0)
+        if (_progress == null || _progress.Current != TutorialStepId.PickPower || _draftMutations == null || _draftMutations.Length == 0)
             return false;
         mutations.AddRange(_draftMutations);
         return true;
@@ -253,6 +267,10 @@ public class TutorialManager : MonoBehaviour
         }
         _progress = new TutorialProgress(_ui.Save);
         _progress.Migrate();
+        _passWelcome = () => Pass(TutorialStepId.Welcome);
+        _passLoot = () => Pass(TutorialStepId.Loot);
+        _passShelf = () => Pass(TutorialStepId.Shelf);
+        _endSkillLesson = () => EndLesson(TutorialProgress.SkillTreeKey);
         TutorialRuntime.Bind(this);
     }
 
@@ -277,7 +295,6 @@ public class TutorialManager : MonoBehaviour
             case RunPhase.Menu: TickMenu(step); break;
             case RunPhase.Prep: TickPrep(game, run, step); break;
             case RunPhase.Reward: TickReward(step); break;
-            case RunPhase.Fight: TickFight(step); break;
             default: Hide(); break;
         }
     }
@@ -292,14 +309,12 @@ public class TutorialManager : MonoBehaviour
         var step = _progress.Current;
         if (was == RunPhase.Menu && now == RunPhase.Prep)
         {
-            // A fresh run finds MergeMaxItem's copy again; a resumed one has it in its save.
-            if (!_ui.Game.Run.Resumed) _progress.Forget(TutorialProgress.GiftKey);
+            _backToPlay = false;
             if (step == TutorialStepId.NextMatch) Pass(step);
         }
-        // (On LootTray too, should the wave start some other way: StartFight banks it.)
-        else if (now == RunPhase.Fight && (step == TutorialStepId.StartFight || step == TutorialStepId.LootTray)) Pass(TutorialStepId.StartFight);
+        else if (now == RunPhase.Fight && step == TutorialStepId.StartFight) Pass(step);
         // The draft was picked.
-        else if (was == RunPhase.Reward && now == RunPhase.Prep && step == TutorialStepId.RoguelikeSkill) Pass(step);
+        else if (was == RunPhase.Reward && now == RunPhase.Prep && step == TutorialStepId.PickPower) Pass(step);
         // Won, lost or left for the menu: the run is over either way.
         else if ((now == RunPhase.Over || now == RunPhase.Menu) &&
                  (step == TutorialStepId.FinishRun || step == TutorialStepId.FinishSecondRun)) Pass(step);
@@ -312,12 +327,11 @@ public class TutorialManager : MonoBehaviour
         _fightShut = false;
         _boardWait = _boardDelay;
         _rewardWait = _reward.DealTime + _rewardDelay;
-        _giftWait = 0f;
     }
 
     // Tools > Mimic > Cheats > Tutorial: the guide is put on `step` (None: every lesson taken), backwards too, as a save
-    // on that step has it (TutorialProgress.JumpTo). Whatever the old step showed or
-    // held is let go; the next frame finds the new step's moment in the game's state, as for any step.
+    // on that step has it (TutorialProgress.JumpTo). Whatever the old step showed is let go; the next frame finds the new
+    // step's moment in the game's state, as for any step.
     public void CheatJump(TutorialStepId step)
     {
         ResetMoment();
@@ -336,25 +350,25 @@ public class TutorialManager : MonoBehaviour
 
     private void Pass(TutorialStepId step) => _progress.MarkCompleted(step);
 
-    // ---- prep: the start kit, FIGHT, the merges ----
+    // ---- prep: hello, the start kit, FIGHT, the loot, a merge, the shelf ----
 
     private void TickPrep(MimicGameManager game, RunManager run, TutorialStepId step)
     {
+        var g = Gestures;
         switch (step)
         {
+            case TutorialStepId.Welcome:
+                TalkInRun(game, run, null, Presentation(step), _passWelcome);
+                return;
             case TutorialStepId.DragItem:
-                if (Gestures == null)
+                if (g == null)
                 {
                     // No belly to point at is no reason to hold FIGHT back for ever.
                     Debug.LogWarning("[Tutorial] No BellyView to point at - DragItem is passed.", this);
-                    Pass(TutorialStepId.DragItem);
+                    Pass(step);
                     return;
                 }
-                if (!WalkKit(game, run)) Pass(TutorialStepId.DragItem);
-                return;
-            // The loot tray's lesson went with the tray (2026-12-15): passed once the kit is in (walked in again first).
-            case TutorialStepId.LootTray:
-                if (!WalkKit(game, run)) Pass(TutorialStepId.LootTray);
+                if (!WalkKit(game, run)) Pass(step);
                 return;
             // The kit can be back on the shelf with DragItem passed: the app was killed after it was laid out (the run
             // save is the prep's start), or the run was left and played again. FIGHT alone would send an empty belly
@@ -362,17 +376,36 @@ public class TutorialManager : MonoBehaviour
             case TutorialStepId.StartFight:
                 if (!WalkKit(game, run)) TickFightButton();
                 return;
+            // From wave index 1's prep (the first loot on the shelf); before it (a cheat's jump) the prep is the player's.
+            case TutorialStepId.Loot:
+                if (run.Wave < 1 || g == null) { Free(); return; }
+                TalkInRun(game, run, ShelfHole(g.Frame), Presentation(step), _passLoot);
+                return;
             case TutorialStepId.MergeItem:
-            case TutorialStepId.MergeMaxItem: TickMerge(game, run, step); return;
-            // ThrowItem's prep (the copy merged in _giftWave's prep, or an earlier prep of a guided run played again) is
-            // the player's: the items left are theirs to merge or not (the designer's feedback, 2026-11-14).
-            default: _fightShut = false; Hide(); return;
+                TickMerge(game, run);
+                return;
+            case TutorialStepId.Shelf:
+                if (run.Wave < 1 || g == null) { Free(); return; }
+                TalkInRun(game, run, BellyHole(g.Frame), Presentation(step), _passShelf);
+                return;
+            // Every later prep is the player's.
+            default:
+                Free();
+                return;
         }
     }
 
     private BellyGestures Gestures => _belly != null ? _belly.Gestures : null;
 
-    // The field walks out of the dark first, then a breath for the Mimic's first line.
+    // Nothing shown, every move and FIGHT open.
+    private void Free()
+    {
+        _fightShut = false;
+        _guide = Guide.None;
+        Hide();
+    }
+
+    // The field walks out of the dark first, then a breath for the slime's first line.
     private bool BoardReady(MimicGameManager game, RunManager run)
     {
         if (game.Arriving || run.CurrentWave == null) { _boardWait = _boardDelay; Hide(); return false; }
@@ -380,7 +413,17 @@ public class TutorialManager : MonoBehaviour
         return true;
     }
 
-    // The start kit, one shelf item after another (the bow, the crown next to it, the dagger: PickDragIn), each to its
+    // A talk in a prep: nothing moves and FIGHT waits until its last line is tapped away (`done` passes the step).
+    private void TalkInRun(MimicGameManager game, RunManager run, Rect? hole, Say say, Action done)
+    {
+        _fightShut = true;
+        _guide = Guide.Block;
+        if (!BoardReady(game, run)) return;
+        if (Celebrating(run)) { Hide(); return; }
+        Talk(say, hole, done);
+    }
+
+    // The start kit, one shelf item after another (the bow, the clover next to it, the star: PickDragIn), each to its
     // spot in the belly. False once nothing left on the shelf fits the belly (or there is no belly to point at): the kit
     // is in.
     private bool WalkKit(MimicGameManager game, RunManager run)
@@ -400,12 +443,12 @@ public class TutorialManager : MonoBehaviour
         _fightShut = true;
         _guide = Guide.Drag;
         if (!BoardReady(game, run)) return true;
+        var say = _dragBuffs && _buff != null && _buff.lines != null && _buff.lines.Length > 0 ? _buff : Presentation(TutorialStepId.DragItem);
         // The player's own finger is doing it: the hand steps aside, the dim stays as it was.
         _overlay.SetHandVisible(!pressed);
-        if (pressed && _shown == TutorialStepId.DragItem) return true;
+        if (pressed && _shown == say) return true;
         var f = g.Frame;
-        string caption = _dragBuffs && !string.IsNullOrEmpty(_buffCaption) ? _buffCaption : Presentation(TutorialStepId.DragItem).caption;
-        PointDrag(TutorialStepId.DragItem, _dragItem, BellyHole(f), PlacePoint(f, run, _dragItem, _dragFloor), BellyDropPoint(f, _dragItem, _dragGx, _dragGy), caption: caption);
+        PointDrag(say, _dragItem, BellyHole(f), PlacePoint(f, run, _dragItem, _dragFloor), BellyDropPoint(f, _dragItem, _dragGx, _dragGy));
         _overlay.SetHandVisible(!pressed);
         return true;
     }
@@ -417,17 +460,17 @@ public class TutorialManager : MonoBehaviour
         _guide = Guide.Block;
         // No HUD wired: no hand, but the step still passes on the FIGHT press.
         if (_hud == null || !_hud.FightShown) { Hide(); return; }
-        PointUi(TutorialStepId.StartFight, _hud.FightButton);
+        PointUi(Presentation(TutorialStepId.StartFight), _hud.FightButton);
     }
 
     private bool DragInHolds(RunManager run) =>
         _dragItem != null && StillAt(run, _dragItem, _dragFloor) && !_dragItem.InBag && _dragItem.Stun <= 0f &&
         run.Bag.CanPlace(_dragItem, _dragGx, _dragGy);
 
-    // The next kit item that fits the belly as it lies (the designer's flow, 2026-11-26: the bow, then the crown with
-    // "Some gear can buff items next to it"): a booster that can land next to an item it buffs first, else the shelf's
-    // order with the boosters last. Its spot is one where a buff touches (a booster next to an item it buffs, an item
-    // next to a booster that buffs it) when there is one, the one nearest the belly's middle among them.
+    // The next kit item that fits the belly as it lies (the designer's flow, 2026-11-26: the bow, then the booster with
+    // _buff's words): a booster that can land next to an item it buffs first, else the shelf's order with the boosters
+    // last. Its spot is one where a buff touches (a booster next to an item it buffs, an item next to a booster that
+    // buffs it) when there is one, the one nearest the belly's middle among them.
     private void PickDragIn(RunManager run)
     {
         _dragItem = null;
@@ -488,64 +531,42 @@ public class TutorialManager : MonoBehaviour
         return false;
     }
 
-    // From the first wave's loot on (wave index 1's prep): MergeItem walks one _giftItem pair together and is passed on
-    // the first merge; MergeMaxItem walks every _giftItem pair left (FIGHT waits), and from _giftWave's prep, with none
-    // left, finds the copy of the best _giftItem on the shelf and walks it onto it. Passed when no pair is left after
-    // that. Other items' pairs are never walked (the designer's feedback, 2026-11-14: the lesson forced a crown onto a
-    // crown, which the guide does not teach); once the bow's pairs are done, the rest of the prep is the player's.
-    private void TickMerge(MimicGameManager game, RunManager run, TutorialStepId step)
+    // From wave index 1's prep (the loot on the shelf): the hand walks one _mergeItem pair together, a shelf twin onto
+    // the belly's; passed on the first merge, or at once with no pair to walk. Other pairs are the player's (the
+    // designer's feedback, 2026-11-14: the guide does not teach them one by one).
+    private void TickMerge(MimicGameManager game, RunManager run)
     {
-        // Not its moment in the run's first prep (no loot yet): FIGHT is open.
-        if (run.Wave < 1) { _fightShut = false; Hide(); return; }
+        // Not its moment in the run's first prep (no loot yet): the prep is the player's.
+        if (run.Wave < 1) { Free(); return; }
         var g = Gestures;
         if (g == null)
         {
-            Debug.LogWarning("[Tutorial] No BellyView to point at - " + step + " is passed.", this);
-            _fightShut = false;
-            Pass(step);
+            Debug.LogWarning("[Tutorial] No BellyView to point at - MergeItem is passed.", this);
+            Pass(TutorialStepId.MergeItem);
             return;
         }
         _fightShut = true;
         _guide = Guide.Block;
-        // An evolution owns the screen (the star 4 banner, the top star's showcase): nothing to point at meanwhile.
+        // An evolution owns the screen (its banner): nothing to point at meanwhile.
         if (Celebrating(run)) { ClearPair(); Hide(); return; }
         if (_mergeRun != run.Stats) { _mergeRun = run.Stats; _mergeBase = run.Stats.Merges; }
-        if (step == TutorialStepId.MergeItem && run.Stats.Merges > _mergeBase) { Pass(step); return; }
+        if (run.Stats.Merges > _mergeBase) { Pass(TutorialStepId.MergeItem); return; }
         bool pressed = g.Pressed;
         if (!pressed && !PairHolds(run)) PickPair(run);
-        bool gifted = _progress.Seen(TutorialProgress.GiftKey);
         if (_pairFrom == null)
         {
-            if (step == TutorialStepId.MergeItem)
-            {
-                if (pressed) { Hide(); return; }
-                Debug.Log("[Tutorial] No two " + _giftItem + " can merge - MergeItem is passed.");
-                Pass(step);
-                return;
-            }
-            // Every bow pair is merged: the copy's merge was the last one.
-            if (gifted) { _fightShut = false; Pass(step); return; }
-            // Before the copy's wave every bow pair is merged: the rest of the prep is the player's (moves, the other
-            // items' merges, FIGHT). Checked before the finger: an item the player holds now was taken up freely.
-            if (run.Wave < _giftWave) { _fightShut = false; _guide = Guide.None; Hide(); return; }
             if (pressed) { Hide(); return; }
-            // The copy is a gift (the designer's feedback, 2026-11-14: a bow that just lay on the shelf read as fallen
-            // from the sky): a box the hand taps open, and the copy lies where it burst (OnGiftOpened).
-            if (GiftStar(run) == 0) { _fightShut = false; Pass(step); return; }
-            if (!BoardReady(game, run)) return;
-            PointGift();
+            Debug.Log("[Tutorial] No two " + _mergeItem + " can merge - MergeItem is passed.");
+            Pass(TutorialStepId.MergeItem);
             return;
         }
         _guide = Guide.Merge;
         if (!BoardReady(game, run)) return;
-        // The box bursting, then a breath with the copy on the shelf in full light before the hand walks it.
-        if (_overlay.GiftShowing) { _giftWait = _giftBeat; return; }
-        if (_giftWait > 0f) { _giftWait -= Time.unscaledDeltaTime; return; }
+        var say = Presentation(TutorialStepId.MergeItem);
         _overlay.SetHandVisible(!pressed);
-        // MergeItem's words for every pair, the copy's too (MergeMaxItem's are the gift box's).
-        if (pressed && _shown == TutorialStepId.MergeItem) return;
+        if (pressed && _shown == say) return;
         var f = g.Frame;
-        PointDrag(TutorialStepId.MergeItem, _pairFrom, BellyHole(f), PlacePoint(f, run, _pairFrom, _pairFromFloor), PlacePoint(f, run, _pairTo, _pairToFloor));
+        PointDrag(say, _pairFrom, BellyHole(f), PlacePoint(f, run, _pairFrom, _pairFromFloor), PlacePoint(f, run, _pairTo, _pairToFloor));
         _overlay.SetHandVisible(!pressed);
     }
 
@@ -555,6 +576,10 @@ public class TutorialManager : MonoBehaviour
         float top = f.StatsY - BellyFrame.StatsH / 2f - _boardPad;
         return HoleOf(-LogicalFrame.Width, top, 2f * LogicalFrame.Width, f.Bottom + LogicalFrame.Width);
     }
+
+    // The shelf, from its well's top down.
+    private Rect ShelfHole(BellyFrame f) =>
+        HoleOf(-LogicalFrame.Width, f.ShelfY - _boardPad, 2f * LogicalFrame.Width, f.Bottom + LogicalFrame.Width);
 
     // An evolution up in its banner or the showcase, or on its way down from there.
     private static bool Celebrating(RunManager run)
@@ -583,8 +608,8 @@ public class TutorialManager : MonoBehaviour
         return floor.Item == it && floor.State == FloorState.Floor && run.Combat.FloorList.Contains(floor);
     }
 
-    // The _giftItem pair to walk together next: onto a belly twin first, a shelf item taken first. Belly and the shelf's
-    // items (not the leftovers past it). Other items' pairs are the player's.
+    // The _mergeItem pair to walk together: onto a belly twin first, a shelf item taken first. Belly and the shelf's
+    // items (not the leftovers past it).
     private void PickPair(RunManager run)
     {
         ClearPair();
@@ -604,7 +629,7 @@ public class TutorialManager : MonoBehaviour
         for (int a = 0; a < _cands.Count; a++)
         {
             var from = _cands[a];
-            if (from.Stun > 0f || from.InBanner || from.Id != _giftItem) continue;
+            if (from.Stun > 0f || from.InBanner || from.Id != _mergeItem) continue;
             for (int b = 0; b < _cands.Count; b++)
             {
                 var to = _cands[b];
@@ -620,54 +645,11 @@ public class TutorialManager : MonoBehaviour
         }
     }
 
-    // Where the gift box opens and the copy lies: the middle of the shelf's well (logical px).
-    private static Vector2 GiftAt(BellyFrame f) => new Vector2(LogicalFrame.Width / 2f, f.ShelfY + f.ShelfH / 2f);
-
-    // The copy's star: the best _giftItem the player keeps. 0 when there is none, or it is at the top star already
-    // (nothing to merge it with).
-    private int GiftStar(RunManager run)
-    {
-        if (string.IsNullOrEmpty(_giftItem) || !run.Data.HasItem(_giftItem)) return 0;
-        int best = 0;
-        run.CollectOwned(_owned);
-        for (int i = 0; i < _owned.Count; i++)
-            if (_owned[i].Id == _giftItem && _owned[i].Star > best) best = _owned[i].Star;
-        return best >= run.Data.Rules.Star.Max ? 0 : best;
-    }
-
-    // The gift box over the whole dim, where the copy will lie, the hand tapping it; MergeMaxItem's words.
-    private void PointGift()
-    {
-        if (_overlay.IsShowing && _shown == TutorialStepId.MergeMaxItem && _shownTarget == GiftBox) return;
-        var p = Presentation(TutorialStepId.MergeMaxItem);
-        var at = GiftAt(Gestures.Frame);
-        _overlay.ShowGift(Local(at.x, at.y), p.handOffset, p.caption, p.captionGap, OnGiftOpened);
-        _shown = TutorialStepId.MergeMaxItem;
-        _shownTarget = GiftBox;
-    }
-
-    // The box bursts: the copy lies on the shelf where it was, and the hand walks it once the overlay has faded and
-    // _giftBeat has passed (TickMerge).
-    private void OnGiftOpened()
-    {
-        var run = _ui.Game != null ? _ui.Game.Run : null;
-        var g = Gestures;
-        if (run == null || g == null || run.Phase != RunPhase.Prep || _progress.Current != TutorialStepId.MergeMaxItem) return;
-        int star = GiftStar(run);
-        if (star == 0) return;
-        var it = run.MakeItem(_giftItem, star);
-        ShapeMath.Bounds(it.Cells, out int bw, out int bh);
-        var at = GiftAt(g.Frame);
-        run.GiftToShelf(it, BellyLayout.ShelfDropAt(g.Frame, bw, bh, 0f, at.x, at.y).Place);
-        _progress.MarkSeen(TutorialProgress.GiftKey);
-        _giftWait = _giftBeat;
-    }
-
     // ---- the reward draft ----
 
     private void TickReward(TutorialStepId step)
     {
-        if (step != TutorialStepId.RoguelikeSkill || !_reward.Visible) { Hide(); return; }
+        if (step != TutorialStepId.PickPower || !_reward.Visible) { Hide(); return; }
         // The cards are dealt first.
         if (_rewardWait > 0f) { _rewardWait -= Time.unscaledDeltaTime; Hide(); return; }
         bool any = false;
@@ -683,43 +665,37 @@ public class TutorialManager : MonoBehaviour
         if (!any) { Hide(); return; }
         hole = Rect.MinMaxRect(hole.xMin - _rewardPad, hole.yMin - _rewardPad, hole.xMax + _rewardPad, hole.yMax + _rewardPad);
         // Words only: a hand on the middle card read as the one to take.
-        PointHole(step, _reward, hole);
-    }
-
-    // ---- the fight ----
-
-    // Nothing to point at in a fight: the items fight on their own behind the slime (2026-12-15). ThrowItem, the lesson
-    // that held the fight and threw a weapon from the loot tray, passes as its fight comes.
-    private void TickFight(TutorialStepId step)
-    {
-        Hide();
-        if (step == TutorialStepId.ThrowItem) Pass(step);
+        PointHole(Presentation(step), _reward, hole);
     }
 
     // ---- the menu ----
 
     private void TickMenu(TutorialStepId step)
     {
-        if (!MenuReady()) { Hide(); return; }
+        if (!MenuQuiet()) { Hide(); return; }
+        // A feature's lesson, as soon as its tab has been revealed, comes before the ladder's next ask.
+        if (TickSkillLesson() || TickRuneLesson()) return;
+        if (_dialogs.IsOpen) { Hide(); return; }
         switch (step)
         {
+            case TutorialStepId.Welcome:
             case TutorialStepId.DragItem:
-            case TutorialStepId.LootTray:
             case TutorialStepId.StartFight:
-            case TutorialStepId.RoguelikeSkill:
+            case TutorialStepId.PickPower:
+            case TutorialStepId.Loot:
             case TutorialStepId.MergeItem:
-            case TutorialStepId.MergeMaxItem:
-            case TutorialStepId.ThrowItem:
+            case TutorialStepId.Shelf:
             case TutorialStepId.FinishRun:
             case TutorialStepId.FinishSecondRun:
                 // A run step on the menu: back into a run.
-                PointPlay(TutorialStepId.FinishRun);
+                PointPlay(_backToRun);
                 return;
             case TutorialStepId.NextMatch:
-                // The menu is the player's until they come back to the Play tab on their own; there, the dim and the
-                // hand on PLAY, and nothing else answers: the second run is not to be put off (the user's call,
-                // 2026-12-10; it was a hand alone, every tab live).
-                if (OnTab(MenuScreen.Tab.Play, _playPage)) PointUi(step, _playPage.StartButton);
+                // The menu is the player's until they come back to the Play tab on their own (or right after a feature's
+                // lesson, the hand shows the way back); there, the dim and the hand on PLAY, and nothing else answers: the
+                // second run is not to be put off (the user's call, 2026-12-10).
+                if (OnTab(MenuScreen.Tab.Play, _playPage)) PointUi(Presentation(step), _playPage.StartButton);
+                else if (_backToPlay) PointTab(Presentation(step), MenuScreen.Tab.Play);
                 else Hide();
                 return;
             case TutorialStepId.EncyclopediaMenu:
@@ -735,47 +711,107 @@ public class TutorialManager : MonoBehaviour
         }
     }
 
-    // Nothing else on the menu wants the player: no intro, no dive into a run, no popup, no saved run still to offer, no
-    // popup the menu is still to offer as it opens (Greeting), no unlock news still to play or playing (the news come
-    // first; their reveal sits under this overlay). A Nightmare's news is held until the second run is played
-    // (TutorialRuntime.HoldsNightmare), so it is not one of them before that; after it, it plays first (the Play tab) and
-    // the Encyclopedia's reveal waits for it.
-    private bool MenuReady() =>
-        _menu.IsOpen && !_intro.Playing && !_dive.Playing && !_dialogs.IsOpen && !_menu.ResumePending && !_menu.Greeting &&
+    // Nothing else on the menu wants the player: no intro, no dive into a run, no saved run still to offer, no popup the
+    // menu is still to offer as it opens (Greeting), no unlock news still to play or playing (the news come first; their
+    // reveal sits under this overlay). A Nightmare's news is held until the second run is played
+    // (TutorialRuntime.HoldsNightmare), so it is not one of them before that. A popup up is each lesson's to judge.
+    private bool MenuQuiet() =>
+        _menu.IsOpen && !_intro.Playing && !_dive.Playing && !_menu.ResumePending && !_menu.Greeting &&
         !_menu.Revealing && !_menu.NewsWaiting;
 
-    private bool OnTab(MenuScreen.Tab tab, MenuPage page) => _menu.CurrentTab == tab && page.IsSettled;
+    private bool OnTab(MenuScreen.Tab tab, MenuPage page) => page != null && _menu.CurrentTab == tab && page.IsSettled;
 
     // The Play tab, then PLAY.
-    private void PointPlay(TutorialStepId id)
+    private void PointPlay(Say say)
     {
-        if (OnTab(MenuScreen.Tab.Play, _playPage)) PointUi(id, _playPage.StartButton);
-        else PointTab(id, MenuScreen.Tab.Play);
+        if (OnTab(MenuScreen.Tab.Play, _playPage)) PointUi(say, _playPage.StartButton);
+        else PointTab(say, MenuScreen.Tab.Play);
     }
 
-    // A tab-bar tab, with `id`'s words and the tabs' fingertip.
-    private void PointTab(TutorialStepId id, MenuScreen.Tab tab) => PointUi(id, _menu.TabRect(tab), _tabHandOffset);
+    // A tab-bar tab, with the tabs' fingertip.
+    private void PointTab(Say say, MenuScreen.Tab tab) => PointUi(say, _menu.TabRect(tab), _tabHandOffset);
+
+    // ---- the feature lessons ----
+
+    // The Skill Tree's, once its tab is open and revealed (chapter 1 won): the tab, then UNLOCK on the first node (the
+    // wallet short: a talk instead). Done once a node is unlocked; a tree with one already (a save from before the
+    // lesson) needs none.
+    private bool TickSkillLesson()
+    {
+        var tree = _ui.Skills;
+        if (tree == null || !tree.Open || tree.RevealDue || _progress.Seen(TutorialProgress.SkillTreeKey)) return false;
+        var page = _menu.PageOf(MenuScreen.Tab.SkillTree) as SkillTreePage;
+        if (page == null || tree.Unlocked > 0 || tree.Next < 0) { EndLesson(TutorialProgress.SkillTreeKey); return false; }
+        if (_dialogs.IsOpen) { Hide(); return true; }
+        if (!OnTab(MenuScreen.Tab.SkillTree, page)) { PointTab(_skillTab, MenuScreen.Tab.SkillTree); return true; }
+        if (!tree.CanAfford(tree.Next))
+        {
+            Talk(_skillShort, null, _endSkillLesson);
+            return true;
+        }
+        page.PickNext();
+        PointUi(_skillUnlock, page.UnlockButton);
+        return true;
+    }
+
+    // The Rune tab's, once it is open and revealed (the second run played; its reveal gave a rune): the tab, the rune in
+    // the bag, then EQUIP in its popup. Done once a rune is slotted.
+    private bool TickRuneLesson()
+    {
+        var runes = _ui.Runes;
+        if (runes == null || !runes.Open || runes.RevealDue || _progress.Seen(TutorialProgress.RuneKey)) return false;
+        var page = _menu.PageOf(MenuScreen.Tab.Rune) as RunePage;
+        if (page == null || AnySlotted(runes)) { EndLesson(TutorialProgress.RuneKey); return false; }
+        var popup = _dialogs.Rune;
+        if (_dialogs.Shows(popup))
+        {
+            var equip = popup.EquipButton;
+            if (equip == null) { Hide(); return true; }
+            PointUi(_runeEquip, equip);
+            return true;
+        }
+        if (_dialogs.IsOpen) { Hide(); return true; }
+        if (!OnTab(MenuScreen.Tab.Rune, page)) { PointTab(_runeTab, MenuScreen.Tab.Rune); return true; }
+        var cell = page.FirstCell;
+        if (cell == null) { EndLesson(TutorialProgress.RuneKey); return false; }
+        PointUi(_runeCell, cell);
+        return true;
+    }
+
+    private static bool AnySlotted(RuneManager runes)
+    {
+        for (int i = 0; i < runes.SlotCount; i++) if (runes.Slotted(i, out _, out _)) return true;
+        return false;
+    }
+
+    // The lesson is done: the next ask on the menu (PLAY) shows the way back to the Play tab.
+    private void EndLesson(string key)
+    {
+        _progress.MarkSeen(key);
+        _backToPlay = true;
+        Hide();
+    }
 
     // ---- pointing ----
 
-    private void PointUi(TutorialStepId id, RectTransform target) => PointUi(id, target, Presentation(id).handOffset);
+    private void PointUi(Say say, RectTransform target) => PointUi(say, target, say.handOffset);
 
-    private void PointUi(TutorialStepId id, RectTransform target, Vector2 handOffset)
+    private void PointUi(Say say, RectTransform target, Vector2 handOffset)
     {
         if (target == null || !target.gameObject.activeInHierarchy) { Hide(); return; }
         Rect hole = _overlay.LocalRectOf(target);
         hole = Rect.MinMaxRect(hole.xMin - _uiPad, hole.yMin - _uiPad, hole.xMax + _uiPad, hole.yMax + _uiPad);
-        PointTap(id, target, hole, handOffset);
+        PointTap(say, target, hole, handOffset);
     }
 
     // A tap in `hole` (the fingertip at its centre plus handOffset), for `target`.
-    private void PointTap(TutorialStepId id, object target, Rect hole, Vector2 handOffset)
+    private void PointTap(Say say, object target, Rect hole, Vector2 handOffset)
     {
         Vector2 point = hole.center + handOffset;
-        if (!_overlay.IsShowing || _shown != id || _shownTarget != target)
+        if (!_overlay.IsShowing || _overlay.Talking || _shown != say || _shownTarget != target)
         {
-            _overlay.ShowTap(hole, point, Presentation(id).caption, Presentation(id).captionGap);
-            _shown = id;
+            _overlay.ShowTap(hole, point, say.Words);
+            _shown = say;
             _shownTarget = target;
             _lastHole = hole;
             return;
@@ -786,16 +822,13 @@ public class TutorialManager : MonoBehaviour
         _lastHole = hole;
     }
 
-    // The hole and the caption with no hand, for `target`.
-    private void PointHole(TutorialStepId id, object target, Rect hole) => PointHole(id, target, hole, Presentation(id).caption);
-
-    // The same with other words than the step's (at the step's caption gap). With `tapped`, a tap anywhere runs it.
-    private void PointHole(TutorialStepId id, object target, Rect hole, string caption, System.Action tapped = null)
+    // The hole and the words with no hand, for `target`.
+    private void PointHole(Say say, object target, Rect hole)
     {
-        if (!_overlay.IsShowing || _shown != id || _shownTarget != target)
+        if (!_overlay.IsShowing || _overlay.Talking || _shown != say || _shownTarget != target)
         {
-            _overlay.ShowHole(hole, caption, Presentation(id).captionGap, tapped);
-            _shown = id;
+            _overlay.ShowHole(hole, say.Words);
+            _shown = say;
             _shownTarget = target;
             _lastHole = hole;
             return;
@@ -805,14 +838,13 @@ public class TutorialManager : MonoBehaviour
         _lastHole = hole;
     }
 
-    // easeHole: a hole already up for something else moves there over TutorialOverlay._holeMoveTime. caption: other
-    // words than the step's (at the step's caption gap).
-    private void PointDrag(TutorialStepId id, object target, Rect hole, Vector2 from, Vector2 to, bool easeHole = false, string caption = null)
+    // easeHole: a hole already up for something else moves there over TutorialOverlay._holeMoveTime.
+    private void PointDrag(Say say, object target, Rect hole, Vector2 from, Vector2 to, bool easeHole = false)
     {
-        if (!_overlay.IsShowing || _shown != id || _shownTarget != target)
+        if (!_overlay.IsShowing || _overlay.Talking || _shown != say || _shownTarget != target)
         {
-            _overlay.ShowDrag(hole, from, to, caption ?? Presentation(id).caption, Presentation(id).captionGap, easeHole);
-            _shown = id;
+            _overlay.ShowDrag(hole, from, to, say.Words, easeHole);
+            _shown = say;
             _shownTarget = target;
         }
         else if (hole != _lastHole || from != _lastFrom || to != _lastTo) _overlay.MoveDrag(hole, from, to);
@@ -821,9 +853,19 @@ public class TutorialManager : MonoBehaviour
         _lastTo = to;
     }
 
+    // A talk (its lines one by one, a tap each), shown once: `done` runs as its last line is tapped away. hole null: the
+    // whole screen dimmed.
+    private void Talk(Say say, Rect? hole, Action done)
+    {
+        if (_overlay.Talking && _shown == say) return;
+        _overlay.ShowTalk(hole, say.lines, done);
+        _shown = say;
+        _shownTarget = null;
+    }
+
     private void Hide()
     {
-        _shown = TutorialStepId.None;
+        _shown = null;
         _shownTarget = null;
         _overlay.Hide();
     }
@@ -880,11 +922,11 @@ public class TutorialManager : MonoBehaviour
 
     // ---- presentation ----
 
-    private StepPresentation Presentation(TutorialStepId id)
+    private Say Presentation(TutorialStepId id)
     {
         if (_steps != null)
             for (int i = 0; i < _steps.Length; i++)
-                if (_steps[i].id == id) return _steps[i];
-        return new StepPresentation { id = id };
+                if (_steps[i] != null && _steps[i].id == id) return _steps[i];
+        return Silent;
     }
 }

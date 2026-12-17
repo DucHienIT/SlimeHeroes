@@ -1,0 +1,15 @@
+{
+  "description": "The first-run guide's speaker (2026-12-16): the goddess of the intro comic (the angel who blesses the slime), as a bust portrait that sticks out over the top-left of the tutorial's dialog box (TutorialOverlay's Dialog). Same character and flat cartoon look as the intro (tools/mimic/intro/src/p5.png).",
+  "size": "1024x1024",
+  "background": "transparent",
+  "fit": "trim",
+  "margin": 0.02,
+  "out_dir": "guide_portrait",
+  "prefix": "gp",
+  "model": "cx/gpt-image-2.5",
+  "refs": [
+    "tools/mimic/intro/src/p5.png",
+    ".claude/gpt-image/refs/intro_comic/slime_sheet.png"
+  ],
+  "system_prompt": "A character portrait for the tutorial dialog box of a casual mobile game, drawn exactly like the reference comic: a simple 2D cartoon web-animation look, a thick, even, dark brown-black outline round every shape, flat colours with one soft darker shade and one simple white highlight, no gradients, no texture, no glow. THE CHARACTER is exactly the goddess of the first reference picture, the same in every portrait: a small chibi angel girl with long wavy golden-yellow hair, a thin golden halo floating above her head, small white feathered wings, a cream-white robe with gold trim at the collar and sleeves, a round peach face with two black dot eyes and a small simple mouth. A bust portrait: head, shoulders, one hand and the tips of the wings, cut off at the chest by the bottom edge of the picture (flat cut, nothing below), the head big in the frame, turned three-quarters towards the right of the picture. The character alone, nothing else: no background, no ground, no scenery, no frame, no speech bubble, no text. Transparent background."
+}

@@ -1,45 +1,12 @@
-using System;
-using System.Collections.Generic;
 using UnityEngine;
 
-// Account level and XP (demo meta.js addXp): every level pays MetaRules.LevelCoins. Also holds the unlock news queue
-// the menu pops.
+// The account's unlock news queue, which the menu pops (MenuScreen.NextNews). The account level and its XP (demo
+// meta.js addXp) went on 2026-12-16 (the user's call: no longer needed); runs pay coins only.
 public class AccountManager : MonoBehaviour
 {
-    [SerializeField] private MimicDatabase _database;
     [SerializeField] private SaveManager _save;
-    [SerializeField] private WalletManager _coins;
 
-    public event Action Changed;
-
-    private MetaRules M => _database.Data.Rules.Meta;
     private MetaSave P => _save.Meta;
-
-    public int Level => P.Lv;
-    public int Xp => P.Xp;
-
-    public int XpNeeded(int level) => (int)Math.Round(M.XpNeeded(level));
-
-    // The Encyclopedia's Enemies half opens at this level, with no reveal (the user's call, 2026-11-13): the level's
-    // only unlock.
-    public int EnemiesLevel => M.UnlockFoeLevel;
-    public bool EnemiesOpen => P.Lv >= EnemiesLevel;
-
-    // Returns the levels just reached.
-    public List<int> AddXp(int amount)
-    {
-        var ups = new List<int>();
-        P.Xp += amount;
-        while (P.Xp >= XpNeeded(P.Lv))
-        {
-            P.Xp -= XpNeeded(P.Lv);
-            P.Lv++;
-            _coins.Add(M.LevelCoins);
-            ups.Add(P.Lv);
-        }
-        Changed?.Invoke();
-        return ups;
-    }
 
     public void AddNews(NewsItem item) => P.News.Add(item);
 

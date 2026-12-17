@@ -4,9 +4,10 @@ using UnityEngine;
 
 // The runes (the user's calls, 2026-12-15, in Equipment's old place): a rune is bought with coins at a price that climbs
 // with each one (a random kind, at a tier the table weighs); RuneTableAsset.FuseCount runes of one kind and tier fuse
-// into one of the next tier; up to six slots, opening with the account level, hold one rune each, one of a kind. The
-// runes in the open slots are what a run gets (Bonus). The Rune tab opens with chapter OpenChapter's first win; the menu
-// reveals it once (MenuScreen.RevealRunes), which gives a Tier 1 GiftId rune. A player action saves and raises Changed.
+// into one of the next tier; up to six slots, opening with chapter wins (RuneTableAsset.SlotChapter), hold one rune
+// each, one of a kind. The runes in the open slots are what a run gets (Bonus). The Rune tab opens after the second run
+// (RuneTableAsset.OpenRuns, 2026-12-16); the menu reveals it once (MenuScreen.RevealRunes), which gives a Tier 1 GiftId
+// rune. A player action saves and raises Changed.
 public class RuneManager : MonoBehaviour
 {
     // A bag stack on the page: one kind at one tier, Count of it.
@@ -18,10 +19,8 @@ public class RuneManager : MonoBehaviour
     }
 
     [SerializeField] private RuneTableAsset _table;
-    [SerializeField] private MimicDatabase _database;
     [SerializeField] private SaveManager _save;
     [SerializeField] private WalletManager _coins;
-    [SerializeField] private AccountManager _account;
     [SerializeField] private ChapterManager _chapters;
 
     private readonly Rng _rng = new Rng();
@@ -47,19 +46,9 @@ public class RuneManager : MonoBehaviour
     }
 
     // ---- the tab's unlock
-    // A win of chapter OpenChapter, either mode, or of any chapter after it (the loops too).
-    public bool Open
-    {
-        get
-        {
-            int from = _table.OpenChapter - 1;
-            if (from < 0) return true;
-            var chapters = _database.Data.Chapters;
-            for (int i = from; i < chapters.Count; i++)
-                if (_chapters.Best(chapters[i], false).Wins > 0 || _chapters.Best(chapters[i], true).Wins > 0) return true;
-            return false;
-        }
-    }
+    // OpenRuns runs played (a run is counted as it starts, and the menu only shows between runs), or the tab already
+    // revealed (a save from when it opened with chapter 2's win keeps it).
+    public bool Open => P.RunesShown || _chapters.Runs >= _table.OpenRuns;
 
     // Open, and the reveal has not played yet: the tab keeps its lock until it lands.
     public bool RevealDue => Open && !P.RunesShown;
@@ -76,8 +65,8 @@ public class RuneManager : MonoBehaviour
 
     // ---- slots
     public int SlotCount => _table.SlotCount;
-    public int SlotLevel(int slot) => _table.SlotLevel(slot);
-    public bool SlotOpen(int slot) => slot >= 0 && slot < SlotCount && _account.Level >= SlotLevel(slot);
+    public int SlotChapter(int slot) => _table.SlotChapter(slot);
+    public bool SlotOpen(int slot) => slot >= 0 && slot < SlotCount && _chapters.BeatenFrom(SlotChapter(slot));
 
     public int OpenSlots
     {

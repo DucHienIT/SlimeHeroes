@@ -15,7 +15,6 @@ public class UiDialogs : MonoBehaviour
     [Header("Dialogs")]
     [SerializeField] private ConfirmDialog _confirm;
     [SerializeField] private SettingsDialog _settings;
-    [SerializeField] private LevelDialog _level;
     [SerializeField] private ChestDialog _chests;
     [SerializeField] private FoeDialog _foe;
     [SerializeField] private ItemDialog _item;
@@ -33,9 +32,10 @@ public class UiDialogs : MonoBehaviour
     private readonly List<Action> _underOnClosed = new List<Action>();
 
     public bool IsOpen => _current != null;
+    // `dialog` is the one up (on top).
+    public bool Shows(UiDialog dialog) => dialog != null && _current == dialog;
     public ConfirmDialog Confirm => _confirm;
     public SettingsDialog Settings => _settings;
-    public LevelDialog Level => _level;
     public ChestDialog Chests => _chests;
     public FoeDialog Foe => _foe;
     public ItemDialog Item => _item;
@@ -50,7 +50,7 @@ public class UiDialogs : MonoBehaviour
         gameObject.SetActive(false);
     }
 
-    private UiDialog[] All() => new UiDialog[] { _confirm, _settings, _level, _chests, _foe, _item, _resume, _rewards, _rune };
+    private UiDialog[] All() => new UiDialog[] { _confirm, _settings, _chests, _foe, _item, _resume, _rewards, _rune };
 
     // Called by each dialog's Show once its content is filled. onClosed runs after it closes (any way).
     public void Open(UiDialog dialog, Action onClosed = null)

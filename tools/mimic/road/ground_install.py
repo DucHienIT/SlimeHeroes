@@ -4,7 +4,7 @@ aniso 4, GUID = md5 of its Art path). Prints the GUIDs. Usage: python ground_ins
 import hashlib, re, shutil, sys
 from pathlib import Path
 
-T = Path("Assets/_Mimic/Art/Corridor/Near/near_castle.png.meta").read_text(encoding="utf-8")
+T = Path(__file__).with_name("sprite_template.meta").read_text(encoding="utf-8")
 SIDE_DARK = {"castle": 0.8}
 theme = sys.argv[1]
 out = Path("Assets/_Mimic/Art/Corridor/Ground"); out.mkdir(parents=True, exist_ok=True)

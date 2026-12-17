@@ -1,0 +1,10 @@
+{
+  "description": "Ground tiles of the road maps' scrolling floor in the SIMPLE flat style (2026-12-16; style of preset map_simple, pass the chapter's picked map with --ref): a top-down, seamless, square texture of a chapter's path or of the ground beside it. Made exactly seamless afterwards (tools/mimic/road/ground_art.py seam).",
+  "size": "1024x1024",
+  "background": "opaque",
+  "fit": "cover",
+  "out_dir": "tile_simple",
+  "prefix": "tile",
+  "refs": [],
+  "system_prompt": "A seamless tileable ground texture for a casual mobile game, viewed straight from above (orthographic top-down: no perspective, no horizon, no vanishing point), filling the whole square edge to edge with an even, sparse pattern and no focal point, so copies of it can sit side by side in every direction. Even flat lighting, no cast shadows, no vignette. Mostly one calm flat colour with only a few small simple marks scattered sparsely. Match the reference picture exactly in style: simple flat 2D cartoon like a light vector illustration, clean simple shapes, thin dark outlines in a darker shade of each object's own colour, flat fills with at most one soft shade tone and one small highlight; no painterly brushwork, no texture, no noise, no fine detail. No objects standing up, no characters, no text, no frame, no crosses or religious symbols."
+}

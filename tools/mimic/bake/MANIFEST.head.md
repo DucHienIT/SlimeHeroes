@@ -83,8 +83,9 @@ shot), so the menu, reward cards, floor loot and thrown items match the belly.
 
 ### Corridor: static image + animated instances
 `corridor_{theme}.png` is drawCorridor + the theme scenery **without** anything time-driven, at
-camX = 0, bob = 0, overscanned 40 px left/right (pan) and 8 px top/bottom (bob). The torch sticks
-are in it. The flames (`torch_flame_{theme}_{0..6}`, 7 flicker frames), torch glows
+camX = 0, bob = 0, overscanned 40 px left/right (pan) and 8 px top/bottom (bob). The torch flames
+(`torch_flame_{theme}_{0..6}`) were removed on 2026-12-16 with the painted dungeons (the chapters are outdoor
+roads now, docs/Mimic/field-view.md). Torch glows
 (`Fx/glow_torch`, additive), gate mist (`Fx/dot` scaled to ellipses), mine crystal glows
 (`Fx/glow_linear`, additive), lair gold twinkles (`Fx/twinkle`), dragon-skull ember eyes and motes
 (`Fx/dot`) are instances in `out/tables/corridor_{theme}.json`, each with its logical position,
@@ -119,9 +120,8 @@ unclipped. Chest: `chest_shadow`, `chest_body` (+`_hurt`), `belly` (+`_hurt`) wi
 never draws the Mimic's eyes, they are there for menu/UI art. There is no sweat drawing in the demo.
 
 ### Menu
-`menu_{chapter}` = drawMenuScene's picture (wood strip + corridor, static; no showcase horde since
-2026-11-03, the user's call), `menu_jaws` = the mouth at rest on top. A locked chapter is dimmed between the two. The
-Play page covers the wood strip with the HUD's navy top bar (`PlayPage/TopBand`).
+`menu_jaws` = drawMenuScene's mouth at rest. The chapter pictures under it (`menu_{chapter}`: wood strip +
+corridor) were removed on 2026-12-16: the Play page shows the painted `Menu/stage_{chapter}` (tools/mimic/road/stages.py).
 
 ### Not baked: the UI chrome
 Since 2026-10-30 the menu, popups, overlays and HUD are drawn with the Layer Lab GUI Pro-FantasyHero

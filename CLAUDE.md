@@ -9,7 +9,7 @@ loose items under it. Adventurers walk at it. At FIGHT the board goes and the it
 where they charge and fire; nothing is touched in a fight (no tray, no spit since 2026-12-15). What the dead drop waits
 on the shelf for the wave's end; you drag it into the belly, rotate it, merge it up to ★5 (evolving at ★4/★5); what is
 left on the shelf is sold at FIGHT. There are 9 chapters × 10 waves, Nightmare
-mode, a mutation draft between waves, and a meta loop: level, coins, chapter chests, bestiary, collection, runes, skill tree.
+mode, a mutation draft between waves, and a meta loop: coins, chapter chests, bestiary, collection, runes, skill tree.
 
 It is a port of the HTML5 demo in `mimic-gobble-fpv/` (repo root). Its `README.md` + `SPEC.md` are the
 design spec, and `js/config.js` holds every number. The port kept the demo's mechanics and its measured

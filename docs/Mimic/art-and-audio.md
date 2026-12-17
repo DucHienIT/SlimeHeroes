@@ -25,8 +25,9 @@ and the column hexes are baked for it).
 adds to the demo's tables only what a job reads (a theme's palette in `THEMES`, a hex's colour and icon in `CFG.TELE`,
 a foe's size, look and casts in `CFG.ENEMIES` (its casts give the hexes' rect warnings), an item's shape and type in
 `CFG.ITEMS`, a chapter's icon and theme in `CFG.CHAPTERS`). The Unity assets stay the
-source of truth for every number. The corridor job bakes only the themes in `CORRIDOR_TORCHES` (a theme whose painted
-corridor is not in `source/corridor/` yet is left out) and the menu job only the chapters whose theme has one. A
+source of truth for every number. The corridor job bakes only the themes in `CORRIDOR_THEMES` (a theme whose painted
+corridor is not in `source/corridor/` yet is left out); the menu job bakes only `menu_jaws` since the chapter pictures
+went (2026-12-16). A
 theme's stage and carpet (`Mimic/stage_bg_{theme}`, `carpet_{theme}`) also need it in `ArtTables.Themes`.
 `jobs_*.js` say what to draw. `split.js` holds copies of `drawCorridor` and the mine/lair scenery
 with the time-driven lines taken out (see *Corridor* in the manifest). If the demo's corridor code
@@ -147,9 +148,9 @@ them (`noLegs`), so keep the files. A
 swimmer (`ripple` in `port_config.js`: Croc Brute, King Croc) gets `_burrow0..3` drawn by `jobs_enemies.js paintRipple`
 instead of the miner's mound: its eyes and snout above a dark pool; `FoeArt.Burrow` takes them as it takes the mound.
 The pale halo, rings and bubble round the pool were cut out of the PNGs on 2026-12-14 (the user's call: they read
-as an odd fog); `paintRipple` is no longer in the repo, so the PNGs are the source now. The glacier and swamp flames are listed in the `Field` atlas like the other themes'.
+as an odd fog); `paintRipple` is no longer in the repo, so the PNGs are the source now. The torch flames (`Corridor/torch_flame_*`, listed in the `Field` atlas) and their sources were removed on 2026-12-16.
 A sprite added to an atlas after its import keeps the compressed import a loose sprite gets: run **Tools ▸ Mimic ▸
-Build ▸ Apply Texture Overrides** after listing it (the glacier flames had missed it until chapter 6).
+Build ▸ Apply Texture Overrides** after listing it (the glacier's torch flames had missed it until chapter 6).
 
 **Every adventurer is a painted picture** (`soldier_art.js`, 2026-11-02/03): the common foes and bosses of
 all four chapters come from ChatGPT sheets (project "[Hybrid Team] Lion Fantasy Artstyle", chat "Create
@@ -205,7 +206,7 @@ take its navy ink and `pkPart`.
 - **spit** (`ui_spit`, the item card's spit chip and the game-over Spits line) is a green curved arrow thrown up and
   over and down to the right, a thin swoosh under its tail (2026-11-13, the user's call and shape: the vomiting face 🤮
   went). The file in the repo is a hand-made redraw (1076dc4c): `git checkout` it after the job.
-- **xp** (`ui_xp`, the game-over XP tile) is the word **EXP** in the UI font's black weight (Nunito Black), yellow like
+- **xp** (`ui_xp`, the game-over XP tile; unused since the account level went, 2026-12-16) is the word **EXP** in the UI font's black weight (Nunito Black), yellow like
   the pack's gold coin, its top half lit, the shade band and navy ink round it (2026-11-25, the user's call: the
   sparkles ✨ did not read as XP). The word is 1.06 boxes wide (`XP_WIDTH`), wider than the 1 x 1 box, so it
   still reads in the 84-unit tile.
@@ -405,15 +406,22 @@ picture (2026-11-04; its art, `cut_intro.py` and the source page are in git befo
 python tools/mimic/intro/make_intro.py [--src dir] [--out dir] [--json layout.json] [--board storyboard.png]
 ```
 
-writes `intro_p{N}.png` (panel N, cropped, corners rounded, a black ink outline), `intro_p{N}_blur.png` (32 px wide,
-blurred: stretched behind the comic, the beat's colour on the ground, not a picture), the stickers (`intro_huh`, `intro_sparkle`, `intro_star`, `intro_crown`, and
-`intro_rays`, drawn by the script) and `intro_glow` (the lights' round soft glow, drawn by the script:
-`Fx/glow_torch` shows its square edge under a strong tint). It lays the strip out (slots, shots, pans, every light
-and bit, all from shares of the source pictures) and prints how big each panel is shown against its pixels (the
-biggest, panel 9 at the End, x1.05 of its picture). `--board` draws the pages as a storyboard. If a picture or the
-layout changes: re-run, and re-place the rects under `Intro/.../Content` in UIRoot.prefab. The importer gives these
-the folder's defaults (no json entry: PPU 200, centred pivot); they are UI Images sized by hand, so neither matters.
-They are in no atlas (a cutscene).
+writes, per panel, `intro_p{N}.png` (its picture, cropped round its focus to the panel's box; the road's is its source's
+whole width, as it slides along), `intro_p{N}_shape.png` (the panel's shape, a slanted quad or a rectangle, white, half
+resolution: the Mask the picture is seen through, its hard edge hidden under the line), `intro_p{N}_line.png` (the
+thin black ink line inside the shape's edge, at a 1080-wide screen's resolution) and `intro_p{N}_blur.png` (32 px wide,
+blurred: stretched behind the comic, the beat's colour on the ground, not a picture); the stickers (`intro_huh`,
+`intro_sparkle`, `intro_star`, `intro_crown`), the effects (`intro_impact`, `intro_pow`, `intro_smoke`,
+`intro_lightburst`, `intro_speedlines`, `intro_swirl`, `intro_crackle`, `intro_tear`: drawn with the `intro_sticker`
+preset, kept in `src/` as `fx_<name>.png`), `intro_rays` (drawn by the script) and `intro_glow` (the lights'
+round soft glow, drawn by the script: `Fx/glow_torch` shows its square edge under a strong tint). It lays the three
+manga pages out (`PANELS`: each panel's shape, focus and in-panel motion; shots, pans, every light and bit, all from
+shares of the source pictures) and prints how big each panel's picture is shown against its pixels (the biggest: the
+holy light x1.17 (its tall picture, redrawn for the scroll-down panel, is 941 px wide), the splash x1.19 at the End's
+push-in; the image proxy's upscaler was down, 2026-12-16). `--board` draws
+the pages as a storyboard. If a picture or the layout changes: re-run, and re-place the rects under
+`Intro/.../Content` in UIRoot.prefab. The importer gives these the folder's defaults (no json entry: PPU 200, centred
+pivot); they are UI Images sized by hand, so neither matters. They are in no atlas (a cutscene).
 
 ## Art: the runes (gpt-image, 2026-12-15)
 
@@ -460,10 +468,12 @@ sliced sprite drawn from the packed atlas lost its slicing in the editor (it dre
 ⚠️ **A SpriteRenderer switched from Simple to Sliced by script keeps its old look by changing its transform's scale**
 (the board's became 0.39 x 0.29): set the scale back to 1 after setting `drawMode` and `size`.
 
-## Art: the corridors' near floors (gpt-image, 2026-12-15)
+## Art: the corridors' near floors (gpt-image, 2026-12-15; removed 2026-12-16)
 
-The fight's floor goes on under the slime down to the screen's bottom ([field-view.md](field-view.md) "The near floor"):
-`Art/Corridor/Near/near_{theme}.png`, one per theme, 1200 x 1650 (1.5 px a logical px; logical x -40..760, y
+Removed on 2026-12-16 with `CorridorTheme._near` and `MimicArtPostprocessor.NearRoot`: every chapter is a road map
+now, whose own floor goes on under the slime ([field-view.md](field-view.md) "The floor under the slime and the items
+behind it"). The road install scripts' .meta template, theirs, is kept as `tools/mimic/road/sprite_template.meta`. How
+they were made, for the record: `Art/Corridor/Near/near_{theme}.png`, one per theme, 1200 x 1650 (1.5 px a logical px; logical x -40..760, y
 600..1700). Painted by a subagent with the gpt-image skill: a 1024 x 1536 canvas mapping logical x -106.7..826.7 and y
 300..1700, the corridor picture's band y 300..624 pasted in place and the rest flat grey, an edit with no mask
 (`cx/gpt-6.1-terra-image`, quality high, the whole corridor as `--ref`) asked to paint the grey as the same floor going on
@@ -473,7 +483,7 @@ dropped (2-3 generations a theme, 20 in all). Then cropped and Lanczos-resized (
 a light unsharp mask, the corridor's own pixels blended into its top 24 logical px, a vignette (about 42% darker at
 the bottom, 14% at the sides) and an alpha feather over its top 20 logical px. Drafts, previews and the scripts' outputs
 are in `GPTImage/near_floor/` (`preview_all.png`: each theme under its corridor). The .meta files are written by hand
-(PPU 150, pivot (0.5, 1), GUID = md5 of `Art/Corridor/Near/near_{theme}`; `MimicArtPostprocessor.NearRoot` leaves them
+(PPU 150, pivot (0.5, 1), GUID = md5 of `Art/Corridor/Near/near_{theme}`; `MimicArtPostprocessor.NearRoot` left them
 alone).
 
 **Painted again for the road pictures** (2026-12-16, [field-view.md](field-view.md) "Every chapter is a road"), the same
@@ -503,7 +513,7 @@ mask. Drafts `GPTImage/road_extend/ext_stage_{theme}*.png`.
 
 For the walk along the road ([field-view.md](field-view.md) "Road maps walk on along the road"): per chapter, the
 road picture with every roadside thing painted out (an edit of the approved picture, `road_map` preset, no refs;
-castle: `road_castle_base.png`) replaces `Art/Corridor/corridor_{theme}.png` (its near floor painted again from it), and
+castle: `road_castle_base.png`) replaces `Art/Corridor/corridor_{theme}.png`, and
 the roadside things are drawn one by one with the preset `road_props` (transparent, the chapter's road picture as
 `--ref`): eight a chapter, four tall for the tree line and four small by the path (castle: four dead trees; a grass
 tuft, a thorny bush, a rose bush, rocks with petals. A lamp post, a coffin, a broken wall, a candelabra, a gargoyle and
@@ -535,6 +545,37 @@ corridor came back 1086 x 1448), and the skill's script resizes whatever comes b
 picture is squashed (flat stones, a wide crown) with no warning. Check the raw sizes in `Temp/gpt_image_raw/` (about
 1516 x 1038 is right for these) before picking; dungeon's and forest's first picks had to be drawn again.
 
+## Art: the simple maps (gpt-image, 2026-12-16)
+
+The user found the painted road maps too complex and asked for the art style of a reference screenshot (a casual
+battler in a flat vector-like cartoon: `.claude/gpt-image/refs/map_simple/ref_simple_field.png`); [field-view.md](field-view.md)
+"The simple maps". Three presets carry the style, each told to take only the style from the reference (never its
+camera): `map_simple` (whole pictures, 1024 x 1536, as edits), `tile_simple` (top-down tiles, mostly one flat colour
+with a few sparse marks), `props_simple` (one object on transparent). All three forbid crosses and religious symbols.
+
+- **The picks**: chapter 1 is an edit of a game screenshot's field (`Captures/road_fight_0.png` y 84..1280, edge-padded
+  to 798 x 1196 = 2:3, the proxy's portrait shape, and scaled to 1024 x 1536, so nothing comes back squashed; its
+  mocks paste the HUD, the slime and the fight card from the screenshot back over it). The others are edits of the
+  chapter 1 pick that change only the theme (`tools/mimic/road/simple.py`), so the camera, the path, the fence line
+  and the style match across chapters. Drafts, mocks and review sheets in `GPTImage/map_simple/`.
+- **From each pick** (`tools/mimic/road/simple_art.py gen far tile prop post stage`, 97 calls 6 at a time): the far
+  picture (the pick with every near thing painted out), the path and ground tiles (`--ref` the pick; made seamless by
+  `ground_art.py seam` into `GPTImage/tile_simple/seam/`), two or three tall and three to five small props and the
+  fence post (`--ref` the pick), and the menu's stage (the pick moved down so its door, about y 240 of 1536, is at
+  645 = 0.42, the grey band above painted as sky through a mask).
+- **Installed** by `tools/mimic/road/simple_install.py`: the far picture mapped into the corridor box (bicubic, a
+  light unsharp mask; the pick has 1.28 px a logical px, the box 2), the tiles, the props and the post (cropped, at
+  most 1024 px, own .meta as the road props'), the fence's rails drawn by the script in the post's colours (the post's
+  median body colour, its darkest tenth for the outlines), the theme assets, the stages (1080 x 1620). The painted
+  maps' files with the same names were overwritten; their other props are no longer referenced.
+- **Fixes on the way**: the proxy answered two `tile_simple` asks with a transparent background (saved as black:
+  the graveyard's grass), so its tufts were laid on the pick's grass colour (#236c75) by hand; the glacier's first ice
+  tile had cloud-like snow patches (drawn again: "no clouds, no snow patches"). `ground_art.py seam` repaints the seam
+  a shade off, which on a flat tile shows as faint stripes along the road: `tools/mimic/road/flatten_bands.py` takes
+  them out (per column, then per row, the base colour's broad offset, wrapping round), except on the forest's slabs,
+  whose green joints it tinted magenta (kept as seamed). The stages' painted sky met the pick with a faint line at
+  the old grey band's edge: `smooth_seam` blends it away where the band is plain sky.
+
 ## Sprite atlases and batching
 
 Sprites are packed into four Sprite Atlas V2 assets in `Assets/_Mimic/Atlases/` (Editor Settings: Sprite
@@ -545,12 +586,12 @@ no mips, bilinear, max page 2048, Android / WebGL rows from *Texture compression
 
 | Atlas | Packs | Pages |
 |---|---|---|
-| `Field` | folders `Art/Enemies`, `Art/Fx` (Tele included); listed: `Corridor/torch_flame_*` (and the Mimic's jaws, rim, tongue and vignette until the slime, 2026-12-15) | 2 × 2048² + 1 × 2048×1024 (it needs ~8.6 MP, just over two pages; the foes are 46 % of it). Each page boundary breaks the field's batch |
+| `Field` | folders `Art/Enemies`, `Art/Fx` (Tele included); nothing listed since 2026-12-16 (`Corridor/torch_flame_*` until the road maps; the Mimic's jaws, rim, tongue and vignette until the slime, 2026-12-15) | 2 × 2048² + 1 × 2048×1024 (it needs ~8.6 MP, just over two pages; the foes are 46 % of it). Each page boundary breaks the field's batch |
 | `Belly` | folders `Art/Items`, `Art/Ui`; listed: `Slime/` cell_open, cell_closed, cell_locked, lock_shackle, lock_body (the Mimic's cell_locked, socket, corner, tray_slot, tray_slot_hot until 2026-12-15) | 1 × 2048² |
 | `Icons` | folder `Art/Icons` (the field, the reward cards and the menu all draw them) | 1 × 2048² + 1 × 512² |
 | `UI` | listed: the GUI Pro-FantasyHero sprites that `Prefabs/UI` and `Data` use (the pack's art is not edited; 32 more added 2026-11-04 that had been left loose: buttons Main_l/s, PictoIcons, `Title_LineTopBottom_03_*`, Switch_01, ...) | 1 × 1024×2048 |
 
-- **New art in a packed folder is packed automatically.** A new file elsewhere (a corridor flame, a belly
+- **New art in a packed folder is packed automatically.** A new file elsewhere (a belly
   tile in `Art/Mimic`, a pack sprite the UI starts using) has to be added to its atlas by hand. If it is
   not added, it still draws, but as a draw call of its own.
 - **Left out on purpose:** the corridor pictures `Corridor/corridor_*` (they go to `CorridorView` as raw
@@ -635,6 +676,7 @@ px per logical px. So the baked art ships smaller than it is baked, through the 
 | Baked at 1.5 or less (menu pictures, stage backgrounds, carpets, burp, banner rays, vignettes) | as baked | - |
 | `Runes/` (gpt-image, not baked: up to 164 canvas units) | as drawn (256 px) | - |
 | `Skills/` (gpt-image and skin icons: ~82 canvas units on a node) | as drawn (256 px) | - |
+| `Guide/` (the tutorial guide's portrait, gpt-image: 190 canvas units on the dialog; loose, not in an atlas) | as drawn (512 px) | - |
 
 A max size can only be a power of two, so the target is rounded to the nearest one (in log scale) or up, and the
 density a texture really gets varies: foes 1.5-2.0, items 0.9-1.7, Fx 0.5-2.6, the corridor pictures 1.28.

@@ -1,12 +1,15 @@
 // Where the first-run guide is up to, in the save document (MetaSave). One integer, the number of ladder steps
 // passed: the steps are a fixed order, so that one number says which step comes next and whether the guide is done.
-// Beside it, a few keys (MetaSave.TutorialSeen) for what happened once inside a step.
+// Beside it, a few keys (MetaSave.TutorialSeen) for what happened once: inside a step, or a lesson of its own outside the
+// ladder (a feature's, as its tab opens).
 public class TutorialProgress
 {
     // The Encyclopedia tab's unlock reveal has played (EncyclopediaMenu).
     public const string EncyclopediaKey = "encyclopedia";
-    // MergeMaxItem's copy was put on the shelf in this run (a resumed run does not find a second one).
-    public const string GiftKey = "gift";
+    // The Skill Tree's lesson (its tab, then its first node) is done: after the tab's reveal, whenever chapter 1 is won.
+    public const string SkillTreeKey = "skilltree";
+    // The Rune tab's lesson (its tab, the gift rune, EQUIP) is done: after the tab's reveal, after the second run.
+    public const string RuneKey = "rune";
 
     // The last value of the ladder: a step added to it moves this on its own.
     public const int StepCount = (int)TutorialStepId.EncyclopediaMenu;
@@ -15,8 +18,10 @@ public class TutorialProgress
     // LootTray (2026-11-13 to 11-20), every step from StartFight on one number lower. 3: with SelectEquipment (10) and
     // EquipItem (11) where AutoEquip (10) was (2026-11-20 to 12-03), every step from EquipItem on one number higher. 4:
     // with EquipmentMenu (9), AutoEquip (10), then TalentMenu (13) and TalentLearn (14) where EncyclopediaMenu (11) is now
-    // (2026-12-03 to 12-15).
-    public const int Version = 5;
+    // (2026-12-03 to 12-15). 5: the guided run walking the bow up to the top star (DragItem 1, LootTray 2, StartFight 3,
+    // RoguelikeSkill 4, MergeItem 5, MergeMaxItem 6 with its gift box, ThrowItem 7), 2026-12-15 to 12-16; from FinishRun
+    // (8) on the numbers are this ladder's.
+    public const int Version = 6;
 
     // Version 3's SelectEquipment: from it on, a version 3 number is one higher than version 4's.
     private const int V3SelectEquipment = 10;
@@ -24,6 +29,8 @@ public class TutorialProgress
     private const int V4EquipmentMenu = 9;
     private const int V4NextMatch = 11;
     private const int V4TalentMenu = 13;
+    // Version 5's last step of the guided run: from FinishRun on, version 5's numbers are this ladder's.
+    private const int V5FinishRun = 8;
 
     private readonly SaveManager _save;
 
@@ -59,8 +66,9 @@ public class TutorialProgress
     // meets it. Version 3 had two Equipment steps where AutoEquip is: a save past SelectEquipment moves one number down
     // (one on EquipItem meets AutoEquip, one past it has AutoEquip passed). Version 4 had the Equipment steps before
     // NextMatch and the Talents steps where EncyclopediaMenu is: a save on them meets NextMatch, one past them moves two
-    // numbers down, one on or past TalentMenu has the guide done (its Encyclopedia was revealed with it). An older save
-    // goes through each in turn. False if nothing changed.
+    // numbers down, one on or past TalentMenu has the guide done (its Encyclopedia was revealed with it). Version 5 walked
+    // the bow up to the top star in its guided run: a save inside that run starts this one's again, one past it keeps
+    // its number. An older save goes through each in turn. False if nothing changed.
     public bool Migrate()
     {
         if (Meta.TutorialVersion >= Version) return false;
@@ -75,12 +83,17 @@ public class TutorialProgress
         {
             if (Meta.TutorialVersion < 3 && passed > (int)TutorialStepId.DragItem) passed++;
             if (Meta.TutorialVersion < 4 && passed >= V3SelectEquipment) passed--;
-            if (passed >= V4TalentMenu) passed = StepCount;
-            else if (passed >= V4NextMatch) passed -= 2;
-            else if (passed >= V4EquipmentMenu) passed = (int)TutorialStepId.FinishRun;
+            if (Meta.TutorialVersion < 5)
+            {
+                if (passed >= V4TalentMenu) passed = StepCount;
+                else if (passed >= V4NextMatch) passed -= 2;
+                else if (passed >= V4EquipmentMenu) passed = (int)TutorialStepId.FinishRun;
+            }
+            if (passed < V5FinishRun) passed = 0;
         }
         Meta.TutorialSeen.Remove("equipment");
         Meta.TutorialSeen.Remove("talents");
+        Meta.TutorialSeen.Remove("gift");
         Meta.Tutorial = System.Math.Max(0, System.Math.Min(StepCount, passed));
         Meta.TutorialVersion = Version;
         _save.Write();
@@ -120,16 +133,23 @@ public class TutorialProgress
     }
 
     // The guide put on `step` (None: every lesson taken), backwards too (the cheat's jump, Tools > Mimic > Cheats >
-    // Tutorial). The one-shot keys are set as a save that got there has them: the Encyclopedia's reveal key only past its
-    // step (a jump onto EncyclopediaMenu plays the reveal again, and a jump before it shuts the tab again), the
-    // gift's dropped before MergeMaxItem is passed (the copy comes again).
+    // Tutorial). The Encyclopedia's reveal key is set as a save that got there has it: only past its step (a jump onto
+    // EncyclopediaMenu plays the reveal again, and a jump before it shuts the tab again). The feature lessons' keys are not
+    // the ladder's: ForgetLessons plays them again.
     public void JumpTo(TutorialStepId step)
     {
         int passed = step == TutorialStepId.None ? StepCount : System.Math.Max(0, System.Math.Min(StepCount, (int)step - 1));
         Meta.Tutorial = passed;
         Meta.TutorialVersion = Version;
         KeepSeen(EncyclopediaKey, passed >= (int)TutorialStepId.EncyclopediaMenu);
-        if (passed < (int)TutorialStepId.MergeMaxItem) Meta.TutorialSeen.Remove(GiftKey);
+        _save.Write();
+    }
+
+    // The Skill Tree's and the Rune tab's lessons play again as their tabs are next seen open (the cheat).
+    public void ForgetLessons()
+    {
+        Meta.TutorialSeen.Remove(SkillTreeKey);
+        Meta.TutorialSeen.Remove(RuneKey);
         _save.Write();
     }
 

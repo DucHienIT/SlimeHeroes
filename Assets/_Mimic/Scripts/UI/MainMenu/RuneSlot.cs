@@ -23,7 +23,7 @@ public class RuneSlot : MonoBehaviour
         int tier = 0;
         bool full = open && runes.Slotted(slot, out def, out tier);
         _lock.SetActive(!open);
-        if (!open) _lockText.text = "Lv " + runes.SlotLevel(slot);
+        if (!open) _lockText.text = "Ch " + runes.SlotChapter(slot);
         _empty.SetActive(open && !full);
         _icon.gameObject.SetActive(full);
         _value.gameObject.SetActive(full);

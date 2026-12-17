@@ -6,11 +6,11 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 // The first-run guide's view (the old ColorTD TutorialOverlayUI, ported): a dim with a hole cut out of it, a hand that
-// taps a button or drags an item from one point to another, and one line of words on a plate beside the hole; or, once, a gift box over the whole dim that the hand taps open;
-// or a hole and words that a tap anywhere
-// moves on from (ShowHole with `tapped`). It knows
-// nothing about the game: TutorialManager hands it a rect, points and a string, all in its own space (design px,
-// origin at the screen's centre), and it draws them.
+// taps a button or drags an item from one point to another, and the guide's speaker in a dialog box (2026-12-16, the
+// user's call: a portrait, a name plate and a box of words, in place of the one-line caption of before). A lesson that
+// asks for a move shows its words with the hand; a talk (ShowTalk) shows its lines one after another, each typed out,
+// and a tap anywhere moves it on. It knows nothing about the game: TutorialManager hands it a rect, points and words,
+// all in its own space (design px, origin at the screen's centre), and it draws them.
 //
 // Its own canvas (UIRoot/Tutorial, sort order above the popup layer): the hand moves every frame while a lesson is up,
 // and a moving RectTransform dirties its canvas; on UIRoot's canvas that would rebuild every menu label with it. And it
@@ -19,7 +19,10 @@ using UnityEngine.UI;
 // The dim is four panels laid round the hole in code (uGUI has no cutout). They take raycasts on purpose: the HUD, the
 // menu and the belly under the dim are dead while a lesson is up (BellyInput ignores a press over UI). The hole holds
 // nothing, so a press there lands where it always did. A soft 9-sliced frame covers the seam; it takes raycasts too
-// while a hole is only there to be looked at (ShowHole with `tapped`), so the whole screen takes the tap then.
+// while a talk is up, so the whole screen takes the tap then. A talk with no hole dims the whole screen.
+//
+// The dialog sits at the screen's top or bottom, on the side of the hole with more room (the top with no hole). Its
+// pivot is its top edge's middle; the box under the portrait grows with the words.
 //
 // Hidden through its CanvasGroup, never by switching the object off, so LocalPointOf / LocalRectOf answer before the
 // first Show. Every tween runs unscaled (a pause sets timeScale 0) and is linked to this object.
@@ -34,7 +37,7 @@ public class TutorialOverlay : MonoBehaviour, IPointerClickHandler
     [SerializeField] private RectTransform _dimRight;
     // A 9-sliced frame, clear in the middle, fading out to the dim colour at its edge, laid over the seam.
     [SerializeField] private RectTransform _feather;
-    // Its Image: a raycast target only while a tap anywhere is waited for (it covers the hole).
+    // Its Image: a raycast target only while a talk waits for a tap (it covers the hole).
     [SerializeField] private Image _featherImage;
     // How far the fade reaches outside the hole, design px; the panels start where it ends.
     [SerializeField] private float _featherWidth;
@@ -46,22 +49,27 @@ public class TutorialOverlay : MonoBehaviour, IPointerClickHandler
     // Its pivot is on the fingertip, so the point handed in is what the finger touches.
     [SerializeField] private RectTransform _hand;
     [SerializeField] private CanvasGroup _handGroup;
-    // The plate (sized to the words here) and its text, stretched inside it.
-    [SerializeField] private RectTransform _caption;
-    [SerializeField] private TMP_Text _captionText;
-    [SerializeField] private float _captionPadX;
-    [SerializeField] private float _captionPadY;
-    [SerializeField] private float _captionMaxWidth;
-    // Kept clear between the plate and the screen's top and bottom.
-    [SerializeField] private float _captionMargin;
-    // A present from the guide (the designer's feedback, 2026-11-14: a bow that just appeared on the shelf read as fallen
-    // from the sky): the box over the whole dim, rays turning behind it, a glow that flashes out as it bursts. The group
-    // is placed in code; the box's Button opens it.
-    [SerializeField] private RectTransform _gift;
-    [SerializeField] private RectTransform _giftRays;
-    [SerializeField] private RectTransform _giftGlow;
-    [SerializeField] private RectTransform _giftBox;
-    [SerializeField] private Button _giftButton;
+
+    [Header("Dialog")]
+    // The speaker's box: the portrait standing on the box, the name plate on its top edge, the words in it. Pivot on its
+    // top edge's middle, placed in code.
+    [SerializeField] private RectTransform _dialog;
+    [SerializeField] private CanvasGroup _dialogGroup;
+    // Stretched along the dialog's bottom; its height follows the words (Size).
+    [SerializeField] private RectTransform _box;
+    // Stretched inside the box, top-left aligned, _textPadX from its sides, _textPadTop under its top edge (the name
+    // plate sits there) and _textPadBottom over its bottom.
+    [SerializeField] private TMP_Text _text;
+    [SerializeField] private float _textPadX;
+    [SerializeField] private float _textPadTop;
+    [SerializeField] private float _textPadBottom;
+    [SerializeField] private float _boxMinHeight;
+    // How far the portrait stands out over the box: the dialog's height is the box's plus this.
+    [SerializeField] private float _portraitRise;
+    // A talk's "tap on" mark in the box's corner, shown once the line is typed out.
+    [SerializeField] private RectTransform _next;
+    // Kept clear between the dialog and the screen's top or bottom.
+    [SerializeField] private float _dialogMargin;
 
     [Header("Motion")]
     [SerializeField] private float _fadeTime;
@@ -77,39 +85,36 @@ public class TutorialOverlay : MonoBehaviour, IPointerClickHandler
     [SerializeField] private float _dragHold;
     [SerializeField] private float _dragLift;
     [SerializeField] private float _dragRest;
-    // A Show asked to ease, while a hole is up, moves the hole there over this long (smoothstep) instead of jumping:
-    // the throw's, from the tray cell its weapon popped into out to the column up to the enemy.
+    // A Show asked to ease, while a hole is up, moves the hole there over this long (smoothstep) instead of jumping.
     [SerializeField] private float _holeMoveTime;
     // A hole that opens (not one easing over from another hole) starts this many times its size round its own centre
-    // and closes in on what it shows (the user's call, 2026-11-25: the focus more lively); its words wait by where it
-    // ends. A scale of 1 or a time of 0 is off.
+    // and closes in on what it shows (the user's call, 2026-11-25: the focus more lively). A scale of 1 or a time of 0
+    // is off.
     [SerializeField] private float _holeFocusScale;
     [SerializeField] private float _holeFocusTime;
     [SerializeField] private Ease _holeFocusEase;
-    // Only a small hole focuses in (a button, a weapon's tray cell: the user's call, 2026-11-25): one up to this share
-    // of the screen's area. A bigger one (the belly, the loot tray, the draft's cards) opens where it is.
+    // Only a small hole focuses in (a button: the user's call, 2026-11-25): one up to this share of the screen's area.
+    // A bigger one (the belly, the shelf, the draft's cards) opens where it is.
     [SerializeField] private float _holeFocusMaxShare;
-    // The gift: it pops up, breathes (up to this scale and back, each way in this time) while its rays turn (degrees a
-    // second); tapped, it swells, then bursts: the box shrinks away and the glow grows to _giftBurstScale while the
-    // whole overlay fades out.
-    [SerializeField] private float _giftPopTime;
-    [SerializeField] private float _giftBreathScale;
-    [SerializeField] private float _giftBreathTime;
-    [SerializeField] private float _giftRaysSpeed;
-    [SerializeField] private float _giftSwellScale;
-    [SerializeField] private float _giftSwellTime;
-    [SerializeField] private float _giftBurstScale;
-    [SerializeField] private float _giftBurstTime;
+    // The dialog pops in from this scale over this time; it moves to the other side of the screen over _dialogMoveTime.
+    [SerializeField] private float _dialogPopScale;
+    [SerializeField] private float _dialogPopTime;
+    [SerializeField] private float _dialogMoveTime;
+    // Characters a second a line types out at (a tap shows it whole at once).
+    [SerializeField] private float _typeSpeed;
+    // The next mark bobs down this far and back, each way in this time.
+    [SerializeField] private float _nextBob;
+    [SerializeField] private float _nextBobTime;
 
     [Header("Sound")]
-    [SerializeField] private string _giftAppearSfx;
-    [SerializeField] private string _giftOpenSfx;
+    // A talk moving on to its next line, or ending.
+    [SerializeField] private string _talkSfx;
 
     private readonly Vector3[] _corners = new Vector3[4];
     private RectTransform _self;
     private Vector3 _handRest = Vector3.one;
     private Rect _hole;
-    private float _gap;
+    private bool _noHole;
     private bool _drag;
     private float _dragT;
     private Vector2 _from, _to;
@@ -118,20 +123,28 @@ public class TutorialOverlay : MonoBehaviour, IPointerClickHandler
     private Rect _holeFrom, _holeTo;
     private float _holeT = -1f;
     private bool _holeFocus;
-    // ShowHole's `tapped`: a tap anywhere on the overlay (the dim, the soft frame over the hole) runs it.
-    private Action _tapped;
     // SetMenuDim's ask, and which colour the dim's images were last given (-1: none yet, 0: the run's, 1: the menu's).
     private bool _menuDim;
     private int _dimTint = -1;
     private Image[] _dimImages;
-    private Action _giftOpened;
-    private bool _giftOpening;
-    private Sequence _giftBurst;
+    // The dialog: up (since the last Hide), on the top side and where its top edge goes, the words in it, how far they
+    // are typed.
+    private bool _dialogUp;
+    private bool _dialogTop;
+    private float _dialogY;
+    private string _words;
+    private float _typed;
+    private int _wordsLength;
+    private float _nextRest;
+    // A talk: its lines, the one shown, and who hears it end (null: not a talk).
+    private string[] _talk;
+    private int _talkLine;
+    private Action _talkDone;
 
     public bool IsShowing { get; private set; }
 
-    // From ShowGift until the box has burst and the overlay has faded (or a Hide before the tap).
-    public bool GiftShowing { get; private set; }
+    // A talk is up and waits for taps.
+    public bool Talking => IsShowing && _talk != null;
 
     // This overlay's rect in its own design px: the screen, as far as callers are concerned.
     public Rect Bounds => Self.rect;
@@ -141,11 +154,11 @@ public class TutorialOverlay : MonoBehaviour, IPointerClickHandler
     private void Awake()
     {
         _handRest = _hand.localScale;
+        _nextRest = _next.anchoredPosition.y;
         // Whatever the prefab was saved with, the overlay starts hidden.
         _group.alpha = 0f;
         _group.blocksRaycasts = false;
-        _gift.gameObject.SetActive(false);
-        _giftButton.onClick.AddListener(OpenGift);
+        _next.gameObject.SetActive(false);
     }
 
     // A world point in this overlay's space. Through the viewport, not screen pixels: the overlay covers the screen,
@@ -177,83 +190,12 @@ public class TutorialOverlay : MonoBehaviour, IPointerClickHandler
         return Rect.MinMaxRect(xMin, yMin, xMax, yMax);
     }
 
-    // Dims everything outside the hole and taps at the point, looping; the caption sits captionGap above the hole
-    // (below it when negative). An empty caption hides the plate.
-    public void ShowTap(Rect hole, Vector2 point, string caption, float captionGap)
+    // Dims everything outside the hole and taps at the point, looping, with the speaker's words.
+    public void ShowTap(Rect hole, Vector2 point, string words)
     {
-        Open(hole, caption, captionGap);
+        Open(hole, false);
+        SetWords(words, false);
         TapAt(point);
-    }
-
-    // Dims the whole screen and pops a gift box up at `at`, the hand tapping it (fingertip at at + handOffset), the
-    // caption captionGap above `at`. Tapped, the box swells and bursts: `opened` runs as it bursts (the present is put
-    // where the box was, under the glow), and the overlay fades out with the burst (GiftShowing until it is gone).
-    public void ShowGift(Vector2 at, Vector2 handOffset, string caption, float captionGap, Action opened)
-    {
-        Open(new Rect(at, Vector2.zero), caption, captionGap);
-        _giftOpened = opened;
-        GiftShowing = true;
-        _gift.anchoredPosition = at;
-        _gift.gameObject.SetActive(true);
-        _giftButton.interactable = true;
-        _giftGlow.localScale = Vector3.one;
-        _giftRays.localRotation = Quaternion.identity;
-        _giftRays.DOLocalRotate(new Vector3(0f, 0f, -360f), 360f / Mathf.Max(1f, _giftRaysSpeed), RotateMode.FastBeyond360)
-                 .SetEase(Ease.Linear).SetLoops(-1, LoopType.Restart).SetUpdate(true).SetLink(gameObject);
-        _giftBox.localScale = Vector3.zero;
-        _giftBox.DOScale(1f, _giftPopTime).SetEase(Ease.OutBack).SetUpdate(true).SetLink(gameObject)
-                .OnComplete(() => _giftBox.DOScale(_giftBreathScale, _giftBreathTime).SetEase(Ease.InOutSine)
-                                          .SetLoops(-1, LoopType.Yoyo).SetUpdate(true).SetLink(gameObject));
-        UiSfx.Play(_giftAppearSfx);
-        TapAt(at + handOffset);
-    }
-
-    // The box's Button: once, it swells and bursts.
-    private void OpenGift()
-    {
-        if (!GiftShowing || _giftOpening) return;
-        _giftOpening = true;
-        _giftButton.interactable = false;
-        DOTween.Kill(_hand);
-        SetHandVisible(false);
-        DOTween.Kill(_giftBox);
-        var s = _giftBurst = DOTween.Sequence().SetUpdate(true).SetLink(gameObject);
-        s.Append(_giftBox.DOScale(_giftSwellScale, _giftSwellTime).SetEase(Ease.OutQuad));
-        s.AppendCallback(() =>
-        {
-            UiSfx.Play(_giftOpenSfx);
-            var opened = _giftOpened;
-            _giftOpened = null;
-            opened?.Invoke();
-            // The screen comes back to life as it bursts; the dim, the words and the glow fade with it.
-            IsShowing = false;
-            DOTween.Kill(_group);
-            _group.blocksRaycasts = false;
-            _group.DOFade(0f, _giftBurstTime).SetEase(Ease.InQuad).SetUpdate(true).SetLink(gameObject);
-        });
-        s.Append(_giftBox.DOScale(0f, _giftBurstTime).SetEase(Ease.InBack));
-        s.Join(_giftGlow.DOScale(_giftBurstScale, _giftBurstTime).SetEase(Ease.OutQuad));
-        s.OnComplete(() =>
-        {
-            _giftBurst = null;
-            StopGift(true);
-        });
-    }
-
-    // The gift's tweens stopped and no tap taken; `clear` also takes it off the screen (else it fades with the dim).
-    private void StopGift(bool clear)
-    {
-        if (!GiftShowing && !_gift.gameObject.activeSelf) return;
-        GiftShowing = false;
-        _giftOpening = false;
-        _giftOpened = null;
-        _giftButton.interactable = false;
-        // The burst's tweens are in its sequence, which a kill by target does not reach.
-        _giftBurst?.Kill();
-        _giftBurst = null;
-        DOTween.Kill(_giftBox);
-        DOTween.Kill(_giftRays);
-        if (clear) _gift.gameObject.SetActive(false);
     }
 
     // The hand at `point`, pressing and letting go, looping.
@@ -269,37 +211,76 @@ public class TutorialOverlay : MonoBehaviour, IPointerClickHandler
              .SetUpdate(true).SetLink(gameObject);
     }
 
-
-    // Dims everything outside the hole, with the caption and no hand: a choice that is the player's own (the draft's
-    // cards; a hand on one card read as "take this one", the user's call, 2026-11-14). With `tapped`, the hole is there
-    // to be looked at (the loot tray's words): the whole screen, the hole too, takes the tap, and each tap runs it.
-    public void ShowHole(Rect hole, string caption, float captionGap, Action tapped = null)
+    // Dims everything outside the hole, with the words and no hand: a choice that is the player's own (the draft's
+    // cards; a hand on one card read as "take this one", the user's call, 2026-11-14).
+    public void ShowHole(Rect hole, string words)
     {
-        Open(hole, caption, captionGap);
-        SetTapped(tapped);
+        Open(hole, false);
+        SetWords(words, false);
+        NoHand();
+    }
+
+    // A talk: the lines one after another, each typed out; a tap anywhere shows a line whole, then the next one; `done`
+    // runs once as the last one is tapped away (the overlay stays up until the next Show or Hide). The hole is there to
+    // be looked at (it takes the tap too); `hole` null dims the whole screen.
+    public void ShowTalk(Rect? hole, string[] lines, Action done)
+    {
+        Open(hole ?? default, hole == null);
+        NoHand();
+        _talk = lines != null && lines.Length > 0 ? lines : new[] { "" };
+        _talkLine = 0;
+        _talkDone = done;
+        _featherImage.raycastTarget = true;
+        SetWords(_talk[0], true);
+    }
+
+    private void NoHand()
+    {
         _drag = false;
         DOTween.Kill(_hand);
         _hand.localScale = _handRest;
         SetHandVisible(false);
     }
 
-    // A tap on the dim or the soft frame (the event comes up from them): ShowHole's `tapped`, if it waits for one.
+    // A tap on the dim, the soft frame or the dialog (the event comes up from them): the line shows whole, then a talk
+    // moves on.
     public void OnPointerClick(PointerEventData eventData)
     {
-        if (IsShowing) _tapped?.Invoke();
+        if (!IsShowing) return;
+        if (_typed < _wordsLength)
+        {
+            _typed = _wordsLength;
+            ShowTyped();
+            return;
+        }
+        if (_talk == null) return;
+        UiSfx.Play(_talkSfx);
+        if (_talkLine + 1 < _talk.Length)
+        {
+            _talkLine++;
+            SetWords(_talk[_talkLine], true);
+            return;
+        }
+        var done = _talkDone;
+        EndTalk();
+        done?.Invoke();
     }
 
-    private void SetTapped(Action tapped)
+    private void EndTalk()
     {
-        _tapped = tapped;
-        _featherImage.raycastTarget = tapped != null;
+        _talk = null;
+        _talkDone = null;
+        _featherImage.raycastTarget = false;
+        _next.gameObject.SetActive(false);
+        DOTween.Kill(_next);
     }
 
     // Dims everything outside the hole and drags from one point to the other, looping. ease: a hole already up moves
     // there over _holeMoveTime.
-    public void ShowDrag(Rect hole, Vector2 from, Vector2 to, string caption, float captionGap, bool ease = false)
+    public void ShowDrag(Rect hole, Vector2 from, Vector2 to, string words, bool ease = false)
     {
-        Open(hole, caption, captionGap, ease);
+        Open(hole, false, ease);
+        SetWords(words, false);
         DOTween.Kill(_hand);
         _hand.localScale = _handRest;
         _drag = true;
@@ -338,8 +319,9 @@ public class TutorialOverlay : MonoBehaviour, IPointerClickHandler
         IsShowing = false;
         _drag = false;
         _holeT = -1f;
-        SetTapped(null);
-        StopGift(false);
+        _dialogUp = false;
+        _words = null;
+        EndTalk();
         DOTween.Kill(_hand);
         _hand.localScale = _handRest;
         DOTween.Kill(_group);
@@ -350,26 +332,31 @@ public class TutorialOverlay : MonoBehaviour, IPointerClickHandler
 
     private void Update()
     {
-        if (_holeT >= 0f && IsShowing) TickHole(Time.unscaledDeltaTime);
-        if (_drag && IsShowing) TickDrag(Time.unscaledDeltaTime);
+        if (!IsShowing) return;
+        float dt = Time.unscaledDeltaTime;
+        if (_holeT >= 0f) TickHole(dt);
+        if (_drag) TickDrag(dt);
+        if (_typed < _wordsLength)
+        {
+            _typed = Mathf.Min(_wordsLength, _typed + dt * Mathf.Max(1f, _typeSpeed));
+            ShowTyped();
+        }
     }
 
-    // ease: a hole already up moves to this one over _holeMoveTime (TickHole); else the hole focuses in on it.
-    private void Open(Rect hole, string caption, float captionGap, bool ease = false)
+    // ease: a hole already up moves to this one over _holeMoveTime (TickHole); else the hole focuses in on it. noHole:
+    // the whole screen dimmed (a talk about nothing in particular).
+    private void Open(Rect hole, bool noHole, bool ease = false)
     {
-        bool easing = ease && IsShowing && _holeMoveTime > 0f;
-        bool focusing = !easing && FocusesIn(hole);
-        StopGift(true);
-        SetTapped(null);
+        bool easing = !noHole && ease && IsShowing && !_noHole && _holeMoveTime > 0f;
+        bool focusing = !noHole && !easing && FocusesIn(hole);
+        EndTalk();
         IsShowing = true;
+        _noHole = noHole;
         ShowDim();
-        _gap = captionGap;
-        SetCaption(caption);
         if (easing)
         {
             BeginHoleEase(_hole, hole, false);
-            // The new words' plate beside the hole where it is now.
-            Lay(_hole);
+            Lay(_hole, hole);
         }
         else if (focusing)
         {
@@ -397,7 +384,7 @@ public class TutorialOverlay : MonoBehaviour, IPointerClickHandler
         SetActive(_dimBottom, true);
         SetActive(_dimLeft, true);
         SetActive(_dimRight, true);
-        SetActive(_feather, true);
+        SetActive(_feather, !_noHole);
     }
 
     private void TintDim()
@@ -420,15 +407,91 @@ public class TutorialOverlay : MonoBehaviour, IPointerClickHandler
         if (rt.gameObject.activeSelf != on) rt.gameObject.SetActive(on);
     }
 
-    private void SetCaption(string caption)
+    // ---- the dialog ----
+
+    // New words type out from the start (the same words again, for a new target, stay as they are); the box takes
+    // their height. talk: the next mark shows once they are out.
+    private void SetWords(string words, bool talk)
     {
-        bool has = !string.IsNullOrEmpty(caption);
-        if (_caption.gameObject.activeSelf != has) _caption.gameObject.SetActive(has);
-        if (!has) return;
-        _captionText.text = caption;
-        Vector2 size = _captionText.GetPreferredValues(caption, _captionMaxWidth - 2f * _captionPadX, 0f);
-        _caption.sizeDelta = new Vector2(Mathf.Min(_captionMaxWidth, size.x + 2f * _captionPadX), size.y + 2f * _captionPadY);
+        words = words ?? "";
+        if (words != _words)
+        {
+            _words = words;
+            _text.text = words;
+            _text.maxVisibleCharacters = 0;
+            _text.ForceMeshUpdate();
+            _wordsLength = _text.textInfo.characterCount;
+            _typed = 0f;
+            Size();
+            PlaceDialog(_hole);
+        }
+        _next.gameObject.SetActive(false);
+        DOTween.Kill(_next);
+        ShowTyped();
+        if (!_dialogUp) PopDialog();
     }
+
+    // The words typed so far; a talk's next mark once they are all out.
+    private void ShowTyped()
+    {
+        bool done = _typed >= _wordsLength;
+        _text.maxVisibleCharacters = done ? int.MaxValue : Mathf.FloorToInt(_typed);
+        bool next = done && _talk != null;
+        if (next == _next.gameObject.activeSelf) return;
+        _next.gameObject.SetActive(next);
+        DOTween.Kill(_next);
+        if (!next) return;
+        _next.anchoredPosition = new Vector2(_next.anchoredPosition.x, _nextRest);
+        _next.DOAnchorPosY(_nextRest - _nextBob, _nextBobTime).SetEase(Ease.InOutSine).SetLoops(-1, LoopType.Yoyo)
+             .SetUpdate(true).SetLink(gameObject);
+    }
+
+    // The box as tall as the words (at least _boxMinHeight), the portrait standing _portraitRise over it.
+    private void Size()
+    {
+        float width = Mathf.Max(1f, _box.rect.width - 2f * _textPadX);
+        float textH = _text.GetPreferredValues(_words, width, 0f).y;
+        float boxH = Mathf.Max(_boxMinHeight, _textPadTop + textH + _textPadBottom);
+        _box.sizeDelta = new Vector2(_box.sizeDelta.x, boxH);
+        _dialog.sizeDelta = new Vector2(_dialog.sizeDelta.x, boxH + _portraitRise);
+    }
+
+    // Pops in on its side of the screen (a dialog already up stays where it is, or moves to its new side).
+    private void PopDialog()
+    {
+        _dialogUp = true;
+        DOTween.Kill(_dialog);
+        DOTween.Kill(_dialogGroup);
+        _dialogY = DialogY(_dialogTop);
+        _dialog.anchoredPosition = new Vector2(0f, _dialogY);
+        _dialog.localScale = Vector3.one * _dialogPopScale;
+        _dialog.DOScale(1f, _dialogPopTime).SetEase(Ease.OutBack).SetUpdate(true).SetLink(gameObject);
+        _dialogGroup.alpha = 0f;
+        _dialogGroup.DOFade(1f, _dialogPopTime * 0.6f).SetUpdate(true).SetLink(gameObject);
+    }
+
+    // The top side with no hole, else the side of the hole with more room.
+    private void PlaceDialog(Rect hole)
+    {
+        Rect screen = Self.rect;
+        _dialogTop = _noHole || screen.yMax - hole.yMax >= hole.yMin - screen.yMin;
+        if (!_dialogUp) return;
+        float y = DialogY(_dialogTop);
+        if (Mathf.Approximately(y, _dialogY)) return;
+        _dialogY = y;
+        DOTween.Kill(_dialog, false);
+        _dialog.localScale = Vector3.one;
+        _dialog.DOAnchorPosY(y, _dialogMoveTime).SetEase(Ease.OutQuad).SetUpdate(true).SetLink(gameObject);
+    }
+
+    // The dialog's top edge: _dialogMargin under the screen's top, or as high as its height over the screen's bottom.
+    private float DialogY(bool top)
+    {
+        Rect screen = Self.rect;
+        return top ? screen.yMax - _dialogMargin : screen.yMin + _dialogMargin + _dialog.sizeDelta.y;
+    }
+
+    // ---- the hole ----
 
     // A moved hole: while it eases, the ease goes on to the new place; else it is laid there now.
     private void MoveHole(Rect hole)
@@ -437,7 +500,6 @@ public class TutorialOverlay : MonoBehaviour, IPointerClickHandler
         else Lay(hole);
     }
 
-    // The gift's hole is a point: nothing to close in on.
     private bool FocusesIn(Rect hole)
     {
         if (_holeFocusTime <= 0f || _holeFocusScale <= 1f || hole.width <= 0f || hole.height <= 0f) return false;
@@ -470,42 +532,38 @@ public class TutorialOverlay : MonoBehaviour, IPointerClickHandler
                                   Mathf.LerpUnclamped(_holeFrom.yMin, _holeTo.yMin, e),
                                   Mathf.LerpUnclamped(_holeFrom.xMax, _holeTo.xMax, e),
                                   Mathf.LerpUnclamped(_holeFrom.yMax, _holeTo.yMax, e));
-        if (_holeFocus) Lay(at, _holeTo);
-        else Lay(at);
+        Lay(at, _holeTo);
         if (u >= 1f) _holeT = -1f;
     }
 
     private void Lay(Rect hole) => Lay(hole, hole);
 
-    // The panels round the hole, the soft frame over the seam, the caption beside `wordsBy` (the hole itself, but where
-    // the hole ends while it focuses in: words chasing a closing hole would jump sides as it got small enough).
+    // The panels round the hole (over the whole screen with none), the soft frame over the seam, the dialog on the side
+    // of `wordsBy` with more room (where the hole ends while it eases or focuses in: a dialog chasing a moving hole would
+    // jump sides on the way).
     private void Lay(Rect hole, Rect wordsBy)
     {
-        _hole = hole;
+        _hole = wordsBy;
         Rect screen = Self.rect;
-        float f = Mathf.Max(0f, _featherWidth);
-        Rect outer = Rect.MinMaxRect(hole.xMin - f, hole.yMin - f, hole.xMax + f, hole.yMax + f);
-        _feather.sizeDelta = outer.size;
-        _feather.anchoredPosition = outer.center;
-        Place(_dimTop, screen.xMin, screen.xMax, outer.yMax, screen.yMax);
-        Place(_dimBottom, screen.xMin, screen.xMax, screen.yMin, outer.yMin);
-        Place(_dimLeft, screen.xMin, outer.xMin, outer.yMin, outer.yMax);
-        Place(_dimRight, outer.xMax, screen.xMax, outer.yMin, outer.yMax);
-        PlaceCaption(screen, wordsBy);
-    }
-
-    // On the side of the hole the step asked for, or on the other one when the screen has no room there.
-    private void PlaceCaption(Rect screen, Rect hole)
-    {
-        if (!_caption.gameObject.activeSelf) return;
-        float h = _caption.sizeDelta.y;
-        float top = screen.yMax - _captionMargin - h / 2f;
-        float bottom = screen.yMin + _captionMargin + h / 2f;
-        float gap = Mathf.Abs(_gap);
-        float above = hole.yMax + gap + h / 2f;
-        float below = hole.yMin - gap - h / 2f;
-        float y = _gap >= 0f ? (above <= top ? above : below) : (below >= bottom ? below : above);
-        _caption.anchoredPosition = new Vector2(0f, Mathf.Clamp(y, bottom, top));
+        if (_noHole)
+        {
+            Place(_dimTop, screen.xMin, screen.xMax, screen.yMin, screen.yMax);
+            Place(_dimBottom, 0f, 0f, 0f, 0f);
+            Place(_dimLeft, 0f, 0f, 0f, 0f);
+            Place(_dimRight, 0f, 0f, 0f, 0f);
+        }
+        else
+        {
+            float f = Mathf.Max(0f, _featherWidth);
+            Rect outer = Rect.MinMaxRect(hole.xMin - f, hole.yMin - f, hole.xMax + f, hole.yMax + f);
+            _feather.sizeDelta = outer.size;
+            _feather.anchoredPosition = outer.center;
+            Place(_dimTop, screen.xMin, screen.xMax, outer.yMax, screen.yMax);
+            Place(_dimBottom, screen.xMin, screen.xMax, screen.yMin, outer.yMin);
+            Place(_dimLeft, screen.xMin, outer.xMin, outer.yMin, outer.yMax);
+            Place(_dimRight, outer.xMax, screen.xMax, outer.yMin, outer.yMax);
+        }
+        if (_words != null) PlaceDialog(wordsBy);
     }
 
     private void TickDrag(float dt)

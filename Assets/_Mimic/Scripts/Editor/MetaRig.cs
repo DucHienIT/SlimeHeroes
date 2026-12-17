@@ -20,7 +20,7 @@ public static class MetaRig
         var coins = go.AddComponent<WalletManager>();
         Wire(coins, "_save", file);
         var account = go.AddComponent<AccountManager>();
-        Wire(account, "_database", db, "_save", file, "_coins", coins);
+        Wire(account, "_save", file);
         var chapters = go.AddComponent<ChapterManager>();
         Wire(chapters, "_database", db, "_save", file);
         var collection = go.AddComponent<CollectionManager>();
@@ -28,10 +28,11 @@ public static class MetaRig
         var chests = go.AddComponent<ChestManager>();
         Wire(chests, "_database", db, "_save", file, "_coins", coins, "_chapters", chapters);
         var runes = go.AddComponent<RuneManager>();
-        Wire(runes, "_table", AssetDatabase.LoadAssetAtPath<RuneTableAsset>(RunesPath), "_database", db, "_save", file,
-            "_coins", coins, "_account", account, "_chapters", chapters);
+        Wire(runes, "_table", AssetDatabase.LoadAssetAtPath<RuneTableAsset>(RunesPath), "_save", file, "_coins", coins,
+            "_chapters", chapters);
         var skills = go.AddComponent<SkillTreeManager>();
-        Wire(skills, "_table", AssetDatabase.LoadAssetAtPath<SkillTreeAsset>(SkillTreePath), "_save", file, "_coins", coins);
+        Wire(skills, "_table", AssetDatabase.LoadAssetAtPath<SkillTreeAsset>(SkillTreePath), "_save", file, "_coins", coins,
+            "_chapters", chapters);
         var ui = go.AddComponent<UIManager>();
         Wire(ui, "_save", file, "_coins", coins, "_account", account, "_chapters", chapters,
             "_chests", chests, "_collection", collection, "_runes", runes, "_skills", skills);

@@ -81,7 +81,6 @@ public class UIManager : MonoBehaviour
         if (on)
         {
             _coins.Changed += OnMetaChanged;
-            _account.Changed += OnMetaChanged;
             _chapters.Changed += OnMetaChanged;
             _chests.Changed += OnMetaChanged;
             _collection.Changed += OnMetaChanged;
@@ -91,7 +90,6 @@ public class UIManager : MonoBehaviour
         else
         {
             _coins.Changed -= OnMetaChanged;
-            _account.Changed -= OnMetaChanged;
             _chapters.Changed -= OnMetaChanged;
             _chests.Changed -= OnMetaChanged;
             _collection.Changed -= OnMetaChanged;

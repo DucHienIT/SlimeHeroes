@@ -10,8 +10,8 @@ raised node by node on one line, for coins. The shape and the prices are the Hor
 
 | | |
 |---|---|
-| Numbers | `Assets/_Mimic/Data/SkillTree.asset` (`SkillTreeAsset`): the skills (`TreeSkillDef`: id, name, total's name, line, stat, per level, max) and the line, bottom to top (`SkillNodeDef`: skill, levels, cost). Its context menu **Rebuild Line** lays the line out again |
-| Logic | `Scripts/Meta/SkillTreeManager.cs` on the UI root (`UIManager._skills`): state of a node, unlock, levels, `Bonus()`, the tab's reveal; `Meta/SkillBonus.cs`: what a run gets |
+| Numbers | `Assets/_Mimic/Data/SkillTree.asset` (`SkillTreeAsset`): the chapter that opens the tab (`OpenChapter` 1), the skills (`TreeSkillDef`: id, name, total's name, line, stat, per level, max) and the line, bottom to top (`SkillNodeDef`: skill, levels, cost). Its context menu **Rebuild Line** lays the line out again |
+| Logic | `Scripts/Meta/SkillTreeManager.cs` on the UI root (`UIManager._skills`; `_chapters` for the tab's unlock): state of a node, unlock, levels, `Bonus()`, the tab's unlock and reveal; `Meta/SkillBonus.cs`: what a run gets |
 | Save | `MetaSave.SkillNodes` (how many nodes are unlocked from the bottom: the line has one order, so a count is all it needs), `SkillTreeShown`; `RunSave.Skills` (the run's bonus) |
 | Page | `UIRoot/Menu/Frame/Pages/SkillTreePage` (`SkillTreePage`, `SkillNodeView`) |
 | Art | `Art/Skills/skill_{id}.png`, listed in `UiArt` (`Skill(id)`) by Tools ▸ Mimic ▸ Art Tables ▸ Refresh UiArt |
@@ -70,13 +70,21 @@ raised node by node on one line, for coins. The shape and the prices are the Hor
 
 ## The unlock and the reveal
 
-The tab opens with the Encyclopedia, after the second run, the same point the Talents had. It stays locked while the
-first-run guide keeps the Encyclopedia shut (`TutorialRuntime.EncyclopediaShut`). While locked, a tap toasts "Skill
-Tree opens after your second run". When the Encyclopedia's reveal lands, `MenuScreen.RevealSkills` plays this tab's own
-("Skill Tree unlocked!", the tab's icon flying onto it), and the tab opens as it lands (`SkillTreeManager.MarkShown`).
-The Rune reveal, if one is waiting, goes after it. A save from before the tree that is past the guide gets the reveal
-on its next menu. Cut short (a run starts), it plays again next time. The tab's "!" means the next node can be paid
-for (`HasNews`).
+The tab opens with chapter 1's first win, either mode, or a win of any chapter after it (`SkillTree.asset`
+`OpenChapter` 1, `SkillTreeManager.Open` through `ChapterManager.BeatenFrom`; the user's call, 2026-12-16: "done with
+chapter 1, the Skill Tree"). For a new player that is the guided first run's win (chapter 1's first round is its
+first 5 waves, sim.md). Until 2026-12-16 it opened with the Encyclopedia, after the second run. While locked, a tap
+toasts "Skill Tree opens after beating Chapter 1". Once open, `MenuScreen.RevealSkills` plays this tab's reveal as the
+menu opens ("Skill Tree unlocked!", the tab's icon flying onto it; it waits for nothing but the Nightmare news), and
+the tab opens as it lands (`SkillTreeManager.MarkShown`). A save that already revealed it keeps it open
+(`MetaSave.SkillTreeShown`). Cut short (a run starts), it plays again next time. The tab's "!" means the next node can
+be paid for (`HasNews`).
+
+Once it has landed the first-run guide's **Skill Tree lesson** plays (tutorial.md "Feature lessons"): the hand on the
+tab ("You beat Chapter 1! / Skills make you stronger in every run."), then on UNLOCK with the first node picked
+(`SkillTreePage.PickNext`; "Spend coins to unlock your first skill!"), done once a node is unlocked. A wallet short of
+the first node's 20 coins gets a talk instead ("Earn coins in runs, then unlock skills here."). A tree with a node
+already unlocked needs no lesson.
 
 ## The page
 

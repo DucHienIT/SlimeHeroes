@@ -1,0 +1,12 @@
+{
+  "description": "Chapter maps in the SIMPLE flat cartoon style (2026-12-16, the user's call with a reference screenshot: the painted road maps were too complex). Style from refs/map_simple/ref_simple_field.png only; the camera and layout come from the edited image: a game screenshot's field (Captures/road_fight_<n>.png, y 84..1280, padded to 2:3 = 798x1196 and scaled to 1024x1536) so the horizon, the path and the slime's spot stay where the game puts them.",
+  "size": "1024x1536",
+  "background": "opaque",
+  "fit": "cover",
+  "out_dir": "map_simple",
+  "prefix": "simple",
+  "refs": [
+    ".claude/gpt-image/refs/map_simple/ref_simple_field.png"
+  ],
+  "system_prompt": "A battle background of a portrait casual mobile game (a cute jelly slime fights waves of small cartoon adventurers walking at it). ART STYLE: match the attached reference picture exactly, and take only its style from it (shapes, outlines, colours, amount of detail), never its camera or layout. Simple flat 2D cartoon, like a light vector illustration: clean simple shapes, thin dark outlines in a darker shade of each object's own colour, flat fills with at most one soft shade tone and one small highlight. NO painterly brushwork, NO texture, NO noise, NO gradients across big areas, NO fine detail: no single leaves, no blades of grass, no stone cracks, no wood grain, no flowers scattered everywhere. Large calm areas of flat colour. Trees are round puffy cloud-shaped canopies (two or three tones) on short brown trunks, mostly fresh green with a few orange and yellow ones; bushes are small round puffs; rocks are simple rounded grey shapes; fences are plain light-brown wooden posts and rails. Bright cheerful soft daylight palette, gentle contrast. Few objects, generously spaced. CAMERA (from the edited image): the player stands at the bottom centre on the path and looks along it, one-point perspective, horizon in the upper part of the picture; keep the horizon, the path's far end and its width exactly where the edited image has them. The middle of the path stays empty and calm for small characters to be read on. No characters, no creatures, no people, no text, no UI, no frame, no crosses or religious symbols."
+}

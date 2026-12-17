@@ -11,6 +11,9 @@ public class SkillTreeAsset : ScriptableObject
 {
     private static readonly string[] Roman = { "", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X" };
 
+    // 1-based: the chapter whose first win (either mode, or a win of any chapter after it) opens the Skill Tree tab: 1
+    // (the user's call, 2026-12-16; it opened after the second run until then).
+    [SerializeField] private int _openChapter;
     [SerializeField] private List<TreeSkillDef> _skills = new List<TreeSkillDef>();
     // The line, bottom (the first to unlock) to top.
     [SerializeField] private List<SkillNodeDef> _nodes = new List<SkillNodeDef>();
@@ -20,6 +23,7 @@ public class SkillTreeAsset : ScriptableObject
     public IReadOnlyList<TreeSkillDef> Skills => _skills;
     public IReadOnlyList<SkillNodeDef> Nodes => _nodes;
     public int Count => _nodes.Count;
+    public int OpenChapter => _openChapter;
 
     // Null for an id the table does not hold.
     public TreeSkillDef Find(string id)

@@ -5,8 +5,7 @@ using System.Collections.Generic;
 [Serializable]
 public class MetaSave
 {
-    public int Xp;
-    public int Lv = 1;
+    // (Xp and Lv, the account level, went on 2026-12-16: an older save's are skipped as it loads.)
     public int Coins;
     // Chapter chests opened (ChestManager).
     public HashSet<string> Chests = new HashSet<string>();

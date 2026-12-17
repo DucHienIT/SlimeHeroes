@@ -161,14 +161,11 @@ public static class ArtTables
         var items = AssetDatabase.LoadAssetAtPath<BellyArt>(BellyArtPath);
         if (items == null) Debug.LogError("[ArtTables] missing " + BellyArtPath + " (run Refresh Belly Art first)");
         var entries = new List<UiArt.Entry>();
-        var scene = new Regex(@"^menu_([a-z0-9]+)$");
         var stage = new Regex(@"^stage_([a-z0-9]+)$");
         foreach (string guid in AssetDatabase.FindAssets("t:Sprite", new[] { Art + "Menu" }))
         {
             string path = AssetDatabase.GUIDToAssetPath(guid);
             string file = Path.GetFileNameWithoutExtension(path);
-            var m = scene.Match(file);
-            if (m.Success && m.Groups[1].Value != "jaws") entries.Add(new UiArt.Entry { Key = "scene_" + m.Groups[1].Value, Sprite = AssetDatabase.LoadAssetAtPath<Sprite>(path) });
             var st = stage.Match(file);
             if (st.Success) entries.Add(new UiArt.Entry { Key = "stage_" + st.Groups[1].Value, Sprite = AssetDatabase.LoadAssetAtPath<Sprite>(path) });
         }

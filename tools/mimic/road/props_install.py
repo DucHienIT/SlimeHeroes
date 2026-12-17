@@ -21,7 +21,7 @@ SPEC = {
         "rocks": (40, 0.9, 270, 0),
     },
 }
-TEMPLATE = Path("Assets/_Mimic/Art/Corridor/Near/near_castle.png.meta").read_text(encoding="utf-8")
+TEMPLATE = Path(__file__).with_name("sprite_template.meta").read_text(encoding="utf-8")
 
 
 def md5(s):

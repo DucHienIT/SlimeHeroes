@@ -28,7 +28,7 @@ the belly view.
 |---|---|
 | `SaveManager` | the one `SaveFile` (JSON in PlayerPrefs via `SaveStore`; in the Editor under a key of the checkout's own, hud-and-scene.md "Each checkout has its own save"), loaded on first use; `Write` |
 | `WalletManager` | coins (named apart from the legacy `MyAssets` CoinsManager) |
-| `AccountManager` | level, XP, the Enemies' unlock level (`EnemiesLevel` / `EnemiesOpen`), the unlock news queue |
+| `AccountManager` | the unlock news queue (the account level and its XP went on 2026-12-16, the user's call) |
 | `ChapterManager` | bests per chapter and mode, unlocks, Nightmare, wave / win rewards, the selected chapter, run count |
 | `ChestManager` | chapter chests (`StateOf`, `TryOpen`) |
 | `CollectionManager` | the Encyclopedia's records: foes met, items' best star, their rewards (items: `ItemStarsUnpaid`, `CollectItem`, `CollectAllItems`; foes: `FoeUnpaid`, `CollectFoe`, `CollectAllFoes`) |
@@ -39,7 +39,7 @@ The root also holds `TutorialManager`, the first-run guide, which draws on `UIRo
 above the popups): see [tutorial.md](tutorial.md).
 
 A player action on a manager saves at once and raises that manager's `Changed`; what a run pays in (coins,
-XP, stats, bests) only changes the document, and the run saves itself through `MimicGameManager`. `UIManager`
+stats, bests) only changes the document, and the run saves itself through `MimicGameManager`. `UIManager`
 listens to every manager's `Changed` and redraws the open menu.
 
 `UIManager` has one scene reference, `_game` (MimicGameManager), and `MimicGameManager` has `_ui` back (both wired on
@@ -74,22 +74,23 @@ next chapter opening (that is its wave 5).
 |---|---|---|---|
 | Encyclopedia | after the second run | "Encyclopedia unlocked!" reveal | `TutorialRuntime.EncyclopediaShut` (tutorial.md) |
 | Nightmare | beating chapter 5 | the skull's reveal onto the Nightmare toggle | `Rules.Meta.HardChapter` 5 |
-| Rune | beating chapter 2 (either mode; 2026-12-15) | "Rune unlocked!" reveal onto the tab, and a gift rune | `Runes.asset` `OpenChapter` 2 ([runes.md](runes.md)) |
-| Rune slots 3-6 | levels 5, 8, 12, 16 (two open from the start) | the slot's lock shows its level; the Level popup lists the next | `Runes.asset` slot levels |
-| Skill Tree | with the Encyclopedia, after the second run (2026-12-15) | "Skill Tree unlocked!" reveal onto the tab, right after the Encyclopedia's | `TutorialRuntime.EncyclopediaShut` + `MetaSave.SkillTreeShown` ([skill-tree.md](skill-tree.md)) |
+| Skill Tree | beating chapter 1, either mode (2026-12-16; with the Encyclopedia after the second run before) | "Skill Tree unlocked!" reveal onto the tab, then the guide's Skill Tree lesson | `SkillTree.asset` `OpenChapter` 1 + `MetaSave.SkillTreeShown` ([skill-tree.md](skill-tree.md)) |
+| Rune | after the second run (2026-12-16; beating chapter 2 before) | "Rune unlocked!" reveal onto the tab (after the Encyclopedia's), a gift rune, then the guide's Rune lesson | `Runes.asset` `OpenRuns` 2 ([runes.md](runes.md)) |
+| Rune slots 3-6 | beating chapters 3, 5, 7, 9 (two open from the start; account levels 5, 8, 12, 16 until the level went) | the slot's lock shows "Ch N" | `Runes.asset` slot chapters |
 
 A save past the first-run guide (or that skipped it) has the Encyclopedia open. Before the table: Nightmare after
-chapter 4, the Encyclopedia always open. The Enemies half of the Encyclopedia still opens at `UnlockFoeLevel` (2).
+chapter 4, the Encyclopedia always open. The Enemies half of the Encyclopedia opened at account level 2 until the
+level went (2026-12-16): it is open with the Encyclopedia. The Skill Tree's and the Rune tab's lessons are the
+first-run guide's ([tutorial.md](tutorial.md) "Feature lessons").
 (Equipment, Talents, the Daily Login, the Daily Quests, the AFK rewards and the Modes / Tower had rows here until they
 went, 2026-12-15.)
 
 - **Locks and red dots.** The Encyclopedia tab is shut until the first-run guide reveals it
-  (`TutorialRuntime.EncyclopediaShut`, see tutorial.md; it was always open until 2026-12-04), its Enemies half opening
-  at `UnlockFoeLevel` with no reveal. A locked tab shows its lock alone (no "Lv N": no tab opens with a level) and a
-  tap toasts `MenuScreen.LockText`: "Encyclopedia opens after your second run". The Rune tab (in Equipment's old
-  slot) is shut until chapter 2 is won and its reveal lands (`MenuScreen.RuneShut`; "Rune opens after beating Chapter
-  2"). The Skill Tree tab (in Talents' old slot) is shut with the Encyclopedia and until its own reveal lands
-  (`MenuScreen.SkillShut`; "Skill Tree opens after your second run"). **Coming-soon tabs** (the user's call,
+  (`TutorialRuntime.EncyclopediaShut`, see tutorial.md; it was always open until 2026-12-04). A locked tab shows its
+  lock alone and a tap toasts `MenuScreen.LockText`: "Encyclopedia opens after your second run". The Rune tab (in
+  Equipment's old slot) is shut until the second run is played and its reveal lands (`MenuScreen.RuneShut`; "Rune
+  opens after your second run"). The Skill Tree tab (in Talents' old slot) is shut until chapter 1 is won and its
+  own reveal lands (`MenuScreen.SkillShut`; "Skill Tree opens after beating Chapter 1"). **Coming-soon tabs** (the user's call,
   2026-12-15): a tab with no page in `MenuScreen._pages` (Quests; the bar keeps its five slots in the old order) always
   shows locked, and a tap toasts that it is coming soon. The badges: a "!" on the Encyclopedia
   while `EncyclopediaPage.HasNews` (an item or a foe with coins waiting; `MenuTab._badgeMark` shows it instead of a
@@ -118,7 +119,7 @@ went, 2026-12-15.)
   the user's call: nothing said Nightmare had opened; below). Any other an older save holds (`NewsKind.Feature`: the
   Quests', the AFK rewards', the Modes'; a chapter's; a foe's) is dropped unshown (`MenuScreen.Kept`). (The Enemies
   page had a reveal, the `tab_foe` icon flying onto the Encyclopedia tab, until 2026-11-13: the Enemies open at
-  `UnlockFoeLevel` with no reveal.) It plays `FeatureReveal` (UIRoot/FeatureReveal, 2026-11-10, the user's call: the
+  the Encyclopedia with no reveal.) It plays `FeatureReveal` (UIRoot/FeatureReveal, 2026-11-10, the user's call: the
   old Route Raid unlock instead of the UNLOCKED popup with Later / Show me): the screen dims (0.8), the icon (160 px)
   pops up in the middle with its caption under it, holds 0.9 s, then flies an arc (147 px bulge) onto its target,
   shrinking to it; the target hops (punch 0.25) and the dim goes. It jumps nowhere. The first-run guide plays the same
@@ -172,7 +173,7 @@ went, 2026-12-15.)
   page's mode toggle with two halves (`menu_toggle_track`, the lit half `menu_toggle_on`, the slime skin since
   2026-12-16; a purple button plate on a dark frame before), each a `MenuTab` (`_raise` 0): the lit half with white
   text, the other a muted label; bag / skull icon, a red count (Items = items with coins waiting, Enemies = foes
-  with coins waiting); Enemies shows `PictoIcon_Lock` and "Lv N" until `UnlockFoeLevel` (a tap toasts it). A switch slides the new
+  with coins waiting); both open (Enemies showed a lock and "Lv N" until the account level went, 2026-12-16). A switch slides the new
   page in from its side (48 px, 0.28 s, the menu's tab numbers) and cascades its cards. The tab opens on the half
   it was left on, or on Enemies when only Enemies has news. (Cuts the same day: a book on the Play page opening a full-screen overlay with its
   own Items | Enemies bar and BACK, then the book in the tab bar opening that overlay; the user wanted it a plain
@@ -223,10 +224,9 @@ went, 2026-12-15.)
   8 px out: the grid's gap is 10), and a tap collects it (the coin burst from the tile), else opens the big card;
   the page has its own **Collect All** (`EnemiesPage/CollectAll`, a copy of the Items page's; the list's bottom
   padding 130 as there). The tile's NEW tag went, and BOSS moved to its top-left corner to leave the "!" its place.
-  The Enemies half still opens at `UnlockFoeLevel`: coins wait behind the lock, its count shows once open.
   `FoeCoins` is the port's own too (not in the demo, not in `export_config.js`).
-- **Play tab.** The chapter picture is `menu_{chapter}` (the empty corridor: the demo's waiting horde
-  was dropped on 2026-11-03, the user's call), with a dim layer when locked and `menu_jaws` on top. Swipe or the arrows change chapter, **between open chapters
+- **Play tab.** The chapter picture is its stage (`stage_{chapter}`, "Play tab: the stage" below; the old corridor
+  pictures `menu_{chapter}` under `menu_jaws` were removed on 2026-12-16), with a dim layer when locked. Swipe or the arrows change chapter, **between open chapters
   only** (2026-11-10, the user's call): an arrow or a swipe toward a locked chapter toasts how to open it
   (`PlayPage.Go`), so the locked view (dim, lock box, LOCKED) is only a fallback. The arrows (`Prev` / `Next`, a
   96x110 hit area at x 2 / 622, centre y 451): `Plate`, `Button_Border_Circle_H67_White_Bg` 76x80 in `#151428`
@@ -265,7 +265,7 @@ went, 2026-12-15.)
   slime, the run on a dark pill ("Chapter 4   Wave 2/10", the wave in gold; "Chapter 4 Nightmare ..." in Nightmare),
   then **Abandon** (red, left) and **Continue** (lime, the main action, right and 1.35x wider). It is modal (`UiDialog.Modal`): no
   X, and a tap on the backdrop does nothing. Continue goes into the run through the same dive as PLAY
-  (`MimicGameManager.ContinueRun`); Abandon drops the save (`MimicGameManager.AbandonSavedRun`; coins and XP were
+  (`MimicGameManager.ContinueRun`); Abandon drops the save (`MimicGameManager.AbandonSavedRun`; coins were
   paid as they came), leaves the menu with PLAY, and lets the news play. The first-run guide waits while a run
   is saved on the open menu (`MenuScreen.ResumePending`).
 - **PLAY: the slime hops into the run** (2026-12-15, the user's call: no more jaws when a fight starts; the Mimic's
@@ -299,9 +299,11 @@ went, 2026-12-15.)
     field's far picture (the landmark small on the horizon) painted on upward (sky) and downward (the path) by
     gpt-image, with the chapter's tree line and small things along the path as in the field, its landmark's door at
     (0.5, 0.42), where `DiveCurtain._gate` dives ([art-and-audio.md](art-and-audio.md) "the menu's stage pictures",
-    `tools/mimic/road/stages.py`); empty, no foes.
-    (Before, from 2026-12-15: an indoor corridor per chapter, the concept's own for chapter 1.) `ArtTables ▸ Refresh UiArt` lists them as `stage_{chapter}`; a
-    chapter without one falls back to its `menu_` picture. `LockedDim` covers the whole page.
+    `tools/mimic/road/stages.py`); empty, no foes. Since the simple maps (the same day, later), the chapter's picked
+    simple map itself, moved down so its door is at (0.5, 0.42) and the sky painted on above it
+    (`tools/mimic/road/simple_art.py stage`, [art-and-audio.md](art-and-audio.md) "the simple maps").
+    (Before, from 2026-12-15: an indoor corridor per chapter, the concept's own for chapter 1.) `ArtTables ▸ Refresh UiArt` lists them as `stage_{chapter}`;
+    every chapter needs one (the `menu_{chapter}` fallback was removed on 2026-12-16; `UiArt.Stage` warns). `LockedDim` covers the whole page.
   - **Off:** `Jaws` (no mouth any more: the view is third person, behind the slime), `TopBand`, `Below` and `Lower`
     (its layout groups; its buttons moved out, see next).
   - **The slime** (`Slime`, `Art/Menu/hero_slime_back.png`, the concept's dome with its ground shadow, 760x456 =
@@ -319,10 +321,11 @@ went, 2026-12-15.)
     chest 80x66 near its top, the red count on the chest's corner, and "Chests" over "opened/3" (`PlayPage` writes the
     chapter's opened count). The concept's other round buttons (Daily Login, AFK Rewards / Patrol, Modes) went with
     those features (2026-12-15).
-  - **Top bar** (`Frame/TopBar`, every menu page): one pill, 650x74, 35 in and 21 down, `menu_bar` (outline, light
-    rim top and bottom). In it: `Level` (crown 62x52, "Level N" Nunito Black 30, the XP bar 160x20 on
-    `menu_xp_track` / `menu_xp_fill`), `Coins` (coin 42, the count), a `Divider` (`menu_line`), `Settings` (the
-    concept's gear on its dark disc, `icon_gear`, 50). `Level` and `Coins` keep their buttons, with no plate.
+  - **Top bar** (`Frame/TopBar`, every menu page): one pill, 258x74, centred, 21 down, `menu_bar` (outline, light
+    rim top and bottom). In it: `Coins` (coin 42, the count), a `Divider` (`menu_line`), `Settings` (the concept's
+    gear on its dark disc, `icon_gear`, 50). `Coins` keeps its button, with no plate. (The `Level` badge, crown and
+    XP bar on `menu_xp_track` / `menu_xp_fill`, went with the account level on 2026-12-16: the pill was 650 wide,
+    35 in from the left, until then.)
   - **Tab bar** (`Menu/TabBar`, 150 tall, so `FrameRect._bottomGap` 150): an inset panel, `Bg` = `menu_tabbar` 23 in
     from the sides and 17 up, with four `Sep` lines (`menu_line`, `#0E4B52`) between the five tabs. A tab has no plate
     of its own; the selected one's `OnFrame` is the raised mint tile `menu_tab_on`, 4 in from each side and 6 above the
@@ -400,7 +403,7 @@ went, 2026-12-15.)
   the player could not tell what came in; laid out after the pack's `PopupDimmed_RewardItems`): no box, over the
   shared dim (its own `Dim`, no raycast, was alpha 0.7 from 2026-12-03, when the user found the shared one too light
   with no box on it; 0 since the shared dim went near black on 2026-12-15), the pack's `Title_Ribbon_02_Red` "Congratulations", its `Title_LineDivider_03` "Rewards" and a 4-column grid
-  of `GainChip` tiles: coins, XP (`ShowOver(coins, xp)`). **The chapter chests show it** (2026-12-07, the user's call,
+  of `GainChip` tiles: coins (`ShowOver(coins)`; XP too until the account level went, 2026-12-16). **The chapter chests show it** (2026-12-07, the user's call,
   after a reference shot of a "Rewards" popup over the popup that paid; the Encyclopedia's rewards keep their coin
   burst). It opens **over** the chests popup (`ShowOver` → `UiDialogs.OpenOver`): the popup that paid stays where it
   is, the shared `Backdrop` moves up between the two (so it is dimmed like the menu and a tap on it goes to the
@@ -416,10 +419,9 @@ went, 2026-12-15.)
   top, kept `_edge` inside `bounds`' sides with the arrow sliding to stay over the target, pops from the arrow's tip,
   and closes after `_hold` s, on a second tap on the same target, and when its host goes inactive (a dialog closing).
   The game-over panel's tiles use it (`GameOver/Panel/Tip`, below).
-- **Top bar** (`MenuTopBar`): the level badge and XP bar open the Level popup (`LevelDialog`: the XP, the coins a
-  level pays and what levels open: the Enemies at `UnlockFoeLevel`, and once the Rune tab is open the next rune slot,
-  "Level 8: Rune Slot 4", hidden when all are open); the coins show the wallet and open nothing (runes are what they
-  buy, on the Rune page); the settings button opens the Settings popup.
+- **Top bar** (`MenuTopBar`): the coins show the wallet and open nothing (runes and skills are what they buy, on their
+  pages); the settings button opens the Settings popup. (The level badge opened the Level popup, `LevelDialog`, until
+  the account level went on 2026-12-16.)
 - **Settings popup** (`SettingsDialog`): the Sound effects, Music and Vibration switches, nothing
   else (2026-10-30, the user's call). A basic popup (2026-12-15, "Basic popups" below): "Settings" in the title
   band, the round X, then the three rows, each a dark inset card (`popup_well`, 108 high: the row's own `Image`, which
@@ -447,42 +449,58 @@ mid-intro shows it again next time (a run is only counted and saved as it starts
 opens no menu while it plays.
 
 - **Where.** `UIRoot/Intro` (`IntroComic`), right above `Menu` and under `Dive` and `Dialogs`, so the dive plays
-  over it. `Ground` (opaque, the tap target: a tap cuts the current hold short), `Stage` (fades in
-  from the ground): `Backs` (two blurred copies of the current panel, envelope-fitted to the screen, cross-faded,
-  alpha `_backAlpha`), `Frame` (a `FrameRect`, the 720x1280 view) > `Camera` > `Content` (moved and scaled so a shot
-  fits the view) > `Strip` (the `IntroLayout`) and `Panels`; `Frame/Skip` (purple, top right: straight to the dive);
-  `Flash`.
-- **The look** (the user's reference: a cutscene where panels pop in one by one and fill a page on a dark ground, the
-  camera scrolls to the next page): three pages on one strip. Page 1 = panels 1-3 (alone in the dungeon, kicked by a
-  knight, the rainy dream), page 2 = 4-7 (the light, the goddess, her touch, the belly grid; taller than the view, so
-  the camera pulls back to x0.9), page 3 = 8 (wider than the screen: the camera pans from the slime to the castle)
-  and 9 (the hero shot). Panels 2, 3 and 7 sit a little tilted. A band at the top of every page is left to SKIP.
-- **A beat per panel** (`IntroPanel`, in story order): the camera moves to the panel's shot (`_moveTime`), the panel
-  comes in (`_inTime`: Fade, Slide from the right, SlideLeft, Drop from above, Pop, Slam; `_tilt` degrees more than
-  its slot, settling with an OutBack), and lands: its sound, a screen flash (its `_flash` colour; alpha 0 = none),
-  its blur behind; its **lights** and **bits** start on their own delays. Over its `_hold` the camera pans to the
-  beat's Pan, or creeps in by `_drift`. After the last beat the camera goes to the layout's End (`_endTime`,
-  `_endHold`), a close look at the crowned slime. **Nothing shakes** (the project's rule): a strong moment is a
-  flash, a sound, a pop, light.
-  - **Lights** (`IntroLight`): `intro_glow` tinted in the prefab, under each panel's `Glow` (a RectMask2D, so light
-    stays inside its panel), pulsing, or flickering for the torch. The art is flat, as in the reference: the glows
-    are the panels' light (the moonbeam, the torch, the dream, the holy beam, the halo, the touch, the belly grid,
-    the sun and the castle's crown, the crown).
-  - **Bits** (`IntroBit`), over the lights and free to stick out of the panel: a **Pop** is a sticker hidden until it
-    pops in (OutBack), or falls from `_drop` px and lands with one `_bump`, then may breathe and turn (`_spin`); a
-    **Burst** is a flash (`Fx/ring_glow`, `intro_glow`) that grows from `_from` while it fades out, once.
-  - The beats: 1 Fade, the camera opens close on the slime and pulls back over the panel; 2 Slide, `hurt`, a ring
-    flash at the kick, the torch flickers; 3 SlideLeft, the dream glows, twinkles; 4 Slam, `bell`, gold flash, rays
-    turn in the cloud hole, "!?" pops (`ui_popup`); 5 Drop, `heal`, the halo, twinkles; 6 Pop, `ui_upgrade`, white
-    flash, a ring and a turning sparkle at the fingertip, the slime glows; 7 Slam, `card_revealed`, cyan flash, the
-    grid glows, three stars pop; 8 Slide, `wave`, the pan to the castle, its crown glints; 9 Pop, gold flash, the
-    crown falls on the slime's head (`evolve`), rays turn behind it, a ring and a glow burst, twinkles.
-    About 27 s untouched.
-- **The layout** (`IntroLayout` on `Strip`): empty RectTransforms under `Content` (anchored top-left, logical px of
-  the view, so they are rects to drag in the Scene view): a slot per panel (place, width, tilt), a shot per beat
-  (fitted inside the view; the same rect again = the camera stays: `Shot Page1`, `Shot Page2`), a pan per beat
-  (optional: `Pan1`, `Pan8`) and `End`. `tools/mimic/intro/make_intro.py` computed them (and every light and bit) from
-  the pictures; once in the prefab, the prefab is the truth.
+  over it. `Ground` (opaque, the reference's dark maroon, the tap target: a tap cuts the current hold short), `Stage`
+  (fades in from the ground): `Backs` (two blurred copies of the current panel, envelope-fitted to the screen,
+  cross-faded, alpha `_backAlpha` 0.2: the beat's colour washed over the ground), `Frame` (a `FrameRect`, the 720x1280
+  view) > `Camera` > `Content` (moved and scaled so a shot fits the view) > `Pages` (the `IntroLayout`) and `Panels`;
+  `Frame/Skip` (purple, top right: straight to the dive); `Flash`.
+- **Built like the reference's manga** (2026-12-16, the user's calls: "dựng giống kiểu manga như trong gif", then
+  "chưa có effect, bố cục chưa được như gif"): three pages, each starting at the top of the view; the first panel of a
+  page (`IntroPanel._newPage`) sends the panels before it off (`Leave`: fade, shrink to x0.94, `_leaveTime`), then the
+  camera is simply on the new page. Panels butt against each other with thin dark gutters and a thin black ink line,
+  sharp corners; wide panels run past the screen's sides (bleed) with slanted cuts, inset panels sit a little tilted.
+  **Page 1** as the reference's first page: two panels side by side on top (alone in the dungeon; the kick, cut close
+  on the boot and the slime flying), the dream wide across the middle, and the holy light, a tall panel running off
+  the bottom that the camera scrolls down to (shot `Shot4`) before it slams in. **Page 2**: the goddess and her touch
+  (two portrait cards tilted opposite ways), the belly grid, the road (bleeds off the bottom; its picture slides from
+  the slime to the castle). **Page 3**: the splash; the crown falls into it from the dark above. A band at the top is
+  left to SKIP. It ends as the reference does: the camera pushes in on the crowned slime and the screen glows to
+  white (`_whiteOutColor`, `_whiteOut` 0.8 s), and the dive starts over the white.
+- **A panel** (`IntroPanel`): a root at its slot (`CanvasGroup`, entrance) > `Art` (its shape, `intro_p{N}_shape`, a
+  Mask not drawn) > `Picture` (the picture, its lights and light bits on it), then `Line` (its ink line,
+  `intro_p{N}_line`, over the picture), then its effect and sticker bits, free to stick out of the panel. Once it has
+  landed the Picture moves inside the shape over the hold, a camera inside the panel: it pushes in (`_push`, over
+  twice the hold) and/or slides (`_scroll` px, over the hold: the road). The page itself stays still (`_drift` 0).
+- **A beat per panel**, in story order: a new page clears the old, or the camera moves to the panel's shot
+  (`_moveTime`: the opening close-up, the scroll down to the holy light, the end), the panel comes in (`_inTime`: Fade,
+  Slide from the right, SlideLeft, Drop from above, Rise from below, Pop, Slam; `_tilt` degrees more than its slot,
+  settling with an OutBack), and lands: its sound, a screen flash (its `_flash` colour; alpha 0 = none), its blur
+  behind; its **lights** and **bits** start on their own delays. Over its `_hold` the camera pans to the beat's Pan
+  (beat 1: from the slime close up out to the page). **Nothing shakes** (the project's rule): a strong moment is a
+  flash, a burst, a sound, light.
+  - **Lights** (`IntroLight`): `intro_glow` tinted in the prefab, on the Picture (inside the shape, moving with it),
+    pulsing, or flickering for the torch. The art is flat, as in the reference: the glows are the panels' light.
+  - **Bits** (`IntroBit`): a **Pop** (a sticker or effect) is hidden until it pops in (OutBack), or falls from `_drop`
+    px and lands with one `_bump`; then it may drift (`_move` over `_moveTime`: a tear falls, smoke rises, sparkles
+    fall through the light), breathe, turn (`_spin`) and fade out after `_life` (POW!, the impact star, the speed
+    lines). A **Burst** (`Fx/ring_glow`, the light burst, the electric ring, and the **impact**: `Fx/square` over the
+    whole shape, the panel going white as it lands, a manga impact frame) grows from `_from` while it fades out, once.
+    The big bursts are many times a panel's size, so they flood the screen as the reference's explosions do.
+  - The beats: 1 Fade, the camera opens close on the slime and pulls back to the page, a tear falls; 2 Slam, `hurt`,
+    impact, an impact star and dust at the boot, POW! bursts over the panel's edge, the torch flickers; 3 SlideLeft,
+    the dream glows, twinkles; 4 the camera scrolls down, Slam, `bell`, impact, a light burst floods the screen, gold
+    flash, speed lines close in on the slime, rays turn in the cloud hole, sparkles fall down the beam, "!?" pops
+    (`ui_popup`); 5 (page 2) SlideLeft, `heal`, the halo, twinkles; 6 Slide, `ui_upgrade`, impact, a light burst at
+    the fingertip, a golden swirl turns round the slime, a ring and a turning sparkle; 7 Slam, `card_revealed`,
+    impact, a cyan electric ring bursts over the page, three stars pop onto the cells (`place`), an electric ring keeps
+    turning round the grid; 8 Rise, `wave`, the road slides by to the castle, its crown glints; 9 (page 3) Rise,
+    impact, gold flash, speed lines, the crown falls on the slime's head (`evolve`) with an impact star, a light burst,
+    a ring and rays turning behind it, twinkles; then the push-in and the white-out. About 29 s untouched.
+- **The layout** (`IntroLayout` on `Pages`): empty RectTransforms under `Content` (anchored top-left, logical px of
+  the view, so they are rects to drag in the Scene view): a slot per panel (its box and tilt), a shot per beat (fitted
+  inside the view; the same rect again = the camera stays: `Page`), a pan per beat (optional: `Pan1` is `Page`) and
+  `End`. `tools/mimic/intro/make_intro.py` computed them (and every light and bit) from the pictures; once in the
+  prefab, the prefab is the truth.
 - **Tools ▸ Mimic ▸ Intro ▸ Play Now** plays it from the menu in Play mode and fades back to the menu, no run.
   To see the real first launch: Edit ▸ Clear All PlayerPrefs, then Play. (The old comic's three layouts, Page /
   Webtoon / One Panel, and their menu went with it on 2026-12-16.)
@@ -567,15 +585,15 @@ menu, went on 2026-12-15.)
   cloned from the pause popup's), there from the start (the user's call, 2026-12-03: HOME no longer waits 2 s), centred
   by the column's layout. The x2 COINS button over it (a rewarded ad that paid the run's coins once more) went with the
   ads on 2026-12-15. A reward tile (`GainChip`) is the pack's
-  `ItemFrame_Square_02` at 120 px (`GainChip.Look`): coins yellow, XP blue, level up green, the Nightmare unlock
-  purple; the amount or name over the icon's foot, and a `Label_Grade_TaperedRight_01` corner tag on a level up
-  ("UP!") or the Nightmare unlock ("NEW"; a new chapter gets no tile). `Gains/Viewport/Content` is a 5-column grid:
-  five tiles fill the 640 content width exactly, and a run shows four at most (coins, XP, level up, Nightmare; the
-  Equipment's gear and blueprint tiles went on 2026-12-15). `Gains` is a `ScrollRect` at most two
+  `ItemFrame_Square_02` at 120 px (`GainChip.Look`): coins yellow, the Nightmare unlock purple; the amount or name
+  over the icon's foot, and a `Label_Grade_TaperedRight_01` corner tag on the Nightmare unlock ("NEW"; a new chapter
+  gets no tile). `Gains/Viewport/Content` is a 5-column grid: five tiles fill the 640 content width exactly, and a
+  run shows two at most (coins, Nightmare; the XP and level-up tiles went with the account level on 2026-12-16, the
+  Equipment's gear and blueprint tiles on 2026-12-15). `Gains` is a `ScrollRect` at most two
   rows tall (2026-12-10, the user's call: a big win pushed HOME below the screen): `FitGains` sets its
   `LayoutElement` to the grid's height, up to `_maxGainsHeight` (258 = two rows), as `ChestDialog.FitList`
   does; a third row scrolls, and the list starts on its first row at each show. **A tap on a tile names it**
-  (2026-12-14, the user's call): "Coins", "XP", "Level Up", "Nightmare", in the `TipBubble` over the tile (`GameOver/Panel/Tip`, bounds the panel;
+  (2026-12-14, the user's call): "Coins", "Nightmare", in the `TipBubble` over the tile (`GameOver/Panel/Tip`, bounds the panel;
   a second tap on the tile, 2 s or the overlay closing closes it). The tile's pictures are not raycast targets, so the chip root carries a
   see-through `Image` and a `Button` (`GainChip._tap`, no transition); `GainChip.Named(name, onTap)` is set by `GameOverOverlay.Refresh` on every
   tile it fills (`Tile`; a pooled tile keeps the last name it had, so it is set each time). The rewards popup's
@@ -629,7 +647,7 @@ menu, went on 2026-12-15.)
     still keeps them apart) and **Vibration** (`GameSettings.HapticOn`);
   - `Buttons`: **Quit** (red, left) and **Resume** (lime, 1.35x, right: the answer the game hopes for, as in every
     basic popup). Quit drops the run (back to the menu, nothing is left to continue: the user's call, 2026-11-05;
-    `RunManager.Quit` clears `File.Run`; coins and XP were paid wave by wave) and **asks first** (2026-11-12,
+    `RunManager.Quit` clears `File.Run`; coins were paid wave by wave) and **asks first** (2026-11-12,
     feedback): the `ConfirmDialog` ("Quit?" over the worried slime, "Your current progress will be lost.", a red Quit
     left of a green Cancel) opens over the pause (`Dialogs` sits after `Pause` in UIRoot); Cancel or a tap outside
     closes it and the game stays paused, Esc resumes and drops it (`UIManager.OnPause`).
@@ -639,7 +657,7 @@ menu, went on 2026-12-15.)
   left in linear blending; 0.78 teal until 2026-12-15, when the menu read too clearly behind a popup).
 - **Basic popups** (2026-12-15, the user's call: "fix the UX / UI of the basic popups"; laid out after a concept drawn
   with gpt-image in the slime skin, `GPTImage/ui_popup/img_pop_settings|quit|resume.png`): **Confirm**, **Resume**,
-  **Settings** and **Level** share one look. Every piece is the skin's (`tools/mimic/skin/build_skin.py`, the `popup_*`
+  **Settings** (and **Level**, until it went with the account level on 2026-12-16) share one look. Every piece is the skin's (`tools/mimic/skin/build_skin.py`, the `popup_*`
   entries of `CUSTOM` and `PICTURES`):
   - the **panel** 600 wide, the box's layers kept, its face a brighter teal `#19ADA6` (rim `#6ADCD4`) than the
     menu's chrome, so it stands out; padding 96 + 14-22 on top, 28 at the sides, 30 below;
@@ -659,7 +677,7 @@ menu, went on 2026-12-15.)
     (Cancel), `popup_btn_lime` (Continue, a plain OK). **The answer the game hopes for is on the right**: a danger
     confirm puts its red OK left of Cancel, a plain one its lime OK right of it (`ConfirmDialog.Show` moves `Ok`);
     the buttons share the row by their flexible width (same base width), the resume's Continue 1.35x.
-  The Level popup keeps its crown, XP bar (40 high), "Level up: +N coins" and the unlock rows, now on dark cards.
+  (The Level popup, a fourth basic popup, went with the account level on 2026-12-16.)
   The run's reward draft and pause share this look too (2026-12-16, above), and the Encyclopedia's
   big cards borrow its X and dark wells ("Collectible cards"). The other content popups (Chests, Rune, Rewards) keep
   their own layout and the menu-teal box.
@@ -785,7 +803,7 @@ inside. The table below names the pack sprite each piece was built on; the skin'
 | Game over | `Title_Result_Victory` / `_Defeat`, `Image_Glow_Circle_03`, `Effect_Lihgt_02`, `Title_LineDivider_03_*`; tiles `ItemFrame_Square_02_White_*` + `Label_Grade_TaperedRight_01_*` (no panel box; see "Overlays and popups") |
 | Wave preview (HUD, prep) | `Title_LineTopBottom_03_Bg` / `_Line` / `_CenterBg_Navy` + `_CenterIcon_1` (boss: `_CenterBg_Red` + `_CenterIcon_2`), the pack's `Play_UI_Action` wave title, no box ([hud-and-scene.md](hud-and-scene.md)) |
 | Panels (overlays, dialogs) | `Popup_Box_Bg` `#2B2242` + `SkinDeco` (`Popup_Box_Deco1`), `SkinInner`, `SkinBorder`, `SkinTop` (the diamond) as ignore-layout children |
-| Basic popups (Confirm, Resume, Settings, Level) | the skin's own `popup_head` title band, `popup_well` cards, `popup_btn_red` / `_green` / `_lime` pills and the slime pictures (see "Basic popups") on the box above |
+| Basic popups (Confirm, Resume, Settings) | the skin's own `popup_head` title band, `popup_well` cards, `popup_btn_red` / `_green` / `_lime` pills and the slime pictures (see "Basic popups") on the box above |
 | Close | the skin's own `popup_close` + `popup_x` (2026-12-15; the pack's `Button_Convex_Circle_02_Red` + `Icon_Close_02` before) |
 | Buttons | `Button_01_Mian_s_Bg_*` under 80 px, `_l_Bg_*` above; `SkinDeco` child = the side notches, white 50 % so a script's sprite swap keeps it right. **Grey means disabled** (2026-11-12, the user's call): a grey plate only for a button that is off, locked or has nothing to do (a locked chapter, a switched-off toggle), never for a live one such as Cancel (green) |
 | Secondary rows (Show other cards, the chest popup's `Idle` pill) | `Button_Border_Rectangle_H35_White_Bg` + `_Border` |

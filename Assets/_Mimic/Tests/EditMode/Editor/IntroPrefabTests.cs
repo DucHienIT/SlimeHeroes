@@ -6,8 +6,8 @@ using UnityEngine.UI;
 
 namespace Mimic.Tests
 {
-    // The first-launch intro is hand-edited in UIRoot.prefab: the layout has a slot and a shot per panel, every panel,
-    // bit and light has its picture, and the parts IntroComic drives are wired.
+    // The first-launch intro is hand-edited in UIRoot.prefab: the layout has a slot and a shot per panel, every panel
+    // (its Art), bit and light has its picture, and the parts IntroComic drives are wired.
     public class IntroPrefabTests
     {
         private const string PrefabPath = "Assets/_Mimic/Prefabs/UI/UIRoot.prefab";
@@ -42,7 +42,9 @@ namespace Mimic.Tests
                     problems.Add("panel " + i + " is empty");
                     continue;
                 }
-                if (panel.GetComponent<Image>().sprite == null) problems.Add(panel.name + " has no picture");
+                // its picture: the Art child, a Mask over the panel's lights
+                var art = panel.GetComponentInChildren<Mask>(true);
+                if (art == null || art.GetComponent<Image>().sprite == null) problems.Add(panel.name + " has no picture (Art with a Mask)");
                 if (panel.Blur == null) problems.Add(panel.name + " has no blur");
                 var pso = new SerializedObject(panel);
                 foreach (var list in new[] { "_bits", "_lights" })

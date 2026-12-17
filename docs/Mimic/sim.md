@@ -583,8 +583,8 @@ chapter 4).
 Since 2026-11-16 (the user's call: a run paid too much) the coins a run pays are a third of the demo's:
 `Rules.asset ▸ Meta` `WaveCoinsBase` 2 (was 6), `WaveCoinsPer` 1 (3), `BossCoins` 12 (35), `WinCoins` 40 (120).
 The formulas (`ChapterManager.WaveReward / WinReward`), the chapter `Reward` and `HardMul` are unchanged (the Gold
-Rush talent multiplied them too until 2026-12-15), and so are the XP, the level-up coins, the chests, the shelf sale
-and the Encyclopedia stars. Chapter 1's first round (5 waves, Normal) now pays 77 coins (was 230), a full chapter 1 139
+Rush talent multiplied them too until 2026-12-15), and so are the chests, the shelf sale and the Encyclopedia stars
+(and the XP and the level-up coins, until the account level went on 2026-12-16: runs pay coins only since). Chapter 1's first round (5 waves, Normal) now pays 77 coins (was 230), a full chapter 1 139
 (415), chapter 4 446 (1,328). The coins column of "Parity with the demo" below is from before. `MetaEconomyTests` holds
 the new numbers.
 

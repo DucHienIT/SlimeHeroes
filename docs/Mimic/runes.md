@@ -1,14 +1,17 @@
 # Runes
 
 The Rune tab (2026-12-15, the user's calls, in the tab bar slot Equipment had): runes are bought with coins, three of a
-kind and tier fuse into one of the next tier, and the runes in the open slots make every run a little stronger. Coins
+kind and tier fuse into one of the next tier, and the runes in the open slots make every run a little stronger. Since
+2026-12-16 (the user's calls) the tab opens after the second run, with the first-run guide's Rune lesson
+([tutorial.md](tutorial.md) "Feature lessons"), and the slots open with chapter wins (the account level they opened
+with went). Coins
 also buy the skill tree's nodes ([skill-tree.md](skill-tree.md)); their shares add to the runes' in a run.
 
 ## Where things are
 
 | | |
 |---|---|
-| Numbers | `Assets/_Mimic/Data/Runes.asset` (`RuneTableAsset`): the kinds of rune and their values per tier, the unlock chapter, the gift, the slot levels, the fuse count, the price, the buy tier weights |
+| Numbers | `Assets/_Mimic/Data/Runes.asset` (`RuneTableAsset`): the kinds of rune and their values per tier, the runs that open the tab, the gift, the slot chapters, the fuse count, the price, the buy tier weights |
 | Logic | `Scripts/Meta/RuneManager.cs` on the UI root (`UIManager._runes`): unlock, bag, buy, fuse, slots, `Bonus()`; `Meta/RuneBonus.cs`: what a run gets |
 | Save | `MetaSave.Runes` (bag counts by `"id:tier"`), `RuneSlots` (one key per slot, `""` empty), `RunesBought`, `RunesShown`; `RunSave.Runes` (the run's bonus) |
 | Page | `UIRoot/Menu/Frame/Pages/RunePage` (`RunePage`, `RuneSlot`, `RuneCell`); the popup `UIRoot/Dialogs/Rune` (`RuneDialog`) |
@@ -17,7 +20,7 @@ also buy the skill tree's nodes ([skill-tree.md](skill-tree.md)); their shares a
 
 ## The rules
 
-- **Kinds and tiers.** Eight kinds, each raising one `RuneStat`, at six tiers: grey, blue, green, orange, red, purple
+- **Kinds and tiers.** Seven kinds, each raising one `RuneStat`, at six tiers: grey, blue, green, orange, red, purple
   (Tier 1 to 6; 0-based in code and saves). Values are shares (0.05 = +5%), one per tier, rising.
 
   | Id | Name | Gives | Tier 1 → 6 |
@@ -29,23 +32,30 @@ also buy the skill tree's nodes ([skill-tree.md](skill-tree.md)); their shares a
   | `haste` | Haste Rune | items charge faster | 3 6 10 14 19 25 % |
   | `guard` | Guard Rune | less damage taken | 3 6 9 13 17 22 % |
   | `gold` | Gold Rune | coins from the run's waves and win | 5 10 16 23 31 40 % |
-  | `wisdom` | Wisdom Rune | XP from the run's waves and win | 5 10 16 23 31 40 % |
+
+  The Wisdom Rune (`wisdom`, XP from the run's waves and win, `RuneStat.Xp`) went with the account level on
+  2026-12-16: a save holding one keeps it unseen (`Find` is null for its id, the page skips it); its glyph
+  `Art/Runes/rune_wisdom.png` is left in the art folder.
 
   These are my first numbers, not the GD's: tune them in `Runes.asset`. `RuneDef.Effect` is the popup's line, `{v}`
   standing for the value ("+{v} item damage").
-- **Unlock.** The tab opens with the first win of chapter `OpenChapter` (2), either mode, or of any chapter after it
-  (`RuneManager.Open`). Until then it shows its lock and a tap toasts "Rune opens after beating Chapter 2". Once open
-  the menu plays its reveal (below); the tab stays locked until that lands (`RevealDue`).
+- **Unlock.** The tab opens once `OpenRuns` (2) runs are played (`RuneManager.Open`: `ChapterManager.Runs`, counted as
+  a run starts; the menu only shows between runs, so it is after the second run, won, lost or left), or once its reveal
+  has played (a save from when it opened with chapter 2's win keeps it). Until then it shows its lock and a tap toasts
+  "Rune opens after your second run". Once open the menu plays its reveal (below); the tab stays locked until that
+  lands (`RevealDue`). (Until 2026-12-16 it opened with chapter 2's first win.)
 - **Buy.** BUY takes `Price` coins: `BuyCost` 100 + `BuyStep` 10 per rune bought before, at most `BuyMax` 400
   (`RunesBought`). The rune is any kind, evenly, at a tier by `BuyTiers` (80 / 17 / 3 / 0 / 0 / 0). A short wallet
   toasts "Not enough coins" (the button stays green: it is live, the price turns red).
 - **Fuse.** `FuseCount` (3) runes of one kind and tier make one of the next tier. The popup's FUSE does one; FUSE ALL
   does every fuse there is, lowest tier first, so a chain carries up in one press. Tier 6 never fuses.
-- **Slots.** Six, opening with the account level (`SlotLevels` 1, 1, 5, 8, 12, 16: two to start with). A slot holds
+- **Slots.** Six, each opening with a chapter's first win, either mode, or a win of any chapter after it (`SlotChapters`
+  0, 0, 3, 5, 7, 9, `ChapterManager.BeatenFrom`; 0 = open from the start: two to start with). My numbers, as the
+  account levels they replace were (1, 1, 5, 8, 12, 16 until 2026-12-16). A locked slot shows "Ch 3"; a tap toasts
+  "Opens after beating Chapter 3". A slot holds
   one rune, and only one rune of a kind is slotted: EQUIP puts the rune in the slot that holds its kind (that one goes
   back to the bag), else in the first free open slot; with none free it toasts "Every slot is full: remove a rune
-  first". A slotted rune is out of the bag (its count does not include it). REMOVE puts it back. The Level popup
-  lists the next slot to open ("Level 8: Rune Slot 4").
+  first". A slotted rune is out of the bag (its count does not include it). REMOVE puts it back.
 - **What a run gets** (`RuneManager.Bonus`): the runes in the open slots, summed per stat, taken as the run starts
   (`RunManager.NewRun`) and saved with it (`RunSave.Runes`), so a run continued after a relaunch plays with what it
   began with. A save from before the runes has none. Where each stat acts:
@@ -57,7 +67,7 @@ also buy the skill tree's nodes ([skill-tree.md](skill-tree.md)); their shares a
   | CritChance, CritDamage | `RunManager.CritChance`, `CritMul`, before the mutations add theirs |
   | Haste | `ItemFiring`: added to Gut Growth's share in the charge time (`gut`) |
   | Armor | `DamageSystem.HurtMimic`: after the belly's armor, `x (1 - Armor)`, capped at 90% off |
-  | Coins, Xp | `RunManager.Boost`: the wave and win rewards, before `Earn` (the shelf sales and the Coin Pouch are not boosted) |
+  | Coins | `RunManager.Boost`: the wave and win coins, before `Earn` (the shelf sales and the Coin Pouch are not boosted) |
 
   ⚠️ The Bot Lab has no `RuneManager` (`UIManager.Runes` null): its runs, and the balance numbers in
   [sim.md](sim.md), are without runes.
@@ -69,9 +79,12 @@ also buy the skill tree's nodes ([skill-tree.md](skill-tree.md)); their shares a
 `MenuScreen.RevealRunes`: the tab's own icon pops up with "Rune unlocked!" and flies onto the tab (`FeatureReveal`, as
 the Encyclopedia's); as it lands the tab opens (`RunesShown`) and the gift is given. It plays on any tab, after the
 unlock news (`NextNews`), and **not while the first-run guide still has the Encyclopedia shut**
-(`TutorialRuntime.EncyclopediaShut`): a second run that wins chapter 2 has both, and the guide's Encyclopedia reveal
-goes first; when it lands, `RevealTab` asks `NextNews` again and the Rune reveal follows. `NewsWaiting` counts it, so
-the guide waits for it too. Cut short (a run starts), it plays again next time.
+(`TutorialRuntime.EncyclopediaShut`): both open after the second run, and the guide's Encyclopedia reveal goes first;
+when it lands, `RevealTab` asks `NextNews` again and the Rune reveal follows. `NewsWaiting` counts it, so the guide
+waits for it too. Cut short (a run starts), it plays again next time. Once it has landed the guide's **Rune lesson**
+plays (tutorial.md "Feature lessons"): the hand on the tab ("Runes make you stronger in every run. / Here's one for
+you!"), on the gift rune in the bag ("Tap your new rune."), then on EQUIP in its popup ("Equip it to use it in every
+run!"); done once a rune is slotted.
 
 ## The page
 

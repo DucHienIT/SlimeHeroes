@@ -1,7 +1,7 @@
 using UnityEngine;
 
-// The Encyclopedia tab: Items and Enemies in one page. The switch at its top (two MenuTabs: a red count each,
-// Enemies locked until AccountManager.EnemiesOpen) picks which page shows under it (CollectionPage,
+// The Encyclopedia tab: Items and Enemies in one page. The switch at its top (two MenuTabs, a red count each; Enemies
+// was locked until the account's level 2 until the level went, 2026-12-16) picks which page shows under it (CollectionPage,
 // BestiaryPage); a switch slides the new one in from its side, as the menu's tabs do. The menu's tab wears a "!"
 // while coins wait inside (an item or a foe not collected yet).
 public class EncyclopediaPage : MenuPage
@@ -31,21 +31,13 @@ public class EncyclopediaPage : MenuPage
     // On Enemies when only it has news, else where it was left.
     protected override void OnShown()
     {
-        var s = Badge(Ctx, Sub.Items) == 0 && Badge(Ctx, Sub.Enemies) > 0 ? Sub.Enemies : _sub;
-        if (Locked(Ctx, s)) s = Sub.Items;
-        ShowSub(s, false);
+        ShowSub(Badge(Ctx, Sub.Items) == 0 && Badge(Ctx, Sub.Enemies) > 0 ? Sub.Enemies : _sub, false);
     }
 
     protected override void OnEnter() => _subs[(int)_sub].Enter();
 
     private void Pick(Sub s)
     {
-        if (Locked(Ctx, s))
-        {
-            UiSfx.Play(UiSfx.Denied);
-            Ctx.Toast.Show(_tabs[(int)s].Name + " opens at " + UiFormat.Hi("Level " + Ctx.Account.EnemiesLevel), true);
-            return;
-        }
         if (_sub == s) return;
         UiSfx.Play(UiSfx.Tab);
         ShowSub(s, true);
@@ -69,14 +61,10 @@ public class EncyclopediaPage : MenuPage
         for (int i = 0; i < _tabs.Length; i++)
         {
             var s = (Sub)i;
-            bool locked = Locked(Ctx, s);
-            _tabs[i].Set(s == _sub, locked, locked ? Ctx.Account.EnemiesLevel : 0, Badge(Ctx, s));
+            _tabs[i].Set(s == _sub, false, Badge(Ctx, s));
         }
     }
 
-    private static bool Locked(UiContext ctx, Sub s) => s == Sub.Enemies && !ctx.Account.EnemiesOpen;
-
-    // Items: items with coins waiting; Enemies: foes with coins waiting (none while the half is locked).
-    private static int Badge(UiContext ctx, Sub s) =>
-        s == Sub.Items ? ctx.Collection.UnpaidItems : Locked(ctx, s) ? 0 : ctx.Collection.UnpaidFoes;
+    // Items: items with coins waiting; Enemies: foes with coins waiting.
+    private static int Badge(UiContext ctx, Sub s) => s == Sub.Items ? ctx.Collection.UnpaidItems : ctx.Collection.UnpaidFoes;
 }

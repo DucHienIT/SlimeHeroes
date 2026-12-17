@@ -490,19 +490,13 @@ public class RunManager : UnityEngine.MonoBehaviour
         return true;
     }
 
-    // A wave's or a win's pay with the Gold and Wisdom runes and the Gold Rush skill on it (RuneBonus.Coins, Xp,
-    // SkillBonus.Coins).
-    private Reward Boost(Reward r) =>
-        new Reward(JsMath.Round(r.Coins * (1f + Runes.Coins + Skills.Coins)), JsMath.Round(r.Xp * (1f + Runes.Xp)));
+    // A wave's or a win's pay with the Gold runes and the Gold Rush skill on it (RuneBonus.Coins, SkillBonus.Coins).
+    private Reward Boost(Reward r) => new Reward(JsMath.Round(r.Coins * (1f + Runes.Coins + Skills.Coins)));
 
-    private List<int> Earn(Reward r)
+    private void Earn(Reward r)
     {
         _ui.Coins.Add(r.Coins);
         Earned.Coins += r.Coins;
-        Earned.Xp += r.Xp;
-        var ups = _ui.Account.AddXp(r.Xp);
-        Earned.LevelUps.AddRange(ups);
-        return ups;
     }
 
     internal void WaveClear()
@@ -514,9 +508,8 @@ public class RunManager : UnityEngine.MonoBehaviour
         bool wasBoss = Chapter.Waves[Wave].IsBoss;
         Wave++;
         var r = Boost(_ui.Chapters.WaveReward(Chapter, Hard, Wave, wasBoss));
-        var ups = Earn(r);
+        Earn(r);
         Feedback.Float(FloatKind.Coins, R.Layout.W / 2f, 300f, r.Coins, Tint.Coins, true);
-        if (ups.Count > 0) Feedback.Toast(ToastKind.LevelUp, value: ups[ups.Count - 1]);
 
         var rec = _ui.Chapters.Best(Chapter, Hard);
         _unlockedBefore.Clear();
@@ -638,15 +631,6 @@ public class RunManager : UnityEngine.MonoBehaviour
         var list = Combat.FloorList;
         for (int i = 0; i < list.Count; i++) if (list[i].Item != null && list[i].Item.Id == id) return true;
         return false;
-    }
-
-    // The first-run guide gave this item to the player (TutorialManager, in the prep phase, as its gift box bursts): it
-    // lies on the shelf at `place` (where the box was), and the prep save keeps it.
-    public void GiftToShelf(ItemInstance it, ShelfPlace place)
-    {
-        if (Phase != RunPhase.Prep || it == null) return;
-        Combat.Loot.Shelve(it, place);
-        SaveRun();
     }
 
     public void PickReward(int index) => PickReward(index, 0f, 0f, 0f);

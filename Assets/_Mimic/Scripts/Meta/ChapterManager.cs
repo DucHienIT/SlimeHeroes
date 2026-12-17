@@ -54,6 +54,17 @@ public class ChapterManager : MonoBehaviour
         Changed?.Invoke();
     }
 
+    // A win, either mode, of chapter `number` (1-based) or of any chapter after it (the loops too). True for 0 or less:
+    // what opens with it is open from the start. What the Skill Tree tab and the rune slots open with.
+    public bool BeatenFrom(int number)
+    {
+        if (number <= 0) return true;
+        var chapters = Data.Chapters;
+        for (int i = number - 1; i < chapters.Count; i++)
+            if (Best(chapters[i], false).Wins > 0 || Best(chapters[i], true).Wins > 0) return true;
+        return false;
+    }
+
     public bool Unlocked(ChapterDef ch)
     {
         if (string.IsNullOrEmpty(ch.UnlockChapter)) return true;
@@ -129,15 +140,13 @@ public class ChapterManager : MonoBehaviour
     public Reward WaveReward(ChapterDef ch, bool hard, int wave, bool boss)
     {
         float k = RewardMul(ch, hard);
-        int coins = JsMath.Round((M.WaveCoins(wave) + (boss ? M.BossCoins : 0f)) * k);
-        int xp = JsMath.Round((M.WaveXp(wave) + (boss ? M.BossXp : 0f)) * k);
-        return new Reward(coins, xp);
+        return new Reward(JsMath.Round((M.WaveCoins(wave) + (boss ? M.BossCoins : 0f)) * k));
     }
 
     public Reward WinReward(ChapterDef ch, bool hard)
     {
         float k = RewardMul(ch, hard);
-        return new Reward(JsMath.Round(M.WinCoins * k), JsMath.Round(M.WinXp * k));
+        return new Reward(JsMath.Round(M.WinCoins * k));
     }
 
     // The Play tab's chapter and mode, saved so the menu reopens on it.

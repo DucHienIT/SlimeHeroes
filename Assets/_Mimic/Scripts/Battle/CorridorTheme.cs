@@ -9,17 +9,6 @@ using UnityEngine;
 public class CorridorTheme : ScriptableObject
 {
     [Serializable]
-    public struct Torch
-    {
-        public Vector2 At;
-        public float S;
-        public float Scale;
-        public float FlameY;
-        public float FlamePhaseX;
-        public float FlamePhaseY;
-    }
-
-    [Serializable]
     public struct Twinkle
     {
         public Vector2 At;
@@ -62,12 +51,6 @@ public class CorridorTheme : ScriptableObject
     [SerializeField] private Texture2D _corridor;
     // Lair only: the lava cracks at full glow; null elsewhere.
     [SerializeField] private Texture2D _lava;
-    // The floor nearer the camera, under the picture down to the screen's bottom (2026-12-15: the fight is third person
-    // and the items float there behind the slime): Art/Corridor/Near/near_{theme}.png, painted on from the picture
-    // (gpt-image), its top on CorridorView's NearTop, feathered over the picture's bottom.
-    [SerializeField] private Sprite _near;
-    // Flame flicker frames, f = -0.28 .. 0.28.
-    [SerializeField] private Sprite[] _flames;
     // The middle of the dark archway at the far end (logical px at camX = 0): the walk to the next tunnel goes through it.
     [SerializeField] private Vector2 _gate;
 
@@ -76,7 +59,6 @@ public class CorridorTheme : ScriptableObject
     [SerializeField] private Color _mote;
 
     [Header("Spots")]
-    [SerializeField] private Torch[] _torches;
     [SerializeField] private Twinkle[] _twinkles;
     [SerializeField] private Ember[] _embers;
 
@@ -98,7 +80,25 @@ public class CorridorTheme : ScriptableObject
     [SerializeField] private Color _groundTint;
     [SerializeField] private Color _groundHaze;
 
+    [Header("Road map: the fence along both sides of the road")]
+    // A post (Art/Corridor/Props/{theme}/, pivoted on the middle of its base) stood every _fenceGap along the road,
+    // _fenceOut outside its edge, _fencePostHeight tall where the sim's s is 1 (as a prop's Height); null: no fence.
+    [SerializeField] private Sprite _fencePost;
+    [SerializeField] private float _fencePostHeight;
+    // What runs between two posts, drawn by RoadGround on the fence's upright plane (Art/Corridor/Ground/{theme}_fence):
+    // one gap across, the ground (bottom) up to _fenceHeight (top), transparent where there is nothing; null: posts only.
+    [SerializeField] private Texture2D _fenceRails;
+    [SerializeField] private float _fenceHeight;
+    [SerializeField] private float _fenceOut;
+    [SerializeField] private float _fenceGap;
+
     public string Id => _id;
+    public Sprite FencePost => _fencePost;
+    public float FencePostHeight => _fencePostHeight;
+    public Texture2D FenceRails => _fenceRails;
+    public float FenceHeight => _fenceHeight;
+    public float FenceOut => _fenceOut;
+    public float FenceGap => _fenceGap;
     public Prop[] Props => _props ?? Array.Empty<Prop>();
     public float RoadHalf => _roadHalf;
     public Texture2D GroundRoad => _groundRoad;
@@ -109,22 +109,9 @@ public class CorridorTheme : ScriptableObject
     public Color GroundHaze => _groundHaze;
     public Texture2D Corridor => _corridor;
     public Texture2D Lava => _lava;
-    public Sprite Near => _near;
-    public Sprite[] Flames => _flames;
     public Vector2 Gate => _gate;
     public Color EmberColor => _ember;
     public Color MoteColor => _mote;
-    public Torch[] Torches => _torches;
     public Twinkle[] Twinkles => _twinkles;
     public Ember[] Embers => _embers;
-
-#if UNITY_EDITOR
-    public void Fill(string id, Texture2D corridor, Texture2D lava, Sprite[] flames, Color ember, Color mote,
-        Torch[] torches, Twinkle[] twinkles, Ember[] embers)
-    {
-        _id = id; _corridor = corridor; _lava = lava; _flames = flames;
-        _ember = ember; _mote = mote;
-        _torches = torches; _twinkles = twinkles; _embers = embers;
-    }
-#endif
 }

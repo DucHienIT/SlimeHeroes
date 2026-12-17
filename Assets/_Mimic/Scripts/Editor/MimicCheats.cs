@@ -153,16 +153,6 @@ public static class MimicCheats
         return all ? "Skill tree: all " + tree.Count + " nodes unlocked" : "Skill tree: reset";
     }
 
-    // The XP the account's next level needs (its coins paid, as a level-up pays them).
-    public static string AddLevel()
-    {
-        var ui = Game.UI;
-        var a = ui.Account;
-        a.AddXp(Mathf.Max(1, a.XpNeeded(a.Level) - a.Xp));
-        ui.Save.Write();
-        return "Account level " + a.Level;
-    }
-
     // Every chapter won on Normal: all open, and Nightmare.
     public static string UnlockAllChapters()
     {
@@ -218,13 +208,13 @@ public static class MimicCheats
         return passed >= TutorialProgress.StepCount ? TutorialStepId.None : (TutorialStepId)(passed + 1);
     }
 
-    // The guide put on `step` (None: every lesson taken; DragItem: a fresh start), backwards too
+    // The guide put on `step` (None: every lesson taken; Welcome: a fresh start), backwards too
     // (TutorialProgress.JumpTo). In Play mode through the running guide, which lets go of whatever it showed or held
     // and finds the new step's moment from the game's state; outside it, straight in the saved document.
     public static string TutorialJump(TutorialStepId step)
     {
         string what = step == TutorialStepId.None ? "every lesson taken"
-            : step == TutorialStepId.DragItem ? "reset: it starts again on the next run's first prep"
+            : step == TutorialStepId.Welcome ? "reset: it starts again on the next run's first prep"
             : "on step " + (int)step + " " + step;
         if (Application.isPlaying && InPlay)
         {
@@ -243,6 +233,30 @@ public static class MimicCheats
             progress.JumpTo(step);
             SaveStore.Write(save.File);
             return "Tutorial " + what + " (saved)";
+        }
+        finally
+        {
+            Object.DestroyImmediate(go);
+        }
+    }
+
+    // The Skill Tree's and the Rune tab's lessons play again (TutorialProgress.ForgetLessons), in the running game or in
+    // the saved document.
+    public static string TutorialForgetLessons()
+    {
+        if (Application.isPlaying && InPlay)
+        {
+            new TutorialProgress(Game.UI.Save).ForgetLessons();
+            return "Feature lessons: they play again";
+        }
+        var go = new GameObject("TutorialCheat") { hideFlags = HideFlags.HideAndDontSave };
+        try
+        {
+            var save = go.AddComponent<SaveManager>();
+            save.UseInMemory(SaveStore.Load());
+            new TutorialProgress(save).ForgetLessons();
+            SaveStore.Write(save.File);
+            return "Feature lessons: they play again (saved)";
         }
         finally
         {

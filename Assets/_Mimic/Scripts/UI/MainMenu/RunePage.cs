@@ -45,6 +45,10 @@ public class RunePage : MenuPage
 
     protected override void OnShown() => _scroll.verticalNormalizedPosition = 1f;
 
+    // The bag's first rune (the best one; the gift on a fresh tab), null with the bag empty: the first-run guide's Rune
+    // lesson points at it.
+    public RectTransform FirstCell => _cells != null && _stacks.Count > 0 && _cells.Count > 0 ? (RectTransform)_cells.Get(0).transform : null;
+
     public override void Refresh()
     {
         var runes = Ctx.Runes;
@@ -89,7 +93,7 @@ public class RunePage : MenuPage
         if (!runes.SlotOpen(slot))
         {
             UiSfx.Play(UiSfx.Denied);
-            Ctx.Toast.Show("Opens at Level " + runes.SlotLevel(slot), true);
+            Ctx.Toast.Show("Opens after beating " + UiFormat.Hi("Chapter " + runes.SlotChapter(slot)), true);
             return;
         }
         if (!runes.Slotted(slot, out var def, out int tier))

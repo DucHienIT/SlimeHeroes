@@ -3,8 +3,9 @@ using System.Collections.Generic;
 using UnityEngine;
 
 // The Rune feature's numbers (the user's calls, 2026-12-15: bought with coins, three of a kind and tier fuse into one of
-// the next tier, six slots opening with the account level, the Rune tab opening with chapter 2's first win): the kinds of
-// rune and their values per tier, the slots, the price, the tiers a bought rune comes at. RuneManager reads it.
+// the next tier, six slots; 2026-12-16: the Rune tab opens after the second run, and the slots open with chapter wins
+// since the account level went): the kinds of rune and their values per tier, the slots, the price, the tiers a bought
+// rune comes at. RuneManager reads it.
 [CreateAssetMenu(menuName = "Mimic/Rune Table", fileName = "Runes")]
 public class RuneTableAsset : ScriptableObject
 {
@@ -14,13 +15,16 @@ public class RuneTableAsset : ScriptableObject
     // In the page's order.
     [SerializeField] private List<RuneDef> _runes = new List<RuneDef>();
     [Header("Unlock")]
-    // 1-based: the chapter whose first win (either mode) opens the Rune tab; a win of any later chapter opens it too.
-    [SerializeField] private int _openChapter;
+    // Runs played (won, lost or left) after which the Rune tab opens: 2, after the second run (the user's call, 2026-12-16;
+    // a win of chapter 2 until then).
+    [SerializeField] private int _openRuns;
     // The rune the tab's unlock gives, at Tier 1, so the first visit has one to slot.
     [SerializeField] private string _giftId;
     [Header("Slots")]
-    // The account level each slot opens at, one per slot, in slot order.
-    [SerializeField] private List<int> _slotLevels = new List<int>();
+    // 1-based: the chapter whose first win (either mode, or a win of any chapter after it) opens each slot, one per slot,
+    // in slot order; 0 = open from the start (ChapterManager.BeatenFrom). The account level each slot opened at until the
+    // level went (2026-12-16).
+    [SerializeField] private List<int> _slotChapters = new List<int>();
     [Header("Fuse")]
     // Runes of one kind and tier that fuse into one of the next tier.
     [SerializeField] private int _fuseCount;
@@ -35,13 +39,14 @@ public class RuneTableAsset : ScriptableObject
     private Dictionary<string, RuneDef> _map;
 
     public IReadOnlyList<RuneDef> Runes => _runes;
-    public int OpenChapter => _openChapter;
+    public int OpenRuns => _openRuns;
     public string GiftId => _giftId;
-    public int SlotCount => _slotLevels.Count;
+    public int SlotCount => _slotChapters.Count;
     public int FuseCount => Math.Max(2, _fuseCount);
     public List<float> BuyTiers => _buyTiers;
 
-    public int SlotLevel(int slot) => slot >= 0 && slot < _slotLevels.Count ? _slotLevels[slot] : int.MaxValue;
+    // The chapter that opens a slot (0: open from the start); past the table, never.
+    public int SlotChapter(int slot) => slot >= 0 && slot < _slotChapters.Count ? _slotChapters[slot] : int.MaxValue;
 
     public int Price(int bought)
     {
@@ -70,13 +75,13 @@ public class RuneTableAsset : ScriptableObject
 
 #if UNITY_EDITOR
     // For the tests' own tables and the asset's first fill.
-    public void Fill(List<RuneDef> runes, int openChapter, string giftId, List<int> slotLevels, int fuseCount,
+    public void Fill(List<RuneDef> runes, int openRuns, string giftId, List<int> slotChapters, int fuseCount,
         int buyCost, int buyStep, int buyMax, List<float> buyTiers)
     {
         _runes = runes;
-        _openChapter = openChapter;
+        _openRuns = openRuns;
         _giftId = giftId;
-        _slotLevels = slotLevels;
+        _slotChapters = slotChapters;
         _fuseCount = fuseCount;
         _buyCost = buyCost;
         _buyStep = buyStep;

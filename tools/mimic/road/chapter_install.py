@@ -19,7 +19,7 @@ TALL = {"crystal": 190, "rock": 160, "mausoleum": 220, "pillar": 240, "obelisk":
 SMALL = {"rocks": 45, "gems": 40, "ore": 40, "bones": 35, "urn": 50, "candles": 45, "gold": 40, "shield": 45,
          "lavarock": 40, "bone": 35, "drift": 50, "shards": 40, "stone": 40, "log": 45, "mossrock": 40, "mushrooms": 45,
          "pumpkin": 45, "grave": 50, "tombstone": 70, "bluemush": 45, "orangemush": 45}
-TEMPLATE = Path("Assets/_Mimic/Art/Corridor/Near/near_castle.png.meta").read_text(encoding="utf-8")
+TEMPLATE = Path(__file__).with_name("sprite_template.meta").read_text(encoding="utf-8")
 GROUND = Path("Assets/_Mimic/Art/Corridor/Ground/castle_road.png.meta").read_text(encoding="utf-8")
 
 

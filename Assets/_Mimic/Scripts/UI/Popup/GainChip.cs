@@ -3,12 +3,12 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// One reward tile on the game-over panel (demo .gain span), the pack's ItemFrame_Square_02: coins, XP,
-// a level up, an unlock. The tile takes its colours by kind; a level up or an unlock wears a corner tag. A tile can name
-// itself on a tap (Named; 2026-12-14, the user's call).
+// One reward tile on the game-over panel (demo .gain span), the pack's ItemFrame_Square_02: coins or an unlock (XP and a
+// level up went with the account level, 2026-12-16). The tile takes its colours by kind; an unlock wears a corner tag. A
+// tile can name itself on a tap (Named; 2026-12-14, the user's call).
 public class GainChip : MonoBehaviour
 {
-    public enum Look { Coins, Xp, LevelUp, Unlock }
+    public enum Look { Coins, Unlock }
 
     [SerializeField] private Image _bg;
     [SerializeField] private Image _gradient;
@@ -21,7 +21,7 @@ public class GainChip : MonoBehaviour
     // Left empty on a chip that never names itself.
     [SerializeField] private Button _tap;
     [Header("Look")]
-    // By Look: the pack's Yellow, Blue, Green and Purple tiles.
+    // By Look: the pack's Yellow and Purple tiles.
     [SerializeField] private Color[] _bgs;
     [SerializeField] private Color[] _gradients;
     [SerializeField] private Color[] _glows;

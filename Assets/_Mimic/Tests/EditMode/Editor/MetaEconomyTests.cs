@@ -9,12 +9,10 @@ namespace Mimic.Tests
     public class MetaEconomyTests
     {
         private const float WaveCoinsBase = 2f, WaveCoinsPer = 1f, BossCoins = 12f;
-        private const float WaveXpBase = 14f, WaveXpPer = 5f, BossXp = 40f;
-        private const float WinCoins = 40f, WinXp = 160f;
+        private const float WinCoins = 40f;
         private const float HardMul = 2f;
         private static readonly int[] ChestAt = { 3, 6, 10 };
         private static readonly int[] ChestCoins = { 70, 150, 300 };
-        private const int XpBase = 120, XpStep = 70, LevelCoins = 40;
 
         private GameData _data;
 
@@ -37,11 +35,9 @@ namespace Mimic.Tests
                 bool boss = ch.Waves[w - 1].IsBoss;
                 var r = meta.Chapters.WaveReward(ch, hard, w, boss);
                 Assert.AreEqual(JsMath.Round((WaveCoinsBase + WaveCoinsPer * w + (boss ? BossCoins : 0f)) * k), r.Coins, ch.Id + " wave " + w + " coins");
-                Assert.AreEqual(JsMath.Round((WaveXpBase + WaveXpPer * w + (boss ? BossXp : 0f)) * k), r.Xp, ch.Id + " wave " + w + " xp");
             }
             var win = meta.Chapters.WinReward(ch, hard);
             Assert.AreEqual(JsMath.Round(WinCoins * k), win.Coins, "win coins");
-            Assert.AreEqual(JsMath.Round(WinXp * k), win.Xp, "win xp");
         }
 
         [TestCase(false)]
@@ -114,20 +110,6 @@ namespace Mimic.Tests
             meta.Chapters.SetBest(ch, true, 5, 0);
             Assert.AreEqual(ChestState.Ready, meta.Chests.StateOf(ch, true, 0));
             Assert.AreEqual(ChestState.Locked, meta.Chests.StateOf(ch, true, 1), "Nightmare's wave 5 opened the wave-6 chest");
-        }
-
-        [Test]
-        public void LevelsNeedMoreXpAndPayCoins()
-        {
-            var meta = FreshMeta();
-            for (int lv = 1; lv <= 5; lv++) Assert.AreEqual(XpBase + XpStep * (lv - 1), meta.Account.XpNeeded(lv), "xp for level " + lv);
-            var ups = meta.Account.AddXp(XpBase + XpBase + XpStep);
-            CollectionAssert.AreEqual(new[] { 2, 3 }, ups);
-            Assert.AreEqual(3, meta.Account.Level);
-            Assert.AreEqual(0, meta.Account.Xp);
-            Assert.AreEqual(2 * LevelCoins, meta.Coins.Coins);
-            // The Enemies open with no reveal (2026-11-13).
-            Assert.AreEqual(0, meta.Save.Meta.News.Count, "a level queued an unlock news");
         }
 
         // The Encyclopedia: every star an item reaches pays ItemStarCoins once, collected by hand.
